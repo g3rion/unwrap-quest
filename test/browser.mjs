@@ -471,7 +471,7 @@ step('hidden word with taps on a phone');
 
 // Looks
 await p.setViewportSize({ width: 1000, height: 640 });
-for (const t of ['paper', 'arcade', 'love', 'halloween', 'spring', 'graduation', 'christmas', 'neutral']) {
+for (const t of ['paper', 'arcade', 'love', 'halloween', 'spring', 'thanks', 'graduation', 'christmas', 'neutral']) {
   await at(1);
   await p.getByLabel('Look').selectOption(t);
   await at(5);

@@ -278,6 +278,10 @@ export default {
   'The hunt is on': 'Czas na poszukiwania',
   'Something is hidden in the grass. Collect points to find it.':
     'Coś się kryje w trawie. Zbieraj punkty, żeby to znaleźć.',
+  'Thank you': 'Podziękowania',
+  'Thank you!': 'Dziękuję!',
+  'You did something kind, so here is something for you. Play for points to open it.':
+    'Należy Ci się coś miłego. Zagraj, zdobądź punkty i otwórz.',
   'Well done': 'Gratulacje',
   'You did it!': 'Udało się!',
   'One last test, and this one is fun. Win points to open your reward.':

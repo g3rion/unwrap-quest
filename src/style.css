@@ -1262,6 +1262,17 @@ body[data-theme='spring'] {
   --deep: #0b1812;
   --cover: #2b5243;
 }
+body[data-theme='thanks'] {
+  --bg: #0a1c20;
+  --card: #122a2f;
+  --up: #1b3a41;
+  --line: #2d5a63;
+  --ink: #f2faf9;
+  --mut: #a3c6ca;
+  --hot: #ffb48a;
+  --deep: #071418;
+  --cover: #24505a;
+}
 body[data-theme='graduation'] {
   --bg: #0e1424;
   --card: #172038;

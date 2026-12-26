@@ -86,6 +86,27 @@ const SCENES = {
       dot(121, 106, 5, '#8fd6de'),
     out: ['🐣', '🌸', '🌼', '🦋'],
   },
+  thanks: {
+    // A jar full of hearts.
+    body:
+      rect(60, 96, 80, 80, '#2d5a61', 16) +
+      [
+        [80, 160, '#ff8f7a'],
+        [104, 162, '#ffd0a8'],
+        [122, 154, '#f2668b'],
+        [90, 140, '#f2668b'],
+        [114, 136, '#ff8f7a'],
+        [78, 122, '#ffd0a8'],
+        [100, 118, '#ff8f7a'],
+        [121, 116, '#ffd0a8'],
+      ]
+        .map(([x, y, c]) => path(`M${x} ${y + 8}c-14-9-11-18-5-18 3 0 5 3 5 4 0-1 2-4 5-4 6 0 9 9-5 18z`, c))
+        .join('') +
+      '<rect x="60" y="96" width="80" height="80" rx="16" fill="#cdeef2" fill-opacity=".14" stroke="#cdeef2" stroke-width="4"/>' +
+      '<path d="M70 112v42" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>',
+    lid: rect(58, 78, 84, 20, '#ffb48a', 6) + rect(58, 88, 84, 4, '#d9824f', 0),
+    out: ['💛', '💐', '🧡', '✨'],
+  },
   graduation: { ...present('#27407f', '#f7d774'), out: ['🎓', '⭐', '🏅', '✨'] },
 };
 const g = (inner) => {

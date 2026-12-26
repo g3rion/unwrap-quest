@@ -17,7 +17,7 @@ It works for game keys, vouchers, tickets, letters, pictures and any other file 
 - **Rewards:** one or several, each with its own target, a message, and a scratch card or a box to open.
 - **34 games:** words, music, flags, chess puzzles, sudoku, snake, pairs, reflexes and more. Every game explains itself before the first try and gives up to 100 points. Only the best try counts.
 - **21 topics:** films, food, sport, science, myths and others. Tell the app how well they know each one, and narrow some down to a single series, sport or mythology.
-- **Nine looks:** birthday, Christmas, Halloween, for someone you love and more, with an opening animation to match.
+- **Ten looks:** birthday, thank you, Christmas, Halloween, for someone you love and more, with an opening animation to match.
 - **Your own touches:** their name, your messages, songs, pictures and questions.
 - **An opening date:** send the gift early, and until the day they see a countdown behind a wall of glass that slowly falls apart.
 - **A password,** if the link alone isn't enough.

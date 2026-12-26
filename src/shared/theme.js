@@ -51,6 +51,13 @@ export const THEMES = {
     fall: ['🌸', '🌼'],
     tint: '#ffffff',
   },
+  thanks: {
+    name: 'Thank you',
+    title: 'Thank you!',
+    intro: 'You did something kind, so here is something for you. Play for points to open it.',
+    fall: ['♥', '✿'],
+    tint: '#ffb48a',
+  },
   graduation: {
     name: 'Well done',
     title: 'You did it!',
