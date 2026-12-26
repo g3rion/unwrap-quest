@@ -1,4 +1,6 @@
-import { tr, setLang, LANGS } from '../shared/i18n.js';
+import { tr, setLang, keepLang } from '../shared/i18n.js';
+import { screen, slide } from '../shared/screen.js';
+import { flags } from '../shared/flags.js';
 import { h, btn } from '../shared/dom.js';
 import { b64 } from '../shared/bytes.js';
 import { GAMES, face, restOf, clock } from '../shared/games.js';
@@ -48,9 +50,9 @@ const tally = () => {
   const n = picked(st).length,
     best = recommended(n, st.rewards.length),
     text = tr`${n} ${n === 1 ? 'game gives' : 'games give'} up to ${n * 100} points. Recommended: ${best.join(', ')}.`;
-  document.querySelectorAll('.tally').forEach((e) => (e.textContent = text));
-  document.querySelectorAll('.need').forEach((e, i) => e !== document.activeElement && (e.value = st.rewards[i].need));
-  const auto = document.querySelector('select.rest option');
+  app.querySelectorAll('.tally').forEach((e) => (e.textContent = text));
+  app.querySelectorAll('.need').forEach((e, i) => e !== document.activeElement && (e.value = st.rewards[i].need));
+  const auto = app.querySelector('select.rest option');
   if (auto) auto.textContent = automatic();
   document.getElementById('retune').hidden = !st.rewards.some((r) => r.own);
 };
@@ -86,8 +88,11 @@ export async function creator(play) {
 function read() {
   setLang(st.lang);
   setTheme(st.theme);
-  document.title = tr('Make a gift');
-  app.replaceChildren(
+  document.title = tr('Make a gift') + ' · Unwrap Quest';
+  screen(
+    app,
+    'manual',
+    0,
     manual(tr('Before you start'), GIVER, tr('To the creator'), () => {
       put('manual', 1);
       render();
@@ -135,7 +140,7 @@ function demo() {
   const bar = h('div', { className: 'bar' }, h('div'));
   bar.firstChild.style.transform = 'scaleX(.35)';
   box.replaceChildren(
-    h('h1', { textContent: st.title.trim() || 'Key Hunt' }),
+    h('h1', { textContent: st.title.trim() || 'Unwrap Quest' }),
     st.who.trim() ? h('p', { className: 'hello', textContent: tr`Hi ${st.who.trim()}!` }) : '',
     h('p', { className: 'intro', textContent: st.intro }),
     bar,
@@ -547,7 +552,7 @@ async function deliver() {
 function render() {
   hush();
   setLang(st.lang);
-  document.title = tr('Make a gift');
+  document.title = tr('Make a gift') + ' · Unwrap Quest';
   const y = scrollY,
     load = h('input', {
       type: 'file',
@@ -603,25 +608,16 @@ function render() {
   theme.value = st.theme;
   setTheme(st.theme);
   // The player sees the same language. Texts the giver hasn't touched switch along.
-  const language = h(
-    'select',
-    {
-      className: 'lang',
-      ariaLabel: 'Language / Język',
-      onchange: () => {
-        const t = THEMES[st.theme],
-          same = { title: st.title === tr(t.title), intro: st.intro === tr(t.intro) };
-        st.lang = language.value;
-        setLang(st.lang);
-        for (const k in same) if (same[k]) st[k] = tr(t[k]);
-        mark.textContent = '';
-        touch();
-        render();
-      },
-    },
-    ...Object.entries(LANGS).map(([value, textContent]) => h('option', { value, textContent, lang: value })),
-  );
-  language.value = st.lang;
+  const language = flags((l) => {
+    const t = THEMES[st.theme],
+      same = { title: st.title === tr(t.title), intro: st.intro === tr(t.intro) };
+    st.lang = l;
+    keepLang(l);
+    for (const k in same) if (same[k]) st[k] = tr(t[k]);
+    mark.textContent = '';
+    touch();
+    render();
+  });
   const section = (at, title, text, ...c) =>
     h(
       'section',
@@ -635,7 +631,7 @@ function render() {
       ariaLabel: tr('Your gifts'),
       onchange: async () => open({ ...fresh(), ...(await gifts.load(list.value)) }),
     }),
-    label = (g) => (g.who ? g.who + ': ' : '') + (g.title || 'Key Hunt'),
+    label = (g) => (g.who ? g.who + ': ' : '') + (g.title || 'Unwrap Quest'),
     fill = async () => {
       const saved = (await gifts.all()).filter((g) => g.id !== st.id);
       list.replaceChildren(...[st, ...saved].map((g) => h('option', { value: g.id, textContent: label(g) })));
@@ -664,9 +660,20 @@ function render() {
       open(next ? { ...fresh(), ...next } : fresh());
     }),
   );
-  const nav = h('nav', { className: 'steps' }, ...STEPS.map((n, i) => btn(`${i + 1}. ${tr(n)}`, () => go(i))));
+  const nav = h(
+    'nav',
+    { className: 'steps' },
+    ...STEPS.map((n, i) => {
+      const b = btn(i + 1, () => go(i));
+      b.append(h('span', { textContent: '. ' + tr(n) }));
+      return b;
+    }),
+  );
   nav.setAttribute('aria-label', tr('Steps'));
-  app.replaceChildren(
+  screen(
+    app,
+    'creator',
+    1,
     h(
       'div',
       { className: 'top maker' },
@@ -744,10 +751,6 @@ function render() {
           render();
         }),
       ),
-    ),
-    h(
-      'div',
-      { className: 'step4', style: 'margin:-12px 0 28px' },
       check(
         tr('Quiet help: after 20 tries without a reward, the points they need slowly drop, down to 70%'),
         st.mercy,
@@ -967,9 +970,12 @@ function show() {
   document.getElementById('next').hidden = step === STEPS.length - 1;
 }
 function go(i) {
+  const way = i < step ? -1 : 1,
+    same = i === step;
   step = i;
   hush();
   show();
+  if (!same) app.querySelectorAll('.step' + i).forEach((e) => slide(e, way));
   const top = app.querySelector('.steps').getBoundingClientRect().top;
   if (top < 0) scrollBy(0, top - 10);
 }

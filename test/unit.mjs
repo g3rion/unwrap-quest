@@ -307,7 +307,7 @@ for (const x of [
   ...Object.values(THEMES).flatMap((x) => [x.name, x.title, x.intro]),
   ...Object.values(LOOKS).flatMap((l) => Object.values(l).flatMap((g) => g.slice(1))),
   ...Object.values(HOW).flat(),
-  ...[...GIVER, ...PLAYER].flat(),
+  ...[...GIVER, ...PLAYER].flatMap((x) => x.slice(0, 2)),
   ...Object.values(TOPICS),
   ...Object.values(SUBS).flatMap((x) => Object.values(x)),
   ...STAGES.map((x) => x[2]).filter(Boolean),

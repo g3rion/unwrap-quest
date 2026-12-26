@@ -1,4 +1,4 @@
-# unwrap-quest
+# Unwrap Quest
 
 **Hide a digital gift behind small games. The person who gets it has to play for it.**
 
@@ -6,7 +6,7 @@ A game key pasted into a chat takes five seconds to unwrap. Here you hide it ins
 
 It works for game keys, vouchers, tickets, letters, pictures and any other file or link. It runs in the browser, in English and Polish, with no account, no server and no ads.
 
-**[Open the app](https://g3rion.github.io/unwrap-quest/)** · Version 0.1, the first one. What changed: [CHANGELOG.md](CHANGELOG.md)
+**[Open the app](https://g3rion.github.io/unwrap-quest/)** · [What changed](CHANGELOG.md)
 
 | Start | Play | Wait for the day |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ It works for game keys, vouchers, tickets, letters, pictures and any other file 
 - **Rewards:** one or several, each with its own target, a message, and a scratch card or a box to open.
 - **34 games:** words, music, flags, chess puzzles, sudoku, snake, pairs, reflexes and more. Every game explains itself before the first try and gives up to 100 points. Only the best try counts.
 - **21 topics:** films, food, sport, science, myths and others. Tell the app how well they know each one, and narrow some down to a single series, sport or mythology.
-- **Ten looks:** birthday, thank you, Christmas, Halloween, for someone you love and more, with an opening animation to match.
+- **Ten looks:** birthday, thank you, Christmas, Halloween, for someone you love and more, each with its own landscape behind the page and an opening animation to match.
 - **Your own touches:** their name, your messages, songs, pictures and questions.
 - **An opening date:** send the gift early, and until the day they see a countdown behind a wall of glass that slowly falls apart.
 - **A password,** if the link alone isn't enough.
@@ -46,7 +46,7 @@ Nothing you type is sent to a server. The gift is made in your browser and leave
 
 ## Good to know
 
-- Questions and answers in the games are in English. The rest of the app is in English or Polish.
+- Questions and answers in the games are in English. The rest of the app starts in English, and the flags at the top switch it to Polish.
 - You need a current browser. The app is tested in Chromium; if something breaks in another browser, please open an issue.
 - Clearing the browser's data erases points and gifts that aren't saved as a copy.
 
@@ -67,7 +67,7 @@ Plain JavaScript modules, bundled with esbuild. There is no framework.
 
 ```
 npm install
-npm run build         # docs/ and key-hunt-try.html, the whole app in one file that opens from disk
+npm run build         # docs/ and unwrap-quest-try.html, the whole app in one file that opens from disk
 npm run test:unit
 npm run test:games    # robots play every game
 npm run test:browser  # from the creator to the reward, in both languages
@@ -79,6 +79,7 @@ The last two need Playwright installed globally. Commit `docs/` together with yo
 - **A new game** is a file in `src/player/games/`, an entry in `src/player/games/index.js` and `src/shared/games.js`, its steps in `src/shared/how.js` and a robot in `test/arcade.js`.
 - **Questions** are plain text in `data/questions/`. `[myths]` starts a topic, `[myths/norse]` a part of it, and a `+` before the bracket closes marks entries for people who know the topic very well.
 - **Versions:** the number in `package.json` goes up with every change, `minor` for something new and `patch` for a fix, with a note in `CHANGELOG.md`. A check on pull requests looks after that, and merging makes the tag and the release. New versions open gifts from all the older ones.
+- **Looks** are in `src/shared/theme.js`, the landscapes in `src/shared/scene.js` and the colours in `src/style.css`. Every new screen goes through `screen()` in `src/shared/screen.js`, which slides it in.
 - **Texts** are English in the code, and the Polish ones are in `src/shared/pl.js`. The unit test finds missing ones.
 
 Polish manual: [INSTRUKCJA.md](INSTRUKCJA.md). Data sources and their licences: [NOTICE.md](NOTICE.md).

@@ -39,7 +39,7 @@ export default function shell(u) {
         'div',
         { className: 'term' },
         h('div', { className: 'mut', textContent: '# ' + t.q }),
-        h('div', { textContent: 'player@keyhunt:~$ _' }),
+        h('div', { textContent: 'player@quest:~$ _' }),
       ),
     );
     u.body.append(

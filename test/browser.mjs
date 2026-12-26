@@ -6,7 +6,7 @@ import { createServer } from 'node:http';
 import { skip } from './skip.js';
 import { readFileSync, existsSync, mkdirSync, renameSync } from 'node:fs';
 const { chromium } = createRequire(import.meta.url)(execSync('npm root -g').toString().trim() + '/playwright');
-const tmp = process.env.OUT || '/tmp/key-hunt-test';
+const tmp = process.env.OUT || '/tmp/unwrap-quest-test';
 mkdirSync(tmp, { recursive: true });
 // Served from a subfolder, like GitHub Pages does. Uploaded gifts come from the test's own folder.
 const server = createServer((q, r) => {
@@ -180,7 +180,7 @@ const visit = async (u) => {
 };
 await visit(small);
 await p.locator('.game').first().waitFor();
-assert.equal(await p.locator('h1').innerText(), 'Something is hidden here');
+assert.equal(await p.locator('#app h1').innerText(), 'Something is hidden here');
 await visit(locked);
 await p.getByLabel('Password').fill('nope nope');
 await b('Open').click();
@@ -483,7 +483,7 @@ for (const t of ['paper', 'arcade', 'love', 'halloween', 'spring', 'thanks', 'gr
   await b('Make the link').waitFor();
 }
 // The one-file version from the disk
-await p.goto('file://' + process.cwd() + '/key-hunt-try.html#create');
+await p.goto('file://' + process.cwd() + '/unwrap-quest-try.html#create');
 await p.getByLabel('What’s inside').fill('X-Y-Z');
 await at(5);
 await b('Make the link').click();

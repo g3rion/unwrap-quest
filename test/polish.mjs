@@ -5,8 +5,8 @@ import { execSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { skip } from './skip.js';
 const { chromium } = createRequire(import.meta.url)(execSync('npm root -g').toString().trim() + '/playwright');
-const tmp = process.env.OUT || '/tmp/key-hunt-test',
-  file = 'file://' + process.cwd() + '/key-hunt-try.html',
+const tmp = process.env.OUT || '/tmp/unwrap-quest-test',
+  file = 'file://' + process.cwd() + '/unwrap-quest-try.html',
   errors = [];
 mkdirSync(tmp, { recursive: true });
 const browser = await chromium.launch(),
@@ -44,13 +44,13 @@ const english = (p) =>
 const fits = async (p, what) =>
   assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= 380), what + ' is too wide');
 
-// An English browser starts in English. Switching keeps the giver's own texts and turns the untouched ones.
+// The page starts in English. Switching keeps the giver's own texts and turns the untouched ones.
 const at = (p, i) => p.locator('.steps button').nth(i).click();
 const e = await open('en-US');
 await e.getByRole('heading', { name: 'Make a gift' }).waitFor();
 await at(e, 1);
 await e.getByLabel('Opening message').fill('My own words');
-await e.locator('.lang').selectOption('pl');
+await e.getByRole('button', { name: 'Polski' }).click();
 await e.getByRole('heading', { name: 'Zrób prezent' }).waitFor();
 assert.equal(await e.getByLabel('Tytuł').inputValue(), 'Coś się tu ukrywa');
 assert.equal(await e.getByLabel('Wiadomość na start').inputValue(), 'My own words');
@@ -100,8 +100,9 @@ for (let i = 0; i < n; i++) {
 }
 // A Polish browser starts in Polish, and an English gift stays English there
 const p = await open('pl-PL');
+await p.getByRole('button', { name: 'Polski' }).click();
 await p.getByRole('heading', { name: 'Zrób prezent' }).waitFor();
-await p.locator('.lang').selectOption('en');
+await p.getByRole('button', { name: 'English' }).click();
 await at(p, 0);
 await p.getByLabel('What’s inside').fill('X');
 await at(p, 5);

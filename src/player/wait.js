@@ -1,4 +1,5 @@
 import { tr, getLang } from '../shared/i18n.js';
+import { screen } from '../shared/screen.js';
 import { h, btn } from '../shared/dom.js';
 import { every, leave, cleanup } from './loop.js';
 import { sceneOf } from './opening.js';
@@ -116,7 +117,10 @@ export function countdown(app, left, done, extra) {
   };
   document.body.classList.add('waiting');
   cleanup.push(() => document.body.classList.remove('waiting'));
-  app.replaceChildren(
+  screen(
+    app,
+    'wait',
+    2,
     wall,
     h(
       'div',

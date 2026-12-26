@@ -3,15 +3,15 @@ import pl from './pl.js';
 // pl.js holds the Polish ones under the same English text, with {0}, {1}… for the values, or a function of them.
 const DICT = { pl };
 export const LANGS = { en: 'English', pl: 'Polski' };
-// The one picked on the start page, or else the browser's own.
-export const browserLang = () => {
+// The one picked with the flags, or else English.
+export const keptLang = () => {
   try {
     const l = localStorage.getItem('keyhunt-lang');
     if (LANGS[l]) return l;
   } catch (e) {
     /* storage is off */
   }
-  return /^pl\b/i.test(globalThis.navigator?.language || '') ? 'pl' : 'en';
+  return 'en';
 };
 export const keepLang = (l) => {
   try {
@@ -27,7 +27,7 @@ export function setLang(l) {
   lang = LANGS[l] ? l : 'en';
   if (globalThis.document) document.documentElement.lang = lang;
 }
-setLang(browserLang());
+setLang(keptLang());
 const fill = (s, v) => s.replace(/\{(\d)\}/g, (_, i) => v[i]);
 export function tr(s, ...v) {
   const key = typeof s === 'string' ? s : s.reduce((a, x, i) => `${a}{${i - 1}}${x}`),

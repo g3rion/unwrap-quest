@@ -2,10 +2,10 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { readFileSync, mkdirSync } from 'node:fs';
 const { chromium } = createRequire(import.meta.url)(execSync('npm root -g').toString().trim() + '/playwright');
-const tmp = process.env.OUT || '/tmp/key-hunt-test',
-  file = 'file://' + process.cwd() + '/key-hunt-try.html',
+const tmp = process.env.OUT || '/tmp/unwrap-quest-test',
+  file = 'file://' + process.cwd() + '/unwrap-quest-try.html',
   errors = [];
 mkdirSync(tmp, { recursive: true });
 const browser = await chromium.launch(),
@@ -35,20 +35,36 @@ const p = await open(),
   b = (name, q = p) => q.getByRole('button', { name, exact: true }),
   at = (i) => p.locator('.steps button').nth(i).click();
 
+const { version } = JSON.parse(readFileSync('package.json'));
 // The start page and its language
+// English first, whatever the browser speaks. The flags change it, and the choice is kept.
+await p.getByRole('heading', { name: 'Welcome' }).waitFor();
+await b('Polski').click();
+await p.reload();
 await p.getByRole('heading', { name: 'Witaj' }).waitFor();
-await p.getByText('Wersja 0.1', { exact: true }).waitFor();
+await p.getByText(`Wersja ${version.replace(/\.0$/, '')}`, { exact: true }).waitFor();
 await shot(p, 'home');
 await p.setViewportSize({ width: 360, height: 740 });
 assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= 360));
 await shot(p, 'home-phone');
 await p.setViewportSize({ width: 1000, height: 850 });
-await p.locator('.lang').selectOption('en');
+await b('English').click();
 await p.getByRole('heading', { name: 'Welcome' }).waitFor();
-await p.locator('.lang').selectOption('pl');
+await b('Polski').click();
 await p.locator('.door').first().click();
 await p.getByRole('heading', { name: 'Zanim zaczniesz' }).waitFor();
 await p.screenshot({ path: `${tmp}/start-giver.png`, fullPage: true });
+// Its parts come one at a time: with the button, the arrow keys and the dots.
+const part = (n) => p.locator('.slide.on h2', { hasText: n }).waitFor();
+await part('Co to jest');
+await b('Dalej').click();
+await part('1. Nagrody');
+await p.keyboard.press('ArrowRight');
+await part('2. Wygląd');
+await p.keyboard.press('ArrowLeft');
+await part('1. Nagrody');
+await p.locator('.dots button').last().click();
+await part('Warto wiedzieć');
 await b('Do kreatora').click();
 await p.getByLabel('Co jest w środku').waitFor();
 step('start page, language, the manual before the creator');
@@ -94,6 +110,8 @@ step('a locked copy opens with its password');
 
 // The player opens the file
 const q = await open();
+await b('Polski', q).click();
+await q.getByRole('heading', { name: 'Witaj' }).waitFor();
 await pick(q, copy, () => q.locator('.door').nth(1).click());
 await q.getByText('To kopia dla autora prezentu').waitFor();
 await pick(q, gift, () => q.locator('.door').nth(1).click());
@@ -104,11 +122,13 @@ await q.getByLabel('Hasło').fill('sezamie');
 await b('Otwórz', q).click();
 await q.getByRole('heading', { name: 'Cześć, Ola!' }).waitFor();
 await q.screenshot({ path: `${tmp}/start-player.png`, fullPage: true });
-assert.ok(!/dwa razy|słowo|wyjście/i.test(await q.locator('.manual').innerText()));
+assert.ok(!/dwa razy|słowo|wyjście/i.test(await q.locator('.manual').textContent()));
+await q.locator('.dots button').last().click();
 await b('Do gier', q).click();
 await q.getByRole('heading', { name: 'Niespodzianka, Ola!' }).waitFor();
 step('a gift file with a password, the name, the manual before the games');
 await b('Jak to działa', q).click();
+await q.locator('.dots button').last().click();
 await b('Do gier', q).click();
 const game = (n) => q.locator('.game', { has: q.locator('b', { hasText: n }) }).click();
 await game('Szybkie działania').catch(() => {});
