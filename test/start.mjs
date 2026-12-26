@@ -37,6 +37,7 @@ const p = await open(),
 
 // The start page and its language
 await p.getByRole('heading', { name: 'Witaj' }).waitFor();
+await p.getByText('Wersja 0.1', { exact: true }).waitFor();
 await shot(p, 'home');
 await p.setViewportSize({ width: 360, height: 740 });
 assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= 360));

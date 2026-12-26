@@ -1087,4 +1087,5 @@ export default {
   'See the countdown': 'Zobacz odliczanie',
   'A wall of glass cracks and falls apart as the date comes closer. Here you can look at every stage.':
     'Im bliżej daty, tym bardziej szyba pęka i się rozpada. Tutaj obejrzysz każdy etap.',
+  'Version {0}': 'Wersja {0}',
 };

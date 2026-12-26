@@ -6,7 +6,7 @@ A game key pasted into a chat takes five seconds to unwrap. Here you hide it ins
 
 It works for game keys, vouchers, tickets, letters, pictures and any other file or link. It runs in the browser, in English and Polish, with no account, no server and no ads.
 
-**[Open the app](https://g3rion.github.io/unwrap-quest/)**
+**[Open the app](https://g3rion.github.io/unwrap-quest/)** · Version 0.1, the first one. What changed: [CHANGELOG.md](CHANGELOG.md)
 
 | Start | Play | Wait for the day |
 | --- | --- | --- |
@@ -78,6 +78,7 @@ The last two need Playwright installed globally. Commit `docs/` together with yo
 - `src/creator/`, `src/player/`, `src/shared/`: the creator, the games and what they share.
 - **A new game** is a file in `src/player/games/`, an entry in `src/player/games/index.js` and `src/shared/games.js`, its steps in `src/shared/how.js` and a robot in `test/arcade.js`.
 - **Questions** are plain text in `data/questions/`. `[myths]` starts a topic, `[myths/norse]` a part of it, and a `+` before the bracket closes marks entries for people who know the topic very well.
+- **Versions:** the number in `package.json` goes up with every change, `minor` for something new and `patch` for a fix, with a note in `CHANGELOG.md`. A check on pull requests looks after that, and merging makes the tag and the release. New versions open gifts from all the older ones.
 - **Texts** are English in the code, and the Polish ones are in `src/shared/pl.js`. The unit test finds missing ones.
 
 Polish manual: [INSTRUKCJA.md](INSTRUKCJA.md). Data sources and their licences: [NOTICE.md](NOTICE.md).

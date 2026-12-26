@@ -1,6 +1,6 @@
 // node test/unit.mjs
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { suggest } from '../src/creator/analyze.js';
 import { toHash, toFile, openHash, openFile, lockCopy, safeUrl, newKey } from '../src/shared/gift.js';
 import { questionsFor, DEFAULTS, SUBS } from '../src/shared/content.js';
@@ -197,6 +197,32 @@ for (const id of Object.keys(FMT))
   const g = toGift(st);
   assert.deepEqual([g.subs, g.teaser, g.rest], [{ myths: ['norse'] }, 'For Ola', 0]);
   assert.ok(g.openAt > Date.now());
+}
+// Everything sent from an older version still opens. These files are never made anew: a new version may add its own.
+for (const f of readdirSync('test').filter((f) => f.startsWith('sent-'))) {
+  const x = JSON.parse(readFileSync('test/' + f, 'utf8')),
+    word = async () => x.password,
+    never = () => assert.fail('no password here');
+  for (const g of [
+    await openHash(x.link, never, never),
+    await openHash(x.locked, never, word),
+    await openFile(x.file, never),
+    await openFile(x.lockedFile, word),
+    await openHash(x.site.hash, async () => x.site.text, never),
+  ]) {
+    assert.deepEqual(
+      [g.title, g.rewards[0].text, g.rewards[1].url],
+      ['From 0.1', 'AAAA-BBBB', 'https://example.com/'],
+      f,
+    );
+    state.open(g, { preview: true });
+    assert.ok(state.P.quick.length >= 10 && state.rest() === 60 && g.topics.every((t) => t in TOPICS), f);
+    assert.ok(g.games.length > 30, 'a game was renamed or removed');
+  }
+  for (const c of [x.copy, x.lockedCopy]) {
+    const { st } = await readDraft(c, fresh(), undefined, word);
+    assert.equal(toGift(st).rewards[0].text, 'AAAA-BBBB', f);
+  }
 }
 // The glass before the opening date only ever loses pieces
 {

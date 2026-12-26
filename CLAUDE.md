@@ -1,0 +1,11 @@
+# Working on this repository
+
+- Every change to the app gets a version of its own, in the same pull request:
+  1. `npm version minor --no-git-tag-version` for something new (0.1 to 0.2), or `patch` for a fix (0.2 to 0.2.1). 1.0 only when the owner says so.
+  2. A section `## 0.2` on top of `CHANGELOG.md`, in words a user understands.
+  3. `npm run build`, and commit `docs/` with it. The start page shows the number.
+- After the merge, `.github/workflows/release.yml` makes the tag and the release. Don't tag by hand.
+- A new version must open every gift that was ever sent. `test/sent-*.json` holds gifts from older versions: never change or regenerate them. If the format grows, add a new file for the new version. Don't rename or remove ids of games, topics, parts of topics or themes.
+- Never commit gifts (`.gift`), creators' copies, keys or recordings.
+- `README.md` and `CHANGELOG.md` are read by people who get gifts, so they don't tell what only the giver's manual tells.
+- Tests and structure: see "Change the code" in `README.md`.

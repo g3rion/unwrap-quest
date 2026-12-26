@@ -1,5 +1,6 @@
 // The page for the person who gets the gift. They arrive with a link and start playing.
 import { tr, getLang, setLang, browserLang, keepLang, LANGS } from './shared/i18n.js';
+import { version } from '../package.json';
 import './style.css';
 import { h, btn } from './shared/dom.js';
 import { every, leave } from './player/loop.js';
@@ -199,6 +200,11 @@ async function home(problem) {
             ),
           ]
         : []),
+      h('p', {
+        className: 'small mut',
+        style: 'margin-top:28px',
+        textContent: tr`Version ${version.replace(/\.0$/, '')}`,
+      }),
     ),
   );
 }
