@@ -1,0 +1,288 @@
+import { tr } from '../shared/i18n.js';
+import { h, btn } from '../shared/dom.js';
+import { face } from '../shared/games.js';
+import { HOW } from '../shared/how.js';
+import { D, S, save, total, next, needs, rest } from './state.js';
+import { leave, every, later, setKeys, now, pause } from './loop.js';
+import { enter, back } from '../shared/nav.js';
+import { fx, move, calm, count, confetti, soundBtn } from './fx.js';
+import { RUN } from './games/index.js';
+// Difficulty changes how long the timers run. Points stay the same.
+const LEVEL = { easy: { time: 1.5 }, normal: { time: 1 }, hard: { time: 0.75 } };
+const level = () => LEVEL[D.level] || LEVEL.normal;
+const app = document.getElementById('app');
+
+// Stopping early keeps the points already collected. Games that count down from 100 pay only when finished.
+export function play(id, board) {
+  leave();
+  const k = id;
+  // Back in the middle of a game keeps what a collecting game has earned, like Give up does.
+  enter(() => {
+    if (!over && kind === 'Score ' && pts > (S.best[k] || 0)) S.best[k] = Math.min(100, pts);
+    over = true;
+    save();
+    board();
+  });
+  let over = false,
+    tried = [];
+  const [ic, n] = face(id, D),
+    body = h('div'),
+    msg = h('p', { className: 'msg' }),
+    tip = h('p', { className: 'tip', hidden: true }),
+    tm = h('div', { className: 'bar', hidden: true }, h('div'));
+  msg.setAttribute('role', 'status');
+  const num = h('b', { textContent: '0' }),
+    lab = h('span', { textContent: tr('Score ') }),
+    live = h('div', { className: 'live' }, lab, num),
+    pips = h('div', { className: 'pips' });
+  let pts = 0,
+    at = 0,
+    kind = 'Score ';
+  // How to play. It comes up by itself before the first try, and later behind the question mark, with the clock stopped.
+  const how = h('div', { className: 'how', hidden: true }),
+    ask = btn('?', () => (how.hidden ? explain(false) : shut()), { className: 'snd', ariaLabel: tr('How to play') });
+  let begun = false;
+  const shut = () => {
+    how.hidden = true;
+    card.classList.remove('asking');
+    if (begun) return pause(false);
+    begun = true;
+    S.guide = { ...S.guide, [id]: 1 };
+    S.plays[k] = (S.plays[k] || 0) + 1;
+    S.wait[id] = Date.now() + rest() * 1000;
+    save();
+    RUN[id](ui);
+  };
+  const explain = (first) => {
+    if (over) return;
+    if (!first) pause(true);
+    const b = btn(first ? tr('Let’s go') : tr('Back to the game'), shut, { className: 'main' });
+    how.replaceChildren(
+      h('h3', { textContent: tr('How to play') }),
+      h('ol', {}, ...HOW[id].map((t) => h('li', { textContent: tr(t) }))),
+      b,
+    );
+    how.hidden = false;
+    card.classList.add('asking');
+    b.focus({ preventScroll: true });
+  };
+  const card = h(
+    'div',
+    { className: 'card in' },
+    h(
+      'div',
+      { className: 'top' },
+      h('h2', { textContent: `${ic} ${tr(n)}` }),
+      h(
+        'div',
+        { className: 'row' },
+        live,
+        soundBtn(),
+        ask,
+        btn(tr('Give up'), () => (begun ? end : back)(kind === 'Score ' ? pts : 0, '')),
+      ),
+    ),
+    how,
+    pips,
+    tm,
+    body,
+    tip,
+    msg,
+  );
+  const end = (score, text, delay = 0) => {
+    if (over) return;
+    over = true;
+    setKeys(null);
+    score = Math.max(0, Math.min(100, Math.round(score)));
+    const old = S.best[k] || 0,
+      was_ = total();
+    S.best[k] = Math.max(old, score);
+    S.wait[id] = Date.now() + rest() * 1000;
+    save();
+    const show = () => {
+      leave();
+      const pts = total(),
+        need = next() ? needs(next()) : 0;
+      const b = btn(tr('Back to the games'), () => back(), { className: 'main' });
+      let big;
+      app.replaceChildren(
+        h(
+          'div',
+          { className: 'card in' },
+          h('h2', { textContent: `${ic} ${tr(n)}` }),
+          (big = h('div', { className: 'score', textContent: 0 })),
+          text ? h('p', { textContent: text }) : '',
+          h('p', {
+            className: 'mut',
+            textContent:
+              (score < old ? tr`Your best is still ${old}. ` : '') +
+              (!next()
+                ? ''
+                : pts >= need
+                  ? tr('You have enough points to open a reward.')
+                  : tr`${need - pts} points to go.`),
+          }),
+          b,
+        ),
+      );
+      count(big, 0, score, 900);
+      if (score >= 80 || (next() && was_ < need && pts >= need)) confetti();
+      fx(score >= 50 ? 'win' : score ? 'ok' : 'bad');
+      later(() => b.focus(), 400);
+      scrollTo(0, 0);
+    };
+    if (!delay) return show();
+    // Keep the finished board on screen until Continue is pressed.
+    ui.stop && ui.stop();
+    tip.hidden = true;
+    later(
+      () => {
+        body.inert = true;
+        const b = btn(tr('Continue'), show, { className: 'main' });
+        card.append(h('p', { style: 'margin:14px 0 0' }, b));
+        card.querySelector('.top button:last-child').hidden = ask.hidden = true;
+        b.scrollIntoView({ block: 'nearest' });
+        later(() => b.focus(), 400);
+      },
+      calm ? 0 : delay,
+    );
+  };
+  const pop = (t, c) => {
+    const e = h('span', { className: 'pop ' + c, textContent: t });
+    live.append(e);
+    setTimeout(() => e.remove(), 900);
+  };
+  const ui = {
+    body,
+    end,
+    over: () => over,
+    say: (t, c = '') => {
+      msg.textContent = t;
+      msg.className = 'msg ' + c;
+      if (!t || !c || (over && c !== 'ok')) return;
+      fx(c);
+      if (c === 'bad')
+        move(
+          body,
+          [0, -7, 6, -4, 2, 0].map((x) => ({ transform: `translateX(${x}px)` })),
+          260,
+        );
+    },
+    // Live score. set() is for games that count down from 100, add() for games that collect points round by round.
+    set(v, word = 'Worth ') {
+      kind = word;
+      lab.textContent = tr(word);
+      v = Math.max(0, Math.round(v));
+      const d = v - pts;
+      if (!d) return;
+      count(num, pts, v, 400);
+      if (pts || word === 'Score ') pop((d > 0 ? '+' : '') + d, d > 0 ? 'up' : 'down');
+      pts = v;
+    },
+    rounds(n) {
+      pips.replaceChildren(...Array.from({ length: n }, () => h('i')));
+      at = 0;
+      pips.children[0].className = 'now';
+    },
+    pip(c) {
+      if (pips.children[at]) pips.children[at].className = c;
+      if (pips.children[++at]) pips.children[at].className = 'now';
+    },
+    add(v, max) {
+      ui.raw = (ui.raw || 0) + v;
+      ui.set(ui.raw, 'Score ');
+      ui.pip(v >= max * 0.95 ? 'full' : v > 0 ? 'part' : 'none');
+    },
+    slide() {
+      move(
+        body,
+        [
+          { opacity: 0, transform: 'translateX(26px)' },
+          { opacity: 1, transform: 'none' },
+        ],
+        { duration: 240, easing: 'ease-out' },
+      );
+    },
+    timer(sec, done) {
+      sec *= level().time;
+      ui.stop && ui.stop();
+      tm.hidden = false;
+      const t0 = now(),
+        f = tm.firstChild;
+      tm.classList.remove('low');
+      f.style.transform = '';
+      const stop = every(() => {
+        const l = 1 - (now() - t0) / sec / 1000;
+        f.style.transform = `scaleX(${Math.max(0, l)})`;
+        tm.classList.toggle('low', l < 0.25);
+        if (l <= 0) {
+          stop();
+          if (!over) done();
+        }
+      }, 100);
+      ui.stop = stop;
+    },
+    // One hint per puzzle, worked out from the board as it is now. `pay` takes the cost off the score. A text of {free} costs nothing and can be asked again.
+    hint(cost, text, pay) {
+      tip.hidden = true;
+      if (D.hints === 'off') return h('span');
+      const free = D.hints === 'free';
+      const b = btn(free ? tr('Hint') : tr`Hint (costs ${cost})`, () => {
+        if (over) return;
+        const t = typeof text === 'function' ? text() : text;
+        fx('hint');
+        tip.hidden = false;
+        if (t.free) tip.textContent = tr`💡 ${t.free} No charge.`;
+        else {
+          b.disabled = true;
+          if (!free && pay) pay();
+          tip.textContent = '💡 ' + t;
+        }
+        const i = body.querySelector('input');
+        i ? i.focus() : b.blur();
+      });
+      return b;
+    },
+    tried: () => {
+      const i = body.querySelector('input');
+      return [...tried, i ? i.value : ''].filter(Boolean);
+    },
+    ask(label, f0, list) {
+      tried = [];
+      const f = (g) => {
+        tried.push(g);
+        f0(g);
+      };
+      const inp = h('input', { autocomplete: 'off', spellcheck: false, placeholder: label });
+      inp.setAttribute('aria-label', label);
+      inp.setAttribute('autocapitalize', 'none');
+      if (list) {
+        const d = h('datalist', { id: 'dl' }, ...list.map((value) => h('option', { value })));
+        inp.setAttribute('list', 'dl');
+        inp.after(d);
+        body.append(d);
+      }
+      const go = () => {
+        if (over || !inp.value.trim()) return;
+        const v = inp.value;
+        inp.value = '';
+        inp.focus();
+        f(v);
+      };
+      inp.onkeydown = (e) => {
+        if (e.key === 'Enter') go();
+      };
+      later(() => inp.focus(), 30);
+      return h(
+        'div',
+        { className: 'row' },
+        h('div', { style: 'flex:1 1 220px' }, inp),
+        btn(tr('Enter'), go, { className: 'main' }),
+      );
+    },
+  };
+  app.replaceChildren(card);
+  scrollTo(0, 0);
+  if (D.guide !== 'ask' && !S.guide?.[id]) explain(true);
+  else shut();
+}

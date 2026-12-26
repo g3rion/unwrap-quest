@@ -1,0 +1,216 @@
+// The creator's own tools, and what can go wrong around a game: two tabs, the Back button, a hidden page.
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { execSync } from 'node:child_process';
+import { skip } from './skip.js';
+const { chromium } = createRequire(import.meta.url)(execSync('npm root -g').toString().trim() + '/playwright');
+const file = 'file://' + process.cwd() + '/key-hunt-try.html',
+  errors = [];
+const browser = await chromium.launch();
+const start = async () => {
+  const ctx = await browser.newContext({ locale: 'en-US', viewport: { width: 1000, height: 850 } }),
+    p = (await skip(ctx), await ctx.newPage());
+  p.setDefaultTimeout(8000);
+  p.asked = [];
+  p.on('pageerror', (e) => errors.push(e.message));
+  p.on('dialog', (d) => (p.asked.push(d.message()), d.accept()));
+  await p.goto(file + '#create');
+  await p.locator('.steps').waitFor();
+  return {
+    p,
+    ctx,
+    b: (name) => p.getByRole('button', { name, exact: true }),
+    at: (i) => p.locator('.steps button').nth(i).click(),
+    inside: () => p.getByLabel('What’s inside').evaluateAll((x) => x.map((i) => i.value)),
+    need: () => p.locator('.need').evaluateAll((x) => x.map((i) => +i.value)),
+    kept: () => p.waitForTimeout(900),
+  };
+};
+const step = (t) => console.log('ok:', t);
+
+async function creator() {
+  const { p, b, at, inside, need, kept } = await start();
+  await p.getByLabel('What’s inside').fill('ONE');
+  await b('Add a reward').click();
+  await p.getByLabel('What’s inside').nth(1).fill('TWO');
+  const points = await need();
+  await p.getByRole('button', { name: 'Move Reward 2 up' }).click();
+  assert.deepEqual(await inside(), ['TWO', 'ONE']);
+  assert.deepEqual(await need(), points);
+  await b('Remove').first().click();
+  assert.deepEqual(await inside(), ['ONE']);
+  await b('Undo').click();
+  assert.deepEqual(await inside(), ['TWO', 'ONE']);
+  step('order and undo');
+
+  await at(2);
+  await p.getByLabel('Myths and legends', { exact: true }).check();
+  await b('Slavic').click();
+  assert.equal(await b('Slavic').getAttribute('aria-pressed'), 'true');
+  await b('Slavic').click();
+  assert.equal(await b('Slavic').getAttribute('aria-pressed'), 'false');
+  await p.getByLabel('Myths and legends', { exact: true }).uncheck();
+  step('parts of a topic');
+
+  await at(4);
+  await p.getByLabel(/^Teaser/).fill('Soon');
+  await b('See the countdown').click();
+  const gone = async () => +(await p.locator('.wall').getAttribute('data-gone'));
+  for (const [stage, share] of [
+    ['2 weeks', 0],
+    ['24 hours', 0.24],
+    ['10 minutes', 0.8],
+  ]) {
+    await b(stage).click();
+    await p.waitForTimeout(400);
+    assert.ok(Math.abs((await gone()) - share) < 0.03, stage);
+  }
+  assert.equal(await p.locator('.tease').innerText(), 'Soon');
+  await b('The last 5 seconds').click();
+  await p.waitForTimeout(1500);
+  assert.match(await p.locator('.huge').innerText(), /^[1-5]$/);
+  // The burst, and then the rehearsal begins again
+  await p.locator('.big:not(.huge)', { hasText: 'days' }).waitFor();
+  await b('Back to the creator').click();
+  assert.equal(await p.getByLabel(/^Teaser/).inputValue(), 'Soon');
+  assert.equal(await p.locator('body.waiting').count(), 0);
+  await p.getByLabel(/^Teaser/).fill('');
+  step('every stage of the countdown');
+
+  await at(5);
+  await b('Make the link').click();
+  await p.getByLabel('Link to send').waitFor();
+  await at(0);
+  await p.getByLabel('What’s inside').first().fill('THREE');
+  assert.equal(await p.getByLabel('Link to send').count(), 0);
+  await p.getByText('You changed something').waitFor();
+  step('an old link goes away after a change');
+
+  // The opening date passes, then something gets corrected
+  await at(4);
+  const soon = await p.evaluate(() => {
+    const d = new Date(Date.now() + 65000);
+    return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  });
+  await p.getByLabel(/^Opening date/).fill('2020-01-01T10:00');
+  await at(5);
+  await b('Make the link').click();
+  await p.getByText('already passed').waitFor();
+  await at(4);
+  await p.getByLabel(/^Opening date/).fill(soon);
+  await at(5);
+  await b('Make the link').click();
+  await p.getByLabel('Link to send').waitFor();
+  await p.evaluate(() => {
+    const real = Date.now;
+    Date.now = () => real() + 3600e3;
+  });
+  await b('Make the link').click();
+  await p.getByLabel('Link to send').waitFor();
+  step('a gift can be corrected after its date');
+
+  await at(2);
+  await b('Short, six games').click();
+  assert.equal(await p.locator('.gl').first().locator('input:checked').count(), 6);
+  await b('None').click();
+  assert.equal(await p.locator('.gl').first().locator('input:checked').count(), 0);
+  await b('All').click();
+  await at(1);
+  await p.getByLabel('Look').selectOption('christmas');
+  await p.getByLabel(/^Title/).fill('For Ann');
+  assert.equal(await p.locator('#demo h1').innerText(), 'For Ann');
+  await at(2);
+  const xmas = p.getByLabel('Christmas', { exact: true });
+  assert.ok(await xmas.isChecked());
+  await at(1);
+  await p.getByLabel('Look').selectOption('paper');
+  await at(2);
+  assert.ok(!(await xmas.isChecked()));
+  step('sets of games, the preview, Christmas questions');
+
+  // Several gifts
+  await p.getByLabel('Who is it for').fill('Ann');
+  await kept();
+  await b('New').click();
+  await at(0);
+  assert.deepEqual(await inside(), ['']);
+  await p.getByLabel('What’s inside').fill('FOR BEN');
+  await p.getByLabel('Who is it for').fill('Ben');
+  await kept();
+  await p.reload();
+  await p.locator('.steps').waitFor();
+  assert.deepEqual(await inside(), ['FOR BEN']);
+  const list = p.getByLabel('Your gifts');
+  await p.waitForFunction(() => document.querySelector('.shelf select').options.length === 2);
+  await list.selectOption({ label: 'Ann: For Ann' });
+  await p.waitForFunction(() => document.querySelectorAll('.need').length === 2);
+  assert.deepEqual(await inside(), ['THREE', 'ONE']);
+  await b('Duplicate').click();
+  await kept();
+  await p.waitForFunction(() => document.querySelector('.shelf select').options.length === 3);
+  assert.deepEqual(await inside(), ['THREE', 'ONE']);
+  await b('Delete gift').click();
+  await p.waitForFunction(() => document.querySelector('.shelf select').options.length === 2);
+  assert.equal(p.asked.length, 1);
+  step('several gifts side by side');
+}
+
+const best = (p) =>
+  p.evaluate(() => JSON.parse(Object.entries(localStorage).find(([, v]) => v.includes('"best"'))[1]).best);
+async function player() {
+  const { p, ctx, b, at } = await start();
+  await p.getByLabel('What’s inside').fill('ONE');
+  await at(5);
+  await b('Try it').click();
+  await p.locator('.game').first().waitFor();
+  await p.goBack();
+  await b('Make the link').waitFor();
+  await b('Make the link').click();
+  const link = await p.getByLabel('Link to send').inputValue(),
+    game = (q, n) => q.locator('.game', { has: q.locator('b', { hasText: n }) }).click(),
+    sum = async (q) => {
+      const [x, o, y] = (await q.locator('.big').innerText()).split(' ');
+      await q.getByLabel('Answer').fill(String({ '+': +x + +y, '−': x - y, '×': x * y, '÷': x / y }[o]));
+      await q.keyboard.press('Enter');
+    };
+  await p.goto('about:blank');
+  await p.goto(link);
+  await p.locator('.game').first().waitFor();
+  const q = await ctx.newPage();
+  await q.goto(link);
+  await q.locator('.game').first().waitFor();
+  // Back in the middle of a game: the list of games, and the points so far
+  await game(p, 'Quick sums');
+  for (let i = 0; i < 4; i++) await sum(p);
+  await p.goBack();
+  await p.locator('.game').first().waitFor();
+  assert.equal((await best(p)).sums, 25);
+  step('Back leads to the games and keeps the points');
+  await q.getByText('25 of').waitFor();
+  await game(q, 'Pairs');
+  await q.getByRole('button', { name: 'Give up' }).click();
+  await q.getByRole('button', { name: 'Back to the games' }).click();
+  await q.locator('.game').first().waitFor();
+  assert.equal((await best(q)).sums, 25);
+  step('two tabs share the points');
+  // A hidden page stops the clock
+  await game(p, 'Higher or lower');
+  const left = () => p.evaluate(() => +/[\d.]+/.exec(document.querySelector('.card .bar > div').style.transform)[0]);
+  const hide = (v) =>
+    p.evaluate((v) => {
+      Object.defineProperty(document, 'hidden', { value: v, configurable: true });
+      document.dispatchEvent(new Event('visibilitychange'));
+    }, v);
+  await p.waitForTimeout(400);
+  await hide(true);
+  const before = await left();
+  await p.waitForTimeout(2500);
+  await hide(false);
+  await p.waitForTimeout(250);
+  assert.ok(before - (await left()) < 0.06, 'the timer ran on');
+  step('the clock waits while the page is hidden');
+}
+await Promise.all([creator(), player()]);
+assert.deepEqual(errors, []);
+await browser.close();
+console.log('creator tests passed');

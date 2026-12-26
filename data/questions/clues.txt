@@ -1,0 +1,328 @@
+[general]
+Piano = I was invented in Italy around 1700 | Inside me, small hammers do the work | I can be grand or upright | I have 88 keys
+Coffee = A legend says goats discovered me | I grow as a cherry | I'm traded all over the world | People say they can't talk before they've had me
+Penguin = I'm a bird, but not the usual kind | My kind gives pebbles as presents | I swim better than I walk | I look dressed for a wedding
+Moon = I was visited by twelve people | I drift away by about four centimetres a year | I pull the seas around | I'm up there at night
+Chocolate = I was once used as money | I began as a bitter drink | I'm dangerous for dogs | I come in milk, white and dark
+Umbrella = My name comes from the Latin for shade | I was made for the sun first | It's bad luck to open me indoors | You forget me on the bus when it rains
+Sherlock Holmes | Holmes | Sherlock = My author killed me and had to bring me back | I keep bees when I retire | I play the violin | I live at 221B Baker Street
+Mona Lisa | The Mona Lisa | La Gioconda = I was stolen in 1911 | I'm painted on wood, not canvas | I'm much smaller than people expect | I live in the Louvre, and I smile a little
+Bicycle | Bike = My early relative was called the penny-farthing | I'm among the most efficient ways to travel | The Netherlands has more of me than people | I have two wheels and pedals
+Chess = I came from India about 1500 years ago | A computer beat my champion in 1997 | My longest-ranging piece is also the most powerful | It ends with the king
+[world]
+Nepal = It's a country | Its capital is Kathmandu | It shares the highest mountain on Earth | Its flag isn't a rectangle
+Mozambique = It's a country | It's in Africa | Its capital is Maputo | Its flag has a rifle on it
+Bhutan = It's a country | It's in Asia | Its capital is Thimphu | There's a white dragon on its flag
+Kiribati = It's a country | It's in the Pacific | It lies in all four hemispheres | Its flag has a bird above a rising sun
+Iceland = My parliament is over a thousand years old | I have no army | My phone book is sorted by first name | I'm all volcanoes, ice and hot springs
+Australia = I once lost a war against birds | I'm both a country and a continent | More than half of my people live near the coast | I have kangaroos
+Venice = I stand on millions of wooden poles | My name was on a merchant in a play | I'm slowly sinking | My streets are canals
+[gaming]
+Pac-Man | Pacman = My shape is said to come from a pizza | I'm afraid of four colours | I turn the tables with a big dot | I'm yellow and I eat everything
+Tetris = I come from Moscow | I made the Game Boy famous | You always wait for the long one | My blocks fall
+[gaming+]
+Portal = It's a game | It came out in 2007 | It never gives you a normal gun | The cake is a lie
+Bracken = It's a monster | It lives in Lethal Company | It stays in the shadows and follows you | Staring at it for too long makes it angry
+Coil-Head = It's a monster | It lives in Lethal Company | It's basically a mannequin on a spring | It only moves when nobody looks at it
+Volatile = It's a monster | It comes out at night | It hates UV light | It hunts Kyle Crane
+Trine = It's a game | It came out in 2009 | It's named after a magical object | A wizard, a thief and a knight share one soul-binding artifact
+Dead Island = It's a game | It came out in 2011 | It takes place on Banoi | A holiday resort full of zombies
+[gaming/nintendo]
+Mario | Super Mario = I started as a carpenter called Jumpman | I'm Italian, more or less | I wear a red cap | I rescue a princess from a turtle king
+Yoshi = I've been running with someone on my back since 1990 | I lay eggs whenever it helps | My tongue is my best tool | I'm Mario's green dinosaur
+Donkey Kong = I started as the bad guy | I threw barrels from the top of a building site | I love bananas | I'm an ape with a tie
+[gaming/minecraft]
+Minecraft = I was made by a Swede | My first night is the hardest | There are pigs, sheep and creepers in me | I'm all blocks
+Creeper = I began as a pig that went wrong | I'm afraid of cats | I hiss | I'm green and I explode
+Villager | Villagers = I only say hrmm | I have an impressive nose | I love emeralds | I trade with you in the village
+[gaming/lol+]
+Teemo = It's a League of Legends champion | It's a yordle | It's a scout | Its mushrooms explode under your feet
+Jinx = It's a League of Legends champion | They're from Zaun | They have a famous sister | They carry a rocket launcher called Fishbones
+Yasuo = It's a League of Legends champion | He fights with a sword | He makes tornadoes | He shouts "Hasagi", and your team groans when you pick him
+Blitzcrank = It's a League of Legends champion | It usually plays support | It's a steam golem | Its rocket grab pulls you out of position
+Baron Nashor | Baron = It's a monster | It lives in League of Legends | It appears in the river, in the top half | Killing it buffs your whole team and its minions
+Piltover = It's a place in League of Legends | It's rich and full of inventors | It sits right above Zaun | Arcane happens there, and Caitlyn and Vi keep it safe
+[gaming/skyrim+]
+Alduin = It's a character | It interrupts your execution in Helgen | It's called the World-Eater | It's the final dragon of Skyrim's main story
+Lydia = It's a character | You meet them in Dragonsreach | They're sworn to carry your burdens | They're your housecarl in Whiterun
+Whiterun = It's a place | Its leader is Jarl Balgruuf | It has a big dead tree in the middle | It's the first big city most Skyrim players visit
+Khajiit = It's a race | It lives in Tamriel | It sees in the dark | It's a cat that sells you things
+[gaming/hollow+]
+Hornet = It's a character from Hollow Knight | She wears red | She fights with a needle and thread | You first fight her in Greenpath
+Cornifer = It's a character from Hollow Knight | He hums | He leaves paper on the ground | He sells you maps
+Zote = It's a character from Hollow Knight | He thinks he's a legend | He has a great many precepts | Bretta dreams about him as a Grey Prince
+Dirtmouth = It's a place in Hollow Knight | It's quiet there | Elderbug lives there | The Grimm Troupe puts up its tents there
+City of Tears | The City of Tears = It's a place in Hollow Knight | A lake sits above it | Lemm buys relics there | It never stops raining
+[gaming/ror+]
+Soldier's Syringe | Syringe = It's an item | Its rarity is common | It's medical | More of these means faster attacks
+57 Leaf Clover | Clover = It's an item | Its rarity is legendary | It does nothing on its own | It rerolls random effects in your favour
+Dio's Best Friend | Dio = It's an item | Its rarity is legendary | It's named after someone's pet | It brings you back from the dead, once
+Ukulele = It's an item | Its rarity is uncommon | You could play it | It makes lightning jump between enemies
+Shaped Glass = It's an item | You pay for it in the moon's currency | It's fragile, and so are you | Double damage, half health
+Bustling Fungus | Fungus | Bungus = It's an item | Its rarity is common | An Engineer's best friend | It heals you, if you stand still
+Paul's Goat Hoof | Goat Hoof | Hoof = It's an item | Its rarity is common | It used to be part of an animal | It makes you run faster
+Hopoo Feather | Feather = It's an item | Its rarity is uncommon | It carries the name of the original studio | It gives you an extra jump
+Rusted Key = It's an item | Its rarity is common | It's useless until the next stage | It opens a hidden cache
+Brilliant Behemoth | Behemoth = It's an item | Its rarity is legendary | Subtle it is not | It makes all your attacks explode
+MUL-T = It's a survivor | It starts with 200 health | It carries two primary weapons | You unlock it by finishing the teleporter event five times
+Acrid = It's a survivor | It doesn't use a gun | It was held in the Void Fields | It poisons everything
+Loader = It's a survivor | You fight a boss to unlock them | They swing around on a hook | They punch extremely hard
+Artificer = It's a survivor | You have to pay to unlock them | They're waiting in the Bazaar | They throw fire, ice and lightning
+Huntress = It's a survivor | They have very little health | They can sprint while shooting | They use a bow
+Engineer = It's a survivor | They like to stay in one place | They carry mines and a bubble shield | Their turrets copy their items
+Railgunner = It's a survivor | They came with Survivors of the Void | They prefer to keep their distance | They aim through a scope at weak points
+Mithrix = It's a boss | Two brothers, one grudge | He waits on the moon | He steals your items in the last phase
+Magma Worm = It's a boss | You usually hear it first | It spends half the fight underground | It's long and on fire
+[tech]
+Printer = I have a tray | I say I'm out of cyan when you need black | I jam before deadlines | I put your files on paper
+Password = "123456" is the most popular one of me, sadly | I should be long | You forget me after a holiday | You type me and see only dots
+Wi-Fi | Wifi | WiFi = My name means nothing, a company made it up | Walls make me weaker | Guests ask for me before they ask for tea | I'm the internet without cables
+Computer mouse | Mouse = My first model was made of wood | I had a ball inside me once | I click | I sit next to your keyboard, sometimes with a tail
+Firewall = It's used in networks | It can be hardware or software | It works from a list of rules | It decides which traffic gets through
+[tech+]
+Kali Linux | Kali = It's an operating system | It's based on Debian | Its logo is a dragon | It ships with hacking tools preinstalled
+Wireshark = It's a program | It's free and open source | Its logo is a fin | It captures packets
+DHCP = It's a protocol | It works in four steps, often called DORA | Your router probably runs it | It hands out IP addresses
+DNS = It's a protocol | It usually uses port 53 | When it breaks, it's always this | It turns names into IP addresses
+Root = It's on every Linux system | Its user ID is 0 | You borrow its power with sudo | It can do anything
+Mimikatz = It's a program | It runs on Windows | Its name includes a cat, in French slang | It pulls passwords out of memory
+Honeypot = It's used in security | It's fake on purpose | It wants to be attacked | It's named after a sweet trap
+Docker = It's software | Its logo carries boxes | It came out in 2013 | It runs apps in containers
+[gym]
+Bench press = It's an exercise | It's one of the three powerlifting lifts | You need a spotter for a heavy one | You do it lying down
+Pull-up | Pullup = It's an exercise | It needs almost no equipment | It trains the back | You hang from a bar and go up
+Treadmill = I was once a punishment in prisons | I take you nowhere | You can set my speed and slope | You run on my belt
+Kettlebell = I come from Russia | I was once used for weighing grain | People swing me between their knees | I look like a cannonball with a handle
+Plank = I use nothing but your own body | I look easy | Seconds last for minutes with me | You hold still on your elbows and toes
+[films]
+Batman | Bruce Wayne = I have no superpowers | I have a very loyal butler | I grew up rich and without parents | I dress like something that hangs upside down
+[films+]
+Alfred Hitchcock | Hitchcock = I came from London and worked in Hollywood | I walk through most of my own films | I made people afraid of birds | I also made them afraid of showers
+[films/starwars]
+Darth Vader | Vader | Anakin Skywalker = I was a gifted pilot as a boy | I have trouble breathing | I wear black every single day | I am somebody's father
+Yoda = I trained people for eight hundred years | I live in a swamp | My ears are bigger than my patience | Backwards I speak
+R2-D2 | R2D2 = I've had more adventures than most heroes | I only beep | My best friend is golden and worries | I'm a small blue and white robot
+Chewbacca | Chewie = I'm over two hundred years old | Let me win at games | I'm a co-pilot | I'm tall, hairy and I growl
+[films/marvel]
+Spider-Man | Spiderman | Peter Parker = I'm bad at paying rent | My aunt worries about me | I take photos of myself for a newspaper | I climb walls and shoot webs
+Thanos = I think I'm the reasonable one | I'm purple | I collect stones | I snapped my fingers
+Deadpool | Wade Wilson = I know that I'm in a film | I can't be killed, only annoyed | I like chimichangas | I wear red and talk too much
+[films/bond]
+James Bond | Bond | 007 = I was named after an expert on birds | I drive nice cars and return them broken | I have a licence that most people don't | My number ends in seven
+Goldfinger | Auric Goldfinger = I cheat at cards and golf | I planned something at Fort Knox | Shirley Bassey sings about me | I love only gold
+Aston Martin | Aston Martin DB5 = I come from Britain | I was given an ejector seat | I'm silver in the best-known scenes | I'm Bond's car
+[films/eighties]
+Indiana Jones | Indy = I'm named after a dog | I teach when I'm not travelling | I hate snakes | I have a whip and a hat
+E.T. | ET = I like sweets | I drink your father's beer | I was left behind | I want to phone home
+Marty McFly | Marty = I play the guitar louder than my school likes | My best friend is a scientist | I nearly prevented my own birth | I travelled to 1955 in a DeLorean
+Forrest Gump | Forrest = I've met several presidents | I'm good at table tennis | I ran across America because I felt like running | I sit on a bench with chocolates
+Kevin McCallister | Kevin = I ordered a cheese pizza just for me | I use a lot of aftershave once | My family flew without me | I guard my house with paint tins
+[series]
+Doctor Who | The Doctor = Nobody knows my real name | My home is bigger on the inside | I've had many faces | I travel through time in a blue police box
+Homer Simpson | Homer = I work in safety, sadly | I have yellow skin and two hairs | I love doughnuts | D'oh!
+Sherlock Holmes | Sherlock = I play the violin when I'm bored | My landlady is Mrs Hudson | A doctor writes about me | I solve crimes in Baker Street
+Columbo = I drive an old Peugeot | My wife is never seen | I wear a crumpled raincoat | I always have just one more thing
+Squid Game = I come from Korea | My guards wear pink | A giant doll says red light, green light | 456 people play me for money
+[series/friends]
+Joey Tribbiani | Joey = I played a doctor on television | My stuffed penguin is called Hugsy | I have seven sisters | How you doin'?
+Janice = I keep coming back | I love leopard print | Chandler told me he was moving to Yemen | Oh. My. God!
+Rachel Green | Rachel = I arrived in a wedding dress | My first job was bad coffee | Later I worked in fashion | We were on a break, says Ross
+[series/breaking]
+Saul Goodman | Saul | Jimmy McGill = That's not my real name | I advertise on benches | My office has the Constitution on the wall | You'd better call me
+Gus Fring | Gus | Gustavo Fring = I straighten my tie | I'm a respected man in town | I own a chain of restaurants | My face is my last scene
+Heisenberg | Walter White = I have the name of a physicist | I wear a black hat | I am the danger | I am the one who knocks
+[series/thrones]
+Tyrion Lannister | Tyrion = I drink and I know things | I saved a city with wildfire | My father never liked me | I'm the smallest Lannister
+Daenerys Targaryen | Daenerys | Khaleesi = I don't burn | I have a long list of titles | I freed cities | I'm the mother of dragons
+Jon Snow = I was killed and it didn't last | My wolf is white | I served on the Wall | I know nothing
+[series/stranger]
+Eleven | El | Jane = I grew up in a laboratory | I shave my head once, not by choice | I like waffles | My name is a number
+Steve Harrington | Steve = I began as the annoying boyfriend | My hair needs its own spray | I sold ice cream in a sailor suit | I look after other people's children with a bat
+[series/office]
+Michael Scott | Michael = I have written a film about a secret agent | I declared bankruptcy by shouting it | I hate Toby | That's what she said
+Dwight Schrute | Dwight = I'm a volunteer sheriff's deputy | I share a farm with my cousin Mose | Identity theft isn't a joke to me | I'm the assistant to the regional manager
+[music]
+Saxophone | Sax = I'm made of brass, but I count as a woodwind | I'm named after a Belgian | I'm at home in jazz | Careless Whisper starts with me
+Metronome = I have an arm but no hand | I never get tired | I make pianists nervous | I tick at exactly the speed you set
+[music/rock]
+Freddie Mercury | Freddie = I was born in Zanzibar | I drew my band's crest myself | I had a moustache and half a microphone stand | I wrote Bohemian Rhapsody
+Elvis Presley | Elvis = I had a twin brother who died at birth | I lived in Graceland | My hips were a scandal on television | They call me the King of Rock and Roll
+Jimi Hendrix | Hendrix = I served as a paratrooper | I played left-handed on an upside-down guitar | I set it on fire at Monterey | I played the American anthem at Woodstock
+AC/DC | ACDC = We started in Australia | We ring a bell for hell | Our name is written on electrical devices | We are on a Highway to Hell
+[music/pop]
+Michael Jackson = I started with my brothers | I had a zoo at home | I wore one glove | I walked on the Moon, backwards and on stage
+Taylor Swift = I grew up on a Christmas tree farm | I recorded my old albums again | Thirteen is my lucky number | My fans trade friendship bracelets
+[music/hiphop]
+Eminem | Slim Shady | Marshall Mathers = My first and last name start with the same letter | A doctor gave me my chance | I have a daughter called Hailie | Will the real me please stand up?
+Tupac | 2Pac | Tupac Shakur = I went to a school for the arts | I was named after an Inca leader | I performed as a hologram | I'm the West Coast legend of California Love
+[music/classical]
+Wolfgang Amadeus Mozart | Mozart = I played for an empress as a child | I had a sister who played as well as I did | I came from Salzburg | I wrote The Magic Flute
+Ludwig van Beethoven | Beethoven = I counted sixty coffee beans for each cup | I tore up a dedication to Napoleon | My Fifth starts with four notes | I went deaf
+Frédéric Chopin | Chopin | Frederic Chopin | Fryderyk Chopin = My heart is in Warsaw, literally | I lived with the writer George Sand | I wrote nocturnes and mazurkas | There's a piano competition with my name
+[music/classical+]
+Claude Debussy | Debussy = I was born near Paris in 1862 | I disliked being called an Impressionist | I wrote an opera about Pelléas | I'm best known for moonlight at the piano
+[food]
+Pizza = A queen is said to have given her name to one of my kinds | Naples is proud of me | People argue about pineapple on me | I'm round and come in a square box
+Egg = I'm poached, but nobody goes to jail | I'm in cakes and in pasta | I shouldn't all be in one basket | A hen lays me
+Honey = I practically never go bad | I'm made from something sweet and carried home | A bear in a red shirt loves me | Bees make me
+Ice cream | Icecream | Gelato = I give some people a headache | I'm mostly eaten in one season | I come in scoops | I drip down your hand from a cone
+Croissant = My shape is a moon | I have a great many layers | I leave crumbs everywhere | France eats me for breakfast
+[food+]
+Saffron = I'm picked by hand, early in the morning | I come from a crocus | I colour paella yellow | I'm the most expensive spice there is
+[nature]
+Platypus = Scientists first thought I was a hoax | I sweat milk | I have a beak and a beaver's tail | I'm a mammal that lays eggs
+Octopus = My blood is blue | I can taste with my arms | I escape from aquariums | I have eight arms and three hearts
+Giraffe = My tongue is dark and very long | I sleep less than almost any mammal | I have as many neck bones as you | I eat from the treetops
+Cat = I was worshipped in Egypt | I sleep most of the day | I bring you dead presents | I purr
+Rainbow = You can't walk to my end | I need two kinds of weather at once | I always have the same order | I have seven colours
+[nature+]
+Axolotl = I never really grow up | I can regrow a leg | I come from lakes near Mexico City | I have pink gills like feathers and a smile
+[sport]
+Usain Bolt | Bolt = I come from Jamaica | I liked chicken nuggets at the Olympics | My pose looks like lightning | I'm the fastest man ever over 100 metres
+Marathon = I'm named after a place in Greece | I got 385 extra yards in London in 1908 | I'm run on a Sunday by thousands | I'm just over 42 kilometres long
+Golf = I've been played on the Moon | You carry fourteen of something for me | The lowest score wins | I have eighteen holes
+[sport+]
+Fosbury flop = I was new in 1968 | I made an athlete from Oregon famous | You go over backwards | I'm how high jumpers jump today
+[sport/football]
+Goalkeeper | Goalie | Keeper = I dress differently from my team | I'm the loneliest one on the pitch | I'm the hero or the fool of a shoot-out | I may use my hands
+Robert Lewandowski | Lewandowski = My wife was a karate champion | I once scored five goals in nine minutes | I left Munich for Barcelona | I'm the best-known Polish striker
+Cristiano Ronaldo | Ronaldo = I was born on an island | An airport is named after me | I wear number seven | I shout siuu
+VAR = I sit in a room full of screens | Some fans hate me | I look at everything again, slowly | I'm the video referee
+[sport/basketball]
+Michael Jordan | Jordan | Air Jordan = I tried baseball for a while | I played against cartoon aliens | I wore number 23 | My shoes are more famous than most players
+LeBron James | LeBron = I went straight from school to the NBA | I throw powder into the air | I came back to Cleveland and won | They call me King
+[sport/tennis]
+Serena Williams | Serena = I learned to play on public courts in Compton | I won a Grand Slam while pregnant | I have 23 singles Grand Slams | My sister is Venus
+Roger Federer | Federer = I was a ball boy in Basel | I have two pairs of twins | I won Wimbledon eight times | I'm from Switzerland
+[sport/winter]
+Curling = I come from Scotland | My stones are made of granite | I'm played on ice | People sweep in front of me
+Adam Małysz | Adam Malysz | Malysz = I trained as a roofer | I liked a roll and a banana | I later raced in the Dakar Rally | A whole country watched me ski jump from Wisła
+Ice hockey | Hockey = You can be sent to sit in a box | Some of us are missing teeth | We change players without stopping | We chase a puck on skates
+[sport/racing]
+Michael Schumacher | Schumacher = My father ran a kart track | My brother raced too | I won seven titles | I drove a red car and came from Germany
+Monaco | Monaco Grand Prix = Cars drive slower on me than anywhere else | There's a tunnel | Yachts watch me | I'm the race through Monte Carlo
+[books]
+The Little Prince | Little Prince = I was written by a pilot | I met a king, a drunk and a businessman | A fox asked me to tame it | I live on a very small planet with a rose
+Library = The most famous one of me burned down in Alexandria | I'm full, but very quiet | You bring things back or pay | I lend you books for free
+[books/potter]
+Albus Dumbledore | Dumbledore = I have a scar shaped like the London Underground | I like sherbet lemons | My phoenix is called Fawkes | I'm the headmaster of Hogwarts
+Severus Snape | Snape = I invented a few spells of my own | I loved the same woman always | I teach Potions | I look like I dislike Harry
+Lord Voldemort | Voldemort | Tom Riddle = I split myself into pieces | My real name is an anagram | I'm missing a nose | You shouldn't say my name
+[books/tolkien]
+Gollum | Smeagol | Sméagol = I like raw fish | I lost a game of riddles | I talk to myself, and we disagree | I want my precious back
+Aragorn | Strider = I was raised by elves | I'm older than I look | My sword was broken once | I'm the ranger who becomes king
+[books/crime]
+Hercule Poirot | Poirot = I retired to grow marrows | I'm not French, thank you, I'm Belgian | I use my little grey cells | Agatha Christie wrote me, with a splendid moustache
+Sherlock Holmes | Holmes | Sherlock = I keep bees when I'm old | I fell off a waterfall and came back | I play the violin | I live at 221B Baker Street
+Miss Marple | Jane Marple = I've never had an official case | My village has a lot of murders | I knit and listen | I'm Agatha Christie's old lady
+[books/classics]
+Dracula | Count Dracula = A writer from Dublin made me up | I travelled to England in boxes of earth | I don't show up in mirrors | I live in Transylvania and drink blood
+Robinson Crusoe | Crusoe = I first appeared in 1719 | I count days with notches | I name a man after a weekday | I live alone on an island
+Hamlet = My father still visits me, though he's dead | I'm a prince in Denmark | I hold a conversation with a skull | To be, or not to be
+Ebenezer Scrooge | Scrooge = I save on coal | My partner Marley is dead | I say humbug | Three ghosts taught me to like Christmas
+[books/classics+]
+Franz Kafka | Kafka = I worked in an insurance office in Prague | I asked my friend to burn my papers | He didn't, luckily | I turned a salesman into an insect
+[science]
+Albert Einstein | Einstein = I worked in a patent office | I was offered the presidency of Israel | I stuck out my tongue at a photographer | My formula says energy equals mass times something squared
+Marie Curie | Curie | Maria Skłodowska-Curie | Maria Sklodowska-Curie = I was born in Warsaw | My notebooks are still dangerous to touch | I won two Nobel Prizes in two sciences | I discovered radium and polonium
+Black hole = I bend time | I was photographed for the first time in 2019 | I'm what is left of a very big star | Not even light gets out of me
+Pluto = I was found in 1930 | An eleven-year-old girl gave me my name | I have a heart on my surface | I used to be the ninth planet
+Yuri Gagarin | Gagarin = I was the son of a carpenter | My trip took 108 minutes | I said "Let's go!" | I was the first human in space
+[science+]
+Voyager 1 | Voyager = I left in 1977 | I carry a golden record | I took the picture called Pale Blue Dot | No man-made thing is farther away than I am
+[history]
+Napoleon | Napoleon Bonaparte = I was born on an island and died on an island | I wasn't really that short | I lost at Waterloo | I was emperor of the French
+Leonardo da Vinci | Leonardo | Da Vinci = I wrote from right to left | I drew flying machines | I rarely finished anything | I painted the Mona Lisa
+Titanic = I had four funnels, but one was for show | My sister was the Olympic | The band played on | I met an iceberg
+Great Wall of China | The Great Wall of China | The Great Wall = It took me many centuries to be finished | You can't really see me from the Moon | I kept out riders from the north | I'm in China and thousands of kilometres long
+[history/ancient]
+Cleopatra = I spoke many languages | I came to a meeting rolled in a carpet or a sack | A snake is said to have killed me | I was the last queen of Egypt
+Julius Caesar | Caesar = Pirates once kidnapped me, and I complained about the ransom | A month is named after me | I crossed the Rubicon | My friend Brutus had a knife
+Spartacus = I came from Thrace | I started in a kitchen, with knives | I led an army of slaves | I was a gladiator, and everybody says they're me
+[history/ancient+]
+Rosetta Stone | The Rosetta Stone = Soldiers of Napoleon found me | I say the same thing three times | I'm in the British Museum | I helped to read hieroglyphs
+[history/medieval]
+Joan of Arc | Jeanne d'Arc = I couldn't read | I heard voices in the garden | I led the French at Orléans | I was burned at the age of nineteen
+Genghis Khan = Nobody knows where I'm buried | Millions may be my descendants | I was born Temüjin | I founded the Mongol Empire
+[history/wars]
+Winston Churchill | Churchill = I painted and laid bricks to relax | I won a Nobel Prize for literature | I promised blood, toil, tears and sweat | I smoked cigars and led Britain through the war
+Anne Frank = My birthday present became famous | I called it Kitty | I hid in a house in Amsterdam | I wrote a diary
+[history/poland]
+Marie Curie | Maria Skłodowska-Curie | Curie | Maria Sklodowska-Curie = My notebooks are still dangerous to touch | I studied in secret in Warsaw | I named an element after Poland | I won two Nobel Prizes
+Nicolaus Copernicus | Copernicus | Kopernik = I worked for the Church | My book came out when I was dying | Toruń is proud of me | I stopped the Sun and moved the Earth
+[travel]
+Eiffel Tower | The Eiffel Tower = I was meant to stand for only twenty years | I grow in summer | Artists protested against me | I'm made of iron and stand in Paris
+Suitcase | Luggage = I got wheels surprisingly late | I'm weighed before I fly | I sometimes go to another country without you | You pack me before a holiday
+Statue of Liberty | The Statue of Liberty = I used to be brown | I came in 350 pieces | I wear a crown with seven spikes | I hold a torch in New York
+Leaning Tower of Pisa | Tower of Pisa | The Leaning Tower of Pisa = I needed two hundred years to be finished | My problem is the soft ground | Tourists pretend to hold me up | I lean, in Italy
+Amsterdam = I stand on wooden piles | I have more bikes than people | My houses are narrow | I have canals and I'm in the Netherlands
+[travel+]
+Petra = I'm more than two thousand years old | I'm called the rose-red city | Indiana Jones came to visit | I'm carved into rock in Jordan
+[cars]
+Tesla = I was named after an inventor | One of my cars was sent into space | I don't need a petrol station | Elon Musk runs me
+Volkswagen Beetle | Beetle | VW Beetle = My engine is in the back | A film gave me the number 53 | People punch each other when they see me | I'm named after an insect
+Seat belt | Seatbelt | Safety belt = A Swede from Volvo made me what I am today | My patent was given away | I go across you | Click me before you drive
+Traffic light | Traffic lights = The first one of me ran on gas and exploded | I work day and night at a crossing | I stop everybody for a while | I'm red, yellow and green
+Ferrari = I also made a tractor maker angry enough to build sports cars | My home is Maranello | My favourite colour is red | A horse prances on my badge
+[cars+]
+Citroën 2CV | 2CV | Citroen 2CV | Duck = I was meant to carry eggs across a ploughed field | My windows flap up | Sisters in Saint-Tropez drove me in films | Some people call me the ugly duckling, and I'm French
+[home]
+Vacuum cleaner | Hoover | Vacuum = My first version came on a horse cart | Cats hate me | I'm loud and hungry | I eat dust
+Door = I can be a jar, says an old joke | I have a frame but no picture | You knock on me | You open and close me
+Sofa | Couch | Settee = I swallow coins and remote controls | I'm always too big for the stairs | The best place in front of the television is on me | Three people can sit on me
+Lawnmower | Lawn mower | Mower = I make noise on Saturday morning | There's a robot version of me now | I need a cable, a battery or petrol | I cut the grass
+Garden gnome | Gnome = I come from Germany | I've been kidnapped and taken on holidays | I wear a red hat | I stand in front gardens and smile
+[home+]
+Allen key | Hex key | Allen wrench = I'm small and bent | I have six sides | Drawers all over the world are full of me | I come with Swedish furniture
+[fashion]
+Coco Chanel | Chanel = I learned to sew in an orphanage | My lucky number was five | I freed women from the corset | I made the little black dress famous
+High heels | Heels = Men wore me first, on horses | Marilyn is said to have cut a bit off one of me | I make you taller | I hurt after two hours
+Necktie | Tie = Croatian soldiers made me popular in Paris | There are at least 85 ways to make my knot | Fathers get me for their birthday | I hang from a collar
+Jeans | Blue jeans = I have rivets because of miners | Schools used to ban me | I'm often sold with holes in me | I'm blue and made of denim
+Lipstick = I sell well in bad times, they say | Cleopatra had one made of beetles | I'm kept in a small tube | I'm usually red, and I leave kisses
+[fashion+]
+Karl Lagerfeld | Lagerfeld = I was born in Hamburg | My cat became famous and rich | I always wore gloves, sunglasses and a white ponytail | I led Chanel for more than thirty years
+[cartoons]
+Shrek = My creator's book is only thirty pages long | I value my privacy | I think onions are a lot like me | I'm green and live in a swamp
+Pinocchio = I was swallowed by something enormous | I have an insect for a conscience | I was carved by an old man | My nose gives me away
+Little Red Riding Hood | Red Riding Hood = I should have stayed on the path | I had a basket with me | I asked about somebody's big teeth | I'm named after my red clothes
+Donald Duck | Donald = I have three nephews | I lose my temper easily | I wear a sailor's jacket and no trousers | I'm a duck
+SpongeBob | SpongeBob SquarePants | Spongebob = I work in a kitchen | I have a pet snail | I can't pass my driving test | I'm yellow, square and full of holes
+[cartoons+]
+My Neighbour Totoro | Totoro | My Neighbor Totoro = I first appeared in 1988 | I like umbrellas and the sound of rain on them | I travel in a bus that is a cat | I'm the big grey forest spirit of Studio Ghibli
+[myths]
+Loch Ness Monster | Nessie | The Loch Ness Monster = My most famous photograph was a toy submarine | I'm good for tourism | I have a long neck, they say | I live in a Scottish lake
+Atlantis = Plato wrote about me first | People have looked for me everywhere | I was rich and proud | I sank into the sea
+[myths/greek]
+Hercules | Heracles = I strangled two snakes as a baby | I once held up the sky for a friend | I wore a lion's skin | I had twelve labours
+Minotaur | The Minotaur = I have a real name, Asterion | I got visitors from Athens and ate them | I live in a maze | I'm half man and half bull
+Zeus = I was hidden in a cave as a baby | I have a lot of children, and my wife knows | I can turn into a swan or a bull | I rule Olympus with a thunderbolt
+Achilles = My mother held me by one foot | I sulked in my tent for most of a poem | An arrow finished me at Troy | My weak spot is my heel
+[myths/greek+]
+Orpheus = My music moved stones | I went down for my wife | I had one rule to follow on the way up | I looked back, and lost her
+[myths/norse]
+Thor = I once dressed up as a bride to get my property back | Goats pull my chariot | I fight giants | I have a hammer and a day of the week
+Loki = I cut off a goddess's hair for a joke | I'm the mother of a horse, and it's a long story | I'm friends with the gods until I'm not | I'm the trickster
+Valkyrie | Valkyries = I work on battlefields | I choose | I ride through the sky | I take fallen warriors to Valhalla
+[myths/slavic]
+Baba Yaga = I may help you, or I may eat you | My fence is made of bones | I travel in a mortar | My hut stands on chicken legs
+Pan Twardowski | Twardowski = I signed a contract about my soul | I should have read the name of the inn | I'm said to have flown on a rooster | I sit on the Moon, a Polish sorcerer
+Vampire | Upir | Upiór = My name came to English from the Slavs | Neighbours blamed me for plagues | A stake would settle it | I drink blood
+[myths/chinese]
+Monkey King | The Monkey King | Sun Wukong | Wukong = I was born from a stone | I ate the peaches of immortality | I spent five hundred years under a mountain | I ride a cloud and have a tail
+Chang'e | Change = I took something that wasn't meant for me alone | I float | A rabbit keeps me company | I live on the Moon
+Nian = I come once a year | I'm afraid of red | I hate loud noise | I'm the reason for firecrackers at Chinese New Year
+[myths/egypt]
+Anubis = I'm good with bandages | I hold the scales | I guide the dead | I have the head of a jackal
+Osiris = My brother built a chest exactly my size | I was cut into pieces and put together again | My skin is green | I rule the Egyptian underworld
+Sphinx | The Sphinx | Great Sphinx | The Great Sphinx = My nose is a famous mystery | In Greece my cousin asks riddles | I lie in front of the pyramids | I have a lion's body
+[myths/arthur]
+Merlin = Some say I live backwards in time | I can change my shape | I was locked up by a lady I taught | I'm the wizard of King Arthur
+Excalibur = I've got a scabbard worth more than me | A lady in a lake lent me out | I ended up back in the water | I'm King Arthur's sword
+Round Table | The Round Table = I was a wedding present | Nobody sits at the top | One of my seats is dangerous | King Arthur's knights meet at me
+[christmas]
+Christmas tree | Tree = I became popular in Britain thanks to Queen Victoria's family | Norway sends one of me to London every year | I drop needles on the floor | You hang baubles on me
+Santa Claus | Santa | Father Christmas = I'm based on a bishop from what is now Turkey | Finland says my office is in Rovaniemi | I have a list, and I check it twice | I come down the chimney
+Mistletoe = I grow on other trees | Druids liked me | I hang from the ceiling in December | People kiss under me
+Snowman = I'm made of three balls | I hold a broom and never sweep | My nose is a vegetable | I'm afraid of spring
+Rudolph = I was invented for a shop in Chicago | The others laughed at me | I lead the team in fog | My nose is red

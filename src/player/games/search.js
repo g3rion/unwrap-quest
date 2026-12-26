@@ -1,0 +1,139 @@
+import { tr } from '../../shared/i18n.js';
+import { h, rnd } from '../../shared/dom.js';
+import { P, D, draw } from '../state.js';
+import { fx } from '../fx.js';
+const N = 10;
+
+export default function search(u) {
+  const words = draw(
+    'search',
+    6,
+    P.wordle.filter((x) => x.w.length <= 8),
+  ).map((x) => x.w.toUpperCase());
+  const dirs =
+    D.level === 'easy'
+      ? [
+          [1, 0],
+          [0, 1],
+        ]
+      : D.level === 'hard'
+        ? [
+            [1, 0],
+            [0, 1],
+            [1, 1],
+            [1, -1],
+            [-1, 0],
+            [0, -1],
+          ]
+        : [
+            [1, 0],
+            [0, 1],
+            [1, 1],
+          ];
+  let grid;
+  // Longest words first. In the rare case one doesn't fit, start again.
+  const lay = () => {
+    grid = Array(N * N).fill('');
+    return [...words]
+      .sort((a, b) => b.length - a.length)
+      .every((w) => {
+        for (let k = 0; k < 300; k++) {
+          const [dx, dy] = dirs[rnd(dirs.length)],
+            x = rnd(N),
+            y = rnd(N),
+            ex = x + dx * (w.length - 1),
+            ey = y + dy * (w.length - 1);
+          if (ex < 0 || ey < 0 || ex >= N || ey >= N) continue;
+          const at = [...w].map((_, i) => (y + dy * i) * N + x + dx * i);
+          if (at.some((c, i) => grid[c] && grid[c] !== w[i])) continue;
+          at.forEach((c, i) => (grid[c] = w[i]));
+          return true;
+        }
+        return false;
+      });
+  };
+  while (!lay());
+  grid = grid.map((c) => c || 'ABCDEFGHIKLMNOPRSTUWY'[rnd(21)]);
+  const found = new Set();
+  let from = null,
+    down = null;
+  const line = (a, b) => {
+    const ax = a % N,
+      ay = (a / N) | 0,
+      dx = (b % N) - ax,
+      dy = ((b / N) | 0) - ay,
+      n = Math.max(Math.abs(dx), Math.abs(dy));
+    if (!n || (dx && dy && Math.abs(dx) !== Math.abs(dy))) return [];
+    return Array.from({ length: n + 1 }, (_, i) => (ay + Math.sign(dy) * i) * N + ax + Math.sign(dx) * i);
+  };
+  const mark = (at) => cells.forEach((c, i) => c.classList.toggle('sel', at.includes(i)));
+  const pick = (a, b) => {
+    const at = line(a, b),
+      s = at.map((i) => grid[i]).join(''),
+      w = words.find((x) => !found.has(x) && (x === s || x === [...s].reverse().join('')));
+    from = null;
+    mark([]);
+    if (!w) return at.length && u.say(tr('That isn’t one of the words.'), 'bad');
+    found.add(w);
+    at.forEach((i) => cells[i].classList.add('hit'));
+    names[words.indexOf(w)].className = 'okay';
+    u.say('');
+    fx('ok');
+    u.set((found.size / words.length) * 100, 'Score ');
+    if (found.size === words.length) u.end(100, tr('You found every word.'), 400);
+  };
+  // Drag from the first letter to the last, or click the two ends.
+  const tap = (i) => {
+    if (u.over()) return;
+    if (from === null) {
+      from = i;
+      mark([i]);
+    } else if (from === i) {
+      from = null;
+      mark([]);
+    } else pick(from, i);
+  };
+  const over = (e) => cells.indexOf(document.elementFromPoint(e.clientX, e.clientY));
+  const cells = grid.map((c, i) =>
+    h('button', {
+      type: 'button',
+      textContent: c,
+      ariaLabel: tr`${c}, row ${((i / N) | 0) + 1}, column ${(i % N) + 1}`,
+      onclick: (e) => e.detail === 0 && tap(i),
+    }),
+  );
+  const names = words.map((w) => h('span', { textContent: w }));
+  const box = h('div', { className: 'search' }, ...cells);
+  box.onpointerdown = (e) => {
+    down = over(e);
+    if (e.target.hasPointerCapture?.(e.pointerId)) e.target.releasePointerCapture(e.pointerId);
+  };
+  box.onpointermove = (e) => {
+    if (down === null || down < 0 || u.over()) return;
+    const i = over(e);
+    if (i >= 0 && i !== down) mark(line(down, i));
+  };
+  box.onpointerup = (e) => {
+    const i = over(e),
+      a = down;
+    down = null;
+    if (a === null || a < 0 || i < 0 || u.over()) return mark([]);
+    if (i === a) tap(i);
+    else pick(a, i);
+  };
+  box.onpointercancel = () => {
+    down = null;
+    mark([]);
+  };
+  u.body.append(
+    h('p', { className: 'mut', textContent: tr('Drag across a word, or click its first and last letter.') }),
+    box,
+    h('p', { className: 'names' }, ...names),
+  );
+  u.timer(180, () =>
+    u.end(
+      (found.size / words.length) * 100,
+      tr`Out of time. Missing: ${words.filter((w) => !found.has(w)).join(', ')}.`,
+    ),
+  );
+}

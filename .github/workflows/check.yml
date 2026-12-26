@@ -1,0 +1,25 @@
+# Every pull request: a new version number, a site that was built from this very code, and the quick tests.
+name: Check
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: The version went up and has its notes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/version.mjs "$BASE"
+      - name: docs/ is up to date
+        run: |
+          npm run build
+          test -z "$(git status --porcelain docs)" || { git status --short docs; echo 'Run npm run build and commit docs/.'; exit 1; }
+      - run: npm run test:unit

@@ -1,2 +1,84 @@
 # unwrap-quest
-Turn any digital gift into a game. Pick the rewards, mini-games, topics and theme, then send one link. The recipient plays, collects points and unwraps game keys, codes, messages or files. Works for any occasion, in English and Polish, right in the browser. No server, no accounts.
+
+**Hide a digital gift behind small games. The person who gets it has to play for it.**
+
+A game key pasted into a chat takes five seconds to unwrap. Here you hide it instead: pick the rewards, the games and the look, and send one link. They open it, play, collect points and unlock what's inside, one reward at a time.
+
+It works for game keys, vouchers, tickets, letters, pictures and any other file or link. It runs in the browser, in English and Polish, with no account, no server and no ads.
+
+**[Open the app](https://g3rion.github.io/unwrap-quest/)** · Version 0.1, the first one. What changed: [CHANGELOG.md](CHANGELOG.md)
+
+| Start | Play | Wait for the day |
+| --- | --- | --- |
+| ![The start page with two tiles, Creator and Play](images/start.png) | ![The page with the rewards, the points and the games](images/play.png) | ![A countdown in front of cracked glass](images/countdown.png) |
+
+## What you can put together
+
+- **Rewards:** one or several, each with its own target, a message, and a scratch card or a box to open.
+- **34 games:** words, music, flags, chess puzzles, sudoku, snake, pairs, reflexes and more. Every game explains itself before the first try and gives up to 100 points. Only the best try counts.
+- **21 topics:** films, food, sport, science, myths and others. Tell the app how well they know each one, and narrow some down to a single series, sport or mythology.
+- **Ten looks:** birthday, thank you, Christmas, Halloween, for someone you love and more, with an opening animation to match.
+- **Your own touches:** their name, your messages, songs, pictures and questions.
+- **An opening date:** send the gift early, and until the day they see a countdown behind a wall of glass that slowly falls apart.
+- **A password,** if the link alone isn't enough.
+
+## Make a gift
+
+1. Open the app and choose **Creator**. A short manual comes first.
+2. Go through the six steps. Only the reward itself is required, the rest is filled in.
+3. Press **Try it** and play a round yourself.
+4. Send it in one of two ways:
+   - **Make a link.** A small gift fits into the link itself. With songs, pictures or files you also get a `.keyhunt` file that has to be uploaded to the site, so this way needs [your own copy](#run-your-own-copy).
+   - **Make a file.** You get a `.gift` file to send like any other. They open it on the start page under **Play**. This works for gifts of any kind.
+5. Press **Save my copy** and keep that file. It lets you change the gift later or on another computer.
+
+Points are kept in the player's browser, so they can take a break and come back on the same device.
+
+## Is it safe?
+
+Nothing you type is sent to a server. The gift is made in your browser and leaves it only when you send the link or the file. Still, know the limits:
+
+- **Without a password, anyone who has the link or the file can open the gift.** The part of a link after `#` isn't sent to the site, but the chat or mail app you send it with can see it.
+- **The games are not a lock.** Somebody technical who has the gift can read the rewards without playing. The same goes for the opening date, which follows the clock on their device.
+- **The password is real protection.** The gift is encrypted with AES-256, and nobody can recover a forgotten password. Pick a long one and send it separately.
+- **Your own copy shows the rewards** unless you lock it with a password.
+- **Songs and files are up to you.** Only share what you are allowed to share.
+
+## Good to know
+
+- Questions and answers in the games are in English. The rest of the app is in English or Polish.
+- You need a current browser. The app is tested in Chromium; if something breaks in another browser, please open an issue.
+- Clearing the browser's data erases points and gifts that aren't saved as a copy.
+
+## Run your own copy
+
+You need this only for links to gifts with songs, pictures or files, or if you want to change the app.
+
+1. Fork this repository.
+2. Go to **Settings → Pages**, choose **Deploy from a branch**, then `main` and `/docs`. GitHub Pages is free for public repositories.
+3. After a minute or two the app is at `https://YOUR-NAME.github.io/unwrap-quest/`.
+4. Upload `.keyhunt` files to `docs/gifts`. They are encrypted and the key is only in the link, so they can sit in a public repository.
+
+Never upload `.gift` files, your own copies or links to gifts.
+
+## Change the code
+
+Plain JavaScript modules, bundled with esbuild. There is no framework.
+
+```
+npm install
+npm run build         # docs/ and key-hunt-try.html, the whole app in one file that opens from disk
+npm run test:unit
+npm run test:games    # robots play every game
+npm run test:browser  # from the creator to the reward, in both languages
+```
+
+The last two need Playwright installed globally. Commit `docs/` together with your change, because the site is served from there.
+
+- `src/creator/`, `src/player/`, `src/shared/`: the creator, the games and what they share.
+- **A new game** is a file in `src/player/games/`, an entry in `src/player/games/index.js` and `src/shared/games.js`, its steps in `src/shared/how.js` and a robot in `test/arcade.js`.
+- **Questions** are plain text in `data/questions/`. `[myths]` starts a topic, `[myths/norse]` a part of it, and a `+` before the bracket closes marks entries for people who know the topic very well.
+- **Versions:** the number in `package.json` goes up with every change, `minor` for something new and `patch` for a fix, with a note in `CHANGELOG.md`. A check on pull requests looks after that, and merging makes the tag and the release. New versions open gifts from all the older ones.
+- **Texts** are English in the code, and the Polish ones are in `src/shared/pl.js`. The unit test finds missing ones.
+
+Polish manual: [INSTRUKCJA.md](INSTRUKCJA.md). Data sources and their licences: [NOTICE.md](NOTICE.md).

@@ -1,0 +1,80 @@
+import { tr } from '../../shared/i18n.js';
+import { h, btn } from '../../shared/dom.js';
+import { P, sensible, draw } from '../state.js';
+import { read, was, start, names } from '../match.js';
+import { move } from '../fx.js';
+const STEP = [100, 90, 80, 65, 50, 30];
+
+export default async function pixel(u) {
+  const p = draw('pixel', 1, P.pixel)[0],
+    RES = [5, 8, 12, 18, 28, 60];
+  let r = 0,
+    cost = 0;
+  const cv = h('canvas', { className: 'px', width: 240, height: 240 }),
+    src = h('canvas', { width: 240, height: 240 }),
+    sx = src.getContext('2d');
+  cv.setAttribute('role', 'img');
+  cv.setAttribute('aria-label', tr('Pixelated picture'));
+  const paint = () => {
+    const n = RES[r],
+      t = h('canvas', { width: n, height: n }),
+      x = t.getContext('2d'),
+      c = cv.getContext('2d');
+    x.drawImage(src, 0, 0, n, n);
+    c.imageSmoothingEnabled = false;
+    c.clearRect(0, 0, 240, 240);
+    c.drawImage(t, 0, 0, 240, 240);
+  };
+  const miss = (t) => {
+    if (++r > 5) return u.end(0, tr`It was: ${p.n[0]}.`);
+    paint();
+    u.set(STEP[r] - cost);
+    move(cv, [{ filter: 'blur(9px)' }, { filter: 'none' }], 260);
+    u.say(t, 'bad');
+  };
+  u.set(100);
+  u.body.append(
+    cv,
+    u.ask(tr('What is it?'), (g) => {
+      const x = read(g, p.n, names());
+      x.ok
+        ? u.end(STEP[r] - cost, tr`It was: ${p.n[0]}.`)
+        : x.name
+          ? miss(tr`${was(g, x)}Not that.`)
+          : sensible(g)
+            ? miss(tr`Not ${g}.`)
+            : u.say(tr`“${g}” isn’t in my dictionary. That was free.`, 'bad');
+    }),
+    h(
+      'div',
+      { className: 'row', style: 'margin-top:12px' },
+      btn(tr('Sharpen'), () => miss(tr('A bit sharper.'))),
+      u.hint(
+        10,
+        () => p.hint || start(p.n[0], u.tried()),
+        () => {
+          cost = 10;
+          u.set(STEP[r] - 10);
+        },
+      ),
+    ),
+  );
+  if (p.img) {
+    const im = new Image();
+    im.src = p.img;
+    try {
+      await im.decode();
+    } catch (e) {}
+    const s = Math.min(im.width, im.height);
+    sx.drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, 240, 240);
+  } else {
+    sx.fillStyle = '#eaf0e8';
+    sx.fillRect(0, 0, 240, 240);
+    sx.fillStyle = '#000';
+    sx.font = '180px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
+    sx.textAlign = 'center';
+    sx.textBaseline = 'middle';
+    sx.fillText(p.e, 120, 130);
+  }
+  paint();
+}

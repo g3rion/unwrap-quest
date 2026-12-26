@@ -1,0 +1,123 @@
+import words from '../../data/words.txt';
+import flags from '../../data/flags.json';
+import places from '../../data/places.json';
+import { questionsOf } from '../shared/content.js';
+import { restOf } from '../shared/games.js';
+import { norm } from '../shared/text.js';
+import { shuffle, rnd } from '../shared/dom.js';
+
+// D is the open gift, P its questions, S the player's progress, W every word the games know.
+export let D, P, S, W;
+let slot = null;
+const fresh = () => ({ run: Date.now() + Math.random(), found: {}, best: {}, plays: {}, used: {}, wait: {} });
+
+export function open(gift, { preview = false } = {}) {
+  D = gift;
+  P = { ...questionsOf(gift), flags, places };
+  // Progress belongs to the gift's id, so a corrected file with the same id keeps the points.
+  slot = preview ? null : 'keyhunt-' + gift.id;
+  S = null;
+  try {
+    S = slot && JSON.parse(localStorage.getItem(slot));
+  } catch (e) {
+    /* storage is off */
+  }
+  const first = !S;
+  S = { ...fresh(), ...S };
+  if (first) save();
+  W = new Set(words.split('\n'));
+  JSON.stringify([
+    P.wordle,
+    P.dive,
+    P.groups,
+    P.ranks,
+    P.quick,
+    P.emoji.map((e) => e.n),
+    P.clues.map((e) => e.n),
+    P.pixel.map((e) => e.n),
+    P.tunes.map((e) => e.n),
+    Object.keys(places),
+  ])
+    .split(/[^\p{L}\p{N}]+/u)
+    .forEach((w) => W.add(norm(w)));
+}
+// The gift can be open in two tabs. Before writing, take in what the other tab has earned: the better score wins.
+// `run` changes when someone starts over, and then the newer run counts.
+const both = (a, b, f) => {
+  const o = { ...a };
+  for (const k in b) o[k] = k in o ? f(o[k], b[k]) : b[k];
+  return o;
+};
+const merge = () => {
+  const o = slot && JSON.parse(localStorage.getItem(slot));
+  if (!o) return;
+  if (o.run !== S.run) {
+    S = { ...fresh(), ...o };
+    return;
+  }
+  for (const k of ['best', 'plays', 'wait']) S[k] = both(S[k], o[k], Math.max);
+  for (const k of ['found', 'seen']) S[k] = { ...o[k], ...S[k] };
+  S.used = both(S.used, o.used, (a, b) => (a.length < b.length ? b : a));
+  S.mark = Math.max(S.mark || 0, o.mark || 0);
+};
+export function sync() {
+  try {
+    merge();
+  } catch (e) {
+    /* storage is off */
+  }
+}
+export const save = (over) => {
+  if (!over) sync();
+  try {
+    if (slot) localStorage.setItem(slot, JSON.stringify(S));
+  } catch (e) {
+    /* storage is full or off */
+  }
+};
+export const reset = () => {
+  S = { ...fresh(), mute: S.mute, read: S.read, guide: S.guide };
+  save(true);
+};
+export const total = () => D.games.reduce((a, g) => a + (S.best[g] || 0), 0);
+export const next = () => D.rewards.find((r) => !S.found[r.id]);
+// The quiet helping hand: after 20 tries without opening anything, the target sinks a little with every try, down to 70%.
+const tries = () => Object.values(S.plays).reduce((a, b) => a + b, 0);
+export const rest = () => restOf(D.games.length, D.rest);
+// Seconds until a game opens again. A few games are always open: when too many rest, the ones that are ready soonest open
+// early, except the one played last. Once every reward is open, nothing rests.
+export function resting(id) {
+  const left = (g) => Math.max(0, Math.ceil(((S.wait[g] || 0) - Date.now()) / 1000)),
+    open = Math.max(1, Math.min(3, D.games.length - 1)),
+    first = [...D.games].sort((a, b) => left(a) - left(b)).slice(0, open);
+  return next() && !first.includes(id) ? left(id) : 0;
+}
+export const needs = (r) =>
+  D.mercy
+    ? Math.ceil((r.need * Math.max(0.7, 1 - 0.02 * Math.max(0, tries() - (S.mark || 0) - 20))) / 10) * 10
+    : r.need;
+export const opened = (rewards) => {
+  rewards.forEach((r) => (S.found[r.id] = true));
+  S.mark = tries();
+  save();
+};
+export const known = (w) => W.has(norm(w));
+// Phrases pass if one real word is in there. Words longer than the list covers get the benefit of the doubt.
+export const sensible = (g) => g.split(/[^\p{L}\p{N}]+/u).some((w) => norm(w).length > 12 || known(w));
+
+// Mostly new puzzles. `again` seen ones are mixed in so a second try is easier; pass 0 for none while new ones are left.
+export function draw(id, n, pool, again) {
+  const u = (S.used[id] || []).filter((i) => i < pool.length),
+    last = new Set(u.slice(-n)),
+    seen = [...new Set(u)];
+  const old = shuffle(seen.filter((i) => !last.has(i))),
+    free = shuffle(pool.map((_, i) => i).filter((i) => !seen.includes(i)));
+  const mix = again ?? (n >= 8 ? 2 : n >= 4 ? 1 : old.length >= 3 && rnd(4) === 0 ? 1 : 0);
+  const out = old.splice(0, Math.min(mix, n));
+  out.push(...free.splice(0, n - out.length));
+  out.push(...old.splice(0, n - out.length));
+  out.push(...shuffle([...last]).slice(0, n - out.length));
+  S.used[id] = [...u, ...out].slice(-600);
+  save();
+  return shuffle(out).map((i) => pool[i]);
+}

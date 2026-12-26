@@ -1,0 +1,128 @@
+import { h } from './dom.js';
+// An occasion sets the colours (see style.css), what drifts down the page, and the texts a new gift starts with.
+export const THEMES = {
+  neutral: {
+    name: 'Midnight',
+    title: 'Something is hidden here',
+    intro: 'Play small games, collect points and open what’s inside.',
+  },
+  paper: {
+    name: 'Paper, light',
+    title: 'Something is hidden here',
+    intro: 'Play small games, collect points and open what’s inside.',
+  },
+  arcade: {
+    name: 'Arcade',
+    title: 'Insert coin',
+    intro: 'Beat the games, bank the points, take the loot.',
+    fall: ['▪', '▫', '✦'],
+    tint: '#38f5d0',
+  },
+  birthday: {
+    name: 'Birthday',
+    title: 'Happy birthday!',
+    intro: 'Your presents are locked. Play for points to open them.',
+    confetti: ['#ff8fab', '#ffd166', '#7bdff2', '#b8f2a5'],
+  },
+  love: {
+    name: 'For someone you love',
+    title: 'This one is for you',
+    intro: 'A few games stand between you and a little something from me.',
+    fall: ['♥', '♡'],
+    tint: '#ff7a9c',
+  },
+  christmas: {
+    name: 'Christmas',
+    title: 'Merry Christmas!',
+    intro: 'Play the games, light up the string, open your presents.',
+    snow: true,
+  },
+  halloween: {
+    name: 'Halloween',
+    title: 'Trick or treat?',
+    intro: 'The treats are locked away. Win the games to get them out.',
+    fall: ['🦇', '🕸'],
+    tint: '#ff9a3c',
+  },
+  spring: {
+    name: 'Easter and spring',
+    title: 'The hunt is on',
+    intro: 'Something is hidden in the grass. Collect points to find it.',
+    fall: ['🌸', '🌼'],
+    tint: '#ffffff',
+  },
+  thanks: {
+    name: 'Thank you',
+    title: 'Thank you!',
+    intro: 'You did something kind, so here is something for you. Play for points to open it.',
+    fall: ['♥', '✿'],
+    tint: '#ffb48a',
+  },
+  graduation: {
+    name: 'Well done',
+    title: 'You did it!',
+    intro: 'One last test, and this one is fun. Win points to open your reward.',
+    confetti: ['#f7d774', '#ffffff', '#9db7ff'],
+  },
+};
+let stop = () => {};
+export function setTheme(id) {
+  stop();
+  const t = THEMES[id] || THEMES.neutral;
+  document.body.dataset.theme = THEMES[id] ? id : 'neutral';
+  const kinds = t.fall || t.confetti || (t.snow && ['#eaf0e8']);
+  if (!kinds || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const c = h('canvas', { id: 'fall' }),
+    x = c.getContext('2d');
+  c.setAttribute('aria-hidden', 'true');
+  document.body.prepend(c);
+  const size = () => {
+    c.width = innerWidth;
+    c.height = innerHeight;
+  };
+  size();
+  addEventListener('resize', size);
+  let live = true;
+  stop = () => {
+    live = false;
+    removeEventListener('resize', size);
+    c.remove();
+    stop = () => {};
+  };
+  const f = Array.from({ length: t.snow ? 45 : t.confetti ? 26 : 14 }, (_, i) => ({
+    x: Math.random(),
+    y: Math.random(),
+    r: 0.8 + Math.random() * 1.7,
+    s: 0.00025 + Math.random() * 0.0005,
+    p: Math.random() * 6,
+    c: kinds[i % kinds.length],
+  }));
+  (function draw() {
+    if (!live) return;
+    if (!document.hidden) {
+      x.clearRect(0, 0, c.width, c.height);
+      x.globalAlpha = 0.34;
+      for (const k of f) {
+        k.y += k.s;
+        if (k.y > 1.02) {
+          k.y = -0.02;
+          k.x = Math.random();
+        }
+        const px = (k.x + Math.sin(k.y * 9 + k.p) * 0.012) * c.width,
+          py = k.y * c.height;
+        if (t.fall) {
+          x.fillStyle = t.tint;
+          x.font = `${10 + k.r * 5}px sans-serif`;
+          x.fillText(k.c, px, py);
+          continue;
+        }
+        x.fillStyle = k.c;
+        x.beginPath();
+        if (t.snow) x.arc(px, py, k.r, 0, 7);
+        else x.ellipse(px, py, 5, 3 * Math.abs(Math.sin(k.y * 40 + k.p)) + 0.5, k.p + k.y * 12, 0, 7);
+        x.fill();
+      }
+    }
+    requestAnimationFrame(draw);
+  })();
+}

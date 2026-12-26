@@ -1,0 +1,147 @@
+// How each game is played, in a few short steps. Shown before the first try and behind the question mark.
+export const HOW = {
+  wordle: [
+    'Type a word with as many letters as there are squares, and press Enter.',
+    'Green: right letter, right place. Yellow: the letter is in the word, but somewhere else. Grey: not in the word.',
+    'Use the colours for your next guess. The sooner you get it, the more points.',
+  ],
+  dive: [
+    'You get a question with many right answers. Type one and press Enter.',
+    'An obvious answer gives few points. A rare one that hardly anybody thinks of gives a lot.',
+    'There are five questions with thirty seconds each. All your answers add up.',
+  ],
+  tunes: [
+    'Press play and listen to a tiny piece of a song.',
+    'Know it? Type the title. If not, let it play a bit longer. The longer the piece, the fewer the points.',
+  ],
+  groups: [
+    'Among the 16 tiles there are four groups of four that belong together.',
+    'Tap four tiles you think are a group, then check them.',
+    'Some tiles seem to fit in two groups. You have a few mistakes to spare.',
+  ],
+  flags: [
+    'You see a small piece of a flag. Type the name of the country.',
+    'Show more pieces if you need them. Each one makes the answer worth less.',
+  ],
+  shell: [
+    'You get a task for a Linux computer. Type the command that does it.',
+    'Any command that really does the job counts.',
+  ],
+  cipher: [
+    'The word on the screen was turned into a code. Work out the original and type it in.',
+    'Take it letter by letter, with pen and paper if you like. A hint or a skip is always there.',
+  ],
+  ranks: [
+    'Two things, one question: is the second one higher or lower than the first?',
+    'Pick your answer. Eight rounds, and each right one gives points.',
+  ],
+  order: [
+    'Put the six things in the order the question asks for.',
+    'Move them up and down with the arrows, then press Check.',
+    'What is already right stays marked, so you can fix the rest.',
+  ],
+  emoji: [
+    'The little pictures together stand for one thing: a film, a saying, a place or something else.',
+    'Type what it is. Small typing mistakes are fine.',
+  ],
+  clues: [
+    'You read a clue about a person, a thing or a place. The first is the hardest.',
+    'Type who or what it is, or ask for the next clue. Fewer clues, more points.',
+  ],
+  scramble: [
+    'The letters of a word are mixed up. Put them back in order and type the word.',
+    'Four words, and the clock is running. Skip one if you are stuck.',
+  ],
+  pixel: [
+    'The picture is made of big blocks. Every miss makes it sharper, and so does the button.',
+    'Type what it shows as soon as you know. There is no clock, but every step costs points.',
+  ],
+  quick: [
+    'Ten questions, four answers each, ten seconds to choose.',
+    'A wrong answer gives nothing, so a guess never hurts.',
+  ],
+  code: [
+    'Four colours are hidden in a row. No colour appears twice.',
+    'Choose four colours and check them. You learn how many are in the right place, and how many are right but in another place.',
+    'Use that for the next try until you have the whole row.',
+  ],
+  memory: [
+    'Numbers appear on the grid. Look where they are.',
+    'Tap the squares in order: 1, 2, 3 and so on. The numbers disappear after your first tap.',
+    'Every round has more numbers.',
+  ],
+  crit: [
+    'A marker runs back and forth. Stop it with the button or the space bar.',
+    'The gold middle gives full points, the red part half.',
+    'It gets faster and the zone gets smaller.',
+  ],
+  odd: ['Four things, and three of them have something in common.', 'Tap the one that does not belong.'],
+  cable: [
+    'Every tile holds a piece of the line. Tap a tile to turn it.',
+    'Join the pieces so that everything is connected to the start in the middle.',
+    'Lit pieces are already connected. Begin next to the start and work outwards.',
+  ],
+  simon: [
+    'Coloured fields light up one after another. Watch and remember.',
+    'Then tap them in the same order.',
+    'Every round adds one more.',
+  ],
+  pairs: [
+    'Turn over two cards. If they match, they stay open.',
+    'Remember what you have seen, and find all the pairs in as few turns as you can.',
+  ],
+  mines: [
+    'Tap a square to open it. A number tells you how many mines touch that square, corners included.',
+    'Think you know where a mine is? Mark it with a flag, by the flag button or a right click.',
+    'Open every square without a mine to win.',
+  ],
+  search: [
+    'The words under the grid are hidden among the letters.',
+    'Drag across a word from its first letter to its last, or tap both ends.',
+  ],
+  typing: [
+    'Copy the sentence exactly as it stands.',
+    'The clock starts with your first letter. Speed and accuracy both count.',
+  ],
+  sums: ['Solve the sum, type the answer and press Enter.', 'You have one minute. Do as many as you can.'],
+  picross: [
+    'Fill squares to make a picture. The numbers say how many squares in a row belong together.',
+    '“3 1” means three filled squares, a gap, then one more. Numbers at the side are for the row, numbers on top for the column.',
+    'Start with the biggest numbers. They leave the least choice.',
+  ],
+  chess: [
+    'You play White. Tap a piece, and the squares it can go to light up. Tap one of them.',
+    'Mate means that the black king is attacked and has no way out.',
+    'Look at checks first. You have three tries for each puzzle.',
+  ],
+  sudoku: [
+    'Fill the grid with the numbers 1 to 6.',
+    'No number may repeat in a row, in a column or in a box with thick borders.',
+    'Tap an empty square, then a number. Look for the row or box with the fewest gaps.',
+  ],
+  parking: [
+    'The car with the present has to leave through the gap on the right.',
+    'Cars only move forwards and backwards. Drag the ones in the way.',
+    'A few spare moves are free, after that each costs a little.',
+  ],
+  pour: [
+    'Tap a glass to lift it, then tap another to pour.',
+    'You can pour onto the same colour or into an empty glass, as long as there is room.',
+    'Finish when every glass holds a single colour. You can undo as often as you like.',
+  ],
+  snake: [
+    'Steer the snake with the arrows on the keyboard or on the screen, or by swiping.',
+    'Eat to grow and collect points.',
+    'Do not run into yourself. You have two lives.',
+  ],
+  merge: [
+    'Swipe or press an arrow, and all tiles slide that way.',
+    'Two equal numbers that meet become one, twice as big.',
+    'Keep the biggest tile in a corner, and make the target number.',
+  ],
+  spot: [
+    'The two pictures look the same, but five things are different.',
+    'Tap a difference in either picture. Wrong taps cost points.',
+  ],
+  pest: ['Tap the monsters as soon as they pop up.', 'Leave the presents alone, they cost you points.'],
+};

@@ -1,0 +1,40 @@
+import { get, put, del, keys } from '../shared/store.js';
+import { newId, newKey } from '../shared/gift.js';
+// Every gift the giver works on is kept on its own as draft:<id>. `current` is the one on screen.
+const K = 'draft:';
+export async function load(id) {
+  // The first version kept a single draft.
+  const one = await get('draft');
+  if (one && (await put(K + one.id, one))) {
+    await put('current', one.id);
+    await del('draft');
+  }
+  const all = (await keys()).filter((k) => String(k).startsWith(K)),
+    want = K + (id ?? (await get('current')));
+  const d = await get(all.includes(want) ? want : all[0]);
+  if (d) await put('current', d.id);
+  return d;
+}
+export async function store(st) {
+  st.at = Date.now();
+  return (await put(K + st.id, st)) && (await put('current', st.id));
+}
+export const drop = (id) => del(K + id);
+export async function all() {
+  const out = [];
+  for (const k of await keys())
+    if (String(k).startsWith(K)) {
+      const { id, title, who, at } = await get(k);
+      out.push({ id, title, who, at });
+    }
+  return out.sort((a, b) => (b.at || 0) - (a.at || 0));
+}
+// The same gift for somebody else: a new address and key, so the two never mix.
+export const copyOf = (st) => ({
+  ...structuredClone(st),
+  id: newId(),
+  key: newKey(),
+  who: '',
+  sentAt: '',
+  rewards: st.rewards.map((r) => ({ ...r, id: newId() })),
+});

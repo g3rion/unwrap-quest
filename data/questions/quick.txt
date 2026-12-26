@@ -1,0 +1,883 @@
+[general]
+How many squares are on a chessboard? = 64 | 48 | 81 | 100
+Which planet is closest to the Sun? = Mercury | Venus | Mars | Earth
+How many hearts does an octopus have? = Three | One | Two | Eight
+Who painted The Starry Night? = Vincent van Gogh | Claude Monet | Pablo Picasso | Salvador Dalí
+What is the hardest natural substance? = Diamond | Quartz | Iron | Granite
+Which animal is the tallest? = Giraffe | Elephant | Ostrich | Camel
+How many strings does a standard guitar have? = Six | Four | Five | Eight
+Which gas do plants take in to grow? = Carbon dioxide | Oxygen | Nitrogen | Hydrogen
+Who wrote Romeo and Juliet? = William Shakespeare | Charles Dickens | Jane Austen | Oscar Wilde
+What is the biggest animal that has ever lived? = Blue whale | T. rex | Elephant | Megalodon
+How many minutes are in a full day? = 1440 | 1240 | 2400 | 3600
+Which colour do you get from blue and yellow paint? = Green | Orange | Purple | Brown
+How many bones does an adult human have? = 206 | 186 | 256 | 306
+Which fruit has its seeds on the outside? = Strawberry | Kiwi | Raspberry | Fig
+What is a group of lions called? = A pride | A pack | A herd | A school
+Which instrument has pedals, strings and hammers? = Piano | Harp | Organ | Accordion
+How many players of one team are on the pitch in football? = 11 | 9 | 10 | 12
+What do bees make besides honey? = Wax | Silk | Resin | Paper
+Which film has a character called Buzz Lightyear? = Toy Story | WALL-E | Cars | Up
+Which is the only mammal that can truly fly? = Bat | Flying squirrel | Penguin | Colugo
+How many days does a leap year have? = 366 | 365 | 364 | 367
+What is the opposite of "ancient"? = Modern | Old | Tall | Loud
+How many sides does a hexagon have? = Six | Five | Seven | Eight
+Which month has the fewest days? = February | April | June | November
+How many colours are there in a rainbow? = Seven | Five | Six | Nine
+What do you call a baby cat? = Kitten | Puppy | Cub | Calf
+How many continents are there, as usually taught in English? = Seven | Five | Six | Eight
+[world]
+Which country's flag is not a rectangle or square? = Nepal | Bhutan | Switzerland | Qatar
+Which flag has a cedar tree on it? = Lebanon | Cyprus | Canada | Belize
+Which flag shows a dragon? = Bhutan | Sri Lanka | Albania | Mongolia
+Which country has a square flag? = Switzerland | Nepal | Denmark | Austria
+Which country has the most stars on its flag? = USA | Brazil | China | Australia
+Which country's flag has a maple leaf? = Canada | Lebanon | Cyprus | Norfolk Island
+Which country's flag is plain blue and yellow in two stripes? = Ukraine | Sweden | Kazakhstan | Palau
+Which two flags look almost the same? = Chad and Romania | Peru and Chile | Greece and Israel | Kenya and Ghana
+What is the capital of Australia? = Canberra | Sydney | Melbourne | Perth
+What is the capital of Turkey? = Ankara | Istanbul | Izmir | Antalya
+Which is the largest ocean? = Pacific | Atlantic | Indian | Arctic
+What is the capital of Canada? = Ottawa | Toronto | Vancouver | Montreal
+Which country gave the Statue of Liberty to the USA? = France | United Kingdom | Spain | Italy
+Which desert is the largest hot desert? = Sahara | Gobi | Kalahari | Atacama
+Which country has the longest coastline? = Canada | Australia | Russia | Indonesia
+In which city is the Colosseum? = Rome | Athens | Naples | Istanbul
+[gaming]
+What is a "noob"? = A beginner | A boss | A cheater | A map
+How many players start a normal round of Fortnite? = 100 | 50 | 64 | 200
+What do you collect as Sonic? = Rings | Coins | Stars | Gems
+Which company makes the PlayStation? = Sony | Nintendo | Microsoft | Sega
+In which game do you build with falling blocks? = Tetris | Snake | Pong | Minesweeper
+What does Pac-Man eat? = Dots | Coins | Mushrooms | Stars
+Which company made Portal? = Valve | Bethesda | Ubisoft | Epic Games
+[gaming+]
+What happens if your Lethal Company crew misses the quota? = Ejected into space | Pay a fine | Lose the ship | Nothing
+How many days do you get for each quota in Lethal Company? = 3 | 5 | 7 | 1
+Which city is Dying Light set in? = Harran | Villedor | Banoi | Moresby
+Which drug slows the infection in Dying Light? = Antizin | Penicillin | Moon Sugar | Skooma
+Which studio made both Dead Island and Dying Light? = Techland | Valve | Frozenbyte | Bethesda
+Which Dead Island hero is a rapper? = Sam B | Logan | Purna | Xian Mei
+What is Amadeus in Trine? = A wizard | A knight | A thief | A bard
+Which Trine hero uses a bow? = Zoya | Pontius | Amadeus | None of them
+Which Shape of Dreams Traveler fights with a giant hammer? = Vesper | Lacerta | Mist | Nachia
+Who made Shape of Dreams? = Lizard Smoothie | Hopoo Games | Zeekerss | Techland
+Which item gives you an extra jump? = Hopoo Feather | Red Whip | Goat Hoof | Energy Drink
+Which moon in Lethal Company costs the most to fly to? = Artifice | Titan | Rend | Vow
+What do you do with scrap in Lethal Company? = Sell it to the Company | Eat it | Build a base | Trade it with monsters
+What must you do when a Coil-Head is near? = Keep looking at it | Look away | Shout | Turn off the ship
+[gaming/nintendo]
+Who is the hero of The Legend of Zelda? = Link | Zelda | Ganon | Epona
+What type is Pikachu? = Electric | Fire | Water | Grass
+What is Mario's brother called? = Luigi | Wario | Toad | Yoshi
+What does Mario collect a hundred of for an extra life? = Coins | Stars | Mushrooms | Shells
+Who keeps kidnapping Princess Peach? = Bowser | Wario | Toad | Ganon
+Which item hits the leader in Mario Kart? = The blue shell | The banana | The green shell | The mushroom
+What do you throw to catch a Pokémon? = A Poké Ball | A net | A stone | A berry basket
+What does Kirby do with his enemies? = He swallows them | He sings to them | He paints them | He freezes them
+What is the kingdom in The Legend of Zelda called? = Hyrule | Hallownest | Hogwarts | Hoenn
+[gaming/nintendo+]
+What colour is Donkey Kong's tie? = Red | Blue | Yellow | Green
+Who is the bounty hunter in Metroid? = Samus Aran | Princess Zelda | Fox McCloud | Captain Falcon
+Which Pokémon does Magikarp turn into? = Gyarados | Goldeen | Lapras | Milotic
+What does Tom Nook give you in Animal Crossing? = A debt | A sword | A dragon | A race car
+[gaming/minecraft]
+Which monster explodes next to you in Minecraft? = Creeper | Zombie | Skeleton | Enderman
+What does a Creeper do? = It explodes | It steals | It swims | It trades
+What do you need to build a portal to the Nether? = Obsidian | Diamond | Sand | Wool
+What do you punch first in a new world? = A tree | A cow | A stone | A villager
+What do you feed a wolf to tame it? = Bones | Wheat | Fish | Carrots
+How do you skip the night? = Sleep in a bed | Eat a cake | Dig a hole | Ring a bell
+Who lives in the End and can be beaten? = The Ender Dragon | The Wither King | The Creeper Queen | Herobrine
+[gaming/minecraft+]
+What annoys an Enderman? = Looking at its face | Music | Water nearby | Flowers
+Which animal scares Creepers away? = A cat | A wolf | A chicken | A pig
+What do you get when lava source meets water? = Obsidian | Glass | Clay | Bedrock
+Which block can't be broken in survival? = Bedrock | Obsidian | Ancient debris | Iron
+[gaming/lol+]
+What is the main map in League of Legends called? = Summoner's Rift | Howling Abyss | Twisted Treeline | Crystal Scar
+How many players are on a team on Summoner's Rift? = 5 | 3 | 4 | 6
+What must you destroy to win in League of Legends? = The Nexus | The Baron | The Inhibitor | The Fountain
+What does the summoner spell Flash do in League? = Jumps you a short distance | Heals you | Blinds everyone nearby | Makes you invisible
+Which company makes League of Legends? = Riot Games | Blizzard | Valve | Epic Games
+Which League champion throws mushrooms on the ground? = Teemo | Lulu | Zyra | Ziggs
+Which two champions are sisters in Arcane? = Vi and Jinx | Lux and Ashe | Ahri and Akali | Leona and Diana
+Which rank is directly below Diamond in League? = Emerald | Platinum | Gold | Master
+Which region is Garen from? = Demacia | Noxus | Ionia | Freljord
+Which League champion throws a burning bear at you? = Annie | Lulu | Zoe | Poppy
+What does Malphite consist of? = Rock | Water | Metal | Wood
+Which League champion is a fox with nine tails? = Ahri | Lux | Jinx | Ashe
+[gaming/skyrim+]
+What is the Dragonborn's most famous shout? = Fus Ro Dah | Wuld Nah Kest | Yol Toor Shul | Feim Zii Gron
+In which town does Skyrim start? = Helgen | Riverwood | Whiterun | Falkreath
+What did the guards take an arrow to? = The knee | The shoulder | The helmet | The back
+Which Skyrim city is home to the Thieves Guild? = Riften | Solitude | Windhelm | Markarth
+Who do the Stormcloaks follow? = Ulfric | Balgruuf | Tullius | Paarthurnax
+Who is the jarl of Whiterun at the start of Skyrim? = Balgruuf | Ulfric | Elisif | Laila
+What do dragons leave you after you kill them? = Their soul | Their name | A key | A map
+Which mountain do the Greybeards live on? = The Throat of the World | Red Mountain | Mount Doom | Bleak Falls
+Who is the final dragon of Skyrim's main story? = Alduin | Paarthurnax | Odahviing | Mirmulnir
+[gaming/hollow+]
+What is the kingdom in Hollow Knight called? = Hallownest | Dirtmouth | Harran | Ionia
+What money do you spend in Hollow Knight? = Geo | Souls | Gil | Lunar coins
+What weapon does the Knight carry in Hollow Knight? = A nail | A needle | A scythe | A hammer
+Who sells you maps while exploring Hollow Knight? = Cornifer | Quirrel | Lemm | Tiso
+Why does it always rain in Hollow Knight's City of Tears? = A lake leaks from above | A curse | A broken pipe | The Radiance cries
+Which studio made Hollow Knight? = Team Cherry | Hopoo Games | Supergiant Games | Motion Twin
+Where do you fight the Mantis Lords in Hollow Knight? = Mantis Village | Greenpath | Crystal Peak | The Hive
+What does the Quick Slash charm do in Hollow Knight? = Faster nail strikes | Longer nail reach | More geo | A faster dash
+Which boss waits in the Soul Sanctum in Hollow Knight? = Soul Master | Nosk | Uumuu | Traitor Lord
+[gaming/ror+]
+How many lunar coins does it cost to free the Artificer? = 10 | 1 | 5 | 25
+Who is waiting for you at the end of Commencement? = Mithrix | Voidling | Aurelionite | Providence
+What does the Titanic Knurl drop from? = Stone Titan | Beetle Queen | Magma Worm | Imp Overlord
+Which survivor starts with the most health? = MUL-T | Acrid | Loader | Engineer
+Which survivor starts with 90 health? = Huntress | Commando | Bandit | Captain
+How do you unlock REX? = Bring it a Fuel Array | Beat Mithrix | Pay lunar coins | Loop once
+Where do you repair REX? = Abyssal Depths | Sky Meadow | Distant Roost | Wetland Aspect
+Which DLC added the Railgunner? = Survivors of the Void | Seekers of the Storm | Alloyed Collective | Hallowed Concepts
+Which DLC added CHEF? = Seekers of the Storm | Survivors of the Void | Alloyed Collective | None, base game
+Which DLC added the Drifter? = Alloyed Collective | Survivors of the Void | Seekers of the Storm | None, base game
+Which item doubles your damage and halves your health? = Shaped Glass | Crowbar | Brittle Crown | Transcendence
+Which colour are legendary items? = Red | Green | Yellow | Purple
+Which colour are boss items? = Yellow | Blue | Green | White
+Which item shoots a missile sometimes when you hit? = AtG Missile Mk. 1 | Sticky Bomb | Ukulele | Will-o'-the-wisp
+What does Crowbar hit harder? = Healthy enemies | Bosses only | Burning enemies | Flying enemies
+Where do you spend lunar coins with the Newt? = Bazaar Between Time | Gilded Coast | Void Fields | Sky Meadow
+Which item is a white one? = Tougher Times | Infusion | Aegis | Purity
+Which item turns into speed when you leave combat? = Red Whip | War Horn | Rose Buckler | Medkit
+Which of these is an equipment? = Royal Capacitor | Death Mark | Alien Head | Focus Crystal
+Beating the final boss for the first time unlocks who? = Captain | Bandit | Acrid | Mercenary
+Which survivor is unlocked at the Obelisk? = Mercenary | Loader | Engineer | Captain
+Where is Voidling fought? = The Planetarium | Commencement | Gilded Coast | Bulwark's Ambry
+What does Infusion raise? = Max health | Attack speed | Crit chance | Armor
+Which role usually takes Smite? = Jungle | Top | Mid | Support
+Which stage 1 map is from Survivors of the Void? = Siphoned Forest | Titanic Plains | Distant Roost | Shattered Abodes
+Which item revives you once? = Dio's Best Friend | Aegis | Infusion | Medkit
+Which boss drops the Queen's Gland? = Beetle Queen | Stone Titan | Grovetender | Imp Overlord
+Which boss drops the Little Disciple? = Grovetender | Magma Worm | Clay Dunestrider | Beetle Queen
+[tech]
+How do you take care of a full recycle bin? = Empty it | Restart the router | Turn the screen | Print it
+Which one is a web browser? = Firefox | Photoshop | Excel | Spotify
+Which company makes the iPhone? = Apple | Samsung | Google | Nokia
+Which animal is on the Linux logo? = A penguin | A cat | A fox | An elephant
+What does "www" stand for? = World Wide Web | World Web Window | Wide Web World | Web Without Wires
+What does a backup protect you from? = Losing your files | Slow internet | A dark screen | Loud fans
+What is spam? = Unwanted messages | A virus scanner | A web browser | A file type
+What do you need to join most home Wi-Fi networks? = The password | A cable | A SIM card | A printer
+What does Ctrl+Z do? = Undoes the last step | Zooms in | Saves | Deletes everything
+What does Ctrl+C do? = Copies | Pastes | Closes the window | Prints
+What attacks a login by trying every password? = Brute force | Phishing | Spoofing | Sniffing
+What does VPN stand for? = Virtual Private Network | Very Private Network | Virtual Public Node | Verified Proxy Network
+What does the S in HTTPS stand for? = Secure | Server | Simple | Socket
+What does 2FA add to a login? = A second proof that it's you | A second username | A longer password | A second account
+Which one is a strong password habit? = A password manager | One password for everything | Your birthday | A sticky note
+[tech+]
+Which port does SSH use by default? = 22 | 21 | 23 | 443
+Which port does HTTPS use by default? = 443 | 80 | 8080 | 22
+How many bits are in an IPv4 address? = 32 | 64 | 128 | 16
+How many bits are in an IPv6 address? = 128 | 64 | 32 | 256
+How many layers does the OSI model have? = 7 | 4 | 5 | 6
+On which OSI layer do routers mainly work? = Layer 3 | Layer 1 | Layer 2 | Layer 7
+Which address is localhost? = 127.0.0.1 | 192.168.0.1 | 255.255.255.0 | 8.8.8.8
+How many usable hosts does a /24 network have? = 254 | 256 | 255 | 128
+Which of these is a private IP address? = 192.168.1.10 | 8.8.8.8 | 1.1.1.1 | 172.64.0.1
+What does chmod 777 do? = Gives everyone full access | Deletes the file | Hides the file | Makes it read-only
+Which command shows the folder you are in? = pwd | ls | cd | dir
+Which file stores password hashes on Linux? = /etc/shadow | /etc/hosts | /etc/fstab | /var/log
+What does the C in the CIA triad stand for? = Confidentiality | Control | Cybersecurity | Cryptography
+Which protocol does ping use? = ICMP | TCP | UDP | ARP
+What does ARP find? = A MAC address | A domain name | A password | A route
+Which one is a hash function? = SHA-256 | AES | RSA | TLS
+Which port does DNS use? = 53 | 25 | 80 | 110
+Which command lists open network connections on Linux? = ss | cp | ln | df
+What is the user ID of root? = 0 | 1 | 100 | 1000
+What does a switch use to forward frames? = MAC addresses | IP addresses | Domain names | Port numbers
+What is 11111111 in decimal? = 255 | 256 | 128 | 111
+What is 0xFF in decimal? = 255 | 15 | 256 | 100
+Which subnet mask matches /24? = 255.255.255.0 | 255.255.0.0 | 255.0.0.0 | 255.255.255.128
+Which transport protocol uses a three-way handshake? = TCP | UDP | ICMP | ARP
+[gym]
+Which muscle does a bicep curl train? = The front of the upper arm | The back of the upper arm | The forearm only | The shoulder
+What does protein mainly help with after training? = Repairing muscle | Making you taller | Drinking less water | Sleeping less
+What should you do before heavy lifts? = Warm up | Eat a big meal | Take a nap | Hold your breath for a minute
+What is a "rep"? = One full movement of an exercise | A day off | A kind of weight | A trainer
+Which exercise do you do lying on your back with a bar? = Bench press | Squat | Pull-up | Plank
+What does cardio train most? = Heart and lungs | Neck | Hands | Calves only
+What does a spotter do? = Helps if you can't lift the weight | Counts calories | Cleans the machines | Plays the music
+Which muscles does a squat mostly train? = Legs and glutes | Chest | Biceps | Neck
+What do you call sore muscles a day after training? = DOMS | A cramp | A sprain | Cardio
+Which machine has a moving belt? = Treadmill | Leg press | Rowing machine | Cable tower
+[gym+]
+What does a standard men's Olympic barbell weigh? = 20 kg | 15 kg | 25 kg | 10 kg
+What colour is a 25 kg competition plate? = Red | Blue | Yellow | Green
+Which lift is not part of powerlifting? = Overhead press | Squat | Bench press | Deadlift
+Which muscle do pull-ups mainly train? = Lats | Quads | Chest | Calves
+Which three lifts make up powerlifting? = Squat, bench, deadlift | Snatch, clean, jerk | Squat, row, press | Curl, dip, pull-up
+What does progressive overload mean? = Adding a little more over time | Training every day | Lifting until you fall | Skipping warm-ups
+[films]
+What is the name of the snowman in Frozen? = Olaf | Sven | Kristoff | Hans
+Which actor plays Captain Jack Sparrow? = Johnny Depp | Orlando Bloom | Brad Pitt | Tom Cruise
+What kind of animal is Baloo in The Jungle Book? = Bear | Panther | Tiger | Wolf
+[films+]
+Who directed Pulp Fiction? = Quentin Tarantino | Martin Scorsese | David Fincher | Guy Ritchie
+Which film won eleven Oscars in 2004? = The Return of the King | Titanic | Gladiator | Chicago
+What is the name of the hotel in The Shining? = The Overlook | The Bates | The Grand Budapest | The Continental
+[films/starwars]
+What colour is Darth Vader's lightsaber? = Red | Blue | Green | Purple
+Who is Luke Skywalker's father? = Darth Vader | Obi-Wan Kenobi | Yoda | Han Solo
+What is the name of Han Solo's ship? = Millennium Falcon | Enterprise | Star Destroyer | Serenity
+What can the Death Star destroy? = A planet | Only ships | The Sun | Time
+Who is Han Solo's furry friend? = Chewbacca | Jabba | An Ewok called Wicket | Greedo
+Which small creatures live on the forest moon of Endor? = Ewoks | Jawas | Gungans | Porgs
+[films/starwars+]
+Who composed the music for Star Wars? = John Williams | Hans Zimmer | Ennio Morricone | Danny Elfman
+What is Grogu's popular name? = Baby Yoda | Little Vader | Mini Luke | Tiny Jedi
+Which planet do Luke Skywalker and his uncle live on? = Tatooine | Alderaan | Hoth | Coruscant
+What is Kylo Ren's real name? = Ben Solo | Luke Solo | Finn Organa | Poe Dameron
+Who trained Obi-Wan in The Phantom Menace? = Qui-Gon Jinn | Mace Windu | Count Dooku | Yoda alone
+[films/marvel]
+What is Iron Man's real name? = Tony Stark | Steve Rogers | Bruce Banner | Peter Parker
+What is Captain America's shield made of? = Vibranium | Steel | Gold | Titanium
+What happens to Bruce Banner when he gets angry? = He turns into the Hulk | He becomes invisible | He flies | He shrinks
+How many Infinity Stones are there? = Six | Three | Five | Ten
+What does Groot say? = I am Groot | Hello there | Groot is hungry | We are family
+Which country does Black Panther rule? = Wakanda | Sokovia | Genosha | Latveria
+[films/marvel+]
+What food do the Avengers eat after their first battle together? = Shawarma | Pizza | Tacos | Sushi
+Who can lift Thor's hammer in Endgame? = Captain America | Hawkeye | Spider-Man | Star-Lord
+What is the name of Tony Stark's first AI butler? = Jarvis | Friday | Karen | Alfred
+Which film started the Marvel Cinematic Universe in 2008? = Iron Man | Thor | The Avengers | Spider-Man
+[films/bond]
+What is James Bond's number? = 007 | 001 | 700 | 077
+How does Bond like his martini? = Shaken, not stirred | Stirred, not shaken | With ice cream | Hot
+Who gives Bond his gadgets? = Q | M | Moneypenny | Jaws
+Which make of car is most linked with Bond? = Aston Martin | Ferrari | Volvo | Fiat
+Who was the first Bond in the film series? = Sean Connery | Roger Moore | George Lazenby | Timothy Dalton
+Who wrote the James Bond novels? = Ian Fleming | John le Carré | Agatha Christie | Tom Clancy
+[films/bond+]
+Which villain works with Oddjob, who throws his hat? = Goldfinger | Dr. No | Le Chiffre | Zorin
+Who sang Skyfall? = Adele | Shirley Bassey | Sam Smith | Tina Turner
+What is special about the henchman Jaws? = Metal teeth | A glass eye | A golden arm | Three legs
+What does the double 0 mean? = A licence to kill | Two years of service | He speaks two languages | He failed twice
+[films/eighties]
+Who directed Jaws and E.T.? = Steven Spielberg | George Lucas | James Cameron | Ridley Scott
+Which pill does Neo take in The Matrix? = Red | Blue | Green | White
+Which film ends with a ship sinking and a song by Celine Dion? = Titanic | Poseidon | The Perfect Storm | Life of Pi
+Who plays Forrest Gump? = Tom Hanks | Robin Williams | Kevin Costner | Jim Carrey
+How fast must the DeLorean go to travel in time? = 88 miles per hour | 55 miles per hour | 100 miles per hour | 142 miles per hour
+What does Forrest Gump compare life to? = A box of chocolates | A long road | A shrimp boat | A feather
+Who is left behind in Home Alone? = Kevin | Buzz | Harry | Marv
+What must you never do with a Gremlin after midnight? = Feed it | Wash it | Wake it | Sing to it
+What does the Terminator say before he comes back? = I'll be back | See you soon | Wait here | Goodbye
+What brought dinosaurs back in Jurassic Park? = DNA from mosquitoes in amber | A time machine | A frozen egg | A magic book
+[films/eighties+]
+Which building does John McClane defend in Die Hard? = Nakatomi Plaza | The Empire State Building | Fox Tower | Willis Tower
+Which dance film ends with "Nobody puts Baby in a corner"? = Dirty Dancing | Footloose | Flashdance | Grease
+Who drove the bus that couldn't slow down in Speed? = Sandra Bullock | Julia Roberts | Meg Ryan | Demi Moore
+Where does Marty McFly land in the first film? = 1955 | 1885 | 2015 | 1965
+[series]
+What is the first episode of a series called? = The pilot | The trailer | The finale | The credits
+Which series is about players in deadly children's games in Korea? = Squid Game | Dark | Lost | Kingdom
+What does Dr House walk with? = A cane | A dog | An umbrella | Crutches
+Who hunts monsters and has white hair? = Geralt | Jaskier | Sheldon | Mulder
+What does Sheldon knock on three times? = Penny's door | A blackboard | A window | His fridge
+Which street has desperate housewives? = Wisteria Lane | Elm Street | Coronation Street | Baker Street
+What do Mulder and Scully investigate? = The X-Files | Tax fraud | Art thefts | Traffic accidents
+Which family runs a business in Peaky Blinders? = Shelby | Corleone | Crawley | Soprano
+What crashes at the beginning of Lost? = A plane | A ship | A train | A bus
+In which city is Sherlock's flat at 221B Baker Street? = London | Dublin | Edinburgh | New York
+What does the Crown tell the story of? = Queen Elizabeth II | A jewel thief | Queen Victoria's cook | A dentist
+Which family lives at 742 Evergreen Terrace? = The Simpsons | The Griffins | The Addamses | The Flintstones
+[series+]
+Which series follows Tony, a mob boss who sees a therapist? = The Sopranos | The Wire | Narcos | Ozark
+What does the name of the series Mad Men refer to? = Madison Avenue | Mad scientists | Madrid | A madhouse
+Which town is home to Laura Palmer? = Twin Peaks | Sunnydale | Riverdale | Hawkins
+What is the ship in Firefly called? = Serenity | Enterprise | Rocinante | Nostromo
+[series/friends]
+What is the name of the coffee shop in Friends? = Central Perk | Monk's | Cheers | MacLaren's
+What is Ross's job? = Paleontologist | Chef | Lawyer | Architect
+What does Phoebe sing about? = A smelly cat | A lost dog | A rainy day | A yellow taxi
+How are Ross and Monica related? = Brother and sister | Cousins | They're married | They aren't
+What doesn't Joey share? = Food | Money | Clothes | Secrets
+Which city do the friends live in? = New York | Boston | Los Angeles | Chicago
+What is the name of Ross's monkey? = Marcel | Hugsy | Gunther | Bobo
+[series/friends+]
+How many times has Ross been divorced by the end? = Three | One | Two | Four
+Which soap opera does Joey act in? = Days of Our Lives | Dallas | General Hospital | Dynasty
+What is Chandler's middle name? = Muriel | Francis | Eustace | Marion
+What does Ross shout when they carry the sofa? = Pivot! | Lift! | Careful! | Stop!
+[series/breaking]
+What does Walter White cook in Breaking Bad? = Crystal meth | Pizza | Heroin | Barbecue
+What did Walter White teach? = Chemistry | Physics | Biology | Maths
+What is Walter's name in the drug business? = Heisenberg | Einstein | Bohr | Newton
+What colour is Walter's famous product? = Blue | White | Green | Pink
+What does Gus Fring's restaurant sell? = Chicken | Burgers | Tacos | Pizza
+Which city is Breaking Bad set in? = Albuquerque | El Paso | Phoenix | Denver
+What does Walter's brother-in-law Hank do? = He works for the DEA | He is a dentist | He sells cars | He is a judge
+[series/breaking+]
+What does Hank collect? = Minerals | Stamps | Guns | Beer cans
+What business do Walter and Skyler buy? = A car wash | A laundry | A nail salon | A motel
+What does Walter throw onto the roof? = A pizza | A shoe | A phone | A bicycle
+Which old man answers with a bell? = Hector Salamanca | Mike Ehrmantraut | Don Eladio | Uncle Jack
+[series/thrones]
+In which series do people fight for the Iron Throne? = Game of Thrones | Vikings | The Witcher | Merlin
+Which animal is the sign of House Stark? = A direwolf | A lion | A stag | A dragon
+What does Jon Snow know? = Nothing | Everything | Magic | The way home
+What is the Iron Throne made of? = Swords | Shields | Horseshoes | Chains
+How many dragons does Daenerys hatch? = Three | One | Two | Seven
+What always happens to Lannister debts? = They're paid | They're forgotten | They're doubled | They're stolen
+What protects the Seven Kingdoms in the north? = A wall of ice | A river | A dragon | A forest of iron
+[series/thrones+]
+What is Arya's sword called? = Needle | Ice | Heartsbane | Lightbringer
+Why is Hodor called Hodor? = From "hold the door" | It's his town | It's his father's name | It means horse
+At whose wedding does King Joffrey die? = His own | Robb Stark's | Sansa's | Edmure Tully's
+Who kills the Night King? = Arya | Jon Snow | Bran | Daenerys
+[series/stranger]
+Which town is Stranger Things set in? = Hawkins | Springfield | Riverdale | Derry
+What is Eleven's favourite food? = Waffles | Pizza | Pancakes | Ice cream
+What is the dark world next to Hawkins called? = The Upside Down | The Inside Out | The Void Zone | The Other Side
+Which game do the boys play in the basement? = Dungeons & Dragons | Monopoly | Risk | Chess
+Who goes missing in the first episode? = Will | Mike | Dustin | Steve
+How does Joyce talk to her missing son? = With Christmas lights | With letters | With a mirror | With a radio
+What happens to Eleven when she uses her powers? = Her nose bleeds | Her hair grows | She falls asleep | Her eyes turn green
+[series/stranger+]
+Which song saves Max from Vecna? = Running Up That Hill | Thriller | Every Breath You Take | Africa
+What is the police chief called? = Jim Hopper | Bob Newby | Murray Bauman | Ted Wheeler
+What is the ice cream shop in the mall called? = Scoops Ahoy | Cold Stone | Polar Bear | Sundae School
+Which song does Eddie play in the Upside Down? = Master of Puppets | Back in Black | Run to the Hills | Paranoid
+[series/office]
+What does the company in The Office sell? = Paper | Printers | Chairs | Insurance
+What does Jim put Dwight's stapler in? = Jelly | Ice | Cement | A cake
+What grows on Dwight's farm? = Beets | Corn | Pumpkins | Potatoes
+What is written on Michael's mug? = World's Best Boss | I'm the Boss | Number One Dad | Paper King
+In which town is the American office? = Scranton | Springfield | Slough | Hawkins
+Who is the receptionist at the beginning? = Pam | Angela | Phyllis | Kelly
+[series/office+]
+What does Kevin spill all over the floor? = Chili | Coffee | Paint | Soup
+Who plays the boss in the original British series? = Ricky Gervais | Hugh Laurie | Rowan Atkinson | Simon Pegg
+What does Michael burn on a grill at home? = His foot | His hand | A contract | His tie
+What is the name of the company? = Dunder Mifflin | Vance Refrigeration | Initech | Prince Paper
+[music]
+How many keys does a standard piano have? = 88 | 76 | 64 | 96
+How many lines does a music staff have? = Five | Four | Six | Seven
+[music+]
+Which interval has twelve semitones? = An octave | A fifth | A third | A seventh
+[music/rock]
+Which band sang Bohemian Rhapsody? = Queen | The Beatles | ABBA | Pink Floyd
+Which instrument did Jimi Hendrix play? = Guitar | Drums | Piano | Saxophone
+Which city did the Beatles come from? = Liverpool | London | Manchester | Dublin
+Which singer fronted Nirvana? = Kurt Cobain | Eddie Vedder | Axl Rose | Dave Gahan
+Which band has a singer called Bono? = U2 | Coldplay | Oasis | Muse
+Who sang Smells Like Teen Spirit? = Nirvana | Pearl Jam | Metallica | Green Day
+Which band's logo is a mouth with its tongue out? = The Rolling Stones | Kiss | Aerosmith | The Who
+Which guitarist of AC/DC wears a school uniform? = Angus Young | Slash | Brian May | Keith Richards
+Which band recorded Stairway to Heaven? = Led Zeppelin | Deep Purple | The Doors | Pink Floyd
+Which band paints its faces black and white? = Kiss | Queen | Guns N' Roses | The Clash
+[music/rock+]
+Which album has a prism on its cover? = The Dark Side of the Moon | Abbey Road | Nevermind | Thriller
+Who played guitar on Sweet Child o' Mine? = Slash | Angus Young | Kirk Hammett | Jimmy Page
+Which band recorded Enter Sandman? = Metallica | Slayer | Iron Maiden | Judas Priest
+Who was the singer of The Doors? = Jim Morrison | Robert Plant | Roger Daltrey | Ozzy Osbourne
+What did Ozzy Osbourne famously bite on stage in 1982? = A bat | A snake | A rose | A microphone
+[music/pop]
+Which country does ABBA come from? = Sweden | Norway | Denmark | Germany
+Who is called the King of Pop? = Michael Jackson | Elvis Presley | Prince | Madonna
+Who sang Rolling in the Deep? = Adele | Rihanna | Beyoncé | Dua Lipa
+What does Taylor Swift call her long tour from 2023? = The Eras Tour | The Red Tour | The World Tour | The Love Tour
+Which singer wore a dress made of meat? = Lady Gaga | Katy Perry | Madonna | Björk
+Who sang Like a Prayer? = Madonna | Cher | Whitney Houston | Celine Dion
+Whose hips don't lie? = Shakira's | Beyoncé's | Jennifer Lopez's | Rihanna's
+Who sang Shape of You? = Ed Sheeran | Justin Bieber | Sam Smith | Bruno Mars
+Which song was the first video with a billion views on YouTube? = Gangnam Style | Baby | Hello | Despacito
+[music/pop+]
+Which group did Beyoncé sing in first? = Destiny's Child | TLC | The Pussycat Dolls | En Vogue
+Who sang I Will Always Love You in The Bodyguard? = Whitney Houston | Dolly Parton | Mariah Carey | Celine Dion
+What is Lady Gaga's name taken from? = A song by Queen | A perfume | Her grandmother | A cartoon
+Which country does Björk come from? = Iceland | Norway | Sweden | Finland
+[music/hiphop]
+Which city is Eminem linked with? = Detroit | New York | Miami | Seattle
+What is Snoop Dogg's animal? = A dog | A cat | A lion cub | A wolf
+Where was hip-hop born in the 1970s? = The Bronx | Hollywood | Chicago | Atlanta
+Which film is about a rapper from Detroit? = 8 Mile | Rocky | La La Land | Whiplash
+What does a DJ do with a record by moving it back and forth? = Scratching | Sampling | Looping | Mixing down
+Which rapper made the song In Da Club? = 50 Cent | Nas | Coolio | Usher
+[music/hiphop+]
+Which group did Dr. Dre and Ice Cube start in? = N.W.A | Wu-Tang Clan | Run-DMC | Public Enemy
+What is Jay-Z's wife's name? = Beyoncé | Rihanna | Alicia Keys | Ciara
+Which rapper won a Pulitzer Prize for music? = Kendrick Lamar | Kanye West | Drake | J. Cole
+What was The Notorious B.I.G.'s other name? = Biggie Smalls | Slim Shady | Big Sean | Big Pun
+[music/classical]
+Which composer kept writing music after going deaf? = Beethoven | Mozart | Bach | Haydn
+Who wrote The Four Seasons? = Vivaldi | Verdi | Handel | Brahms
+What does a conductor hold? = A baton | A bow | A plectrum | A mute
+Which composer comes from Poland and wrote mostly for piano? = Chopin | Liszt | Grieg | Brahms
+How many symphonies did Beethoven finish? = Nine | Three | Five | Forty-one
+Which ballet has dancing swans? = Swan Lake | The Nutcracker | Giselle | Coppélia
+What do you call a group of four musicians? = A quartet | A trio | A choir | A duet
+In which city was Mozart born? = Salzburg | Vienna | Berlin | Prague
+What is the lowest string instrument in an orchestra? = Double bass | Cello | Viola | Violin
+[music/classical+]
+Who wrote the opera Carmen? = Bizet | Verdi | Puccini | Rossini
+What does forte mean on sheet music? = Loud | Fast | Slow | Quiet
+Who wrote The Planets? = Gustav Holst | Edward Elgar | Claude Debussy | Richard Strauss
+Who wrote the Ring cycle of operas? = Richard Wagner | Giuseppe Verdi | Giacomo Puccini | Georges Bizet
+Who composed Boléro? = Maurice Ravel | Erik Satie | Camille Saint-Saëns | Franz Liszt
+How many children did Bach have? = Twenty | Two | Seven | None
+[food]
+What is guacamole made of? = Avocado | Peas | Cucumber | Spinach
+Which country does sushi come from? = Japan | China | Thailand | Korea
+What makes bread rise? = Yeast | Salt | Sugar | Oil
+What is tofu made from? = Soybeans | Rice | Milk | Potatoes
+Which nut is used in marzipan? = Almond | Hazelnut | Walnut | Peanut
+What is the main ingredient of hummus? = Chickpeas | Lentils | Beans | Corn
+Which spice is the most expensive by weight? = Saffron | Vanilla | Cinnamon | Pepper
+What does al dente mean? = Firm to the bite | Very soft | With cheese | Served cold
+Which fruit is dried to make raisins? = Grapes | Plums | Figs | Dates
+What is the green sauce with basil and pine nuts? = Pesto | Salsa | Chimichurri | Tzatziki
+Which country does feta come from? = Greece | Italy | France | Spain
+What is whipped to make meringue? = Egg whites | Cream | Butter | Egg yolks
+[food+]
+What is umami? = The savoury taste | A Japanese knife | A kind of seaweed | A cooking pot
+Which cut gives you a T-bone steak? = Short loin | Rump | Brisket | Shank
+What is the base of a béchamel sauce? = Butter, flour and milk | Eggs and oil | Stock and cream | Wine and cheese
+What does julienne mean? = Cut into thin strips | Fry in deep oil | Boil for a second | Cover with sugar
+[nature]
+How many legs does a spider have? = Eight | Six | Ten | Twelve
+What do pandas mostly eat? = Bamboo | Fish | Honey | Leaves
+Which bird is the fastest in a dive? = Peregrine falcon | Golden eagle | Swift | Albatross
+What is a baby kangaroo called? = A joey | A cub | A kid | A pup
+Which animal changes its colour? = Chameleon | Zebra | Otter | Hamster
+How many arms does a starfish usually have? = Five | Four | Six | Eight
+What do caterpillars turn into? = Butterflies or moths | Beetles | Bees | Spiders
+Which is the largest land animal? = African elephant | Hippo | Rhino | Giraffe
+Which tree has acorns? = Oak | Beech | Pine | Ash
+What do you call an animal that eats only plants? = Herbivore | Carnivore | Omnivore | Predator
+Which mammal lays eggs? = Platypus | Bat | Dolphin | Beaver
+Where does a polar bear live in the wild? = The Arctic | Antarctica | Patagonia | The Alps
+[nature+]
+What is a group of crows called? = A murder | A parliament | A gaggle | A swarm
+What are baby eels called? = Elvers | Fry | Kits | Leverets
+Which plant catches flies? = Venus flytrap | Foxglove | Nettle | Thistle
+What does a botanist study? = Plants | Rocks | Birds | Insects
+[sport]
+How often are the Summer Olympics held? = Every four years | Every two years | Every five years | Every year
+How long is a marathon? = About 42 km | About 21 km | About 50 km | About 36 km
+How many rings are on the Olympic flag? = Five | Four | Six | Seven
+What colour jersey does the leader of the Tour de France wear? = Yellow | Green | Red | White
+How many players of one team are on court in volleyball? = Six | Five | Seven | Eight
+In which sport do you try to throw a strike? = Bowling | Darts | Curling | Archery
+How long is an Olympic swimming pool? = 50 metres | 25 metres | 100 metres | 33 metres
+Which sport has a scrum? = Rugby | Hockey | Handball | Water polo
+[sport+]
+How many events does a decathlon have? = Ten | Seven | Twelve | Five
+Where were the first modern Olympics held? = Athens | Paris | London | Rome
+What is the maximum break in snooker? = 147 | 180 | 100 | 155
+[sport/football]
+Which country has won the most men's football World Cups? = Brazil | Germany | Italy | Argentina
+What does a red card mean in football? = You leave the pitch | You get a warning | You take a penalty | Your team scores
+How many players of one team are on the pitch at the start? = Eleven | Ten | Nine | Twelve
+How long is a match without extra time? = 90 minutes | 60 minutes | 80 minutes | 120 minutes
+Which country does Lionel Messi play for? = Argentina | Brazil | Spain | Portugal
+Who may use their hands on the pitch? = The goalkeeper | The captain | The defender | Nobody
+From how many metres is a penalty taken? = 11 | 9 | 15 | 7
+How often is the World Cup held? = Every four years | Every year | Every two years | Every five years
+[sport/football+]
+What do you call three goals by one player in a match? = A hat-trick | A grand slam | A clean sheet | A full house
+Which country won the 2022 World Cup? = Argentina | France | Croatia | Brazil
+Which club has won the most Champions League titles? = Real Madrid | Milan | Liverpool | Bayern Munich
+Who is the all-time top scorer of the men's World Cup before 2026? = Miroslav Klose | Pelé | Ronaldo Nazário | Gerd Müller
+Which player scored with "the hand of God"? = Diego Maradona | Pelé | Zinedine Zidane | Johan Cruyff
+[sport/basketball]
+How many points is a free throw worth in basketball? = One | Two | Three | None
+How many players of one team are on court in basketball? = Five | Six | Seven | Four
+How many points is a shot from far away worth? = Three | Two | One | Four
+Which team did Michael Jordan win six titles with? = Chicago Bulls | Los Angeles Lakers | Boston Celtics | New York Knicks
+How high is the basket? = 3.05 metres | 2.5 metres | 3.5 metres | 4 metres
+What must you do with the ball while you walk? = Dribble it | Hold it high | Hide it | Roll it
+What does NBA stand for? = National Basketball Association | North American Ball Association | New Basketball Alliance | National Ball Academy
+[sport/basketball+]
+Who is the NBA's all-time leading scorer? = LeBron James | Kareem Abdul-Jabbar | Michael Jordan | Kobe Bryant
+Who scored 100 points in one NBA game? = Wilt Chamberlain | Kobe Bryant | Magic Johnson | Shaquille O'Neal
+How many seconds does an NBA team have for a shot? = 24 | 10 | 30 | 35
+What was the first basket in 1891 made for? = Peaches | Bread | Laundry | Fish
+[sport/tennis]
+Which sport is played at Wimbledon? = Tennis | Golf | Cricket | Rowing
+What is the score "love" in tennis? = Zero | Fifteen | Forty | A draw
+What surface is Roland Garros played on? = Clay | Grass | Concrete | Carpet
+What colour do players wear at Wimbledon? = White | Green | Blue | Any colour
+What is a serve that nobody touches called? = An ace | A lob | A let | A smash
+Which fruit do people eat at Wimbledon? = Strawberries | Cherries | Bananas | Melons
+What comes after 40-40? = Advantage | Match | Fifty | Penalty
+[sport/tennis+]
+Who is called the King of Clay? = Rafael Nadal | Björn Borg | Gustavo Kuerten | Carlos Alcaraz
+Which country does Iga Świątek come from? = Poland | Czechia | Slovakia | Ukraine
+At 6-6 in a set, what is usually played? = A tie-break | A penalty | A replay | A coin toss
+Which Grand Slam comes first in the year? = Australian Open | Wimbledon | US Open | Roland Garros
+[sport/winter]
+What do biathletes do besides skiing? = Shoot | Skate | Swim | Jump
+What do players sweep in curling? = The ice | The stone | The stairs | The snow off the roof
+What do hockey players hit? = A puck | A ball | A stone | A ring
+What are ski jumpers judged on besides distance? = Style | Speed on the lift | Their suit | Applause
+What do you lie on, feet first, in luge? = A sled | A board | A mat | Skis
+What lands with one foot in front of the other? = A ski jumper | A curler | A goalkeeper | A bobsleigh
+[sport/winter+]
+How many Olympic gold medals did ski jumper Kamil Stoch win? = Three | One | Five | None
+Where were the first Winter Olympics in 1924 held? = Chamonix | Oslo | St. Moritz | Innsbruck
+Which country does the telemark landing in ski jumping get its name from? = Norway | Austria | Switzerland | Finland
+How many periods does an ice hockey match have? = Three | Two | Four | Five
+[sport/racing]
+Which flag ends a race? = The chequered flag | The red flag | The blue flag | The white flag
+What colour are Ferrari's racing cars? = Red | Silver | Green | Orange
+Which race runs through the streets of a tiny state by the sea? = Monaco Grand Prix | Dakar Rally | Le Mans | Indy 500
+What is the best starting place called? = Pole position | First gear | The box | Front seat
+How long is the race at Le Mans? = 24 hours | 12 hours | Two hours | Three days
+What do drivers do in the pits? = Change tyres | Sleep | Vote | Eat lunch
+[sport/racing+]
+How many Formula 1 titles did Michael Schumacher win? = Seven | Four | Five | Nine
+Which Pole won the 2008 Canadian Grand Prix? = Robert Kubica | Krzysztof Hołowczyc | Kajetan Kajetanowicz | Sobiesław Zasada
+What does a blue flag tell a driver? = Let a faster car pass | Stop at once | Rain is coming | The race is over
+What is the bar above the driver's head called? = Halo | Crown | Roof | Shield
+[books]
+What does the Little Prince care for on his planet? = A rose | A dog | A tree | A cat
+Who wrote 1984? = George Orwell | Aldous Huxley | H.G. Wells | Ray Bradbury
+In which book does a boy never grow up? = Peter Pan | Pinocchio | Oliver Twist | Treasure Island
+Which animal does Alice follow down the hole? = A white rabbit | A black cat | A mouse | A fox
+How many syllables does a haiku have? = 17 | 12 | 14 | 21
+[books+]
+How many lines does a sonnet have? = 14 | 12 | 16 | 10
+[books/potter]
+What is the name of Harry Potter's owl? = Hedwig | Errol | Scabbers | Crookshanks
+Who wrote Harry Potter? = J.K. Rowling | J.R.R. Tolkien | C.S. Lewis | Philip Pullman
+Which castle houses the school in Harry Potter? = Hogwarts | Camelot | Minas Tirith | Elsinore
+What shape is Harry Potter's scar? = A lightning bolt | A star | A cross | A moon
+Which platform does the Hogwarts Express leave from? = Nine and three-quarters | Ten and a half | Seven | Thirteen
+Who are Harry's best friends? = Ron and Hermione | Draco and Goyle | Fred and George | Luna and Neville
+What do you chase as a Seeker in Quidditch? = The Golden Snitch | The Bludger | The Quaffle | A golden owl
+Which animal delivers letters to wizards? = Owls | Ravens | Cats | Bats
+Which house is Draco Malfoy in? = Slytherin | Gryffindor | Ravenclaw | Hufflepuff
+[books/potter+]
+What does the spell Expelliarmus do? = Disarms somebody | Lights a wand | Opens a door | Makes things fly
+What is Dobby freed with? = A sock | A key | A coin | A hat
+Which vault object is hidden in the first book? = The Philosopher's Stone | The Elder Wand | The Goblet | A diary
+What is Hermione's cat called? = Crookshanks | Scabbers | Trevor | Mrs Norris
+[books/tolkien]
+What is the name of the ring-bearer in The Lord of the Rings? = Frodo | Gimli | Boromir | Pippin
+What does Gollum call the ring? = My precious | My treasure | My darling | My secret
+Where must the ring be destroyed? = In Mount Doom | In the sea | In Rivendell | In the Shire
+What do hobbits have on their feet? = Hair | Boots | Scales | Rings
+Which colour does Gandalf wear at first? = Grey | White | Blue | Brown
+Who goes with Frodo to the very end? = Sam | Merry | Legolas | Boromir
+What is Legolas? = An elf | A dwarf | A hobbit | A man
+[books/tolkien+]
+What is the name of the dragon in The Hobbit? = Smaug | Glaurung | Fafnir | Ancalagon
+What does Gandalf shout at the Balrog? = You cannot pass | Go back to sleep | Leave the bridge | Run, you fools of fire
+What is Bilbo's sword called? = Sting | Andúril | Glamdring | Orcrist
+What was Gollum's name before the ring? = Sméagol | Déagol | Grima | Bandobras
+[books/crime]
+Who is the detective in The Hound of the Baskervilles? = Sherlock Holmes | Hercule Poirot | Father Brown | Miss Marple
+Where does Sherlock Holmes live? = Baker Street | Fleet Street | Downing Street | Abbey Road
+On which train does Poirot solve a murder? = The Orient Express | The Flying Scotsman | The Blue Train of Spain | The Trans-Siberian
+Who is Sherlock Holmes's friend? = Doctor Watson | Captain Hastings | Inspector Morse | Father Brown
+Which country does Hercule Poirot come from? = Belgium | France | Switzerland | Luxembourg
+What does Miss Marple like to do? = Knit | Race cars | Play poker | Climb mountains
+Who is Holmes's great enemy? = Moriarty | Lestrade | Mycroft | Mabuse
+[books/crime+]
+Which novel by Agatha Christie has ten strangers on an island? = And Then There Were None | Evil Under the Sun | The Big Four | The Hollow
+Who wrote The Girl with the Dragon Tattoo? = Stieg Larsson | Jo Nesbø | Henning Mankell | Camilla Läckberg
+Which priest solves crimes in the stories by G. K. Chesterton? = Father Brown | Father Mateusz | Brother Cadfael | Father Ted
+Who wrote the stories about Philip Marlowe? = Raymond Chandler | Dashiell Hammett | Ian Fleming | Graham Greene
+[books/classics]
+Who wrote Pride and Prejudice? = Jane Austen | Emily Brontë | Mary Shelley | Agatha Christie
+What does Don Quixote attack because he thinks they are giants? = Windmills | Trees | Sheep | Castles
+Who created Frankenstein's monster on paper? = Mary Shelley | Bram Stoker | Edgar Allan Poe | Jules Verne
+Who says "To be, or not to be"? = Hamlet | Romeo | Macbeth | Othello
+Which whale does Captain Ahab hunt? = Moby Dick | Willy | Orca | Monstro
+How many days does Phileas Fogg have to go around the world? = 80 | 100 | 30 | 365
+Who visits Scrooge at Christmas? = Three ghosts | Three wise men | His ex-wife | The police
+Whose balcony does Romeo stand under? = Juliet's | Ophelia's | Rosaline's | Cordelia's
+What do the animals take over in the book by George Orwell? = A farm | A zoo | A circus | A ship
+[books/classics+]
+Who wrote One Hundred Years of Solitude? = Gabriel García Márquez | Jorge Luis Borges | Pablo Neruda | Isabel Allende
+What does Gregor Samsa turn into? = A huge insect | A dog | A tree | A stone
+Who wrote Crime and Punishment? = Dostoevsky | Tolstoy | Chekhov | Gogol
+Who wrote War and Peace? = Leo Tolstoy | Fyodor Dostoevsky | Anton Chekhov | Nikolai Gogol
+Who wrote The Picture of Dorian Gray? = Oscar Wilde | Bram Stoker | H. G. Wells | Robert Louis Stevenson
+Which Pole won the Nobel Prize and wrote Quo Vadis? = Henryk Sienkiewicz | Czesław Miłosz | Władysław Reymont | Olga Tokarczuk
+What is Heathcliff's home on the moors called? = Wuthering Heights | Thornfield Hall | Pemberley | Manderley
+[science]
+What is H2O? = Water | Salt | Oxygen | Hydrogen peroxide
+Which planet is known for its rings? = Saturn | Mars | Venus | Mercury
+Who was the first person on the Moon? = Neil Armstrong | Buzz Aldrin | Yuri Gagarin | Michael Collins
+What does a thermometer measure? = Temperature | Pressure | Speed | Weight
+At how many degrees Celsius does water boil at sea level? = 100 | 90 | 80 | 120
+Which planet is the largest in our solar system? = Jupiter | Saturn | Neptune | Earth
+What force pulls things to the ground? = Gravity | Magnetism | Friction | Inertia
+Which part of the body pumps blood? = Heart | Liver | Lungs | Brain
+What is the centre of an atom called? = Nucleus | Electron | Shell | Core
+Who came up with the theory of relativity? = Albert Einstein | Isaac Newton | Niels Bohr | Galileo Galilei
+Which star is closest to Earth? = The Sun | Proxima Centauri | Sirius | Polaris
+What does DNA carry? = Genetic information | Oxygen | Sugar | Heat
+[science+]
+What is the chemical symbol of gold? = Au | Ag | Go | Gd
+Which particle has a negative charge? = Electron | Proton | Neutron | Photon
+Which planet spins on its side? = Uranus | Mars | Jupiter | Mercury
+How many chromosomes does a human cell usually have? = 46 | 23 | 48 | 64
+[history]
+Who was the first president of the USA? = George Washington | Abraham Lincoln | Thomas Jefferson | John Adams
+Which ship sank in April 1912? = Titanic | Lusitania | Bismarck | Mary Rose
+Who sailed to America in 1492? = Christopher Columbus | James Cook | Vasco da Gama | Marco Polo
+Which French general crowned himself emperor? = Napoleon | Richelieu | Robespierre | Lafayette
+In which country did the Industrial Revolution begin? = Great Britain | Germany | France | USA
+[history+]
+Who nailed 95 theses to a church door? = Martin Luther | John Calvin | Jan Hus | Erasmus
+[history/ancient]
+Who was the last queen of ancient Egypt? = Cleopatra | Nefertiti | Hatshepsut | Isis
+Which city was buried by Vesuvius? = Pompeii | Rome | Athens | Carthage
+What did Caesar say after a quick victory? = I came, I saw, I conquered | The die is cast | Bread and circuses | All roads lead to Rome
+Who raised Romulus and Remus? = A wolf | A bear | An eagle | A fisherman
+Where did gladiators fight in Rome? = In the Colosseum | In the Forum | In the Pantheon | In the Senate
+What did the ancient Egyptians write on? = Papyrus | Silk | Slate | Glass
+Who conquered a huge empire before he was 33? = Alexander the Great | Julius Caesar | Hannibal | Pericles
+Which animals did Hannibal take over the Alps? = Elephants | Camels | Lions | Oxen only
+[history/ancient+]
+Which ancient city fought the Peloponnesian War against Athens? = Sparta | Troy | Corinth | Thebes
+On which day was Caesar killed? = The Ides of March | New Year's Day | Midsummer | The first of May
+Which queen ruled Egypt as pharaoh with a false beard? = Hatshepsut | Nefertiti | Cleopatra | Nefertari
+Who was Alexander the Great's teacher? = Aristotle | Plato | Socrates | Homer
+Which Roman emperor built a wall across Britain? = Hadrian | Nero | Trajan | Constantine
+[history/medieval]
+What did the Vikings sail in? = Longships | Galleons | Steamboats | Canoes
+What did medieval monks do with books? = Copied them by hand | Printed them | Sold them online | Buried them
+Who was called the Maid of Orléans? = Joan of Arc | Marie Antoinette | Catherine the Great | Anne Boleyn
+Which disease killed about a third of Europe in the 14th century? = The plague | The flu | Malaria | Smallpox
+Who united the Mongols into an empire? = Genghis Khan | Attila | Saladin | Marco Polo
+What did knights fight in for fun? = Tournaments | Carnivals | Elections | Markets
+Where did the Vikings come from? = Scandinavia | Scotland | Russia | Spain
+What did a moat protect? = A castle | A ship | A mill | A bridge
+Which weapon could an English archer shoot very fast? = The longbow | The crossbow | The cannon | The javelin
+[history/medieval+]
+Which battle took place in 1066? = Hastings | Agincourt | Waterloo | Bannockburn
+What was the Magna Carta? = An English charter of rights | A Roman road | A Spanish ship | A French castle
+Which wireless technology is named after a Viking king? = Bluetooth | Wi-Fi | Android | GPS
+Between which two countries was the Hundred Years' War? = England and France | Spain and Portugal | Poland and Germany | Venice and Genoa
+Who travelled to China and wrote about Kublai Khan? = Marco Polo | Vasco da Gama | Columbus | Ibn Khaldun
+Which city fell to the Ottomans in 1453? = Constantinople | Jerusalem | Vienna | Rome
+[history/wars]
+In which year did the Second World War end? = 1945 | 1939 | 1944 | 1950
+Which wall fell in 1989? = The Berlin Wall | Hadrian's Wall | The Great Wall | The Western Wall
+In which year did the First World War begin? = 1914 | 1905 | 1918 | 1939
+In which year did the Second World War begin? = 1939 | 1941 | 1936 | 1945
+What was the Enigma? = A cipher machine | A submarine | A spy | A plane
+Where did the Allies land on D-Day? = Normandy | Sicily | Dunkirk | Norway
+Who was the British prime minister for most of the Second World War? = Winston Churchill | Neville Chamberlain | Clement Attlee | Anthony Eden
+Which city was divided by a wall during the Cold War? = Berlin | Vienna | Prague | Budapest
+[history/wars+]
+Whose murder in Sarajevo led to the First World War? = Archduke Franz Ferdinand | Tsar Nicholas II | Kaiser Wilhelm | Emperor Franz Joseph
+Which three Poles first broke the Enigma? = Rejewski, Różycki, Zygalski | Skłodowska, Banach, Ulam | Pilecki, Karski, Nowak | Anders, Maczek, Sosabowski
+Which battle is seen as a turning point on the Eastern Front? = Stalingrad | Verdun | El Alamein | The Somme
+What stopped on 11 November 1918 at 11 o'clock? = The fighting in the First World War | The Russian Revolution | The Titanic inquiry | The Spanish flu
+[history/poland]
+In which year was Poland baptised? = 966 | 1025 | 1410 | 1000
+What did the winged hussars have on their backs? = Wings | Shields | Flags | Bells
+Who did the Poles and Lithuanians beat at Grunwald in 1410? = The Teutonic Knights | The Swedes | The Turks | The Mongols
+What did Nicolaus Copernicus put in the middle? = The Sun | The Earth | The Moon | Rome
+Which city was the capital of Poland before Warsaw? = Kraków | Gdańsk | Wrocław | Lublin
+What was the name of the trade union led by Lech Wałęsa? = Solidarity | Freedom | Unity | The Round Table
+[history/poland+]
+Who relieved Vienna in 1683? = John III Sobieski | Stefan Batory | Sigismund III Vasa | Casimir the Great
+When was the Polish constitution of 3 May passed? = 1791 | 1772 | 1830 | 1918
+For how many years was Poland off the map after the partitions? = 123 | 50 | 99 | 200
+Which king is said to have found Poland wooden and left it made of brick? = Casimir the Great | Mieszko I | Augustus II | Władysław Jagiełło
+[travel]
+In which city is the Eiffel Tower? = Paris | Lyon | Brussels | Rome
+Which country is Machu Picchu in? = Peru | Mexico | Chile | Bolivia
+In which city can you ride a gondola on the Grand Canal? = Venice | Amsterdam | Bruges | Naples
+What currency do you use in Japan? = Yen | Won | Yuan | Baht
+Which city never sleeps, they say? = New York | London | Las Vegas | Tokyo
+Which country has the most pyramids and the River Nile? = Egypt | Morocco | Jordan | Tunisia
+Where is the Sagrada Família? = Barcelona | Madrid | Lisbon | Seville
+What is jet lag? = Being tired from changing time zones | Losing your luggage | Missing a flight | A fear of flying
+Which country would you visit to see Mount Fuji? = Japan | China | Nepal | Indonesia
+Which city has a statue of a small mermaid? = Copenhagen | Oslo | Stockholm | Helsinki
+What do you call the time when a hotel wants you to leave? = Check-out | Check-in | Room service | Layover
+Which sea is so salty that you float? = The Dead Sea | The Red Sea | The Black Sea | The Baltic Sea
+[travel+]
+Which city is on two continents? = Istanbul | Cairo | Moscow | Athens
+Which country is Angkor Wat in? = Cambodia | Thailand | Vietnam | Laos
+What is the busiest airport in the USA by passengers? = Atlanta | JFK | Los Angeles | Chicago O'Hare
+Which country is Petra in? = Jordan | Egypt | Israel | Syria
+[cars]
+Which car maker has a prancing horse in its logo? = Ferrari | Porsche | Ford | Jaguar
+Which pedal is on the right? = Accelerator | Brake | Clutch | Horn
+How many rings are in the Audi logo? = Four | Three | Five | Two
+Which country does Volvo come from? = Sweden | Norway | Germany | Finland
+What does a flat tyre need? = Air or a repair | Oil | Petrol | Water
+What colour is a stop sign? = Red | Blue | Yellow | Green
+Which company makes the Model 3 and the Model Y? = Tesla | Toyota | Ford | BMW
+What does ABS stop from happening? = Wheels locking | The engine overheating | Doors opening | Windows breaking
+Which car was the "people's car" with a round shape? = VW Beetle | Mini | Fiat 500 | Citroën 2CV
+What does the odometer show? = Distance driven | Speed | Fuel | Temperature
+Which race is run through the streets of Monaco? = A Formula 1 Grand Prix | Le Mans | The Dakar Rally | The Indy 500
+What do you check with a dipstick? = Oil | Tyres | Battery | Brakes
+[cars+]
+What does "torque" describe? = Turning force | Top speed | Fuel use | Weight
+Which engine has no spark plugs? = Diesel | Petrol | Wankel | Two-stroke petrol
+Where is the engine in a classic Porsche 911? = Behind the rear axle | In front | In the middle | Under the seats
+Which race lasts 24 hours in France? = Le Mans | Monza | Spa | Daytona
+[home]
+What do you use to hang a picture? = A nail | A sponge | A rake | A whisk
+Which appliance keeps food cold? = Fridge | Oven | Kettle | Toaster
+What do plants need to grow, besides light and air? = Water | Milk | Oil | Coffee
+What do you mix with cement and water to make concrete? = Sand and gravel | Flour | Salt | Paint
+Which tool do you use to turn a nut? = A spanner | A saw | A chisel | A file
+What does compost come from? = Rotted plants and kitchen scraps | Plastic | Sea water | Stones
+Which vegetable grows underground? = Potato | Tomato | Cucumber | Pumpkin
+What do you do with a trowel? = Dig small holes | Cut grass | Paint walls | Sweep floors
+When do you usually plant tulip bulbs? = In autumn | In spring | In summer | Any time
+What does a spirit level show? = If something is straight | The temperature | How wet a wall is | The time
+What gets rid of limescale? = Vinegar | Butter | Sugar | Flour
+Which flower has thorns? = Rose | Tulip | Daisy | Lily
+[home+]
+What is grouting used for? = Filling gaps between tiles | Painting doors | Oiling hinges | Sharpening knives
+Which soil do rhododendrons and blueberries like? = Acidic | Alkaline | Salty | Sandy and dry
+What does "perennial" mean? = It comes back every year | It lives one year | It never flowers | It needs shade
+What does a joiner work with? = Wood | Pipes | Wires | Glass
+[fashion]
+What are jeans usually made of? = Denim | Silk | Wool | Leather
+What does SPF on a cream protect you from? = The sun | The cold | Wrinkles | Water
+Where do you put mascara? = On your eyelashes | On your lips | On your cheeks | On your nails
+Which city's fashion week is held in Italy? = Milan | Paris | London | New York
+What is a tuxedo? = A formal suit | A kind of hat | A swimsuit | A raincoat
+Which brand has a swoosh as its logo? = Nike | Adidas | Puma | Reebok
+Which brand is known for three stripes? = Adidas | Nike | Fila | Reebok
+What does a tailor do? = Makes and alters clothes | Cuts hair | Sells shoes | Designs rings
+Which shoe has a very thin, high heel? = Stiletto | Loafer | Moccasin | Brogue
+What is cashmere made from? = Goat hair | Sheep's wool | Silk | Cotton
+Which part of the body does a manicure treat? = Hands | Feet | Face | Hair
+What do you wear on your head: a beret or a brogue? = A beret | A brogue | Both | Neither
+[fashion+]
+Who designed the "New Look" in 1947? = Christian Dior | Coco Chanel | Yves Saint Laurent | Hubert de Givenchy
+What is a toile in sewing? = A test version of a garment | A kind of button | A type of iron | A hat pin
+Which fragrance note do you smell last? = Base note | Top note | Heart note | Head note
+Which fabric is woven with a diagonal line? = Twill | Satin | Jersey | Felt
+[cartoons]
+What does Cinderella lose at the ball? = A glass slipper | A ring | A crown | Her gloves
+Who lives in a pineapple under the sea? = SpongeBob | Patrick | Nemo | Squidward
+Who wants to steal the Smurfs? = Gargamel | Jafar | Captain Hook | Dr. Evil
+What happens to Pinocchio when he lies? = His nose grows | He turns green | He falls asleep | His ears fall off
+What is the name of Mickey Mouse's dog? = Pluto | Goofy | Donald | Snoopy
+What colour are the Minions? = Yellow | Blue | Green | Orange
+Which animal is Bambi? = A deer | A rabbit | A skunk | A fox
+Who are Tom and Jerry? = A cat and a mouse | A dog and a cat | Two mice | Two bears
+What do the three little pigs use for the strongest house? = Bricks | Straw | Sticks | Mud
+What does Scooby-Doo love to eat? = Scooby Snacks | Fish | Carrots | Pizza
+Who climbs up Rapunzel's hair? = The prince | A cat | A dwarf | The wolf
+What is the name of the villain in The Lion King? = Scar | Mufasa | Shere Khan | Jafar
+[cartoons+]
+Which studio made Spirited Away? = Studio Ghibli | Pixar | DreamWorks | Toei
+What was Disney's first full-length animated film? = Snow White and the Seven Dwarfs | Pinocchio | Fantasia | Bambi
+Which country do the Moomins come from? = Finland | Sweden | Norway | Denmark
+Who voices the Genie in the 1992 film Aladdin? = Robin Williams | Eddie Murphy | Billy Crystal | Tom Hanks
+[myths]
+From whom did Robin Hood steal? = The rich | The poor | The dragons | The monks
+[myths/greek]
+Who is the king of the Greek gods? = Zeus | Poseidon | Hades | Apollo
+What did King Midas turn everything into? = Gold | Stone | Ice | Salt
+What lives in the labyrinth on Crete? = The Minotaur | A sphinx | A cyclops | The Hydra
+What was Achilles' weak spot? = His heel | His knee | His eye | His hand
+What happens if you look at Medusa? = You turn to stone | You fall asleep | You go blind | You fall in love
+Who flew too close to the Sun? = Icarus | Hermes | Perseus | Orpheus
+How many eyes does a cyclops have? = One | Two | Three | A hundred
+Which horse has wings? = Pegasus | Sleipnir | Bucephalus | Shadowfax
+What did Pandora open? = A box, or a jar | A door | A book | A tomb
+Who is the Greek god of the sea? = Poseidon | Zeus | Ares | Hermes
+Which three-headed dog guards the underworld? = Cerberus | Argos | Hydra | Python
+What did Prometheus steal from the gods? = Fire | Gold | Wine | A lyre
+Who is the goddess of love in Greek myths? = Aphrodite | Hera | Artemis | Demeter
+What did the Greeks hide in to get into Troy? = A wooden horse | Wine barrels | A fishing boat | Hay carts
+What does Atlas hold up? = The sky | The sea | A temple | A bridge
+[myths/greek+]
+Who ferries the dead over the Styx? = Charon | Cerberus | Hermes | Orpheus
+What did Paris give Aphrodite to name her the most beautiful? = A golden apple | A pearl | A rose | A mirror
+What did Theseus use to find his way out of the labyrinth? = A thread | A map | Breadcrumbs | A torch
+Who was sentenced to roll a boulder uphill for ever? = Sisyphus | Tantalus | Icarus | Midas
+How long did Odysseus need to get home after the war? = Ten years | One year | Three years | Thirty years
+[myths/norse]
+What is Thor's weapon? = A hammer | A spear | A bow | A trident
+Which god has only one eye? = Odin | Thor | Loki | Tyr
+Who is the trickster of the Norse gods? = Loki | Balder | Heimdall | Freyr
+Where do warriors who died in battle feast? = Valhalla | Olympus | Niflheim | Avalon
+What connects Asgard with the world of people? = A rainbow bridge | A tunnel | A river | A stairway of ice
+Which day of the week is named after Thor? = Thursday | Tuesday | Friday | Sunday
+What is Yggdrasil? = A giant tree | A ship | A sword | A wolf
+[myths/norse+]
+How many legs does Odin's horse have? = Eight | Four | Six | Ten
+What is the end of the world called in Norse myths? = Ragnarok | Valhalla | Yggdrasil | Asgard
+What are Odin's ravens called? = Huginn and Muninn | Geri and Freki | Sköll and Hati | Ask and Embla
+What killed Balder? = Mistletoe | A sword | Poison | A wolf
+What does Thor do with the goats that pull his chariot? = Eats them and brings them back to life | Races them against wolves | Sells them to giants | Paints them gold
+What did Odin give for a drink from the well of wisdom? = An eye | A hand | His horse | His ring
+[myths/slavic]
+What does Baba Yaga's house stand on? = Chicken legs | Wheels | A turtle | Stilts
+Which Slavic god throws thunderbolts? = Perun | Veles | Svarog | Jarilo
+Where does the Leshy live? = In the forest | In the stove | In the sea | In the mill
+What did the Wawel Dragon eat that finished him? = A sheep stuffed with sulphur | A poisoned apple | A golden fish | A knight in armour
+What does a domovoi look after? = The house | The lake | The graveyard | The road
+What does Baba Yaga fly in? = A mortar | A cauldron | A carpet | A basket
+[myths/slavic+]
+Which Slavic god was the smith who made the Sun? = Svarog | Triglav | Veles | Chernobog
+What are you supposed to do with a figure of Marzanna in spring? = Burn or drown it | Bury it | Hang it in the house | Marry it to a bear
+On which night do people look for the fern flower? = Midsummer night | New Year's Eve | Halloween | The first night of spring
+Where does Koschei the Deathless hide his death? = In a needle inside an egg | In his sword | In a mirror | Under a mountain
+[myths/chinese]
+Who lives on the Moon with a rabbit? = Chang'e | Nüwa | Mulan | Guanyin
+What is the Monkey King's weapon? = A staff that changes size | A bow of jade | A golden net | Twin swords
+Which animal came first in the race for the zodiac? = The rat | The ox | The dragon | The horse
+What do Chinese dragons usually bring? = Rain | Fire | Plague | Snow
+How many Suns were in the sky before Hou Yi took his bow? = Ten | Two | Three | A hundred
+Who rules Heaven in Chinese folk tales? = The Jade Emperor | The Monkey King | The Yellow River | The White Snake
+[myths/chinese+]
+What is the Monkey King's name? = Sun Wukong | Zhu Bajie | Hou Yi | Pangu
+What did the goddess Nüwa make people from? = Yellow clay | Bamboo | Jade | Peach stones
+Who came out of the cosmic egg? = Pangu | Fuxi | Shennong | Yu the Great
+How did the rat win the race in the story? = It rode on the ox | It flew | It cheated the tiger with food | It started a day early
+[myths/egypt]
+What animal's head does Anubis have? = A jackal | A cat | A falcon | A crocodile
+Which goddess is a cat? = Bastet | Isis | Nut | Maat
+Who is the Egyptian god of the Sun? = Ra | Set | Thoth | Sobek
+Who killed Osiris? = His brother Set | His son Horus | His wife Isis | A crocodile
+What was a dead person's heart weighed against? = A feather | A gold coin | A stone | A loaf of bread
+What is an ankh a sign of? = Life | War | Money | Rain
+[myths/egypt+]
+Who weighs hearts in ancient Egypt? = Anubis | Ra | Bastet | Horus
+What happened to a heart that was too heavy? = A monster ate it | It turned to stone | It was sent back | It was thrown in the Nile
+Which god has the head of an ibis? = Thoth | Khnum | Ptah | Horus
+Which goddess is the sky? = Nut | Tefnut | Sekhmet | Hathor
+Which pharaoh wanted only one god, the Aten? = Akhenaten | Ramesses II | Khufu | Tutankhamun
+[myths/arthur]
+Who pulled the sword from the stone? = King Arthur | Lancelot | Merlin | Robin Hood
+What shape is the table of King Arthur's knights? = Round | Square | Triangular | Star-shaped
+What is King Arthur's sword called? = Excalibur | Durendal | Sting | Joyeuse
+Who is King Arthur's wizard? = Merlin | Gandalf | Mordred | Percival
+Who is Arthur's queen? = Guinevere | Isolde | Morgan | Elaine
+Which knight fell in love with the queen? = Lancelot | Galahad | Kay | Gawain
+What were the knights searching for? = The Holy Grail | The Golden Fleece | A dragon's egg | Atlantis
+[myths/arthur+]
+Where was Arthur taken after his last battle? = Avalon | Camelot | Rome | Tintagel
+Who gives Arthur his sword from the water? = The Lady of the Lake | Morgan le Fay | Queen Guinevere | A mermaid of Cornwall
+Who fatally wounds Arthur in his last battle? = Mordred | Lancelot | Uther | The Green Knight
+What does the Green Knight do after losing his head? = Picks it up and rides away | Falls asleep | Turns to stone | Becomes king
+[christmas]
+Which of these is not one of Santa's reindeer? = Dazzler | Dasher | Vixen | Blitzen
+Which country started the Christmas tree tradition? = Germany | England | Norway | France
+In which song did the true love send a partridge in a pear tree? = The Twelve Days of Christmas | Jingle Bells | Deck the Halls | Silent Night
+What does Scrooge say about Christmas? = Bah! Humbug! | Ho ho ho! | Good grief! | Fiddlesticks!
+Which country does the carol Silent Night come from? = Austria | Sweden | England | Italy
+What do you put on top of a Christmas tree? = A star or an angel | A sock | A bell | A candle
+What colour is Rudolph's nose? = Red | Blue | Green | Gold
+What do children leave for Santa in many homes? = Milk and cookies | Tea and toast | Soup | Coffee
+What do you do under the mistletoe? = Kiss | Sing | Sleep | Dance
+Which date is Christmas Eve? = 24 December | 25 December | 26 December | 31 December
+Where do people say Santa lives? = The North Pole | The Moon | Iceland's volcanoes | Bethlehem
+What are you supposed to find in your stocking if you were bad? = Coal | An orange | A sock | A carrot

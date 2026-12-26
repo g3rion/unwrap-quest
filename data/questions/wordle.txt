@@ -1,0 +1,737 @@
+[general]
+infusion ?? think of tea
+ukulele ?? a tiny guitar from Hawaii
+captain ?? the last one off the ship
+gasoline ?? don't smoke near it
+purity ?? the opposite of filth
+scout ?? sent ahead to look around
+stack ?? put one on top of another
+quest ?? an adventurer's to-do list
+sword ?? pointy end goes in the other man
+lunar ?? of the moon
+slime ?? a green blob
+squad ?? your team
+piano ?? eighty-eight keys, and none of them open a door
+lemon ?? life hands you these
+tiger ?? a big cat in a striped suit
+ocean ?? most of the planet, and most of it unexplored
+bread ?? it rises before you do
+clock ?? it has hands but no fingers
+cloak ?? the first half of a dagger's outfit
+honey ?? the only food bees work overtime for
+juice ?? what you get when life hands you oranges
+ladder ?? walking under it is a bad idea, they say
+mirror ?? it always agrees with you
+candle ?? it gets shorter the longer it works
+pillow ?? your head's favourite place
+umbrella ?? you own three and never have one
+chess ?? two armies, sixty-four squares
+robot ?? please click to prove you aren't one
+pirate ?? he buries things and forgets where
+wizard ?? never late, nor early
+violin ?? four strings and a lot of patience
+picnic ?? lunch with ants
+puzzle ?? you're in the middle of one
+rocket ?? it leaves in ten, nine, eight...
+sugar ?? one spoon or two?
+train ?? it always sticks to its track
+water ?? you're about sixty percent this
+coffee ?? morning, in a cup
+storm ?? there's always a calm before it
+camel ?? it brings its own hump, or two
+onion ?? it has layers, and makes you cry
+magic ?? pick a card, any card
+queen ?? the strongest piece on the board
+ghost ?? it says boo, or stops texting you back
+chair ?? it has legs and can't walk
+smile ?? it's free, and it's catching
+phone ?? you look at it far too often
+night ?? when the stars are out
+dance ?? nobody's watching
+heart ?? it beats all day long
+friend ?? somebody who helps you move house
+window ?? open it, it's stuffy in here
+summer ?? too hot, finally
+winter ?? too cold, again
+[world]
+nepal ?? a flag like no other
+kenya ?? shield and spears on its flag
+qatar ?? maroon, with a jagged edge
+japan ?? a red sun
+chile ?? a very long, very thin country
+egypt ?? pyramids and a very long river
+italy ?? it looks like a boot
+paris ?? an iron tower lights up here every night
+tokyo ?? the biggest city on Earth, by most counts
+delta ?? where a river splits up before the sea
+desert ?? very little rain, a lot of sand
+island ?? water on every side
+volcano ?? a mountain with a temper
+canada ?? it has a leaf on its flag
+brazil ?? the biggest country in South America
+[gaming]
+tetris ?? falling blocks
+spawn ?? where you wake up after dying
+combo ?? hit, hit, hit
+level ?? up you go
+steam ?? where the sale is always on
+medkit ?? what you beg your teammates for
+dragon ?? it lands on your horse when you save
+burger ?? served all over the galaxy
+arrow ?? it ended a career, through the knee
+giant ?? he'll send you to space with a club
+titan ?? a huge stone boss, and an expensive moon
+night ?? Volatiles love it
+[gaming+]
+volatile ?? don't be outside when the sun sets
+bracken ?? don't stare, but don't look away either
+jester ?? when the music stops, run
+thumper ?? fast in a straight line, bad at corners
+quota ?? the Company wants it met in three days
+harran ?? a quarantined city, good for parkour
+banoi ?? the worst holiday resort ever
+debt ?? what the Company really gives you
+scrap ?? you collect it on abandoned moons
+crane ?? he runs over Harran's rooftops
+[gaming/nintendo]
+zelda ?? she isn't the one in green
+mario ?? a plumber who jumps on turtles
+yoshi ?? green, with a very long tongue
+koopa ?? don't leave the shell behind
+peach ?? a princess and a fruit
+kirby ?? pink, round and hungry
+luigi ?? the taller, greener brother
+[gaming/minecraft]
+creeper ?? it's right behind you, isn't it
+diamond ?? found deep down, near lava
+pickaxe ?? your first real tool
+nether ?? hot, red and full of pigs
+steve ?? the man in the blue shirt
+[gaming/lol]
+turret ?? League: the tower that shoots you in your lane
+jungle ?? League: the role that kills monsters and ganks
+minion ?? small, and it brings gold
+[gaming/lol+]
+teemo ?? League champion: the small one with exploding mushrooms
+yasuo ?? League champion: the wind swordsman everyone plays, and everyone bans
+garen ?? League champion: big knight from Demacia who spins with his sword
+ashe ?? League champion: the ice archer
+annie ?? League champion: a little girl who throws her burning bear
+darius ?? League champion: big guy with an axe, plays top
+poppy ?? League champion: a yordle with a giant hammer
+draven ?? League champion: the show-off who catches spinning axes
+noxus ?? League region: red and black, the enemy of Demacia
+baron ?? League: the big purple worm in the river
+smite ?? League: the summoner spell every jungler takes
+flash ?? League: the summoner spell that jumps you a short way
+gank ?? League: when the jungler shows up in your lane
+nexus ?? League: break this and you win
+jinx ?? League champion: blue braids and a rocket launcher, also in Arcane
+ahri ?? League champion: a fox with nine tails
+[gaming/skyrim]
+nords ?? they were born for the cold
+[gaming/skyrim+]
+skyrim ?? you used to be an adventurer here
+alduin ?? he eats worlds
+whiterun ?? its cloud district is hard to reach
+khajiit ?? has wares, if you have coin
+jarls ?? the rulers of Skyrim's holds
+mages ?? they studied at Winterhold
+orcs ?? green, strong and living in strongholds
+draugr ?? the undead in Nordic tombs
+[gaming/hollow]
+bench ?? sit down, save, breathe
+[gaming/hollow+]
+grimm ?? a circus master with red eyes
+charm ?? a small bug equips it on a bench
+abyss ?? as deep as it gets, and full of void
+grubs ?? green, in jars, and crying for help
+masks ?? Hallownest counts its health in these
+hornet ?? red cloak, needle, and very quick
+cornifer ?? he hums and leaves paper on the floor
+quirrel ?? a calm traveller who likes hot springs
+dirtmouth ?? a quiet town at the top of a well
+greenpath ?? mossy, leafy, with acid in the pools
+deepnest ?? dark, tight, and full of spiders
+hallownest ?? a fallen kingdom of bugs
+elderbug ?? he stands by a bench and is happy to have company
+[gaming/ror]
+clover ?? fifty-seven leaves of luck
+[gaming/ror+]
+syringe ?? a nurse would hold it, a Commando would stack it
+crowbar ?? Gordon Freeman never leaves home without it
+loader ?? a job in a warehouse, with bigger fists
+bandit ?? you would check your pockets after meeting one
+mithrix ?? he lives on the moon and hates his brother
+warbanner ?? plant it before the battle
+newt ?? a small amphibian with a shop
+artifact ?? a museum piece, or a run modifier
+teleporter ?? you charge it while everything tries to kill you
+drizzle ?? the weather for beginners
+monsoon ?? the weather for people who like pain
+huntress ?? she never misses, and never stands still
+engineer ?? solves problems with turrets
+[tech]
+screen ?? you're looking at one
+laptop ?? it gets hot on your knees
+folder ?? files live in it
+printer ?? it smells fear and jams
+pixel ?? the smallest dot of a picture
+email ?? spam lives there
+mouse ?? it has a wheel and no tail
+router ?? it always knows where to send you
+python ?? a snake that programmers love
+firewall ?? it burns nothing, but it blocks plenty
+phishing ?? no rod, no water, plenty of victims
+switch ?? a network box, or a console
+linux ?? free, open, and has a penguin
+token ?? proof that you're logged in
+patch ?? it fixes the hole
+virus ?? it spreads
+login ?? a name and a password
+cloud ?? just someone else's computer
+bytes ?? eight bits each, several of them
+cable ?? it connects you when the wifi won't
+[tech+]
+subnet ?? a slice of a bigger network
+packet ?? data travels in these
+kernel ?? the heart of Linux, or of popcorn
+malware ?? nobody installs it on purpose
+cipher ?? Caesar had one
+shell ?? a turtle has one, and so does a terminal
+proxy ?? it goes there so you don't have to
+nmap ?? it knocks on every port
+debug ?? hunting insects in code
+crypt ?? a place for the dead, or the start of a secret
+[gym]
+squat ?? the reason stairs hurt tomorrow
+deadlift ?? pick it up, put it down
+biceps ?? what every beginner trains first
+chest ?? you train it on Monday
+plank ?? lie still and suffer
+bench ?? how much do you...?
+press ?? push it over your head
+plate ?? twenty kilos of iron
+muscle ?? it's sore, so it worked
+cardio ?? the part everybody skips
+weights ?? please put them back
+sweat ?? it's just your body cheering
+lunge ?? one big step, one bent knee
+mirror ?? the most used thing in the gym
+sauna ?? the best part of the visit
+towel ?? don't forget to put it on the bench
+reps ?? eight to twelve of them
+gains ?? what all the protein is for
+yogas ?? stretching, with candles
+curls ?? done in the squat rack by people nobody likes
+[films]
+actor ?? paid to be somebody else
+scene ?? take three of the kitchen one
+oscar ?? a golden man everyone wants to take home
+movie ?? two hours in the dark with strangers
+popcorn ?? half of it is gone before the opening credits
+sequel ?? the second part, rarely better
+trailer ?? shows you all the good bits first
+drama ?? bring tissues
+screen ?? big in the cinema, small in your pocket
+script ?? every word is planned in here
+stunt ?? somebody else falls off the roof
+villain ?? explains the whole plan instead of winning
+comedy ?? you're supposed to laugh
+director ?? shouts cut
+credits ?? the names at the end nobody reads
+genre ?? horror, romance, western...
+extra ?? walks past in the background
+camera ?? it's rolling
+plots ?? what twists twist
+spies ?? they like their martinis shaken
+[films/starwars]
+jedi ?? he fights with light and patience
+force ?? may it be with you
+droid ?? not the one you're looking for
+vader ?? he breathes loudly
+yoda ?? backwards he speaks
+[films/marvel]
+shield ?? Captain America throws it
+hammer ?? only the worthy can lift it
+spider ?? it bit Peter Parker
+hero ?? cape optional
+snap ?? half of everybody disappeared
+[films/bond]
+martini ?? shaken, not stirred
+agent ?? his number starts with two zeros
+secret ?? the kind of service he's in
+gadget ?? Q always has a new one
+casino ?? the Royale one
+[films/eighties]
+delorean ?? it needs eighty-eight miles an hour
+rocky ?? he runs up the steps
+matrix ?? there is no spoon
+shark ?? they're going to need a bigger boat
+ghost ?? who you gonna call?
+[series]
+season ?? it ends just when it gets good
+pilot ?? the very first episode
+finale ?? everybody argues about it afterwards
+binge ?? the whole thing in one weekend
+episode ?? just one more, then sleep
+sitcom ?? you can hear people laughing
+sofa ?? where you watch it all
+recap ?? previously on...
+[series/friends]
+coffee ?? they drink it on an orange sofa
+turkey ?? Monica wore one on her head
+monica ?? she likes things clean
+chandler ?? could he be any funnier?
+phoebe ?? she sings about a smelly cat
+[series/breaking]
+walter ?? a teacher with a second job
+jesse ?? he ends sentences in a special way
+desert ?? where the camper van stands
+lawyer ?? better call one
+chicken ?? Gus sells it fried
+[series/thrones]
+throne ?? made of swords, so not comfortable
+winter ?? it's coming
+raven ?? it carries letters
+stark ?? the family with the wolves
+dragon ?? she has three of them
+[series/stranger]
+eleven ?? a number, and a girl
+waffle ?? her favourite food
+hawkins ?? a small town with a big problem
+steve ?? the best babysitter in town
+arcade ?? where the children play after school
+[series/office]
+paper ?? what the company sells
+dwight ?? assistant to the regional manager
+stapler ?? it was found inside a jelly
+beets ?? they grow on his farm
+manager ?? it's on his mug, with "world's best boss"
+[music]
+drums ?? the neighbours know you play them
+tempo ?? how fast it goes
+piano ?? eighty-eight keys
+melody ?? the part you hum afterwards
+chorus ?? the bit everybody knows
+flute ?? you blow across it
+album ?? a dozen songs in one sleeve
+lyric ?? words waiting for a tune
+rhythm ?? your foot taps to it
+trumpet ?? brass with three valves
+vinyl ?? black, round and back in fashion
+concert ?? thousands of phones in the air
+notes ?? five lines are full of them
+banjo ?? it sounds like a porch in the country
+bassist ?? four strings and nobody looks at you
+[music/rock]
+guitar ?? smashing it is optional
+riffs ?? Smoke on the Water has a famous one
+drummer ?? he sits at the back and sweats
+encore ?? one more, one more!
+leather ?? the jacket is made of it
+[music/pop]
+dance ?? just do it, as Lady Gaga says
+singer ?? the one with the microphone
+diva ?? great voice, long list of wishes
+chart ?? number one is at the top
+remix ?? the same song, but longer at night
+[music/hiphop]
+rapper ?? he talks fast and it rhymes
+beats ?? they come before the words
+flow ?? how the words ride the music
+graffiti ?? the writing on the wall
+turntable ?? the DJ scratches on it
+[music/classical]
+opera ?? it isn't over until somebody large sings
+choir ?? many throats, one song
+violin ?? held under the chin
+cello ?? bigger than a violin, and it sits down
+sonata ?? the Moonlight one is famous
+waltz ?? one, two, three, one, two, three
+mozart ?? a child star from Salzburg
+baton ?? the conductor waves it
+organ ?? the biggest instrument in church
+[food]
+bread ?? it rises before you do
+pasta ?? comes in a hundred shapes
+sugar ?? one spoon or two?
+spice ?? pepper is one
+grape ?? one step away from wine
+honey ?? bees made it
+steak ?? rare, medium or ruined
+toast ?? it lands butter side down
+garlic ?? keeps vampires and dates away
+cheese ?? the best ones smell the worst
+butter ?? everything is better with it
+pancake ?? the first one always fails
+carrot ?? rabbits are said to like it
+pepper ?? it makes you sneeze
+salad ?? lunch with good intentions
+onion ?? you cry, it doesn't
+mustard ?? yellow, on a hot dog
+recipe ?? grandma never wrote hers down
+pizza ?? round, in a square box, cut into triangles
+olive ?? the oil comes from it
+[nature]
+horse ?? it sleeps standing up
+whale ?? the biggest one is blue
+zebra ?? no two have the same stripes
+eagle ?? it has the eyes everybody wants
+shark ?? older than the trees
+forest ?? you can't see it for the trees
+otter ?? holds hands while it sleeps
+panda ?? black, white and full of bamboo
+mouse ?? it scares elephants, they say
+snake ?? no legs, no problem
+river ?? it has a mouth and a bed
+rabbit ?? it can't say how many cousins it has
+flower ?? bees visit it
+spider ?? eight legs and a web
+turtle ?? its house is always with it
+monkey ?? it would like your banana
+beetle ?? there are more kinds of it than of anything else
+squirrel ?? forgets where it buried the nuts
+storm ?? there's calm before it
+hedgehog ?? don't hug it
+[sport]
+medal ?? gold, silver or bronze
+match ?? it lights a fire, or lasts ninety minutes
+coach ?? shouts from the side
+squash ?? a racket, a wall and a small ball
+relay ?? four runners and a stick
+referee ?? always wrong, says the crowd
+boxer ?? works in a square that's called a ring
+rugby ?? the ball is an egg
+sprint ?? over in ten seconds
+trophy ?? it lives in a cabinet
+judge ?? holds up a number
+stadium ?? sixty thousand people sing in it
+surfer ?? waits for a wave
+helmet ?? it keeps your ideas inside
+fencing ?? swords, but polite
+[sport/football]
+goals ?? strikers live for them
+penalty ?? eleven metres of fear
+striker ?? scoring is the job
+corner ?? a kick from the edge
+offside ?? hard to explain at dinner
+derby ?? two teams from the same city
+keeper ?? the one with the gloves
+[sport/basketball]
+dunk ?? up, and straight in
+hoop ?? it hangs three metres up
+jordan ?? he could fly, his shoes too
+court ?? the players run up and down it
+bounce ?? the ball has to
+[sport/tennis]
+tennis ?? it starts at love
+racket ?? it has strings, but no music
+serve ?? every point begins with one
+grass ?? Wimbledon is played on it
+umpire ?? he sits very high
+volley ?? hit it before it bounces
+[sport/winter]
+skier ?? goes up slowly and down quickly
+hockey ?? there's a puck, or a ball
+skates ?? sharp shoes
+puck ?? small, black and very fast
+sled ?? gravity does the rest
+slalom ?? left, right, left, right
+goggles ?? so you see something in the snow
+[sport/racing]
+pitstop ?? four tyres in two seconds
+engine ?? it roars behind the driver
+tyres ?? soft, medium or hard
+podium ?? champagne is sprayed there
+circuit ?? round and round and round
+[books]
+novel ?? three hundred pages of somebody else's trouble
+author ?? the name on the spine
+poem ?? it doesn't always rhyme
+reader ?? you, with a book
+chapter ?? just one more, and then I'll sleep
+library ?? be quiet, it's all free
+story ?? once upon a time...
+title ?? big letters on the cover
+verse ?? a few lines of a song or a poem
+fable ?? animals talk and there's a moral
+quill ?? a pen from a goose
+diary ?? dear me, private
+paper ?? it cuts, and it's made of trees
+critic ?? gets paid for not liking things
+pages ?? you turn them
+prose ?? writing that doesn't rhyme
+index ?? at the back, from A to Z
+rhyme ?? cat, hat, bat
+editor ?? takes out your favourite sentence
+fairy ?? tiny, with wings and a wand
+[books/potter]
+wizard ?? you are one, Harry
+wand ?? it chooses you
+muggle ?? somebody without magic
+potion ?? Snape's subject
+quidditch ?? a sport on brooms
+[books/tolkien]
+hobbit ?? he likes a second breakfast
+gandalf ?? he is never late
+mordor ?? one does not simply walk in
+gollum ?? he has something precious
+shire ?? green hills and round doors
+[books/crime]
+murder ?? the butler didn't do it this time
+clues ?? the detective collects them
+poison ?? Agatha Christie knew a lot about it
+alibi ?? where were you at eight?
+suspect ?? everybody is one until the last page
+[books/classics]
+hamlet ?? to be or not to be
+whale ?? a captain is angry with it
+windmill ?? a knight took it for a giant
+raven ?? it said "nevermore"
+scrooge ?? three ghosts changed his mind
+[science]
+comet ?? it has a tail and comes back
+orbit ?? round and round a planet
+planet ?? eight of them, sorry Pluto
+galaxy ?? a hundred billion stars, or a chocolate bar
+laser ?? cats chase it
+atoms ?? they make up everything
+rocket ?? ten, nine, eight...
+solar ?? of the Sun
+lunar ?? of the moon
+gravity ?? it keeps your feet on the ground
+oxygen ?? take a deep breath
+magnet ?? opposites attract
+fossil ?? a very old bone in a stone
+robot ?? it does what the program says
+energy ?? it's never lost, only changed
+probe ?? sent where people can't go
+helium ?? it makes your voice funny
+cells ?? you have trillions of them
+meteor ?? make a wish
+prism ?? white light goes in, a rainbow comes out
+[history]
+crown ?? heavy for the head
+queen ?? she rules, and moves any way she likes on a board
+treaty ?? the end of a war, signed
+throne ?? a chair with power
+revolt ?? the people have had enough
+armor ?? a suit you don't wear to weddings
+relic ?? old, and maybe holy
+coins ?? they show the king's face
+ruler ?? a king, or thirty centimetres
+[history/ancient]
+empire ?? Rome had one
+pharaoh ?? buried under a triangle
+roman ?? friends, countrymen...
+sphinx ?? a lion with a missing nose
+chariot ?? a race car with horses
+caesar ?? he came, he saw, he conquered
+toga ?? a Roman bedsheet, sort of
+legion ?? about five thousand Roman soldiers
+nile ?? Egypt lived on it
+gladiator ?? he worked in the Colosseum
+[history/medieval]
+knight ?? shining armour, and a horse
+castle ?? thick walls and a moat
+sword ?? pointy end goes in the other man
+viking ?? no, the helmet had no horns
+siege ?? sit around a castle until they're hungry
+plague ?? it came with the rats
+armour ?? a very heavy suit
+moat ?? water around the castle
+monk ?? he copied books by hand
+joust ?? two horses, two lances
+crusade ?? a long way to Jerusalem
+[history/wars]
+trench ?? muddy, and full of soldiers
+enigma ?? a machine that kept secrets
+tank ?? it was named to sound like a water container
+radar ?? it saw the planes coming
+allies ?? they were on the same side
+[history/poland]
+eagle ?? white, with a crown
+hussar ?? a rider with wings
+cracow ?? the old capital, in an old English spelling
+baltic ?? the sea Poland got back
+amber ?? the gold of the sea
+[travel]
+beach ?? sand gets everywhere afterwards
+hotel ?? somebody else makes the bed
+plane ?? window or aisle?
+ticket ?? you need it to get in
+suitcase ?? it always comes last on the belt
+passport ?? a small book with a bad photo
+island ?? water on every side
+train ?? it leaves without you
+guide ?? follow the umbrella
+cruise ?? a hotel that floats
+visas ?? stamps you apply for
+tents ?? they leak on the first night
+hostel ?? eight strangers in one room
+airport ?? shoes off, please
+ferry ?? it carries cars over water
+harbor ?? ships sleep here
+luggage ?? it went to another country
+compass ?? it knows where north is
+desert ?? no pool, plenty of sand
+alps ?? skis, cheese and cable cars
+[cars]
+wheel ?? somebody invented it once, no need to do it again
+brake ?? the pedal in the middle
+motor ?? it turns fuel into noise
+diesel ?? named after Rudolf
+clutch ?? the left pedal
+engine ?? it lives under the hood
+mirror ?? objects in it are closer than they seem
+truck ?? it brings everything you buy
+petrol ?? it gets more expensive when you look away
+garage ?? cars sleep there, or boxes do
+bumper ?? it takes the first hit
+driver ?? both hands on the wheel
+turbo ?? it whistles, and then you go
+racer ?? he only turns left on an oval
+tires ?? British people spell it with a y
+piston ?? up and down, thousands of times a minute
+gears ?? five or six, and one for backwards
+speed ?? the camera measured it
+horns ?? honk honk
+coupe ?? two doors and no room in the back
+[home]
+broom ?? witches use it for commuting
+towel ?? it gets wetter while it dries
+couch ?? you fall asleep there during films
+chair ?? four legs and it can't walk
+hammer ?? everything looks like a nail
+garden ?? flowers, weeds and a hose
+bucket ?? don't kick it
+carpet ?? the wall-to-wall kind collects crumbs
+window ?? you look through it
+kettle ?? it sings when it's ready
+drill ?? the neighbour's favourite tool on Sunday
+fence ?? good ones make good neighbours
+seeds ?? put them in the ground and wait
+shovel ?? dig with it
+candle ?? it gets shorter the longer it works
+pillow ?? your head's favourite place
+plant ?? you either forget to water it or drown it
+lawns ?? they need cutting every week
+sponge ?? it drinks the washing-up
+shelf ?? you put it up, and it isn't straight
+[fashion]
+dress ?? little and black goes with everything
+scarf ?? it goes around your neck
+jeans ?? made for gold miners
+skirt ?? mini, midi or maxi
+model ?? works on a catwalk and isn't a cat
+boots ?? made for walking
+denim ?? the stuff of jeans
+shoes ?? some people have two, some have two hundred
+perfume ?? spray it and walk through
+lipstick ?? it leaves marks on glasses
+silk ?? made by worms, worn by queens
+nails ?? long, painted, or bitten
+mascara ?? it runs when you cry
+zipper ?? better check it's closed
+velvet ?? soft, and there's a rope of it at the club
+makeup ?? ready in five minutes, an hour ago
+curls ?? people with straight hair want them
+belts ?? they hold up your trousers
+heels ?? tall in the evening, barefoot at midnight
+style ?? some have it
+[cartoons]
+witch ?? broom, hat, black cat
+giant ?? he lives at the top of a beanstalk
+dwarf ?? there are seven, and one is Grumpy
+ogres ?? they have layers, like onions
+magic ?? pick a card, any card
+apple ?? don't take one from a stranger with a mirror
+beast ?? he has a talking candlestick
+genie ?? you get three wishes
+wolves ?? they huff and puff
+princess ?? she kissed a frog, and it got better
+castle ?? the prince lives there
+mermaid ?? half fish, wants legs
+dragon ?? breathes fire and guards the tower
+fairy ?? she leaves money for teeth
+minions ?? small, yellow and mad about bananas
+smurf ?? blue, with a white hat
+pirate ?? he has a hook and fears a crocodile
+crown ?? it comes with the kingdom
+frogs ?? kiss a few of them
+spell ?? it wears off at midnight
+[myths]
+titan ?? older and bigger than the gods
+unicorn ?? one horn, very shy
+phoenix ?? it rises from its own ashes
+troll ?? lives under a bridge, or in the comments
+giant ?? David beat one
+curse ?? it comes with the pharaoh's tomb
+kraken ?? it pulls ships down
+[myths/greek]
+medusa ?? never look her in the eye
+sirens ?? they sing sailors onto the rocks
+hydra ?? cut off one head and two grow back
+trojan ?? careful with the wooden horse
+oracle ?? she tells the future, but not clearly
+nymph ?? a spirit of a tree or a spring
+hades ?? the underworld and its boss
+satyr ?? half goat, all party
+zeus ?? he throws lightning
+athena ?? an owl sits on her shoulder
+apollo ?? the Sun, music and a Moon rocket
+olympus ?? the gods live up there
+cyclops ?? one eye is enough
+[myths/norse]
+norse ?? the gods with hammers and ravens
+runes ?? letters cut in stone
+valhalla ?? the best warriors feast here after death
+ragnarok ?? the end of everything, with a wolf
+mjolnir ?? Thor's hammer has a name
+asgard ?? the home of the gods, across a rainbow
+odins ?? more than one one-eyed god
+[myths/slavic]
+perun ?? the Slavic god of thunder
+veles ?? the god of cattle, magic and the underworld
+rusalka ?? she waits by the water, and Dvořák wrote her an opera
+strzyga ?? a Polish monster with two souls
+firebird ?? its feather glows in the dark
+[myths/chinese]
+dragon ?? in China it brings rain and good luck
+monkey ?? this king was born from a stone
+jade ?? the Emperor of Heaven is named after this stone
+zodiac ?? twelve animals ran a race for it
+rabbit ?? it lives on the Moon and pounds medicine
+[myths/egypt]
+mummy ?? wrapped up for a very long trip
+anubis ?? he has the head of a jackal
+horus ?? he has the head of a falcon
+scarab ?? the beetle that brings luck
+sphinx ?? a lion with somebody's face
+[myths/arthur]
+druid ?? cuts mistletoe with a golden sickle
+quest ?? a hero's to-do list
+merlin ?? he knew it all beforehand
+camelot ?? the king's castle, and a musical
+knight ?? he sits at a round table
+arthur ?? once and future king
+grail ?? everybody looks for the holy one
+[christmas]
+elves ?? pointy ears, busy in December
+santa ?? works one night a year
+candy ?? striped, and shaped like a cane
+merry ?? how Christmas should be
+sleigh ?? it needs snow, or eight reindeer
+tinsel ?? the cat eats it every year
+carol ?? you sing it at people's doors
+stocking ?? the one sock you hope is full
+snowman ?? he has a carrot and a short life
+angel ?? the best seat on the tree
+gifts ?? wrapped, and hidden in the wardrobe
+sleds ?? down the hill, then pull them up again
+cookie ?? leave one for Santa
+jolly ?? holly's favourite rhyme
+snowy ?? the kind of Christmas everyone wants
+stars ?? the shepherds followed one
+holly ?? red berries, sharp leaves

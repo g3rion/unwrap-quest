@@ -1,0 +1,465 @@
+[general]
+Burger toppings: Lettuce, Onion, Cheese, Pickles
+Olympic sports: Judo, Rowing, Fencing, Archery
+Chess pieces: Knight, Bishop, Rook, Pawn
+Card games: Poker, Bridge, Rummy, Solitaire
+String instruments: Violin, Cello, Harp, Banjo
+Big cats: Lion, Tiger, Leopard, Cheetah
+Shades of blue: Navy, Teal, Cobalt, Azure
+Kinds of pasta: Penne, Fusilli, Ravioli, Tagliatelle
+Citrus fruit: Lime, Grapefruit, Lemon, Mandarin
+Pixar films: Up, Coco, Ratatouille, Brave
+Harry Potter houses: Gryffindor, Slytherin, Hufflepuff, Ravenclaw
+Dances: Tango, Salsa, Waltz, Foxtrot
+Planets: Mars, Venus, Saturn, Neptune
+Kinds of cheese: Gouda, Brie, Cheddar, Camembert
+Board games: Monopoly, Scrabble, Cluedo, Catan
+Baby animals: Cub, Calf, Foal, Kitten
+Things with a crown: King, Tooth, Pineapple, Queen
+Kinds of coffee: Latte, Espresso, Mocha, Americano
+Greek gods: Zeus, Hades, Apollo, Hermes
+Seasons: Spring, Summer, Autumn, Winter
+Things in a pencil case: Ruler, Eraser, Sharpener, Pen
+Family members: Uncle, Cousin, Niece, Grandmother
+Things that fly: Kite, Drone, Helicopter, Balloon
+[world]
+Flags with a Union Jack: Australia, New Zealand, Fiji, Tuvalu
+Flags with a crescent: Azerbaijan, Mauritania, Pakistan, Algeria
+Flags with only red and white: Austria, Poland, Japan, Switzerland
+Flags with an animal or bird: Albania, Bhutan, Sri Lanka, Uganda
+Capital cities: Oslo, Lima, Cairo, Hanoi
+Island countries: Malta, Cuba, Jamaica, Madagascar
+Landlocked countries: Mongolia, Bolivia, Laos, Chad
+Flags with a Nordic cross: Norway, Sweden, Finland, Denmark
+Flags with a weapon on them: Mozambique, Kenya, Saudi Arabia, Oman
+[gaming]
+The Sims needs: Hunger, Bladder, Energy, Fun
+Shooters: Doom, Halo, Call of Duty, Overwatch
+Ghosts in Pac-Man: Blinky, Pinky, Inky, Clyde
+Game consoles: PlayStation, Xbox, Switch, Wii
+[gaming+]
+Lethal Company monsters: Bracken, Thumper, Jester, Coil-Head
+Lethal Company moons: Experimentation, Assurance, Offense, March
+Dying Light infected: Volatile, Biter, Viral, Demolisher
+Dead Island heroes: Sam B, Logan, Purna, Xian Mei
+Shape of Dreams Travelers: Lacerta, Yubar, Vesper, Aurena
+Valve games: Portal, Dota 2, Half-Life, Team Fortress
+[gaming/nintendo]
+Pokémon: Pikachu, Charmander, Squirtle, Bulbasaur
+Mario characters: Mario, Luigi, Peach, Toad
+Nintendo characters: Kirby, Samus, Donkey Kong, Yoshi
+Items in Mario Kart: Banana, Red shell, Blue shell, Lightning
+Pokémon types: Fire, Water, Grass, Electric
+[gaming/minecraft]
+Things in Minecraft: Creeper, Pickaxe, Diamond, Nether
+Hostile mobs in Minecraft: Zombie, Skeleton, Enderman, Witch
+Ores in Minecraft: Coal, Iron, Lapis lazuli, Redstone
+Tools in Minecraft: Shovel, Hoe, Axe, Shears
+[gaming/lol]
+Sports games: FIFA, Rocket League, Wii Sports, NBA 2K
+[gaming/lol+]
+League of Legends champions: Ahri, Garen, Teemo, Yasuo
+League of Legends regions: Demacia, Noxus, Ionia, Zaun
+League of Legends roles: Top, Jungle, Mid, Support
+Summoner spells: Flash, Ignite, Smite, Exhaust
+League of Legends ranks: Iron, Bronze, Emerald, Challenger
+Arcane characters: Vi, Jinx, Caitlyn, Silco
+[gaming/skyrim+]
+Skyrim cities: Whiterun, Riften, Solitude, Markarth
+Skyrim races: Khajiit, Nord, Breton, Argonian
+Dragon shout words: Fus, Ro, Dah, Wuld
+Skyrim factions: Companions, Dark Brotherhood, Stormcloaks, Greybeards
+Skyrim creatures: Draugr, Mudcrab, Frostbite Spider, Mammoth
+Skyrim characters: Lydia, Ulfric, Balgruuf, Paarthurnax
+[gaming/hollow+]
+Hollow Knight areas: Greenpath, Deepnest, Fog Canyon, Crystal Peak
+Hollow Knight characters: Quirrel, Cornifer, Elderbug, Iselda
+Hollow Knight charms: Longnail, Grubsong, Hiveblood, Dashmaster
+Hollow Knight bosses: Nosk, Uumuu, Soul Master, Dung Defender
+[gaming/ror+]
+White items: Crowbar, Gasoline, Medkit, Warbanner
+Green items: Ukulele, Infusion, Bandolier, Razorwire
+Red items: Aegis, Alien Head, Brainstalks, Frost Relic
+Lunar items: Purity, Corpsebloom, Egocentrism, Shaped Glass
+Equipment: Recycler, Sawmerang, Blast Shower, Volcanic Egg
+Void items: Needletick, Polylute, Plasma Shrimp, Tentabauble
+Base game survivors: Commando, Huntress, Acrid, Captain
+DLC survivors: Railgunner, Seeker, Drifter, Operator
+Boss monsters: Grovetender, Grandparent, Beetle Queen, Magma Worm
+Regular monsters: Jellyfish, Lemurian, Brass Contraption, Hermit Crab
+Stage 1 maps: Distant Roost, Titanic Plains, Verdant Falls, Siphoned Forest
+Stage 4 maps: Abyssal Depths, Siren's Call, Sundered Grove, Conduit Canyon
+[tech]
+Kinds of files: Document, Spreadsheet, Picture, Archive
+Keys on a keyboard: Shift, Escape, Enter, Delete
+Things in a browser: Tab, Bookmark, Cookie, Address bar
+Search engines: Google, Bing, Yahoo, DuckDuckGo
+Phone makers: Samsung, Apple, Xiaomi, Nokia
+Office programs: Word, Excel, PowerPoint, Outlook
+Social media: Instagram, TikTok, Facebook, Snapchat
+Things you plug into a computer: Mouse, Keyboard, Printer, Webcam
+Web browsers: Chrome, Firefox, Safari, Opera
+Units of data: Bit, Byte, Kilobyte, Terabyte
+Parts of a computer: CPU, RAM, SSD, Motherboard
+Password attacks: Brute force, Rainbow table, Credential stuffing, Password spraying
+[tech+]
+Linux commands: grep, chmod, sudo, mkdir
+Linux distros: Debian, Fedora, Arch, Ubuntu
+Protocols: SSH, DNS, FTP, SMTP
+Network hardware: Router, Switch, Access point, Modem
+Malware: Worm, Trojan, Ransomware, Spyware
+Hacking tools: Nmap, Wireshark, Metasploit, Hydra
+Ciphers and hashes: AES, MD5, RSA, Caesar
+Programming languages: Python, Java, Ruby, Rust
+Text editors: Vim, Nano, Emacs, Notepad++
+Folders in the Linux root: /etc, /home, /var, /usr
+Script and program files: .sh, .exe, .py, .bat
+[gym]
+Gym exercises: Squat, Deadlift, Bench press, Lunge
+Muscles: Lats, Quads, Glutes, Triceps
+Gym equipment: Barbell, Dumbbell, Kettlebell, Treadmill
+Things in a gym bag: Towel, Shaker, Padlock, Gloves
+Exercises without equipment: Push-up, Burpee, Crunch, Jumping jack
+Fitness classes: Yoga, Pilates, Spinning, Zumba
+Cardio machines: Rowing machine, Stepper, Elliptical, Exercise bike
+Good sources of protein: Chicken, Eggs, Cottage cheese, Lentils
+[gym+]
+Supplements: Creatine, Whey, Caffeine, BCAA
+Parts of the deltoid and its neighbours: Front delt, Side delt, Rear delt, Rotator cuff
+[films]
+Film genres: Horror, Western, Comedy, Thriller
+People on a film set: Director, Gaffer, Stunt double, Make-up artist
+Film awards: Oscar, Golden Globe, BAFTA, Palme d'Or
+[films+]
+Films by Quentin Tarantino: Pulp Fiction, Kill Bill, Jackie Brown, Django Unchained
+Films by Christopher Nolan: Inception, Memento, Tenet, Interstellar
+Films by Stanley Kubrick: The Shining, Barry Lyndon, Spartacus, Full Metal Jacket
+[films/starwars]
+Star Wars characters: Luke, Yoda, Chewbacca, Leia
+Things in Star Wars: Lightsaber, Death Star, Blaster, Millennium Falcon
+Planets in Star Wars: Tatooine, Hoth, Endor, Naboo
+Not quite human in Star Wars: Chewbacca, Jabba, Yoda, Jar Jar
+[films/marvel]
+Marvel heroes: Thor, Iron Man, Hulk, Black Widow
+Avengers: Captain America, Iron Man, Hawkeye, Hulk
+Guardians of the Galaxy: Groot, Rocket, Gamora, Drax
+Marvel villains: Thanos, Ultron, Hela, Killmonger
+[films/marvel+]
+Infinity Stones: Power, Reality, Soul, Mind
+[films/bond]
+James Bond actors: Sean Connery, Roger Moore, Daniel Craig, Pierce Brosnan
+Bond villains: Goldfinger, Dr. No, Blofeld, Scaramanga
+Bond films: Skyfall, Moonraker, Octopussy, Spectre
+People at Bond's office: M, Q, Moneypenny, Bill Tanner
+[films/eighties]
+Films with Arnold Schwarzenegger: Predator, Total Recall, Twins, True Lies
+Films with Tom Hanks: Forrest Gump, Big, Cast Away, Apollo 13
+Films with Bruce Willis: Die Hard, Armageddon, The Sixth Sense, Unbreakable
+Christmas favourites: Home Alone, Gremlins, Elf, The Grinch
+[series]
+Series set in a hospital: House, Scrubs, ER, Grey's Anatomy
+Parts of a series: Pilot, Episode, Season, Finale
+Streaming services: Netflix, Disney+, Hulu, HBO Max
+Sitcoms: Seinfeld, Frasier, Cheers, Modern Family
+Animated series for grown-ups: Family Guy, Futurama, South Park, Rick and Morty
+Crime series: Columbo, Bones, The Wire, True Detective
+Doctors on TV: Gregory House, Meredith Grey, John Dorian, Doug Ross
+Characters in Sherlock: Watson, Mycroft, Moriarty, Mrs Hudson
+British series: Downton Abbey, Fleabag, Peaky Blinders, The Crown
+[series/friends]
+Characters in Friends: Ross, Monica, Joey, Phoebe
+Jobs in Friends: Chef, Masseuse, Paleontologist, Actor
+Things in Central Perk: Orange sofa, Big cups, Guitar, Gunther
+Guest partners in Friends: Janice, Emily, Mike, Richard
+[series/breaking]
+Characters in Breaking Bad: Walter, Jesse, Skyler, Hank
+People who work for or with Gus: Mike, Gale, Victor, Tyrus
+Things in Breaking Bad: Camper van, Pink teddy bear, Pork pie hat, Chemistry set
+[series/thrones]
+Great houses of Westeros: Stark, Lannister, Targaryen, Baratheon
+Stark children: Sansa, Arya, Bran, Robb
+Places in Westeros: Winterfell, King's Landing, Casterly Rock, The Wall
+[series/thrones+]
+Daenerys's dragons and one famous skull: Drogon, Rhaegal, Viserion, Balerion
+Swords with names: Needle, Ice, Longclaw, Oathkeeper
+[series/stranger]
+Boys in the first season of Stranger Things: Mike, Dustin, Lucas, Will
+Monsters in Stranger Things: Demogorgon, Mind Flayer, Vecna, Demobat
+Things from the 1980s: Walkman, Arcade, Walkie-talkie, Mixtape
+[series/office]
+People in accounting and next to it: Kevin, Oscar, Angela, Creed
+Things Dwight likes: Beets, Bears, Battlestar Galactica, Martial arts
+People in love in The Office: Jim, Pam, Dwight, Angela
+[music]
+Brass instruments: Trumpet, Trombone, Tuba, French horn
+Musical genres: Jazz, Blues, Reggae, Techno
+Voices in a choir: Soprano, Alto, Tenor, Bass
+Things you find on sheet music: Clef, Sharp, Rest, Time signature
+Percussion instruments: Tambourine, Maracas, Triangle, Cymbals
+[music/rock]
+Members of the Beatles: John, Paul, George, Ringo
+Members of Queen: Freddie Mercury, Brian May, Roger Taylor, John Deacon
+Heavy metal bands: Metallica, Iron Maiden, Black Sabbath, Megadeth
+Songs by Queen: Radio Ga Ga, Killer Queen, Under Pressure, Somebody to Love
+Rock singers: Mick Jagger, Bono, Axl Rose, Steven Tyler
+[music/rock+]
+Albums by the Beatles: Revolver, Help!, Abbey Road, Rubber Soul
+Bands from Seattle: Nirvana, Pearl Jam, Soundgarden, Alice in Chains
+[music/pop]
+Songs by ABBA: Waterloo, Mamma Mia, Fernando, Chiquitita
+Songs by Michael Jackson: Thriller, Bad, Beat It, Billie Jean
+Members of the Spice Girls: Posh, Scary, Sporty, Ginger
+Pop singers with one name: Adele, Madonna, Rihanna, Shakira
+[music/hiphop]
+Rappers: Eminem, Drake, Jay-Z, Snoop Dogg
+Parts of hip-hop culture: Rapping, DJing, Breaking, Graffiti
+Women who rap: Nicki Minaj, Cardi B, Missy Elliott, Lauryn Hill
+[music/classical]
+Famous composers: Bach, Mozart, Vivaldi, Chopin
+String instruments of an orchestra: Violin, Viola, Cello, Double bass
+Woodwind instruments: Flute, Oboe, Clarinet, Bassoon
+Ballets: Swan Lake, The Nutcracker, Giselle, Coppélia
+[music/classical+]
+Operas: Carmen, Aida, Tosca, Turandot
+Words for tempo: Allegro, Andante, Presto, Largo
+Works by Beethoven: Moonlight Sonata, Für Elise, Fidelio, Ode to Joy
+[food]
+Kinds of bread: Baguette, Ciabatta, Focaccia, Sourdough
+Spices: Cinnamon, Cumin, Paprika, Turmeric
+Ways to cook an egg: Poached, Scrambled, Fried, Boiled
+Desserts: Tiramisu, Brownie, Cheesecake, Panna cotta
+Kitchen tools: Whisk, Ladle, Grater, Spatula
+Nuts: Almond, Cashew, Walnut, Pistachio
+Japanese food: Sushi, Ramen, Tempura, Miso soup
+Mexican food: Taco, Burrito, Guacamole, Quesadilla
+[food+]
+French mother sauces: Béchamel, Velouté, Espagnole, Hollandaise
+Ways to cut vegetables: Julienne, Brunoise, Chiffonade, Batonnet
+[nature]
+Birds that can't fly: Penguin, Ostrich, Emu, Kiwi
+Trees: Oak, Birch, Willow, Maple
+Dog breeds: Poodle, Beagle, Dachshund, Husky
+Flowers: Tulip, Daisy, Orchid, Sunflower
+Insects: Ant, Wasp, Beetle, Grasshopper
+Fish: Salmon, Trout, Tuna, Herring
+Homes of animals: Nest, Den, Burrow, Hive
+Animals with a pouch: Kangaroo, Koala, Wombat, Possum
+[nature+]
+Groups of animals: Pride, Murder, Pod, Gaggle
+Nocturnal animals: Owl, Bat, Badger, Aardvark
+[sport]
+Swimming strokes: Butterfly, Backstroke, Breaststroke, Crawl
+Track and field events: Javelin, Hurdles, Discus, Pole vault
+Martial arts: Karate, Aikido, Taekwondo, Kendo
+Golf words: Birdie, Bogey, Eagle, Tee
+Sports with a racket or bat: Badminton, Baseball, Cricket, Table tennis
+[sport+]
+Snooker balls by colour: Pink, Brown, Black, Blue
+[sport/football]
+Football positions: Goalkeeper, Striker, Midfielder, Full-back
+Football clubs from Spain: Real Madrid, Barcelona, Sevilla, Valencia
+Football clubs from England: Arsenal, Chelsea, Liverpool, Everton
+Football clubs from Italy: Juventus, Inter, Milan, Napoli
+Things a referee has: Whistle, Yellow card, Red card, Watch
+[sport/basketball]
+NBA teams: Lakers, Bulls, Celtics, Warriors
+Basketball positions: Point guard, Shooting guard, Small forward, Center
+Things you can do in basketball: Dunk, Dribble, Rebound, Block
+[sport/tennis]
+Tennis words: Ace, Deuce, Love, Advantage
+Tennis players: Roger Federer, Rafael Nadal, Novak Djokovic, Andy Murray
+Tennis strokes: Forehand, Backhand, Smash, Lob
+Women who won Grand Slams: Serena Williams, Iga Świątek, Steffi Graf, Maria Sharapova
+[sport/tennis+]
+Grand Slam tournaments: Wimbledon, US Open, Roland Garros, Australian Open
+[sport/winter]
+Winter sports: Biathlon, Curling, Luge, Ski jumping
+Sports on ice: Figure skating, Speed skating, Ice hockey, Curling
+Sports on a sled: Luge, Skeleton, Bobsleigh, Tobogganing
+Alpine skiing events: Slalom, Giant slalom, Super-G, Downhill
+[sport/racing]
+Formula 1 teams: Ferrari, McLaren, Red Bull, Williams
+Formula 1 champions: Ayrton Senna, Lewis Hamilton, Max Verstappen, Niki Lauda
+Flags in racing by colour: Yellow, Red, Blue, Chequered
+Famous circuits: Monza, Silverstone, Spa, Suzuka
+[books]
+Books by Roald Dahl: Matilda, The BFG, The Witches, The Twits
+Parts of a book: Spine, Cover, Index, Preface
+Kinds of books: Atlas, Dictionary, Cookbook, Biography
+Kinds of poem: Haiku, Sonnet, Ode, Limerick
+[books/potter]
+Hogwarts houses: Gryffindor, Slytherin, Ravenclaw, Hufflepuff
+Teachers at Hogwarts: Snape, McGonagall, Lupin, Flitwick
+Weasley children: Ron, Ginny, Percy, Charlie
+Magical creatures at Hogwarts: Hippogriff, House-elf, Thestral, Basilisk
+[books/tolkien]
+Middle-earth peoples: Hobbits, Elves, Dwarves, Orcs
+Hobbits: Frodo, Sam, Merry, Pippin
+Places in Middle-earth: Shire, Mordor, Rivendell, Gondor
+[books/tolkien+]
+Dwarves in The Hobbit: Thorin, Balin, Bombur, Kili
+[books/crime]
+Famous detectives: Sherlock Holmes, Hercule Poirot, Miss Marple, Philip Marlowe
+Books by Agatha Christie: Death on the Nile, Crooked House, The Mousetrap, Endless Night
+Things a detective looks for: Fingerprints, Motive, Alibi, Weapon
+[books/crime+]
+Detectives from the north: Harry Hole, Kurt Wallander, Martin Beck, Erlendur
+[books/classics]
+Famous writers: Jane Austen, Leo Tolstoy, Mark Twain, Franz Kafka
+The Three Musketeers and their friend: Athos, Porthos, Aramis, D'Artagnan
+Plays by Shakespeare: Hamlet, Macbeth, Othello, King Lear
+Books by the Brontë sisters and Jane Austen: Jane Eyre, Wuthering Heights, Emma, Persuasion
+Books by Jules Verne: Around the World in 80 Days, The Mysterious Island, Michael Strogoff, Off on a Comet
+[books/classics+]
+Novels by Charles Dickens: Oliver Twist, Bleak House, Hard Times, Great Expectations
+Russian writers: Chekhov, Gogol, Pushkin, Turgenev
+[science]
+Gases: Oxygen, Helium, Nitrogen, Neon
+Metals: Iron, Copper, Zinc, Aluminium
+Dinosaurs: Triceratops, Stegosaurus, Velociraptor, Diplodocus
+Famous scientists: Newton, Einstein, Darwin, Curie
+Sciences: Physics, Chemistry, Biology, Geology
+Organs: Heart, Liver, Kidney, Lung
+Moons in the solar system: Europa, Titan, Ganymede, Phobos
+Things with a lens: Telescope, Microscope, Camera, Glasses
+[science+]
+Quark flavours: Charm, Strange, Up, Bottom
+Layers of the atmosphere: Troposphere, Stratosphere, Mesosphere, Thermosphere
+Noble gases: Argon, Krypton, Xenon, Radon
+[history]
+English kings by name: Henry, Edward, Richard, Charles
+Explorers: Columbus, Magellan, Marco Polo, Vasco da Gama
+[history+]
+Wives of Henry VIII: Anne Boleyn, Jane Seymour, Catherine Howard, Anne of Cleves
+Battles: Hastings, Waterloo, Gettysburg, Agincourt
+[history/ancient]
+Roman emperors: Nero, Augustus, Caligula, Hadrian
+Ancient peoples: Aztecs, Romans, Egyptians, Vikings
+Inventions of ancient China: Paper, Gunpowder, Compass, Porcelain
+Buildings of the ancient world: Colosseum, Parthenon, Pyramids, Stonehenge
+Things the Romans built: Aqueducts, Baths, Roads, Amphitheatres
+Greek philosophers: Plato, Socrates, Aristotle, Pythagoras
+Ancient cities: Carthage, Babylon, Sparta, Troy
+[history/medieval]
+Weapons of a knight: Lance, Mace, Sword, Dagger
+Parts of a castle: Moat, Drawbridge, Dungeon, Tower
+People in a medieval town: Blacksmith, Baker, Beggar, Monk
+[history/medieval+]
+Viking names: Ragnar, Erik the Red, Harald Bluetooth, Leif Erikson
+Famous kings of the Middle Ages: Charlemagne, Richard the Lionheart, William the Conqueror, Casimir the Great
+[history/wars]
+Leaders in the Second World War: Churchill, Roosevelt, Stalin, De Gaulle
+Leaders in the 20th century: Kennedy, Gorbachev, Mao, Thatcher
+Allied landing beaches on D-Day: Omaha, Utah, Juno, Gold
+Aircraft of the Second World War: Spitfire, Messerschmitt, Mustang, Stuka
+[history/poland]
+Polish kings: Mieszko, Sobieski, Casimir, Jagiełło
+Polish cities: Gdańsk, Kraków, Warsaw, Poznań
+Famous Poles: Copernicus, Chopin, Curie, Wałęsa
+[travel]
+Things to pack: Toothbrush, Passport, Swimsuit, Charger
+Places to sleep: Hostel, Campsite, Hotel, Guesthouse
+Sights in Paris: Louvre, Eiffel Tower, Notre-Dame, Sacré-Coeur
+Ways to travel: Ferry, Tram, Cable car, Bus
+Cities in Italy: Rome, Milan, Naples, Venice
+Currencies: Yen, Euro, Zloty, Peso
+At the airport: Gate, Runway, Check-in, Duty free
+Sights in London: Big Ben, Tower Bridge, London Eye, Buckingham Palace
+[travel+]
+Airport codes: JFK, LAX, CDG, WAW
+Museums: Prado, Louvre, Hermitage, Uffizi
+[cars]
+German car makers: BMW, Audi, Porsche, Opel
+Italian car makers: Ferrari, Fiat, Lamborghini, Maserati
+Parts of a car: Bonnet, Clutch, Gearbox, Exhaust
+Japanese car makers: Toyota, Mazda, Subaru, Honda
+Body types: Estate, Convertible, Hatchback, Saloon
+On the dashboard: Speedometer, Fuel gauge, Radio, Air vents
+Motorbike makers: Harley-Davidson, Yamaha, Ducati, Kawasaki
+Vehicles that help people: Ambulance, Fire engine, Tow truck, Police car
+[cars+]
+Formula 1 circuits: Monza, Silverstone, Suzuka, Interlagos
+Lamborghini models: Diablo, Countach, Huracán, Aventador
+[home]
+Rooms: Kitchen, Bathroom, Bedroom, Hallway
+Tools: Hammer, Screwdriver, Saw, Pliers
+Cleaning things: Mop, Vacuum cleaner, Duster, Sponge
+In the bathroom: Shower, Sink, Toilet, Bathtub
+In the garden shed: Rake, Spade, Lawnmower, Watering can
+Kitchen machines: Dishwasher, Toaster, Blender, Oven
+Herbs for a pot: Basil, Mint, Parsley, Thyme
+On a bed: Duvet, Pillow, Sheet, Blanket
+[home+]
+Kinds of saw: Hacksaw, Jigsaw, Fretsaw, Chainsaw
+Joints in woodwork: Dovetail, Mortise and tenon, Butt, Finger
+[fashion]
+Shoes: Sneakers, Loafers, Sandals, Boots
+Fabrics: Cotton, Silk, Linen, Velvet
+Fashion houses: Gucci, Chanel, Prada, Dior
+Things in a make-up bag: Mascara, Lipstick, Eyeliner, Blusher
+Hairstyles: Bun, Ponytail, Braid, Bob
+Jewellery: Necklace, Bracelet, Ring, Earrings
+Hats: Beret, Beanie, Fedora, Cap
+Patterns: Polka dots, Stripes, Tartan, Leopard print
+[fashion+]
+Necklines: Halter, Boat, Sweetheart, Turtle
+Fashion designers: Donatella Versace, Karl Lagerfeld, Alexander McQueen, Vivienne Westwood
+[cartoons]
+Seven dwarfs: Grumpy, Dopey, Bashful, Sneezy
+The Simpsons: Homer, Marge, Bart, Lisa
+Disney princesses: Ariel, Belle, Mulan, Jasmine
+Characters in Shrek: Donkey, Fiona, Puss in Boots, Lord Farquaad
+Friends of Winnie-the-Pooh: Piglet, Tigger, Eeyore, Owl
+Ninja Turtles: Leonardo, Donatello, Raphael, Michelangelo
+Characters in Toy Story: Woody, Buzz Lightyear, Rex, Slinky Dog
+Paw Patrol pups: Chase, Marshall, Skye, Rubble
+[cartoons+]
+Studio Ghibli films: Ponyo, Spirited Away, Princess Mononoke, Porco Rosso
+DreamWorks films: Madagascar, Antz, Bee Movie, Megamind
+[myths]
+Creatures nobody has photographed well: Yeti, Bigfoot, Loch Ness Monster, Chupacabra
+Mythical creatures: Unicorn, Griffin, Phoenix, Centaur
+[myths/greek]
+Greek heroes: Hercules, Achilles, Perseus, Odysseus
+Monsters in Greek myths: Minotaur, Medusa, Cerberus, Hydra
+Roman gods: Mars, Jupiter, Neptune, Minerva
+[myths/greek+]
+The nine Muses: Clio, Erato, Thalia, Urania
+Rivers of the underworld: Styx, Lethe, Acheron, Cocytus
+[myths/norse]
+Norse gods: Odin, Thor, Loki, Freya
+Things that belong to Odin: Spear, Two ravens, Eight-legged horse, One eye
+Worlds of Norse myth: Asgard, Midgard, Jotunheim, Niflheim
+[myths/norse+]
+Children of Loki: Fenrir, Hel, Jormungandr, Sleipnir
+[myths/slavic]
+Slavic gods: Perun, Veles, Svarog, Mokosh
+Creatures of Slavic folklore: Leshy, Domovoi, Rusalka, Baba Yaga
+Things in Baba Yaga's yard: Hut on chicken legs, Mortar, Fence of bones, Broom
+Polish legends: Wawel Dragon, Warsaw Mermaid, Pan Twardowski, Popiel
+[myths/chinese]
+First animals in the Chinese zodiac: Rat, Ox, Tiger, Rabbit
+Last animals in the Chinese zodiac: Monkey, Rooster, Dog, Pig
+Pilgrims in Journey to the West: Monkey King, Pigsy, Sandy, Tripitaka
+[myths/chinese+]
+Guardians of the four directions: Azure Dragon, White Tiger, Vermilion Bird, Black Tortoise
+[myths/egypt]
+Egyptian gods: Ra, Anubis, Osiris, Isis
+Things found in a pharaoh's tomb: Sarcophagus, Canopic jar, Golden mask, Amulet
+Animals of Egyptian gods: Cat, Jackal, Falcon, Ibis
+Egyptian goddesses: Isis, Bastet, Hathor, Nephthys
+[myths/arthur]
+Knights of King Arthur: Lancelot, Galahad, Percival, Gawain
+Objects in the legends of King Arthur: Excalibur, Round Table, Holy Grail, Green girdle
+Women in the legends of King Arthur: Guinevere, Morgan le Fay, Lady of the Lake, Elaine
+[myths/arthur+]
+Creatures from Irish and Scottish tales: Banshee, Leprechaun, Selkie, Kelpie
+[christmas]
+Santa's reindeer: Dasher, Comet, Cupid, Vixen
+Christmas films: Elf, Home Alone, The Grinch, Klaus
+Things on a Christmas tree: Tinsel, Baubles, Star, Fairy lights
+Christmas sweets: Gingerbread, Candy cane, Marzipan, Chocolate coins
+Christmas songs: Jingle Bells, Silent Night, Deck the Halls, Last Christmas
+Winter clothes: Scarf, Mittens, Beanie, Boots
+Things Santa needs: Sleigh, Chimney, Stocking, Sack
+The Nutcracker: Clara, Mouse King, Sugar Plum Fairy, Drosselmeyer

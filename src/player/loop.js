@@ -1,0 +1,52 @@
+// Timers and keys that belong to the screen on show. leave() stops all of them.
+export let cleanup = [];
+let onkey = null;
+export const setKeys = (f) => (onkey = f);
+addEventListener('keydown', (e) => {
+  if (onkey && !hidden && !e.ctrlKey && !e.metaKey && !e.altKey) onkey(e);
+});
+export const leave = () => {
+  cleanup.forEach((f) => f());
+  cleanup = [];
+  onkey = null;
+  pause(false);
+};
+
+// The game clock stands still while the page is hidden, so a phone call doesn't cost a round.
+let gone = 0,
+  hidden = 0,
+  waiting = [];
+export const now = () => (hidden || performance.now()) - gone;
+let held = false;
+const check = () => {
+  if (document.hidden || held) {
+    hidden ||= performance.now();
+    return;
+  }
+  if (hidden) gone += performance.now() - hidden;
+  hidden = 0;
+  const w = waiting;
+  waiting = [];
+  w.forEach((f) => f());
+};
+document.addEventListener('visibilitychange', check);
+// Stops the clock while something else covers the game, such as its how-to.
+export const pause = (on) => {
+  held = on;
+  check();
+};
+export const every = (f, ms) => {
+  const t = setInterval(() => hidden || f(), ms);
+  cleanup.push(() => clearInterval(t));
+  return () => clearInterval(t);
+};
+// Steps that come due while the page is hidden happen when it comes back.
+export const later = (f, ms) => {
+  let off = false;
+  const go = () => off || (hidden ? waiting.push(go) : f()),
+    t = setTimeout(go, ms);
+  cleanup.push(() => {
+    off = true;
+    clearTimeout(t);
+  });
+};

@@ -1,0 +1,10 @@
+[general]
+Tetris Theme | Korobeiniki | Tetris = 150 | E5 B4:.5 C5:.5 D5 C5:.5 B4:.5 A4 A4:.5 C5:.5 E5 D5:.5 C5:.5 B4:1.5 C5:.5 D5 E5 C5 A4 A4:2 D5:1.5 F5:.5 A5 G5:.5 F5:.5 E5:1.5 C5:.5 E5 D5:.5 C5:.5 B4 B4:.5 C5:.5 D5 E5 C5 A4 A4 ?? blocks are falling
+In the Hall of the Mountain King = 140 | A3:.5 B3:.5 C4:.5 D4:.5 E4:.5 C4:.5 E4 D#4:.5 B3:.5 D#4 D4:.5 Bb3:.5 D4 A3:.5 B3:.5 C4:.5 D4:.5 E4:.5 C4:.5 E4:.5 A4:.5 G4:.5 E4:.5 C4:.5 E4:.5 G4:2 ?? trolls live there
+Für Elise | Fur Elise = 130 | E5:.5 D#5:.5 E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5 A4 C4:.5 E4:.5 A4:.5 B4 E4:.5 G#4:.5 B4:.5 C5 E4:.5 E5:.5 D#5:.5 E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5 A4:2 ?? he wrote it for a girl
+Beethoven's Fifth | Beethoven's 5th = 200 | G4:.5 G4:.5 G4:.5 Eb4:3 F4:.5 F4:.5 F4:.5 D4:3 G4:.5 G4:.5 G4:.5 Eb4:.5 Ab4:.5 Ab4:.5 Ab4:.5 G4:.5 Eb5:.5 Eb5:.5 Eb5:.5 C5:2 ?? fate is knocking on the door
+Toccata and Fugue | Toccata and Fugue in D Minor | Toccata = 80 | A4:.25 G4:.25 A4:2.5 G4:.25 F4:.25 E4:.25 D4:.25 C#4:.5 D4:2.5 A3:.25 G3:.25 A3:2 E3:.5 F3:.5 C#3:.5 D3:2.5 ?? an organ, a cape and a castle
+Ride of the Valkyries | Valkyries = 130 | B3:.75 F#3:.25 B3:.5 D4:1.5 B3:1.5 D4:.75 B3:.25 D4:.5 F#4:1.5 D4:1.5 F#4:.75 D4:.25 F#4:.5 A4:1.5 A3:1.5 D4:.75 A3:.25 D4:.5 F#4:3 ?? helicopters over the jungle
+[christmas]
+God Rest Ye Merry Gentlemen = 170 | E4 E4 B4 B4 A4 G4 F#4 E4 D4 E4 F#4 G4 A4 B4:3 E4 E4 B4 B4 A4 G4 F#4 E4 D4 E4 F#4 G4 A4 B4:3 ?? relax, gentlemen
+Carol of the Bells = 170 | Bb4 A4:.5 Bb4:.5 G4 Bb4 A4:.5 Bb4:.5 G4 Bb4 A4:.5 Bb4:.5 G4 Bb4 A4:.5 Bb4:.5 G4 Bb4 A4:.5 Bb4:.5 G4 D5 C5:.5 D5:.5 Bb4 ?? Ukrainian, and it rings
