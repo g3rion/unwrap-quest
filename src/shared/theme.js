@@ -74,8 +74,17 @@ export function setTheme(id) {
   if (!THEMES[id]) id = 'neutral';
   const t = THEMES[id];
   document.body.dataset.theme = id;
-  document.getElementById('scene')?.remove();
-  document.body.prepend(scene(id));
+  const old = document.getElementById('scene');
+  if (old && old.dataset.of !== id) {
+    // The old place fades away over the new one, and the colours follow (see .turning in style.css).
+    old.removeAttribute('id');
+    document.body.classList.add('turning');
+    setTimeout(() => {
+      old.remove();
+      document.body.classList.remove('turning');
+    }, 600);
+  }
+  if (old?.dataset.of !== id) document.body.prepend(scene(id));
   const kinds = t.fall || t.confetti || (t.snow && ['#eaf0e8']);
   if (!kinds || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const c = h('canvas', { id: 'fall' }),

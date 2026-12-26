@@ -239,7 +239,8 @@ const stars = (n) =>
   ).join('');
 export function scene(theme) {
   const s = SCENES[theme],
-    e = h('div', { id: 'scene' });
+    e = h('div', { id: 'scene', className: 'place' });
+  e.dataset.of = theme;
   e.setAttribute('aria-hidden', 'true');
   e.innerHTML =
     (s.stars ? svg('0 0 1600 700', 'xMidYMin slice', stars(s.stars), 'stars') : '') +

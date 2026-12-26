@@ -2,6 +2,15 @@
 
 The number is in `package.json`, and the start page shows it.
 
+## 0.2.1
+
+- Chess has a new set of pieces, and they glide to their squares.
+- Minefield comes alive: the ground opens in rings, flags drop in, and a mine sets off the others.
+- Confetti flies out of the points you have just won.
+- Deep dive takes answers that say too much: a sakura shrimp counts as a shrimp.
+- In the creator, topics, rewards and songs unfold and fold up, ticks pop, and a new look fades in.
+- After a new version comes out you get all of it at once. Until now a browser could mix old pages with new games.
+
 ## 0.2
 
 - The app is called Unwrap Quest now. Gifts, links and copies made as Key Hunt still open.

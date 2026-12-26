@@ -1,6 +1,6 @@
 import { tr } from '../../shared/i18n.js';
 import { h, btn, shuffle } from '../../shared/dom.js';
-import { fx } from '../fx.js';
+import { fx, move } from '../fx.js';
 import { every, now } from '../loop.js';
 
 export default function mines(u) {
@@ -28,6 +28,79 @@ export default function mines(u) {
     flags.has(i) ? flags.delete(i) : flags.add(i);
     fx('tick');
     paint();
+    if (flags.has(i))
+      move(
+        cells[i].firstChild,
+        [
+          { transform: 'translateY(-130%) rotate(-25deg)', opacity: 0 },
+          { transform: 'translateY(8%) scaleY(.8)', opacity: 1, offset: 0.65 },
+          { transform: 'none' },
+        ],
+        { duration: 320, easing: 'ease-out' },
+      );
+    else move(cells[i], [{ scale: 0.88 }, { scale: 1 }], 160);
+  };
+  const far = (a, b) => Math.hypot((a % W) - (b % W), ((a / W) | 0) - ((b / W) | 0));
+  // The ground gives way in a ring that spreads from the square that was pressed.
+  const dig = (from, fresh) => {
+    for (const c of fresh) {
+      const o = { duration: 280, delay: far(from, c) * 45, easing: 'ease-out', fill: 'backwards' };
+      move(
+        cells[c],
+        [
+          { background: 'var(--cover)', scale: 1 },
+          { background: 'color-mix(in srgb, var(--hot) 45%, var(--cover))', scale: 0.8, offset: 0.45 },
+          { background: 'var(--deep)', scale: 1 },
+        ],
+        o,
+      );
+      const n = cells[c].firstChild;
+      if (n)
+        move(
+          n,
+          [
+            { opacity: 0, scale: 0.2 },
+            { opacity: 0, scale: 0.2, offset: 0.4 },
+            { opacity: 1, scale: 1 },
+          ],
+          o,
+        );
+    }
+  };
+  // The mine that was hit goes off first, the others follow the nearer they are, and the field shakes.
+  const blast = (from) => {
+    move(
+      field,
+      [0, -9, 8, -6, 5, -3, 0].map((x, k) => ({ transform: `translate(${x}px, ${k % 2 ? 4 : -3}px)` })),
+      { duration: 420, easing: 'ease-out' },
+    );
+    for (const c of mine) {
+      const delay = far(from, c) * 85,
+        ring = h('i', { className: 'ring' });
+      cells[c].classList.add('boom');
+      cells[c].append(ring);
+      move(cells[c].firstChild, [{ scale: 0, opacity: 0 }, { scale: 1.9, opacity: 1, offset: 0.4 }, { scale: 1 }], {
+        duration: 380,
+        delay,
+        easing: 'ease-out',
+        fill: 'backwards',
+      });
+      const run = move(
+        ring,
+        [
+          { scale: 0.2, opacity: 1 },
+          { scale: c === from ? 5 : 2.6, opacity: 0 },
+        ],
+        {
+          duration: 520,
+          delay,
+          easing: 'ease-out',
+          fill: 'both',
+        },
+      );
+      if (run) run.onfinish = () => ring.remove();
+      else ring.remove();
+    }
   };
   const step = (i) => {
     if (u.over() || open.has(i)) return;
@@ -37,10 +110,12 @@ export default function mines(u) {
     mine ??= new Set(shuffle([...Array(W * W).keys()].filter((k) => k !== i && !near(i).includes(k))).slice(0, N));
     if (mine.has(i)) {
       paint(true);
+      blast(i);
       u.say(tr('Boom.'), 'bad');
-      return u.end((open.size / SAFE) * 50, tr`You cleared ${open.size} of ${SAFE} squares.`, 700);
+      return u.end((open.size / SAFE) * 50, tr`You cleared ${open.size} of ${SAFE} squares.`, 1300);
     }
-    const q = [i];
+    const q = [i],
+      was = new Set(open);
     while (q.length) {
       const c = q.pop();
       if (open.has(c) || flags.has(c)) continue;
@@ -49,7 +124,22 @@ export default function mines(u) {
     }
     fx('tick');
     paint();
-    if (open.size === SAFE) u.end(worth(), tr('The field is clear.'), 400);
+    dig(
+      i,
+      [...open].filter((c) => !was.has(c)),
+    );
+    if (open.size === SAFE) {
+      // The mines that are left turn into flowers.
+      for (const c of mine) {
+        cells[c].replaceChildren(h('span', { textContent: '🌼' }));
+        move(cells[c].firstChild, [{ scale: 0, rotate: '-90deg' }, { scale: 1.3, offset: 0.7 }, { scale: 1 }], {
+          duration: 420,
+          delay: 250 + far(i, c) * 60,
+          fill: 'backwards',
+        });
+      }
+      u.end(worth(), tr('The field is clear.'), 1200);
+    }
   };
   const cells = Array.from({ length: W * W }, (_, i) =>
     h('button', {
@@ -61,13 +151,15 @@ export default function mines(u) {
       },
     }),
   );
+  const field = h('div', { className: 'mines' }, ...cells);
   const paint = (all) => {
     cells.forEach((c, i) => {
       const o = open.has(i),
         k = o ? count(i) : 0,
         f = flags.has(i);
       c.className = o ? 'open n' + k : '';
-      c.textContent = all && mine.has(i) ? '💣' : o ? k || '' : f ? '🚩' : '';
+      const sign = String(all && mine.has(i) ? '💣' : o ? k || '' : f ? '🚩' : '');
+      if (c.textContent !== sign) c.replaceChildren(...(sign ? [h('span', { textContent: sign })] : []));
       c.setAttribute(
         'aria-label',
         tr`Row ${((i / W) | 0) + 1}, column ${(i % W) + 1}, ${o ? k + ' nearby' : f ? 'flagged' : 'closed'}`,
@@ -88,7 +180,7 @@ export default function mines(u) {
         'A number tells how many of the squares around it hide a mine. Right-click, or use flag mode, to mark one.',
       ),
     }),
-    h('div', { className: 'mines' }, ...cells),
+    field,
     h('div', { className: 'row' }, mode, left),
   );
   paint();

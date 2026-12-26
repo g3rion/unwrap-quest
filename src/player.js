@@ -13,6 +13,7 @@ import { get, put, del, keys } from './shared/store.js';
 import { enter } from './shared/nav.js';
 import { open } from './player/state.js';
 import { board, before } from './player/board.js';
+import { refresh, outdated } from './shared/newest.js';
 import { countdown } from './player/wait.js';
 const app = document.getElementById('app');
 const load = async (path) => {
@@ -209,5 +210,7 @@ addEventListener(
   async (e) => drops(e) && e.dataTransfer.files[0] && fromFile(await e.dataTransfer.files[0].text()),
 );
 addEventListener('hashchange', () => location.reload());
+refresh();
+outdated(() => document.querySelector('.welcome') && refresh());
 if (crypto.subtle) start();
 else app.textContent = tr('This page needs a secure address (https) and a current browser.');

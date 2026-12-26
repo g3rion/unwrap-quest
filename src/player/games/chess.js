@@ -1,5 +1,6 @@
 import { tr } from '../../shared/i18n.js';
 import { h, btn } from '../../shared/dom.js';
+import PIECES from '../../../data/chess-pieces.json';
 import puzzles from '../../../data/chess.txt';
 import { D, draw } from '../state.js';
 import { board, square, white, after, moves, mate } from '../chess-rules.js';
@@ -9,8 +10,17 @@ import { move as animate, fx } from '../fx.js';
 const ALL = puzzles.trim().split('\n'),
   ONE = ALL.filter((l) => l.split(' ').length === 2),
   TWO = ALL.filter((l) => l.split(' ').length > 2),
-  MAN = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' },
   PAY = [1, 0.7, 0.4];
+
+const man = (p) => {
+  const i = h('img', {
+    alt: '',
+    draggable: false,
+    src: 'data:image/svg+xml,' + encodeURIComponent(PIECES[(white(p) ? 'w' : 'b') + p.toUpperCase()]),
+  });
+  i.dataset.man = p;
+  return i;
+};
 
 export default function chess(u) {
   const twos = { easy: 0, hard: 2 }[D.level] ?? 1,
@@ -45,7 +55,8 @@ export default function chess(u) {
       const to = from < 0 ? [] : moves(b, from);
       cells.forEach((c, i) => {
         const p = b[i];
-        c.textContent = p === '.' ? '' : MAN[p.toLowerCase()] + '\uFE0E';
+        // A piece that stays where it is isn't drawn again.
+        if ((c.firstChild?.dataset.man || '.') !== p) c.replaceChildren(...(p === '.' ? [] : [man(p)]));
         c.className =
           (((i >> 3) + i) % 2 ? 'dark' : '') +
           (p !== '.' ? (white(p) ? ' white' : ' black') : '') +
@@ -64,9 +75,18 @@ export default function chess(u) {
       from = -1;
       paint();
       const [x, y] = [(a % 8) - (c % 8), (a >> 3) - (c >> 3)].map((v) => v * cells[c].offsetWidth);
-      const man = h('span', { textContent: cells[c].textContent });
-      cells[c].replaceChildren(man);
-      animate(man, [{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }], 190);
+      const e = cells[c].firstChild;
+      e.style.zIndex = 2;
+      const run = animate(
+        e,
+        [
+          { transform: `translate(${x}px, ${y}px) scale(1.12)` },
+          { transform: 'scale(1.12)', offset: 0.8 },
+          { transform: 'none' },
+        ],
+        { duration: 300, easing: 'cubic-bezier(.3,.7,.3,1)' },
+      );
+      if (run) run.onfinish = () => (e.style.zIndex = '');
     };
     const right = () => {
       const v = V * Math.max(0, PAY[tries] - cost);

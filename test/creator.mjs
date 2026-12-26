@@ -21,7 +21,8 @@ const start = async () => {
     ctx,
     b: (name) => p.getByRole('button', { name, exact: true }),
     at: (i) => p.locator('.steps button').nth(i).click(),
-    inside: () => p.getByLabel('What’s inside').evaluateAll((x) => x.map((i) => i.value)),
+    inside: () =>
+      p.getByLabel('What’s inside').evaluateAll((x) => x.filter((i) => !i.closest('[inert]')).map((i) => i.value)),
     need: () => p.locator('.need').evaluateAll((x) => x.map((i) => +i.value)),
     kept: () => p.waitForTimeout(900),
   };

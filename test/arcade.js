@@ -360,10 +360,7 @@ const ROBOTS = {
       if ($('.msg').classList.contains('ok') && !two) return;
       const b = $$('.chess button'),
         at = (s) => (8 - s[1]) * 8 + s.charCodeAt(0) - 97,
-        now = b.map((c) => {
-          const p = 'kqrbnp'['♚♛♜♝♞♟'.indexOf(c.textContent[0])];
-          return !c.textContent ? '.' : c.classList.contains('white') ? p.toUpperCase() : p;
-        });
+        now = b.map((c) => c.querySelector('[data-man]')?.dataset.man || '.');
       const play = (m) => (b[at(m)].click(), b[at(m.slice(2))].click()),
         hit = CHESS.find((l) => board(l.split(' ')[0]).join() === now.join());
       if (hit) {
@@ -466,7 +463,7 @@ const ROBOTS = {
           const n = shift(x, w);
           if (n.every((v, i) => v === x[i])) continue;
           const s = d ? look(Object.assign([...n], { [n.lastIndexOf(0)]: 2 }), d - 1)[0] : value(n);
-          if (s > best) ((best = s), (way = w));
+          if (!way || s > best) ((best = s), (way = w)); // any move beats none, even in a lost place
         }
         return [best, way];
       },
