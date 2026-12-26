@@ -1,5 +1,6 @@
 import { tr } from '../shared/i18n.js';
 import { h, btn } from '../shared/dom.js';
+import { screen } from '../shared/screen.js';
 import { un } from '../shared/bytes.js';
 import { norm } from '../shared/text.js';
 import { face, clock } from '../shared/games.js';
@@ -150,7 +151,7 @@ function unlock(rewards) {
     fresh.map((r) => r.name),
     () => {
       board();
-      const at = document.querySelector(next() ? `[data-id="${CSS.escape(from.id)}"]` : '.finale');
+      const at = app.querySelector(next() ? `[data-id="${CSS.escape(from.id)}"]` : '.finale');
       at?.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
     },
   );
@@ -221,7 +222,7 @@ let box = null,
 addEventListener('pointerup', (e) => {
   const blank =
     [document.documentElement, document.body, app].includes(e.target) || e.target.classList?.contains('games');
-  if (box || !blank || !D?.word || !next() || !document.querySelector('.games')) return;
+  if (box || !blank || !D?.word || !next() || !app.querySelector('.games')) return;
   const twice = e.timeStamp - tap.t < 450 && Math.hypot(e.pageX - tap.x, e.pageY - tap.y) < 30;
   tap = { t: twice ? 0 : e.timeStamp, x: e.pageX, y: e.pageY };
   if (!twice) return;
@@ -249,7 +250,10 @@ addEventListener('pointerup', (e) => {
 export function before() {
   if (S.read) return board();
   leave();
-  app.replaceChildren(
+  screen(
+    app,
+    'manual',
+    1,
     manual(D.who ? tr`Hi ${D.who}!` : tr('How it works'), PLAYER, tr('To the games'), () => {
       S.read = true;
       save();
@@ -289,11 +293,13 @@ export function board(goBack = back, preview = trying) {
   fill(was);
   was = pts;
   last = null;
-  app.replaceChildren(
+  screen(
+    app,
+    'board',
+    2,
     h(
       'div',
-      { className: 'top' },
-      h('h1', { textContent: D.title }),
+      { className: 'hud' },
       h(
         'div',
         { className: 'row' },
@@ -308,6 +314,7 @@ export function board(goBack = back, preview = trying) {
         soundBtn(),
         back ? btn(tr('Back to the creator'), () => back(), { className: 'quiet' }) : null,
       ),
+      h('h1', { textContent: D.title }),
     ),
     D.who && now ? h('p', { className: 'hello', textContent: tr`Hi ${D.who}!` }) : '',
     h('p', { className: 'intro', textContent: D.intro || '' }),
@@ -394,16 +401,17 @@ export function board(goBack = back, preview = trying) {
       g,
     );
   }
-  document.querySelectorAll('.key').forEach((e, i) => (e.dataset.id = D.rewards[i].id));
+  app.querySelectorAll('.key').forEach((e, i) => (e.dataset.id = D.rewards[i].id));
   if (gain > 0) {
     // Up to the bar, to see the points arrive.
     scrollTo(0, 0);
-    const tile = document.querySelector(`[data-game="${game}"]`);
-    if (tile) fly(tile, bar, gain);
-    setTimeout(() => fill(pts), calm ? 0 : 750);
+    const tile = app.querySelector(`[data-game="${game}"]`);
+    // Once the page has slid in.
+    if (tile) setTimeout(() => fly(tile, bar, gain), calm ? 0 : 340);
+    setTimeout(() => fill(pts), calm ? 0 : 1090);
   } else {
     fill(pts);
-    if (game) document.querySelector(`[data-game="${game}"]`)?.scrollIntoView({ block: 'center' });
+    if (game) app.querySelector(`[data-game="${game}"]`)?.scrollIntoView({ block: 'center' });
   }
   app.append(
     btn(
@@ -421,7 +429,7 @@ export function board(goBack = back, preview = trying) {
 
 // Another tab earned something: show it here too.
 addEventListener('storage', () => {
-  if (!D || !document.querySelector('.games')) return;
+  if (!D || !app.querySelector('.games')) return;
   sync();
   board();
 });

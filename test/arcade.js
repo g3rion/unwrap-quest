@@ -11,8 +11,10 @@ import { board } from '../src/player/chess-rules.js';
 import { shift } from '../src/player/push.js';
 import chess from '../data/chess.txt';
 import { runs } from '../src/player/picross-puzzle.js';
-const $ = (s) => document.querySelector(s),
-  $$ = (s) => [...document.querySelectorAll(s)],
+// Only the screen on show: the one before it may still be sliding out.
+const app = document.getElementById('app'),
+  $ = (s) => app.querySelector(s),
+  $$ = (s) => [...app.querySelectorAll(s)],
   button = (t) => $$('.card button').find((b) => b.textContent === tr(t) && !b.disabled),
   type = (t, el = $('.card input')) => {
     el.value = t;

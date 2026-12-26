@@ -1,10 +1,13 @@
 import { h } from './dom.js';
-// An occasion sets the colours (see style.css), what drifts down the page, and the texts a new gift starts with.
+import { scene } from './scene.js';
+// An occasion sets the colours (see style.css), the place behind the page (see scene.js), what drifts down it, and the texts a new gift starts with.
 export const THEMES = {
   neutral: {
     name: 'Midnight',
     title: 'Something is hidden here',
     intro: 'Play small games, collect points and open what’s inside.',
+    fall: ['✦', '·', '·'],
+    tint: '#f2c14e',
   },
   paper: {
     name: 'Paper, light',
@@ -68,14 +71,17 @@ export const THEMES = {
 let stop = () => {};
 export function setTheme(id) {
   stop();
-  const t = THEMES[id] || THEMES.neutral;
-  document.body.dataset.theme = THEMES[id] ? id : 'neutral';
+  if (!THEMES[id]) id = 'neutral';
+  const t = THEMES[id];
+  document.body.dataset.theme = id;
+  document.getElementById('scene')?.remove();
+  document.body.prepend(scene(id));
   const kinds = t.fall || t.confetti || (t.snow && ['#eaf0e8']);
   if (!kinds || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const c = h('canvas', { id: 'fall' }),
     x = c.getContext('2d');
   c.setAttribute('aria-hidden', 'true');
-  document.body.prepend(c);
+  document.getElementById('scene').after(c);
   const size = () => {
     c.width = innerWidth;
     c.height = innerHeight;

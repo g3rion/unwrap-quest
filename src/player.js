@@ -1,8 +1,11 @@
 // The page for the person who gets the gift. They arrive with a link and start playing.
-import { tr, getLang, setLang, browserLang, keepLang, LANGS } from './shared/i18n.js';
+import { tr, setLang, keptLang, keepLang } from './shared/i18n.js';
 import { version } from '../package.json';
 import './style.css';
 import { h, btn } from './shared/dom.js';
+import { screen } from './shared/screen.js';
+import { icon } from './shared/icons.js';
+import { flags } from './shared/flags.js';
 import { every, leave } from './player/loop.js';
 import { openHash, openFile } from './shared/gift.js';
 import { setTheme } from './shared/theme.js';
@@ -44,7 +47,10 @@ const passwords = (hash) => {
             { className: 'main' },
           );
         inp.onkeydown = (e) => e.key === 'Enter' && go.click();
-        app.replaceChildren(
+        screen(
+          app,
+          'password',
+          1,
           h('h1', { textContent: tr('This gift has a password') }),
           h('p', { className: 'intro', textContent: tr('The person who sent it knows it.') }),
           h('div', { className: 'row', style: 'margin-top:20px' }, h('div', { style: 'flex:0 1 260px' }, inp), go),
@@ -90,20 +96,11 @@ async function fromFile(text) {
     home(e.message);
   }
 }
-const ICON = {
-  plus: '<path d="M26 8h12v18h18v12H38v18H26V38H8V26h18z"/>',
-  pad: '<path d="M20 15h24c9 0 13 7 15 18 2 10 1 18-5 18-5 0-7-4-10-9-1-2-3-3-5-3H25c-2 0-4 1-5 3-3 5-5 9-10 9-6 0-7-8-5-18 2-11 6-18 15-18z"/><path class="cut" d="M20 22v10M15 27h10"/><g class="dots"><circle cx="44" cy="22.500" r="2.200"/><circle cx="44" cy="31.500" r="2.200"/><circle cx="39.500" cy="27" r="2.200"/><circle cx="48.500" cy="27" r="2.200"/></g>',
-};
-const icon = (k) => {
-  const e = h('span', { className: 'ico' });
-  e.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true">${ICON[k]}</svg>`;
-  return e;
-};
 // The start page: make a gift, or play one that came as a file. A link goes straight to the game instead.
 async function home(problem) {
-  setLang(browserLang());
+  setLang(keptLang());
   setTheme('neutral');
-  document.title = 'Key Hunt';
+  document.title = 'Unwrap Quest';
   const old = [];
   for (const k of (await keys()).filter((k) => k.startsWith('gift:'))) old.push([k, await get(k)]);
   old.sort((a, b) => b[1].at - a[1].at);
@@ -112,19 +109,10 @@ async function home(problem) {
       hidden: true,
       onchange: async () => file.files[0] && fromFile(await file.files[0].text()),
     }),
-    language = h(
-      'select',
-      {
-        className: 'lang',
-        ariaLabel: 'Language / Język',
-        onchange: () => {
-          keepLang(language.value);
-          home();
-        },
-      },
-      ...Object.entries(LANGS).map(([value, textContent]) => h('option', { value, textContent, lang: value })),
-    );
-  language.value = getLang();
+    language = flags((l) => {
+      keepLang(l);
+      home();
+    });
   const msg = h('p', { className: 'msg bad', role: 'status', textContent: problem || '' }),
     link = h('input', {
       ariaLabel: tr('Link to the gift'),
@@ -138,11 +126,15 @@ async function home(problem) {
       if (m) location.hash = m[0];
       else msg.textContent = tr('That isn’t a link to a gift.');
     };
-  app.replaceChildren(
+  screen(
+    app,
+    'home',
+    0,
     h('div', { className: 'row', style: 'justify-content:flex-end' }, language),
     h(
       'div',
       { className: 'welcome' },
+      h('p', { className: 'brand', textContent: 'Unwrap Quest' }),
       h('h1', { textContent: tr('Welcome') }),
       h('p', {
         className: 'intro',

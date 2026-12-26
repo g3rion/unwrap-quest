@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
 import { skip } from './skip.js';
 const { chromium } = createRequire(import.meta.url)(execSync('npm root -g').toString().trim() + '/playwright');
-const file = 'file://' + process.cwd() + '/key-hunt-try.html',
+const file = 'file://' + process.cwd() + '/unwrap-quest-try.html',
   errors = [];
 const browser = await chromium.launch();
 const start = async () => {

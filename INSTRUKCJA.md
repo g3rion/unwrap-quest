@@ -1,11 +1,11 @@
-# Instrukcja po polsku
+# Unwrap Quest: instrukcja po polsku
 
 Prezent ukryty za mini-grami. Strona startowa ma dwie drogi:
 
 - **Kreator** dla osoby, która robi prezent: nagrody, wygląd, gry, pytania i muzyka, zabezpieczenia, wysyłka.
 - **Graj** dla osoby obdarowanej: otwiera link lub plik, zbiera punkty i otwiera nagrody. Link prowadzi od razu do prezentu.
 
-Nic nie jest wysyłane na żaden serwer. Przed kreatorem i przed grami pojawia się krótka instrukcja, do której można wrócić przyciskiem.
+Nic nie jest wysyłane na żaden serwer. Aplikacja startuje po angielsku, a flagi na górze strony przełączają ją na polski. Przed kreatorem i przed grami pojawia się krótka instrukcja, krok po kroku, do której można wrócić przyciskiem.
 
 ## Publikacja na GitHub Pages (za darmo)
 

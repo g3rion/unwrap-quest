@@ -3,6 +3,6 @@ export const skip = (context) =>
   context.addInitScript(() => {
     if (!/^(file|http)/.test(location.protocol)) return;
     new MutationObserver(() =>
-      document.querySelectorAll('.manual > .main, .how:not([hidden]) > .main').forEach((b) => b.click()),
+      document.querySelectorAll('#app .manual .skip, #app .how:not([hidden]) > .main').forEach((b) => b.click()),
     ).observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
   });

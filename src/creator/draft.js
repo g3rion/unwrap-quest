@@ -132,7 +132,7 @@ const early = (st) => ({
 // Just enough of a gift to look at the countdown before the rest is filled in.
 export const waitOnly = (st) => ({
   id: st.id,
-  title: named(st)(st.title) || 'Key Hunt',
+  title: named(st)(st.title) || 'Unwrap Quest',
   theme: st.theme,
   topics: ['general'],
   games: ['odd'],
@@ -174,7 +174,7 @@ export function toGift(st) {
   const gift = {
     id: st.id,
     ...(st.lang !== 'en' && { lang: st.lang }),
-    title: name(st.title) || 'Key Hunt',
+    title: name(st.title) || 'Unwrap Quest',
     intro: name(st.intro),
     ...(st.who.trim() && { who: st.who.trim() }),
     ...(st.from.trim() && { from: st.from.trim() }),

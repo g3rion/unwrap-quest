@@ -1,5 +1,6 @@
 import { tr } from '../shared/i18n.js';
 import { h, btn } from '../shared/dom.js';
+import { screen } from '../shared/screen.js';
 import { face } from '../shared/games.js';
 import { HOW } from '../shared/how.js';
 import { D, S, save, total, next, needs, rest } from './state.js';
@@ -68,11 +69,11 @@ export function play(id, board) {
   };
   const card = h(
     'div',
-    { className: 'card in' },
+    { className: 'card game-card' },
     h(
       'div',
       { className: 'top' },
-      h('h2', { textContent: `${ic} ${tr(n)}` }),
+      h('h2', {}, h('span', { className: 'ic', textContent: ic }), ' ' + tr(n)),
       h(
         'div',
         { className: 'row' },
@@ -105,11 +106,14 @@ export function play(id, board) {
         need = next() ? needs(next()) : 0;
       const b = btn(tr('Back to the games'), () => back(), { className: 'main' });
       let big;
-      app.replaceChildren(
+      screen(
+        app,
+        'result',
+        4,
         h(
           'div',
-          { className: 'card in' },
-          h('h2', { textContent: `${ic} ${tr(n)}` }),
+          { className: 'card result' },
+          h('h2', {}, h('span', { className: 'ic', textContent: ic }), ' ' + tr(n)),
           (big = h('div', { className: 'score', textContent: 0 })),
           text ? h('p', { textContent: text }) : '',
           h('p', {
@@ -276,12 +280,12 @@ export function play(id, board) {
       return h(
         'div',
         { className: 'row' },
-        h('div', { style: 'flex:1 1 220px' }, inp),
+        h('div', { style: 'flex:1 1 130px' }, inp),
         btn(tr('Enter'), go, { className: 'main' }),
       );
     },
   };
-  app.replaceChildren(card);
+  screen(app, 'game', 3, card);
   scrollTo(0, 0);
   if (D.guide !== 'ask' && !S.guide?.[id]) explain(true);
   else shut();

@@ -23,7 +23,7 @@ await build({
 const page = readFileSync('src/page.html', 'utf8');
 writeFileSync(
   'docs/index.html',
-  page.replace('{{create}}', './create.html').replaceAll('{{name}}', 'player').replace('{{play}}', './').replace('{{title}}', 'Key Hunt'),
+  page.replace('{{create}}', './create.html').replaceAll('{{name}}', 'player').replace('{{play}}', './').replace('{{title}}', 'Unwrap Quest'),
 );
 writeFileSync(
   'docs/create.html',
@@ -47,12 +47,12 @@ const one = await build({
 });
 const [js, css] = ['.js', '.css'].map((x) => one.outputFiles.find((f) => f.path.endsWith(x)).text);
 writeFileSync(
-  'key-hunt-try.html',
+  'unwrap-quest-try.html',
   page
     .replace('{{play}}', '')
     .replace('{{create}}', '#create')
-    .replace('{{title}}', 'Key Hunt')
+    .replace('{{title}}', 'Unwrap Quest')
     .replace("script-src 'self'", "script-src 'unsafe-inline'")
-    .replace(/<link[^>]*>/, () => `<style>${css}</style>`)
+    .replace(/<link rel="stylesheet"[^>]*>/, () => `<style>${css}</style>`)
     .replace(/<script.*<\/script>/, () => `<script>${js.replace(/<\/script/gi, '<\\/script')}</script>`),
 );
