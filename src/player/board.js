@@ -1,0 +1,427 @@
+import { tr } from '../shared/i18n.js';
+import { h, btn } from '../shared/dom.js';
+import { un } from '../shared/bytes.js';
+import { norm } from '../shared/text.js';
+import { face } from '../shared/games.js';
+import { safeUrl } from '../shared/gift.js';
+import { D, S, save, sync, reset, total, next, needs, opened } from './state.js';
+import { leave, every } from './loop.js';
+import { fx, move, calm, confetti, soundBtn } from './fx.js';
+import { manual, PLAYER } from '../shared/manual.js';
+import { opening } from './opening.js';
+import { play } from './play.js';
+const app = document.getElementById('app');
+
+// A reward is { id, name, need, type, ... }: text (a key, code or message), link (url) or file (file, mime, data).
+function contents(r) {
+  if (r.type === 'link') {
+    const url = safeUrl(r.url);
+    return url
+      ? h('p', {}, h('a', { href: url, target: '_blank', rel: 'noopener noreferrer', textContent: url }))
+      : h('div', { className: 'big', textContent: r.url });
+  }
+  if (r.type === 'file') {
+    const url = URL.createObjectURL(new Blob([un(r.data)], { type: r.mime }));
+    const picture = /^image\/(png|jpeg|gif|webp)$/.test(r.mime);
+    return h(
+      'div',
+      {},
+      picture ? h('img', { src: url, alt: r.name, className: 'gift-pic' }) : null,
+      h('p', {}, h('a', { href: url, download: r.file, textContent: tr('Save ') + r.file })),
+    );
+  }
+  const copy = btn(tr('Copy'), async () => {
+    try {
+      await navigator.clipboard.writeText(r.text);
+      copy.textContent = tr('Copied');
+    } catch (e) {
+      copy.textContent = tr('Select it and press Ctrl+C');
+    }
+  });
+  return h('div', {}, h('div', { className: 'big', textContent: r.text }), h('p', {}, copy));
+}
+
+// Scratch it off, or knock on the box. Either way there is a plain button too, for keyboards and shaky hands.
+function wrapped(r) {
+  const done = () => {
+    S.seen = { ...S.seen, [r.id]: true };
+    save();
+    fx('win');
+    confetti();
+    board();
+  };
+  if (r.wrap === 'box') {
+    let knocks = 0;
+    const b = h('button', {
+      type: 'button',
+      className: 'box',
+      textContent: '🎁',
+      ariaLabel: tr('Unwrap ') + r.name,
+      onclick: () => {
+        fx('tick');
+        if (++knocks >= 4) return done();
+        b.style.fontSize = 74 + knocks * 14 + 'px';
+        move(
+          b,
+          [0, -9, 8, -6, 4, 0].map((d) => ({ transform: `rotate(${d}deg)` })),
+          300,
+        );
+      },
+    });
+    return h(
+      'div',
+      { className: 'center' },
+      b,
+      h('p', { className: 'mut small', textContent: tr('Knock on it a few times.') }),
+    );
+  }
+  const under = h('div', { inert: true }, contents(r)),
+    c = h('canvas', { ariaHidden: 'true' }),
+    x = c.getContext('2d', { willReadFrequently: true });
+  let begun = false,
+    last = null;
+  const cover = new ResizeObserver(() => {
+    if (begun || !under.offsetWidth) return;
+    c.width = under.offsetWidth;
+    c.height = under.offsetHeight;
+    x.fillStyle = '#9aa3b2';
+    x.fillRect(0, 0, c.width, c.height);
+    x.fillStyle = '#c3cad6';
+    x.font = '600 18px sans-serif';
+    for (let y = 22; y < c.height + 20; y += 34)
+      for (let k = (y % 68) - 60; k < c.width; k += 130) x.fillText(tr('scratch me'), k, y);
+  });
+  cover.observe(under);
+  c.onpointerdown = (e) => {
+    c.setPointerCapture(e.pointerId);
+    begun = true;
+    last = null;
+    c.onpointermove(e);
+  };
+  c.onpointermove = (e) => {
+    if (!e.buttons) return;
+    const at = [e.offsetX, e.offsetY];
+    x.globalCompositeOperation = 'destination-out';
+    x.lineWidth = 38;
+    x.lineCap = 'round';
+    x.beginPath();
+    x.moveTo(...(last || at));
+    x.lineTo(at[0] + 0.1, at[1]);
+    x.stroke();
+    last = at;
+  };
+  c.onpointerup = () => {
+    const d = x.getImageData(0, 0, c.width, c.height).data;
+    let clear = 0,
+      n = 0;
+    for (let i = 3; i < d.length; i += 40) {
+      n++;
+      if (!d[i]) clear++;
+    }
+    if (clear > n * 0.5) {
+      cover.disconnect();
+      done();
+    }
+  };
+  return h(
+    'div',
+    {},
+    h('div', { className: 'scratch' }, under, c),
+    h(
+      'p',
+      {},
+      btn(
+        tr('Just show me'),
+        () => {
+          cover.disconnect();
+          done();
+        },
+        { className: 'quiet' },
+      ),
+    ),
+  );
+}
+
+function unlock(rewards) {
+  const from = rewards[0],
+    fresh = rewards.filter((r) => !S.found[r.id]);
+  opened(rewards);
+  opening(
+    fresh.map((r) => r.name),
+    () => {
+      board();
+      const at = document.querySelector(next() ? `[data-id="${CSS.escape(from.id)}"]` : '.finale');
+      at?.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    },
+  );
+}
+
+// Everything is open: the giver's last words, and how the whole thing went.
+function finale() {
+  const played = D.games.filter((id) => S.plays[id]),
+    tries = Object.values(S.plays).reduce((a, b) => a + b, 0),
+    full = D.games.filter((id) => S.best[id] >= 100).length,
+    top = [...played].sort((a, b) => S.plays[b] - S.plays[a])[0],
+    fact = (n, t) => h('div', {}, h('span', { textContent: t }), h('b', { textContent: n }));
+  return h(
+    'section',
+    { className: 'finale card in' },
+    h('h2', { textContent: D.who ? tr`That’s everything, ${D.who}!` : tr('That’s everything!') }),
+    D.finale ? h('p', { className: 'letter', textContent: D.finale }) : null,
+    D.from ? h('p', { className: 'letter sign', textContent: D.from }) : null,
+    h(
+      'div',
+      { className: 'facts' },
+      fact(total(), tr('Points')),
+      fact(`${played.length}/${D.games.length}`, tr('Games played')),
+      fact(tries, tr('Tries')),
+      fact(full, tr('Full hundreds')),
+    ),
+    top
+      ? h('p', {
+          className: 'mut',
+          textContent: tr`Played most often: ${face(top, D)
+            .slice(0, 2)
+            .map((x, i) => (i ? tr(x) : x))
+            .join(' ')}.`,
+        })
+      : null,
+  );
+}
+
+// The points on their way from the game to the bar.
+function fly(from, bar, n) {
+  const a = from.getBoundingClientRect(),
+    b = bar.getBoundingClientRect(),
+    e = h('div', { className: 'fly', textContent: '+' + n });
+  e.style.left = a.left + a.width / 2 + 'px';
+  e.style.top = Math.min(a.top + a.height / 2, innerHeight - 40) + 'px';
+  document.body.append(e);
+  const to = {
+    x: b.left + b.width / 2 - (a.left + a.width / 2),
+    y: b.top - Math.min(a.top + a.height / 2, innerHeight - 40),
+  };
+  const run = move(
+    e,
+    [
+      { transform: 'translate(-50%,-50%) scale(.6)', opacity: 0 },
+      { transform: 'translate(-50%,-50%) scale(1.5)', opacity: 1, offset: 0.25 },
+      { transform: `translate(calc(-50% + ${to.x}px), calc(-50% + ${to.y}px)) scale(.7)`, opacity: 0.9 },
+    ],
+    { duration: 850, easing: 'ease-in-out' },
+  );
+  if (run) run.onfinish = () => e.remove();
+  else e.remove();
+}
+
+// The hidden way out: a double click or double tap on empty space on this page opens a blank box for the giver's word.
+// Taps are counted here because phones don't all send dblclick. A wrong word just closes the box.
+let box = null,
+  tap = { t: 0 };
+addEventListener('pointerup', (e) => {
+  const blank =
+    [document.documentElement, document.body, app].includes(e.target) || e.target.classList?.contains('games');
+  if (box || !blank || !D?.word || !next() || !document.querySelector('.games')) return;
+  const twice = e.timeStamp - tap.t < 450 && Math.hypot(e.pageX - tap.x, e.pageY - tap.y) < 30;
+  tap = { t: twice ? 0 : e.timeStamp, x: e.pageX, y: e.pageY };
+  if (!twice) return;
+  const shut = () => {
+    const b = box;
+    box = null;
+    b?.remove();
+  };
+  box = h('input', { className: 'aux', autocomplete: 'off', spellcheck: false, onblur: shut });
+  box.style.left = Math.max(8, Math.min(e.pageX - 80, innerWidth - 190)) + 'px';
+  box.style.top = e.pageY - 20 + 'px';
+  box.onkeydown = (k) => {
+    if (k.key === 'Escape') return shut();
+    if (k.key !== 'Enter') return;
+    const hit = norm(box.value) === norm(D.word);
+    shut();
+    if (hit) unlock(D.rewards);
+  };
+  document.body.append(box);
+  // After the tap has finished, or the page takes the focus back.
+  setTimeout(() => box?.focus(), 0);
+});
+
+// The player's manual comes once before the games, and a button on the page with the games brings it back.
+export function before() {
+  if (S.read) return board();
+  leave();
+  app.replaceChildren(
+    manual(D.who ? tr`Hi ${D.who}!` : tr('How it works'), PLAYER, tr('To the games'), () => {
+      S.read = true;
+      save();
+      board();
+      scrollTo(0, 0);
+    }),
+  );
+  scrollTo(0, 0);
+}
+let back, trying, gift, was, last;
+export function board(goBack = back, preview = trying) {
+  back = goBack;
+  trying = preview;
+  leave();
+  const pts = total(),
+    now = next(),
+    // The bar runs to the last reward, with a mark where each one opens.
+    most = Math.max(...D.rewards.map(needs)),
+    bar = h('div', { className: 'bar' }, h('div')),
+    road = h(
+      'div',
+      { className: 'road' },
+      bar,
+      ...D.rewards.map((r) => {
+        const m = h('i', { textContent: S.found[r.id] ? '✓' : '🎁', title: `${r.name}: ${needs(r)}` });
+        m.className = S.found[r.id] ? 'got' : pts >= needs(r) ? 'ready' : '';
+        m.style.left = (needs(r) / most) * 100 + '%';
+        return m;
+      }),
+    ),
+    fill = (p) => (bar.firstChild.style.transform = `scaleX(${now ? Math.min(1, p / most) : 1})`);
+  const fresh = gift !== D;
+  if (fresh) was = pts;
+  gift = D;
+  const gain = pts - was,
+    game = last;
+  fill(was);
+  was = pts;
+  last = null;
+  app.replaceChildren(
+    h(
+      'div',
+      { className: 'top' },
+      h('h1', { textContent: D.title }),
+      h(
+        'div',
+        { className: 'row' },
+        btn(
+          tr('How it works'),
+          () => {
+            S.read = false;
+            before();
+          },
+          { className: 'quiet' },
+        ),
+        soundBtn(),
+        back ? btn(tr('Back to the creator'), () => back(), { className: 'quiet' }) : null,
+      ),
+    ),
+    D.who && now ? h('p', { className: 'hello', textContent: tr`Hi ${D.who}!` }) : '',
+    h('p', { className: 'intro', textContent: D.intro || '' }),
+    now ? '' : finale(),
+    road,
+    ...D.rewards.map((r) => {
+      const got = S.found[r.id],
+        ready = !got && pts >= needs(r);
+      return h(
+        'div',
+        { className: 'key' + (got ? ' got' : r === now ? ' now' : '') + (ready ? ' ready' : '') },
+        h('b', { textContent: r.name }),
+        h('small', { textContent: got ? tr(' Opened') : tr` ${pts} of ${needs(r)} points` }),
+        got
+          ? r.wrap && !S.seen?.[r.id]
+            ? wrapped(r)
+            : h('div', {}, contents(r), r.note ? h('p', { className: 'note', textContent: r.note }) : null)
+          : ready
+            ? h(
+                'p',
+                { style: 'margin:10px 0 0' },
+                btn(tr('Open ') + r.name, () => unlock([r]), { className: 'main' }),
+              )
+            : null,
+      );
+    }),
+  );
+  if (trying && now)
+    app.append(
+      h(
+        'p',
+        { className: 'tip' },
+        tr('You’re trying it out. Points aren’t kept. '),
+        btn(tr('Give me 100 points'), () => {
+          const g = D.games.find((x) => !S.best[x]);
+          if (g) S.best[g] = 100;
+          board();
+        }),
+      ),
+    );
+  {
+    const g = h('div', { className: 'games' + (fresh ? '' : ' calm') });
+    D.games.forEach((id, i) => {
+      const [ic, n, d] = face(id, D),
+        best = S.best[id],
+        pt = h('span', { className: 'pt' });
+      const e = h(
+        'button',
+        {
+          type: 'button',
+          className: 'game',
+          style: `--i:${i}`,
+          onclick: () => {
+            fx('tick');
+            last = id;
+            play(id, () => board());
+          },
+        },
+        h('span', { className: 'ic', textContent: ic }),
+        h('b', { textContent: tr(n) }),
+        pt,
+        h('span', { className: 'd', textContent: tr(d) }),
+      );
+      e.style.setProperty('--b', (best || 0) / 100);
+      e.dataset.game = id;
+      const tick = () => {
+        const w = Math.ceil(((S.wait[id] || 0) - Date.now()) / 1000);
+        e.disabled = w > 0;
+        pt.textContent = w > 0 ? `${w}s` : (best ?? '');
+        e.style.setProperty('--w', Math.max(0, Math.min(1, w / 45)));
+      };
+      tick();
+      every(tick, 500);
+      g.append(e);
+    });
+    app.append(
+      h('h2', { textContent: now ? tr('Pick a game') : tr('Play on, just for fun'), style: 'margin:26px 0 6px' }),
+      h('p', {
+        className: 'mut',
+        textContent: tr(
+          'Each game gives up to 100 points, and only your best score counts. Points carry over to the next reward.',
+        ),
+      }),
+      g,
+    );
+  }
+  document.querySelectorAll('.key').forEach((e, i) => (e.dataset.id = D.rewards[i].id));
+  if (gain > 0) {
+    // Up to the bar, to see the points arrive.
+    scrollTo(0, 0);
+    const tile = document.querySelector(`[data-game="${game}"]`);
+    if (tile) fly(tile, bar, gain);
+    setTimeout(() => fill(pts), calm ? 0 : 750);
+  } else {
+    fill(pts);
+    if (game) document.querySelector(`[data-game="${game}"]`)?.scrollIntoView({ block: 'center' });
+  }
+  app.append(
+    btn(
+      tr('Start over'),
+      () => {
+        if (confirm(tr('Erase your points and start over?'))) {
+          reset();
+          board();
+        }
+      },
+      { className: 'reset' },
+    ),
+  );
+}
+
+// Another tab earned something: show it here too.
+addEventListener('storage', () => {
+  if (!D || !document.querySelector('.games')) return;
+  sync();
+  board();
+});

@@ -1,0 +1,295 @@
+// node test/unit.mjs
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { suggest } from '../src/creator/analyze.js';
+import { toHash, toFile, openHash, openFile, lockCopy, safeUrl, newKey } from '../src/shared/gift.js';
+import { questionsFor, DEFAULTS } from '../src/shared/content.js';
+import { puzzle, solutions } from '../src/player/picross-puzzle.js';
+import { fresh, newReward, recommended, tune, problems, picked, readDraft } from '../src/creator/draft.js';
+import { tr, setLang } from '../src/shared/i18n.js';
+import pl from '../src/shared/pl.js';
+import { THEMES } from '../src/shared/theme.js';
+import { TOPICS } from '../src/shared/content.js';
+import { texts } from './texts.mjs';
+import { SETS } from '../src/creator/sets.js';
+import { board, square, white, after, moves, mate } from '../src/player/chess-rules.js';
+import { make, solve } from '../src/player/sudoku-grid.js';
+import { deal, solve as solvePour } from '../src/player/pour-rules.js';
+import { push } from '../src/player/push.js';
+import { GIVER, PLAYER } from '../src/shared/manual.js';
+import { HOW } from '../src/shared/how.js';
+import { GAMES, LOOKS } from '../src/shared/games.js';
+import { FMT, parse } from '../src/shared/questions.js';
+import { norm } from '../src/shared/text.js';
+
+// A made-up song: silence, quiet verse, loud chorus, verse, chorus, bridge, chorus.
+const sr = 32000,
+  out = [];
+const N = { C: 261.6, D: 293.7, E: 329.6, F: 349.2, G: 392, A: 440, B: 493.9 };
+const bars = (chords, amp, sec) => {
+  for (let i = 0; i < sec * sr; i++) {
+    const c = chords[Math.floor(i / sr / 2) % chords.length];
+    out.push(
+      [...c].reduce((a, n) => a + Math.sin((2 * Math.PI * N[n] * i) / sr), 0) * amp + (Math.random() - 0.5) * amp * 0.3,
+    );
+  }
+};
+const verse = ['ACE', 'DFA', 'EGB', 'ACE', 'DFA', 'CEG', 'EGB', 'ACE'],
+  chorus = ['FAC', 'GBD', 'CEG', 'ACE', 'FAC', 'CEG', 'GBD', 'CEG'];
+for (let i = 0; i < sr * 1.5; i++) out.push(0);
+bars(verse, 0.06, 32);
+bars(chorus, 0.2, 16);
+bars(['DFA', 'ACE', 'CEG', 'FAC'], 0.06, 32);
+bars(chorus, 0.2, 16);
+bars(['BDF', 'EGB', 'ACE', 'DFA'], 0.1, 16);
+bars(chorus, 0.2, 16);
+const t = performance.now(),
+  s = Object.fromEntries(suggest(Float32Array.from(out), sr).map((x) => [x.name, x.at]));
+console.log('suggested', s, Math.round(performance.now() - t) + ' ms');
+assert.ok(Math.abs(s.Start - 1.5) < 0.2);
+assert.ok(
+  [33.5, 97.5, 129.5].some((x) => Math.abs((s.Chorus ?? s['Big moment']) - x) <= 2.1),
+  'chorus',
+);
+
+for (const id of Object.keys(FMT))
+  assert.deepEqual(parse(id, readFileSync(`data/questions/${id}.txt`, 'utf8')).errors, []);
+for (const p of parse('dive', readFileSync('data/questions/dive.txt', 'utf8')).entries) {
+  const seen = new Map();
+  p.t.flat().forEach((a) =>
+    a.forEach((x) => {
+      assert.ok(norm(x) && (seen.get(norm(x)) ?? a) === a, `${p.q}: ${x}`);
+      seen.set(norm(x), a);
+    }),
+  );
+}
+const flags = JSON.parse(readFileSync('data/flags.json')),
+  places = JSON.parse(readFileSync('data/places.json'));
+assert.equal(flags.length, 209);
+for (const f of flags) assert.ok(places[f.n[0]], f.n[0]);
+for (const n of ['Poland', 'Germany', 'France', 'United States of America', 'United Kingdom'])
+  assert.ok(
+    flags.some((f) => f.n[0] === n),
+    n,
+  );
+
+const g = {
+  id: 'x',
+  title: 'T',
+  topics: ['general'],
+  games: ['wordle', 'constructor'],
+  rewards: [{ id: 'a', text: 'SECRET-KEY' }],
+};
+const none = async () => {
+    throw Error('404');
+  },
+  link = await toHash(g),
+  key = newKey(),
+  file = await toFile(g, key);
+assert.deepEqual((await openHash(link, none)).games, ['wordle']);
+await assert.rejects(openHash(link.slice(0, -9), none), /isn’t complete/);
+assert.ok(
+  !file.includes('SECRET-KEY') && !file.includes(key),
+  'the uploaded file holds neither the reward nor the key',
+);
+assert.equal(
+  (await openHash(`#f=name.${key}`, async (p) => (assert.equal(p, 'gifts/name.keyhunt'), file))).rewards[0].text,
+  'SECRET-KEY',
+);
+await assert.rejects(
+  openHash(`#f=name.${newKey()}`, async () => file),
+  /don’t fit together/,
+);
+await assert.rejects(openHash(`#f=name.${key}`, none), /isn’t here yet/);
+await assert.rejects(openHash('#f=../x.' + key, none), /isn’t complete/);
+// With a password: a wrong one is asked again
+for (const [hash, load] of [
+  [await toHash(g, 'sesame'), none],
+  [`#f=n.${key}`, async () => await toFile(g, key, 'sesame')],
+]) {
+  const asked = [],
+    tries = ['wrong', 'sesame '];
+  assert.equal((await openHash(hash, load, async (w) => (asked.push(w), tries.shift()))).title, 'T');
+  assert.deepEqual(asked, [false, true]);
+}
+// A file that opens on its own, with and without a password. The one for the site doesn't.
+assert.equal((await openFile(await toFile(g, newKey(), '', true))).title, 'T');
+assert.equal((await openFile(await toFile(g, newKey(), 'sesame', true), async () => 'sesame')).title, 'T');
+await assert.rejects(openFile(file), /only opens with the link/);
+await assert.rejects(openFile('hello'), /isn’t a gift file/);
+await assert.rejects(openFile(JSON.stringify({ app: 'keyhunt-draft' })), /Open it in the creator/);
+// The giver's copy, plain and locked
+{
+  const st = { ...fresh(), title: 'Mine', rewards: [{ ...newReward(), text: 'SECRET-KEY' }] },
+    text = await lockCopy(st, 'sesame'),
+    words = ['wrong', 'sesame'];
+  assert.ok(!text.includes('SECRET-KEY') && (await lockCopy(st, '')).includes('SECRET-KEY'));
+  assert.equal((await readDraft(text, st, undefined, async () => words.shift())).st.rewards[0].text, 'SECRET-KEY');
+  assert.equal((await readDraft(await lockCopy(st, ''), st)).st.title, 'Mine');
+}
+assert.equal(safeUrl('javascript:alert(1)'), null);
+// Every topic on its own still fills every game
+// No doubles inside a topic, and every answer in Deep dive counts once
+for (const id of Object.keys(FMT)) {
+  const { entries, errors } = parse(id, DEFAULTS[id]);
+  assert.deepEqual(errors, []);
+  const seen = new Set();
+  for (const e of entries) {
+    assert.ok(e.topic in TOPICS, `${id}: ${e.topic}`);
+    const key = e.topic + JSON.stringify(e.w ?? e.q ?? e.n);
+    assert.ok(id === 'ranks' || !seen.has(key), `${id} twice: ${key}`);
+    seen.add(key);
+    if (id === 'quick') assert.equal(new Set(e.a.map(norm)).size, 4, e.q);
+    if (id === 'groups') assert.equal(new Set(e.t.map(norm)).size, 4, e.n);
+    if (id === 'dive') {
+      const all = e.t.flatMap((x) => x.flatMap((a) => [...new Set(a.map(norm))])),
+        twice = all.filter((x, i) => all.indexOf(x) !== i);
+      assert.deepEqual(twice, [], e.q);
+    }
+  }
+}
+// A topic known a little leaves out the hard entries
+assert.ok(
+  questionsFor(['gaming'], {}, ['gaming']).questions.quick.every((e) => !e.hard) &&
+    questionsFor(['gaming']).questions.quick.some((e) => e.hard),
+);
+// The player's manual keeps the secrets
+assert.doesNotMatch(JSON.stringify(PLAYER), /way out|double|secret|word|slowly/i);
+assert.deepEqual(Object.keys(HOW).sort(), Object.keys(GAMES).sort());
+for (const topic of Object.keys(TOPICS)) {
+  const { questions: q } = questionsFor([topic]);
+  assert.ok(
+    q.dive.length >= 5 &&
+      q.groups.length >= 8 &&
+      q.quick.length >= 10 &&
+      q.clues.length >= 2 &&
+      q.emoji.length >= 5 &&
+      q.ranks.length &&
+      q.pixel.length &&
+      q.tunes.length,
+    topic,
+  );
+  assert.ok(
+    q.wordle.filter((w) => w.w.length === 5).length >= 5 && q.wordle.filter((w) => w.w.length <= 8).length >= 12,
+    topic,
+  );
+}
+// Recommended points follow the number of games, for every number of games and up to six rewards
+setLang('en');
+const ids = Object.keys(GAMES);
+for (let n = 1; n <= ids.length; n++)
+  for (let k = 1; k <= 6; k++) {
+    const st = fresh();
+    st.off = ids.slice(n);
+    st.rewards = Array.from({ length: k }, () => ({ ...newReward(), text: 'x' }));
+    tune(st);
+    const need = st.rewards.map((r) => r.need);
+    assert.deepEqual(problems(st), [], `${n} games, ${k} rewards: ${need}`);
+    assert.ok(need[0] >= 10 && need.at(-1) <= Math.max(k * 10, n * 55));
+  }
+{
+  const st = fresh();
+  tune(st);
+  assert.equal(st.rewards[0].need, 1150);
+  st.off = ids.slice(20);
+  tune(st);
+  assert.equal(st.rewards[0].need, 650);
+  // A number the giver typed stays, and the ones after it never fall below it.
+  st.rewards = [{ ...newReward(), need: 800, own: true }, newReward()];
+  tune(st);
+  assert.equal(st.rewards[0].need, 800);
+  assert.ok(st.rewards[1].need >= 800);
+  console.log(
+    'recommended for 5, 10, 20 and 27 games:',
+    [5, 10, 20, 27].map((n) => recommended(n, 3).join('/')).join('  '),
+  );
+}
+for (const [n, on] of Object.entries(SETS))
+  assert.ok(
+    on.every((id) => GAMES[id]),
+    n,
+  );
+// Chess rules against the move counts of a full chess library, and every solution really mates
+const LAST = JSON.parse(readFileSync('test/chess-moves.json'));
+for (const l of readFileSync('data/chess.txt', 'utf8').trim().split('\n')) {
+  const [fen, key, reply, mates] = l.split(' '),
+    go = (b, m) => after(b, square(m), square(m.slice(2)));
+  let b = board(fen);
+  // The library counts a promotion four times
+  const n = b.reduce(
+    (a, p, i) => a + (white(p) ? moves(b, i).reduce((s, t) => s + (p === 'P' && t < 8 ? 4 : 1), 0) : 0),
+    0,
+  );
+  assert.equal(n, LAST[fen], fen);
+  b = go(b, key);
+  if (reply) {
+    b = go(b, reply);
+    for (const m of mates.split(',')) assert.ok(mate(go(b, m), false), l);
+  } else assert.ok(mate(b, false), l);
+}
+for (const k of [22, 17, 13]) {
+  const { g, full } = make(k);
+  assert.equal(solve([...g]), 1);
+  assert.ok(full.every(Boolean) && g.filter(Boolean).length < k + 4);
+}
+for (const k of [4, 5, 6]) for (let i = 0; i < 20; i++) assert.ok(solvePour(deal(k)));
+assert.deepEqual(push([2, 2, 2, 2]), [4, 4, 0, 0]);
+assert.deepEqual(push([4, 0, 2, 2]), [4, 4, 0, 0]);
+const t1 = performance.now();
+for (let i = 0; i < 100; i++) {
+  const p = puzzle();
+  assert.equal(solutions(p.rows, p.cols), 1);
+}
+console.log('100 picture puzzles', Math.round(performance.now() - t1) + ' ms');
+// Every text has its Polish version, and no version is left over
+const all = texts();
+for (const x of [
+  ...Object.values(GAMES).flatMap((g) => g.slice(1)),
+  ...Object.values(THEMES).flatMap((x) => [x.name, x.title, x.intro]),
+  ...Object.values(LOOKS).flatMap((l) => Object.values(l).flatMap((g) => g.slice(1))),
+  ...Object.values(HOW).flat(),
+  ...[...GIVER, ...PLAYER].flat(),
+  ...Object.values(TOPICS),
+  ...Object.values(FMT).flatMap((f) => f.slice(0, 2)),
+  ...Object.keys(SETS),
+  ...[
+    'Start',
+    'Chorus',
+    'Big moment',
+    'Saved clip',
+    'My choice',
+    'Worth ',
+    'Score ',
+    'Questions and music',
+    'Safety',
+    'Send',
+  ],
+])
+  all.add(x);
+// The same in both languages
+for (const x of ['ROT13', 'Base64']) all.delete(x);
+assert.deepEqual(
+  [...all].filter((k) => !(k in pl)),
+  [],
+  'not translated',
+);
+assert.deepEqual(
+  Object.keys(pl).filter((k) => !all.has(k)),
+  [],
+  'no longer used',
+);
+const slots = (s) => [...new Set(s.match(/\{\d\}/g))].sort().join();
+for (const [k, v] of Object.entries(pl)) if (typeof v === 'string') assert.equal(slots(v), slots(k), k);
+setLang('pl');
+assert.deepEqual(
+  [1, 2, 5, 12, 22, 25].map((n) => tr`${n} points to go.`),
+  [
+    'Do nagrody brakuje 1 punkt.',
+    'Do nagrody brakują 2 punkty.',
+    'Do nagrody brakuje 5 punktów.',
+    'Do nagrody brakuje 12 punktów.',
+    'Do nagrody brakują 22 punkty.',
+    'Do nagrody brakuje 25 punktów.',
+  ],
+);
+console.log('unit tests passed');

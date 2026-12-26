@@ -1,0 +1,2 @@
+# Built by `npm run build`, so it doesn't count in the language bar and stays folded in diffs
+docs/** linguist-generated

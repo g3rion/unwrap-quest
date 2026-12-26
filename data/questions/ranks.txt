@@ -1,0 +1,321 @@
+[general]
+# When did the film come out? ; later ; earlier ; Sort by release year, oldest first
+Snow White and the Seven Dwarfs = 1937
+Star Wars = 1977
+Jurassic Park = 1993
+Titanic = 1997
+Shrek = 2001
+Finding Nemo = 2003
+Avatar = 2009
+Frozen = 2013
+# Which animal runs faster? (km/h, top speed) ; faster ; slower ; Sort by top speed, slowest first
+House mouse = 13
+Elephant = 40
+Domestic cat = 48
+Giraffe = 60
+Greyhound = 72
+Lion = 80
+Cheetah = 110
+# Which number is bigger? ; bigger ; smaller ; Sort by the number, smallest first
+Strings on a violin = 4
+Strings on a guitar = 6
+Pieces per player in chess = 16
+Dominoes in a double-six set = 28
+Strings on a concert harp = 47
+Cards in a deck without jokers = 52
+Keys on a piano = 88
+[world]
+# Which mountain is higher? (metres) ; higher ; lower ; Sort by height, lowest first
+Ben Nevis = 1345
+Rysy, highest point in Poland = 2499
+Olympus = 2917
+Zugspitze = 2962
+Fuji = 3776
+Mont Blanc = 4810
+Elbrus = 5642
+Kilimanjaro = 5892
+Denali = 6191
+Aconcagua = 6960
+K2 = 8611
+Everest = 8848
+# Which country is bigger? (km²) ; bigger ; smaller ; Sort by area, smallest first
+Malta = 315
+Switzerland = 41291
+Portugal = 92090
+Iceland = 103000
+Italy = 302068
+Poland = 312685
+Germany = 357581
+Japan = 377915
+Spain = 505370
+Mongolia = 1564116
+Algeria = 2381741
+Argentina = 2780400
+India = 3287263
+Australia = 7741220
+Canada = 9984670
+Russia = 17098246
+# Which flag has more stars? ; more ; fewer ; Sort by number of stars on the flag, fewest first
+Vietnam = 1
+Panama = 2
+New Zealand = 4
+China = 5
+Australia = 6
+Venezuela = 8
+Tuvalu = 9
+Cabo Verde = 10
+Brazil = 27
+USA = 50
+[gaming]
+# Which survivor has more base health? ; more ; less ; Sort by base health, lowest first
+Huntress = 90
+Commando = 110
+Seeker = 115
+Engineer = 130
+Acrid = 160
+Drifter = 170
+False Son = 180
+MUL-T = 200
+# When did it come out? ; later ; earlier ; Sort by release year, oldest first
+Hollow Knight = 2017
+Pong = 1972
+Pac-Man = 1980
+Doom = 1993
+Super Mario 64 = 1996
+Half-Life 2 = 2004
+Trine = 2009
+Left 4 Dead = 2008
+Risk of Rain (the first one) = 2013
+Risk of Rain 2 (full release) = 2020
+The Elder Scrolls V: Skyrim = 2011
+Dying Light = 2015
+Dying Light 2 = 2022
+Lethal Company (early access) = 2023
+Galaxy Burger = 2024
+Shape of Dreams = 2025
+# Which moon costs more to fly to? ; more ; less ; Sort by travel cost, cheapest first
+Assurance = 0
+Embrion = 150
+Rend = 550
+Dine = 600
+Titan = 700
+Artifice = 1500
+[tech]
+# Which has the higher default port? ; higher ; lower ; Sort by default port, lowest first
+FTP (control) = 21
+SSH = 22
+Telnet = 23
+SMTP = 25
+DNS = 53
+HTTP = 80
+POP3 = 110
+NTP = 123
+IMAP = 143
+HTTPS = 443
+SMB = 445
+MySQL = 3306
+RDP = 3389
+PostgreSQL = 5432
+# Which HTTP status code is the higher number? ; higher ; lower ; Sort by HTTP status code, lowest first
+OK = 200
+Created = 201
+Moved Permanently = 301
+Bad Request = 400
+Unauthorized = 401
+Forbidden = 403
+Not Found = 404
+I'm a teapot = 418
+Too Many Requests = 429
+Internal Server Error = 500
+Bad Gateway = 502
+Service Unavailable = 503
+[gym]
+# Which burns more calories in an hour? (75 kg person, about) ; more ; fewer ; Sort by calories burned, fewest first
+Stretching = 170
+Walking = 260
+Yoga = 190
+Weight training = 375
+Swimming = 450
+Rowing = 525
+Running at 10 km/h = 735
+[films]
+# When did the series start? ; later ; earlier ; Sort by the year it started, oldest first
+The Simpsons = 1989
+Friends = 1994
+The Sopranos = 1999
+Lost = 2004
+Breaking Bad = 2008
+Game of Thrones = 2011
+Stranger Things = 2016
+Squid Game = 2021
+[music]
+# When was the musician born? ; later ; earlier ; Sort by year of birth, oldest first
+Johann Sebastian Bach = 1685
+Wolfgang Amadeus Mozart = 1756
+Ludwig van Beethoven = 1770
+Frédéric Chopin = 1810
+Louis Armstrong = 1901
+Elvis Presley = 1935
+Freddie Mercury = 1946
+Michael Jackson = 1958
+Adele = 1988
+Billie Eilish = 2001
+[food]
+# Which has more calories per 100 grams? (rounded) ; more ; fewer ; Sort by calories, fewest first
+Cucumber = 15
+Strawberries = 32
+Apple = 52
+Banana = 89
+Boiled egg = 155
+Honey = 304
+Sugar = 400
+Milk chocolate = 535
+Butter = 717
+Olive oil = 884
+[nature]
+# Which animal lives longer? (years, a long life) ; longer ; shorter ; Sort by lifespan, shortest first
+House mouse = 3
+Rabbit = 10
+Dog = 15
+Horse = 30
+Chimpanzee = 50
+Elephant = 70
+Giant tortoise = 150
+Bowhead whale = 200
+# How long does it carry its young? (days, about) ; longer ; shorter ; Sort by length of pregnancy, shortest first
+Hamster = 16
+Rabbit = 31
+Cat = 65
+Pig = 114
+Sheep = 147
+Horse = 340
+Giraffe = 450
+Elephant = 640
+[sport]
+# How many players of one team are on the field? ; more ; fewer ; Sort by players on the field, fewest first
+Beach volleyball = 2
+Basketball = 5
+Volleyball = 6
+Handball = 7
+Baseball = 9
+Football = 11
+Rugby league = 13
+Rugby union = 15
+# How long is it? (metres) ; longer ; shorter ; Sort by length, shortest first
+Table tennis table = 2.74
+Bowling lane = 18.29
+Tennis court = 23.77
+Basketball court = 28
+Handball court = 40
+Olympic pool = 50
+Running track = 400
+Marathon = 42195
+[books]
+# When was it first published? ; later ; earlier ; Sort by year of publication, oldest first
+Robinson Crusoe = 1719
+Pride and Prejudice = 1813
+Frankenstein = 1818
+Moby-Dick = 1851
+Alice's Adventures in Wonderland = 1865
+Dracula = 1897
+The Hobbit = 1937
+The Little Prince = 1943
+1984 = 1949
+The first Harry Potter = 1997
+[science]
+# How far is it from the Sun? (million km, on average) ; farther ; closer ; Sort by distance from the Sun, closest first
+Mercury = 58
+Venus = 108
+Earth = 150
+Mars = 228
+Jupiter = 778
+Saturn = 1430
+Uranus = 2870
+Neptune = 4500
+# Where does it melt? (°C) ; higher ; lower ; Sort by melting point, lowest first
+Mercury = -39
+Ice = 0
+Tin = 232
+Lead = 327
+Aluminium = 660
+Silver = 962
+Gold = 1064
+Copper = 1085
+Iron = 1538
+Tungsten = 3422
+[history]
+# When did it happen? ; later ; earlier ; Sort by year, oldest first
+Vesuvius buries Pompeii = 79
+Battle of Hastings = 1066
+Columbus reaches America = 1492
+French Revolution begins = 1789
+Battle of Waterloo = 1815
+Titanic sinks = 1912
+First World War begins = 1914
+Second World War ends = 1945
+First people on the Moon = 1969
+Berlin Wall falls = 1989
+[travel]
+# How tall is it? (metres) ; taller ; shorter ; Sort by height, shortest first
+Leaning Tower of Pisa = 57
+Statue of Liberty with its base = 93
+Big Ben = 96
+Great Pyramid of Giza, today = 139
+Eiffel Tower = 330
+Empire State Building with its antenna = 443
+Taipei 101 = 508
+Shanghai Tower = 632
+Burj Khalifa = 828
+[cars]
+# When was the car maker founded? ; later ; earlier ; Sort by founding year, oldest first
+Fiat = 1899
+Ford = 1903
+Bentley = 1919
+Volvo = 1927
+Toyota = 1937
+Ferrari = 1947
+Honda = 1948
+Lamborghini = 1963
+Tesla = 2003
+[home]
+# How much water does it use? (litres, about) ; more ; less ; Sort by water used, least first
+One glass = 0.25
+Kettle = 1.7
+Toilet flush = 6
+Dishwasher run = 10
+Washing machine run = 50
+Five-minute shower = 60
+Full bath = 150
+[fashion]
+# When was the brand founded? ; later ; earlier ; Sort by founding year, oldest first
+Hermès = 1837
+Levi Strauss = 1853
+Louis Vuitton = 1854
+Burberry = 1856
+Chanel = 1910
+Prada = 1913
+Gucci = 1921
+Dior = 1946
+Adidas = 1949
+Versace = 1978
+[cartoons]
+# When did the animated film come out? ; later ; earlier ; Sort by release year, oldest first
+Pinocchio = 1940
+Cinderella = 1950
+The Jungle Book = 1967
+The Little Mermaid = 1989
+The Lion King = 1994
+Shrek = 2001
+Ice Age = 2002
+Kung Fu Panda = 2008
+Despicable Me = 2010
+Moana = 2016
+[myths]
+# How many did they have? ; more ; fewer ; Sort by number, smallest first
+Eyes of a cyclops = 1
+Heads of Cerberus = 3
+Heads of the Hydra, in most tellings = 9
+Labours of Hercules = 12
+Thieves in the tale of Ali Baba = 40
+Eyes of Argus = 100
+Nights in the tales of Scheherazade = 1001

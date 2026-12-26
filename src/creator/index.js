@@ -1,0 +1,909 @@
+import { tr, setLang, LANGS } from '../shared/i18n.js';
+import { h, btn } from '../shared/dom.js';
+import { b64 } from '../shared/bytes.js';
+import { GAMES, face } from '../shared/games.js';
+import { FMT, HINTED } from '../shared/questions.js';
+import { THEMES, setTheme } from '../shared/theme.js';
+import { DEFAULTS, TOPICS } from '../shared/content.js';
+import { manual, GIVER } from '../shared/manual.js';
+import { get, put } from '../shared/store.js';
+import { toHash, toFile, newKey, lockCopy } from '../shared/gift.js';
+import * as gifts from './gifts.js';
+import { SETS } from './sets.js';
+import { drop, forget } from './undo.js';
+import { field, bind, check, save } from './form.js';
+import { fresh, newReward, newWord, picked, recommended, tune, toGift, readDraft } from './draft.js';
+import { songs, hush } from './songs.js';
+const app = document.getElementById('app');
+const BIG = 15e6;
+let st,
+  preview,
+  timer,
+  step = 0;
+const mark = h('span', { className: 'mut small', role: 'status' });
+
+// Every change is kept in this browser a moment later, so closing the tab loses nothing.
+const keep = async () => {
+  clearTimeout(timer);
+  timer = 0;
+  mark.textContent = (await gifts.store(st))
+    ? tr('Kept in this browser')
+    : tr('This browser won’t keep your work. Save your copy.');
+};
+const touch = () => {
+  clearTimeout(timer);
+  timer = setTimeout(keep, 600);
+  // A link made before this change would still bring the old gift.
+  const link = document.getElementById('link');
+  if (link?.firstChild) {
+    link.replaceChildren();
+    say(tr('You changed something, so make the link again.'));
+  }
+  demo();
+};
+// The points follow the games until the giver types their own.
+const tally = () => {
+  tune(st);
+  const n = picked(st).length,
+    best = recommended(n, st.rewards.length),
+    text = tr`${n} ${n === 1 ? 'game gives' : 'games give'} up to ${n * 100} points. Recommended: ${best.join(', ')}.`;
+  document.querySelectorAll('.tally').forEach((e) => (e.textContent = text));
+  document.querySelectorAll('.need').forEach((e, i) => e !== document.activeElement && (e.value = st.rewards[i].need));
+  document.getElementById('retune').hidden = !st.rewards.some((r) => r.own);
+};
+addEventListener('pagehide', () => timer && keep());
+const leave = async () => {
+  hush();
+  if (timer) await keep();
+};
+const say = (t, c = '') => {
+  const o = document.getElementById('out');
+  o.textContent = t;
+  o.className = 'msg ' + c;
+};
+const size = (n) => (n > 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.ceil(n / 1000) + ' KB');
+const fileName = (s) =>
+  s
+    .normalize('NFKD')
+    .replace(/ł/g, 'l')
+    .replace(/[^\w ]/g, '')
+    .trim()
+    .replace(/ +/g, '-')
+    .toLowerCase()
+    .slice(0, 40) || 'gift';
+
+export async function creator(play) {
+  preview = play;
+  const kept = await gifts.load();
+  st = kept ? { ...fresh(), lang: 'en', ...kept } : fresh();
+  // The manual comes first, once. A button brings it back.
+  if (kept || (await get('manual'))) render();
+  else read();
+}
+function read() {
+  setLang(st.lang);
+  setTheme(st.theme);
+  document.title = tr('Make a gift');
+  app.replaceChildren(
+    manual(tr('Before you start'), GIVER, tr('To the creator'), () => {
+      put('manual', 1);
+      render();
+      scrollTo(0, 0);
+    }),
+  );
+  scrollTo(0, 0);
+}
+// Asks for the password of a locked copy, again after a wrong one.
+const askPass = (wrong) =>
+  new Promise((ok, no) => {
+    const inp = h('input', { type: 'password', autocomplete: 'off', ariaLabel: tr('Password') }),
+      box = h(
+        'dialog',
+        { className: 'card', onclose: () => (box.remove(), no(Error(tr('The copy stays closed.')))) },
+        h(
+          'form',
+          {
+            method: 'dialog',
+            onsubmit: () => inp.value.trim() && ok(inp.value),
+          },
+          h('h3', { textContent: tr('This copy has a password') }),
+          h('p', { className: 'msg bad', textContent: wrong ? tr('That isn’t the password.') : '' }),
+          inp,
+          h('p', { style: 'margin:14px 0 0' }, h('button', { className: 'main', textContent: tr('Open') })),
+        ),
+      );
+    document.body.append(box);
+    box.showModal();
+  });
+// Puts another gift on screen, after the one there is safe.
+async function open(next) {
+  if (timer) await keep();
+  forget();
+  st = next;
+  step = 0;
+  render();
+  scrollTo(0, 0);
+}
+
+// What the other person will see, in small. It follows the title, the message and the rewards as they are typed.
+function demo() {
+  const box = document.getElementById('demo');
+  if (!box) return;
+  const bar = h('div', { className: 'bar' }, h('div'));
+  bar.firstChild.style.transform = 'scaleX(.35)';
+  box.replaceChildren(
+    h('h1', { textContent: st.title.trim() || 'Key Hunt' }),
+    st.who.trim() ? h('p', { className: 'hello', textContent: tr`Hi ${st.who.trim()}!` }) : '',
+    h('p', { className: 'intro', textContent: st.intro }),
+    bar,
+    ...st.rewards
+      .slice(0, 3)
+      .map((r, i) =>
+        h(
+          'div',
+          { className: 'key' + (i ? '' : ' now') },
+          h('b', { textContent: r.name.trim() || tr`Reward ${i + 1}` }),
+          h('small', { textContent: tr` ${0} of ${r.need} points` }),
+        ),
+      ),
+    h(
+      'div',
+      { className: 'games' },
+      ...picked(st)
+        .slice(0, 3)
+        .map((id) =>
+          h(
+            'div',
+            { className: 'game' },
+            h('span', { className: 'ic', textContent: face(id, st)[0] }),
+            h('b', { textContent: tr(face(id, st)[1]) }),
+          ),
+        ),
+    ),
+  );
+}
+
+function reward(r, i) {
+  const KIND = { text: tr('Code or message'), link: tr('Link'), file: tr('File') };
+  const kind = h(
+    'select',
+    {
+      ariaLabel: tr('Kind of reward'),
+      onchange: () => {
+        r.type = kind.value;
+        touch();
+        render();
+      },
+    },
+    ...Object.entries(KIND).map(([value, textContent]) => h('option', { value, textContent })),
+  );
+  kind.value = r.type;
+  let what;
+  if (r.type === 'text')
+    what = field(
+      tr('What’s inside'),
+      tr('a game key, voucher code, password, letter…'),
+      bind(r, 'text', touch, { autocomplete: 'off', spellcheck: false, className: 'short' }, 'textarea'),
+    );
+  else if (r.type === 'link')
+    what = field(
+      tr('Link'),
+      tr('an e-ticket, album, video, gift page…'),
+      bind(r, 'url', touch, { type: 'url', placeholder: 'https://' }),
+    );
+  else {
+    const f = h('input', {
+      type: 'file',
+      onchange: async () => {
+        const x = f.files[0];
+        if (!x) return;
+        if (x.size > BIG)
+          return say(
+            tr`${x.name} is ${size(x.size)}. Files can be up to 15 MB, so put it online and use a link instead.`,
+            'bad',
+          );
+        Object.assign(r, {
+          file: x.name,
+          mime: x.type || 'application/octet-stream',
+          data: b64(await x.arrayBuffer()),
+        });
+        touch();
+        render();
+      },
+    });
+    what = field(
+      tr('File'),
+      r.data ? `${r.file}, ${size(r.data.length * 0.75)}` : tr('a picture, PDF, recording… up to 15 MB'),
+      f,
+    );
+  }
+  return h(
+    'div',
+    { className: 'item' },
+    h(
+      'div',
+      { className: 'three' },
+      field(tr('Name'), tr('they see this'), bind(r, 'name', touch, { placeholder: tr`Reward ${i + 1}` })),
+      field(tr('Kind'), '', kind),
+      field(
+        tr('Points'),
+        '',
+        h('input', {
+          type: 'number',
+          className: 'need',
+          min: 10,
+          step: 10,
+          value: r.need,
+          oninput: (e) => {
+            r.need = +e.target.value;
+            r.own = r.need > 0; // an empty field goes back to the recommended number
+            tally();
+            touch();
+          },
+          onblur: () => setTimeout(tally),
+        }),
+      ),
+    ),
+    what,
+    h(
+      'div',
+      { className: 'two' },
+      field(tr('Your message'), tr('optional, shown with the reward'), bind(r, 'note', touch)),
+      field(
+        tr('Wrapping'),
+        '',
+        choose(r, 'wrap', { '': tr('None'), scratch: tr('Scratch card'), box: tr('Box to unwrap') }),
+      ),
+    ),
+    st.rewards.length > 1
+      ? h(
+          'div',
+          { className: 'row' },
+          btn('↑', () => swap(i, i - 1), { disabled: !i, ariaLabel: tr`Move ${tr`Reward ${i + 1}`} ${'up'}` }),
+          btn('↓', () => swap(i, i + 1), {
+            disabled: i === st.rewards.length - 1,
+            ariaLabel: tr`Move ${tr`Reward ${i + 1}`} ${'down'}`,
+          }),
+          btn(tr('Remove'), () =>
+            drop(st.rewards, i, r.name.trim() || tr`Reward ${i + 1}`, () => {
+              touch();
+              render();
+            }),
+          ),
+        )
+      : null,
+  );
+}
+
+// Rewards change places, but the points belong to the place.
+function swap(i, j) {
+  const [a, b] = [st.rewards[i], st.rewards[j]],
+    points = ({ need, own }) => ({ need, own }),
+    [pa, pb] = [points(a), points(b)];
+  st.rewards[i] = Object.assign(b, pa);
+  st.rewards[j] = Object.assign(a, pb);
+  touch();
+  render();
+}
+
+// A topic, and how well they know it. A little leaves out the entries for connoisseurs.
+function topic(id) {
+  const level = h(
+    'select',
+    {
+      ariaLabel: tr`How well: ${tr(TOPICS[id])}`,
+      hidden: !st.topics.includes(id) || id === 'general',
+      onchange: () => {
+        st.easy = level.value ? [...st.easy, id] : st.easy.filter((x) => x !== id);
+        touch();
+      },
+    },
+    h('option', { value: '1', textContent: tr('a little') }),
+    h('option', { value: '', textContent: tr('very well') }),
+  );
+  level.value = st.easy.includes(id) ? '1' : '';
+  return h(
+    'div',
+    { className: 'topic' },
+    check(tr(TOPICS[id]), st.topics.includes(id), (v) => {
+      st.autoTopic = false;
+      st.topics = v ? [...st.topics, id] : st.topics.filter((x) => x !== id);
+      st.easy = st.easy.filter((x) => x !== id);
+      if (v) st.easy.push(id);
+      touch();
+      render();
+    }),
+    level,
+  );
+}
+
+function choose(o, k, options) {
+  const s = h(
+    'select',
+    {
+      onchange: () => {
+        o[k] = s.value;
+        touch();
+      },
+    },
+    ...Object.entries(options).map(([value, textContent]) => h('option', { value, textContent })),
+  );
+  s.value = o[k] ?? '';
+  return s;
+}
+async function picture(f) {
+  const u = URL.createObjectURL(f),
+    i = new Image();
+  i.src = u;
+  await i.decode();
+  const s = Math.min(i.naturalWidth, i.naturalHeight),
+    c = h('canvas', { width: 480, height: 480 });
+  c.getContext('2d').drawImage(i, (i.naturalWidth - s) / 2, (i.naturalHeight - s) / 2, s, s, 0, 0, 480, 480);
+  URL.revokeObjectURL(u);
+  return c.toDataURL('image/jpeg', 0.85);
+}
+function pictures() {
+  const box = h('div'),
+    draw = () =>
+      box.replaceChildren(
+        h('h3', { textContent: tr('Your own pictures'), style: 'margin:16px 0 6px' }),
+        h('p', { className: 'mut small', textContent: tr('The middle square is used. The name is the answer.') }),
+        ...st.pics.map((p, i) =>
+          h(
+            'div',
+            { className: 'row', style: 'margin-bottom:8px' },
+            h('img', { src: p.img, alt: '', width: 44, height: 44 }),
+            h('div', { style: 'flex:1' }, bind(p, 'n', touch, { ariaLabel: tr('Answer') })),
+            btn(tr('Remove'), () => {
+              drop(st.pics, i, p.n || tr('Answer'), () => {
+                touch();
+                draw();
+              });
+            }),
+          ),
+        ),
+        h('input', {
+          type: 'file',
+          accept: 'image/*',
+          multiple: true,
+          ariaLabel: tr('Add pictures'),
+          onchange: async (e) => {
+            for (const f of e.target.files)
+              try {
+                st.pics.push({ n: f.name.replace(/\.[^.]+$/, ''), img: await picture(f) });
+              } catch (x) {
+                say(tr`Can’t read ${f.name}.`, 'bad');
+              }
+            touch();
+            draw();
+          },
+        }),
+        check(tr('Use only my pictures'), st.ownPics, (v) => {
+          st.ownPics = v;
+          touch();
+        }),
+      );
+  draw();
+  return box;
+}
+function questions(id) {
+  const [label, how] = FMT[id].slice(0, 2).map((x) => tr(x)),
+    d = h('details'),
+    t = h('textarea', {
+      className: 'q',
+      spellcheck: false,
+      ariaLabel: label,
+      value: st.packs[id] ?? DEFAULTS[id],
+      oninput: () => {
+        st.packs[id] = t.value;
+        tally();
+        touch();
+      },
+    });
+  d.append(
+    h('summary', { textContent: label }),
+    h(
+      'div',
+      {},
+      h('p', {
+        className: 'mut small',
+        textContent: how + (HINTED.includes(id) ? tr(' End a line with ?? and a hint.') : ''),
+      }),
+      t,
+      h(
+        'p',
+        { style: 'margin:8px 0 0' },
+        btn(tr('Restore the original'), () => {
+          if (confirm(tr`Restore the original “${label}”?`)) {
+            delete st.packs[id];
+            tally();
+            t.value = DEFAULTS[id];
+            touch();
+          }
+        }),
+      ),
+      id === 'pixel' ? pictures() : null,
+    ),
+  );
+  return d;
+}
+async function run(b, f) {
+  b.disabled = true;
+  try {
+    await f();
+  } catch (e) {
+    say(
+      e.list
+        ? e.list.slice(0, 12).join('\n') + (e.list.length > 12 ? tr`\nAnd ${e.list.length - 12} more.` : '')
+        : e.message,
+      'bad',
+    );
+  }
+  b.disabled = false;
+}
+
+// Links up to this long are used on their own. Longer ones break in many chats, so the gift goes into a file instead.
+const LONGEST = 8000;
+// The whole gift as one file. They open it on the start page, under Play.
+async function asFile() {
+  const gift = toGift(st),
+    file = fileName(st.title) + '.gift',
+    text = await toFile(gift, newKey(), st.password.trim(), true);
+  save(file, text, 'application/octet-stream');
+  document.getElementById('link').replaceChildren();
+  st.sentAt = st.openAt;
+  keep();
+  say(
+    tr`Saved ${file}, ${size(text.length)}. Send it to them. They open the start page, choose Play and pick this file. Don’t put it online: it opens without a link.`,
+    'ok',
+  );
+}
+async function deliver() {
+  const gift = toGift(st),
+    box = document.getElementById('link'),
+    web = /^https?:$/.test(location.protocol);
+  box.replaceChildren();
+  let hash =
+      gift.songs || gift.pics || gift.rewards.some((r) => r.type === 'file')
+        ? ''
+        : await toHash(gift, st.password.trim()),
+    file = '';
+  if (!hash || hash.length > LONGEST) {
+    const name = `${fileName(st.title)}-${st.id.replace(/\W/g, '').slice(0, 5)}`,
+      text = await toFile(gift, st.key, st.password.trim());
+    file = name + '.keyhunt';
+    hash = `#f=${name}.${st.key}`;
+    save(file, text, 'application/octet-stream');
+    say(
+      tr`Saved ${file}, ${size(text.length)}. Upload it to the folder docs/gifts in your repository. The link works a minute or two later.`,
+      'ok',
+    );
+  } else say(tr('Ready. The whole gift is in this link.'), 'ok');
+  st.sentAt = st.openAt;
+  keep();
+  const url = new URL(document.body.dataset.play, location.href).href.split('#')[0] + hash,
+    inp = h('input', { value: url, readOnly: true, ariaLabel: tr('Link to send'), onfocus: () => inp.select() });
+  const copy = btn(
+    tr('Copy the link'),
+    async () => {
+      try {
+        await navigator.clipboard.writeText(url);
+        copy.textContent = tr('Copied');
+      } catch (e) {
+        inp.focus();
+        copy.textContent = tr('Press Ctrl+C');
+      }
+    },
+    { className: 'main' },
+  );
+  box.append(h('div', { className: 'row' }, h('div', { style: 'flex:1 1 260px' }, inp), copy));
+  const notes = [];
+  if (!web)
+    notes.push(
+      tr(
+        'This page is open from your disk, so the link only works on this computer. Use the published page to make the link you send.',
+      ),
+    );
+  if (!file && url.length > 1900)
+    notes.push(
+      tr`The link has ${url.length} characters. Some chats cut messages at 2000, so send it by e-mail or shorten your texts.`,
+    );
+  notes.push(
+    st.password.trim()
+      ? tr('Tell them the password some other way than the link.')
+      : tr('Anyone with the link can open the gift, so send it only to them.'),
+  );
+  box.append(h('p', { className: 'mut small', style: 'margin-top:10px', textContent: notes.join('\n') }));
+}
+
+function render() {
+  hush();
+  setLang(st.lang);
+  document.title = tr('Make a gift');
+  const y = scrollY,
+    load = h('input', {
+      type: 'file',
+      accept: '.json',
+      hidden: true,
+      onchange: () =>
+        load.files[0] &&
+        run(load, async () => {
+          say(tr('Reading…'));
+          const r = await readDraft(await load.files[0].text(), st, say, askPass);
+          // A copy of a gift that is already here replaces it, so ask first. Any other copy becomes one more gift.
+          if (r.st !== st) {
+            const same = (await gifts.all()).some((g) => g.id === r.st.id);
+            if (same && !confirm(tr('This gift is already here. Replace it with the copy?'))) return say('');
+            await open(r.st);
+          }
+          touch();
+          render();
+          step = STEPS.length - 1;
+          show();
+          say(r.text, 'ok');
+        }),
+    });
+  const secret = h('input', {
+    autocomplete: 'off',
+    spellcheck: false,
+    ariaLabel: tr('Password for your copy'),
+    placeholder: tr('Password, optional'),
+  });
+  const theme = h(
+    'select',
+    {
+      onchange: () => {
+        const old = THEMES[st.theme],
+          now = THEMES[theme.value];
+        if (st.title === tr(old.title)) st.title = tr(now.title);
+        if (st.intro === tr(old.intro)) st.intro = tr(now.intro);
+        // Christmas brings its questions along, unless the giver has already chosen them.
+        if (theme.value === 'christmas' && !st.topics.includes('christmas')) {
+          st.topics = [...st.topics, 'christmas'];
+          st.autoTopic = true;
+        } else if (st.autoTopic && theme.value !== 'christmas') {
+          st.topics = st.topics.filter((x) => x !== 'christmas');
+          st.autoTopic = false;
+        }
+        st.theme = theme.value;
+        touch();
+        render();
+      },
+    },
+    ...Object.entries(THEMES).map(([value, t]) => h('option', { value, textContent: tr(t.name) })),
+  );
+  theme.value = st.theme;
+  setTheme(st.theme);
+  // The player sees the same language. Texts the giver hasn't touched switch along.
+  const language = h(
+    'select',
+    {
+      className: 'lang',
+      ariaLabel: 'Language / Język',
+      onchange: () => {
+        const t = THEMES[st.theme],
+          same = { title: st.title === tr(t.title), intro: st.intro === tr(t.intro) };
+        st.lang = language.value;
+        setLang(st.lang);
+        for (const k in same) if (same[k]) st[k] = tr(t[k]);
+        mark.textContent = '';
+        touch();
+        render();
+      },
+    },
+    ...Object.entries(LANGS).map(([value, textContent]) => h('option', { value, textContent, lang: value })),
+  );
+  language.value = st.lang;
+  const section = (at, title, text, ...c) =>
+    h(
+      'section',
+      { className: 'step' + at },
+      h('h2', { textContent: title }),
+      text ? h('p', { className: 'mut', textContent: text }) : null,
+      ...c,
+    );
+  // One gift at a time is on screen, the others wait here.
+  const list = h('select', {
+      ariaLabel: tr('Your gifts'),
+      onchange: async () => open({ ...fresh(), ...(await gifts.load(list.value)) }),
+    }),
+    label = (g) => (g.who ? g.who + ': ' : '') + (g.title || 'Key Hunt'),
+    fill = async () => {
+      const saved = (await gifts.all()).filter((g) => g.id !== st.id);
+      list.replaceChildren(...[st, ...saved].map((g) => h('option', { value: g.id, textContent: label(g) })));
+    };
+  fill();
+  const shelf = h(
+    'div',
+    { className: 'shelf row' },
+    h('div', { style: 'flex:1 1 220px' }, list),
+    h(
+      'div',
+      { style: 'flex:1 1 160px' },
+      bind(st, 'who', () => (touch(), (list.firstChild.textContent = label(st))), {
+        ariaLabel: tr('Who is it for'),
+        placeholder: tr('Their name, shown in the gift'),
+      }),
+    ),
+    btn(tr('New'), () => open(fresh())),
+    btn(tr('Duplicate'), () => open(gifts.copyOf(st)).then(touch)),
+    btn(tr('Delete gift'), async () => {
+      if (!confirm(tr`Delete “${st.who || st.title}” from this browser? Links you already sent keep working.`)) return;
+      clearTimeout(timer);
+      timer = 0;
+      await gifts.drop(st.id);
+      const next = await gifts.load();
+      open(next ? { ...fresh(), ...next } : fresh());
+    }),
+  );
+  const nav = h('nav', { className: 'steps' }, ...STEPS.map((n, i) => btn(`${i + 1}. ${tr(n)}`, () => go(i))));
+  nav.setAttribute('aria-label', tr('Steps'));
+  app.replaceChildren(
+    h(
+      'div',
+      { className: 'top maker' },
+      h('h1', { textContent: tr('Make a gift') }),
+      h(
+        'div',
+        { className: 'row' },
+        mark,
+        btn(tr('Manual'), () => leave().then(read), { className: 'quiet' }),
+        language,
+        h('a', { className: 'small', href: document.body.dataset.play || '#', textContent: tr('Start page') }),
+      ),
+    ),
+    h('p', {
+      className: 'intro',
+      textContent: tr(
+        'Hide something digital behind small games. You get a link or a file to send. This page doesn’t send anything anywhere.',
+      ),
+    }),
+    shelf,
+    nav,
+    section(
+      0,
+      tr('Rewards'),
+      tr(
+        'They open in this order. Each game gives up to 100 points for the best try, and the score carries over. The points adjust to the games you pick below, and you can type your own.',
+      ),
+      h('p', { className: 'tip tally', role: 'status' }),
+      ...st.rewards.map(reward),
+      btn(tr('Add a reward'), () => {
+        st.rewards.push(newReward());
+        touch();
+        render();
+      }),
+      ' ',
+      btn(
+        tr('Use the recommended points'),
+        () => {
+          st.rewards.forEach((r) => (r.own = false));
+          tally();
+          touch();
+        },
+        { id: 'retune', className: 'quiet' },
+      ),
+    ),
+    section(
+      1,
+      tr('Occasion'),
+      '',
+      field(tr('Look'), '', theme),
+      field(tr('Title'), tr('{name} turns into their name, here and in every message'), bind(st, 'title', touch)),
+      field(tr('Opening message'), tr('optional'), bind(st, 'intro', touch, { className: 'short' }, 'textarea')),
+      field(
+        tr('Last message'),
+        tr('optional, shown when everything is open'),
+        bind(st, 'finale', touch, { className: 'short' }, 'textarea'),
+      ),
+      field(tr('Signed'), tr('optional, under the last message'), bind(st, 'from', touch)),
+      h('p', { className: 'mut small', style: 'margin:18px 0 8px', textContent: tr('This is how it will look:') }),
+      h('div', { id: 'demo', inert: true }),
+    ),
+    section(
+      4,
+      tr('The hidden way out'),
+      tr(
+        'A gift shouldn’t be a chore. When they’ve had enough, tell them how: double-click or double-tap an empty spot on the page with the games, type this word and press Enter. Everything opens at once. The game never mentions it. Leave it empty to switch it off.',
+      ),
+      h(
+        'div',
+        { className: 'row' },
+        h('div', { style: 'flex:1 1 240px' }, bind(st, 'word', touch, { ariaLabel: tr('Way-out word') })),
+        btn(tr('Another word'), () => {
+          st.word = newWord();
+          touch();
+          render();
+        }),
+      ),
+    ),
+    h(
+      'div',
+      { className: 'step4', style: 'margin:-12px 0 28px' },
+      check(
+        tr('Quiet help: after 20 tries without a reward, the points they need slowly drop, down to 70%'),
+        st.mercy,
+        (v) => {
+          st.mercy = v;
+          touch();
+        },
+      ),
+    ),
+    section(
+      4,
+      tr('Lock'),
+      tr('Both are optional. The password is real protection. The date goes by the clock on their computer.'),
+      h(
+        'div',
+        { className: 'two' },
+        field(
+          tr('Password to open it'),
+          tr('six characters or more'),
+          bind(st, 'password', touch, { autocomplete: 'off', spellcheck: false }),
+        ),
+        field(tr('Not before'), '', bind(st, 'openAt', touch, { type: 'datetime-local' })),
+      ),
+    ),
+    section(
+      2,
+      tr('Games'),
+      '',
+      h(
+        'div',
+        { className: 'row sets' },
+        ...Object.entries(SETS).map(([n, on]) =>
+          btn(tr(n), () => {
+            st.off = Object.keys(GAMES).filter((id) => !on.includes(id));
+            touch();
+            render();
+          }),
+        ),
+      ),
+      h('p', { className: 'tip tally' }),
+      h(
+        'div',
+        { className: 'gl' },
+        ...Object.keys(GAMES).map((id) =>
+          check(`${face(id, st)[0]} ${tr(face(id, st)[1])}`, !st.off.includes(id), (v) => {
+            st.off = v ? st.off.filter((x) => x !== id) : [...st.off, id];
+            tally();
+            touch();
+          }),
+        ),
+      ),
+    ),
+    section(
+      2,
+      tr('Difficulty'),
+      '',
+      h(
+        'div',
+        { className: 'two' },
+        field(
+          tr('Pace'),
+          '',
+          choose(st, 'level', {
+            easy: tr('Relaxed: longer timers, short waits'),
+            normal: tr('Normal'),
+            hard: tr('Tough: shorter timers, longer waits'),
+          }),
+        ),
+        field(tr('Hints'), '', choose(st, 'hints', { free: tr('Free'), normal: tr('Cost points'), off: tr('None') })),
+        field(
+          tr('How to play'),
+          tr('a few short steps for each game'),
+          choose(st, 'guide', { '': tr('Before the first try'), ask: tr('Only behind the question mark') }),
+        ),
+      ),
+    ),
+    section(
+      2,
+      tr('Topics'),
+      tr(
+        'Pick what they like and how well they know it. Questions, words and the look of some games follow. If a topic runs short for a game, a bit of everything fills in. Shell shock needs computers.',
+      ),
+      h('div', { className: 'gl topics' }, ...Object.keys(TOPICS).map(topic)),
+    ),
+    section(
+      3,
+      tr('Songs for Name that tune'),
+      tr(
+        'Add music files and the app suggests clips: the start, the chorus and the biggest moment. The chorus is a guess, so give it a listen.',
+      ),
+      songs(st, touch),
+    ),
+    section(
+      3,
+      tr('Questions'),
+      tr(
+        'Everything is filled in already. Open a block to change it, one entry per line. A line like [gaming] starts a topic.',
+      ),
+      ...Object.keys(FMT).map(questions),
+    ),
+    section(
+      5,
+      tr('Finish'),
+      tr(
+        'Send a link, and they start playing right away, or send a file they open on the start page. A small gift fits into the link. With songs, pictures or files you also get one sealed file to upload next to this page. After a change, make the link again: the points they already have stay.',
+      ),
+      h(
+        'div',
+        { className: 'row' },
+        btn(tr('Make the link'), (e) => run(e.target, deliver), { className: 'main' }),
+        btn(tr('Make a file'), (e) => run(e.target, asFile), { className: 'main' }),
+        btn(tr('Try it'), (e) =>
+          run(e.target, async () => {
+            const g = toGift(st);
+            await leave();
+            preview(g);
+          }),
+        ),
+      ),
+      h('p', { className: 'mut small', style: 'margin:12px 0 0', id: 'locked' }),
+    ),
+    section(
+      5,
+      tr('Your own copy'),
+      tr(
+        'It holds everything, so you can change the gift later or on another computer. It shows the rewards, so keep it to yourself or lock it with a password.',
+      ),
+      h(
+        'div',
+        { className: 'row' },
+        h('div', { style: 'flex:0 1 260px' }, secret),
+        btn(tr('Save my copy'), (e) =>
+          run(e.target, async () => {
+            const word = secret.value.trim();
+            if (word && word.length < 6) throw Error(tr('The password needs at least six characters.'));
+            save(fileName(st.title) + '-MY-COPY.json', await lockCopy(st, word), 'application/json');
+            say(
+              word
+                ? tr('Saved and locked. Without the password nobody can open it, not even you.')
+                : tr('Saved. Keep it to yourself: it shows the rewards.'),
+              'ok',
+            );
+          }),
+        ),
+        btn(tr('Load a copy or old songs'), () => load.click()),
+        load,
+      ),
+    ),
+    h('p', { id: 'out', className: 'msg', role: 'status' }),
+    h('div', { id: 'link', className: 'step5' }),
+    h(
+      'div',
+      { className: 'row walk' },
+      btn(tr('Previous'), () => go(step - 1), { id: 'prev' }),
+      btn(tr('Next'), () => go(step + 1), { id: 'next', className: 'main' }),
+    ),
+  );
+  tally();
+  show();
+  demo();
+  scrollTo(0, y);
+}
+
+const STEPS = ['Rewards', 'Look', 'Games', 'Questions and music', 'Safety', 'Send'];
+// Every step stays on the page, only one is on show.
+function show() {
+  app.querySelectorAll('[class*=step]').forEach((e) => {
+    const at = /\bstep(\d)/.exec(e.className);
+    if (at) e.hidden = +at[1] !== step;
+  });
+  app.querySelectorAll('.steps button').forEach((b, i) => {
+    b.className = i === step ? 'on' : '';
+    b.setAttribute('aria-current', i === step ? 'step' : 'false');
+  });
+  document.getElementById('locked').textContent = st.password.trim()
+    ? tr('The link and the file are locked with your password. Send it some other way.')
+    : tr('Without a password. You can set one in the step Safety.');
+  document.getElementById('prev').hidden = !step;
+  document.getElementById('next').hidden = step === STEPS.length - 1;
+}
+function go(i) {
+  step = i;
+  hush();
+  show();
+  const top = app.querySelector('.steps').getBoundingClientRect().top;
+  if (top < 0) scrollBy(0, top - 10);
+}

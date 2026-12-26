@@ -1,0 +1,7 @@
+node_modules/
+# One file for trying the app from disk, built by `npm run build`
+key-hunt-try.html
+# Never publish these: they show the rewards
+*-MY-COPY*
+*.gift
+key-hunt-songs.json

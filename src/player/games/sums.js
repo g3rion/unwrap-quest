@@ -1,0 +1,47 @@
+import { tr } from '../../shared/i18n.js';
+import { h, rnd } from '../../shared/dom.js';
+const GOAL = 16;
+
+export default function sums(u) {
+  let done = 0,
+    a,
+    text;
+  const next = () => {
+    const k = Math.min(3, Math.floor(done / 4)),
+      n = (lo, hi) => lo + rnd(hi - lo + 1),
+      kind = rnd(k < 1 ? 2 : 4);
+    if (kind === 0) {
+      const x = n(3, 15 + k * 20),
+        y = n(3, 15 + k * 20);
+      a = x + y;
+      text = `${x} + ${y}`;
+    } else if (kind === 1) {
+      const y = n(2, 12 + k * 15);
+      a = n(2, 12 + k * 15);
+      text = `${a + y} − ${y}`;
+    } else if (kind === 2) {
+      const x = n(3, 6 + k * 2),
+        y = n(3, 9);
+      a = x * y;
+      text = `${x} × ${y}`;
+    } else {
+      const y = n(3, 6 + k);
+      a = n(3, 9);
+      text = `${a * y} ÷ ${y}`;
+    }
+    q.textContent = text;
+  };
+  const q = h('div', { className: 'big' });
+  const row = u.ask(tr('Answer'), (g) => {
+    if (Number(g.replace(',', '.')) !== a) return u.say(tr`${text} isn’t ${g}.`, 'bad');
+    done++;
+    u.set((done / GOAL) * 100, 'Score ');
+    if (done === GOAL) return u.end(100, tr`All ${GOAL}, with time to spare.`);
+    u.say(tr('Right.'), 'ok');
+    next();
+  });
+  row.querySelector('input').inputMode = 'numeric';
+  u.body.append(q, row);
+  next();
+  u.timer(60, () => u.end((done / GOAL) * 100, tr`${done} right in a minute.`));
+}

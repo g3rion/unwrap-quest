@@ -1,0 +1,125 @@
+import { tr } from '../shared/i18n.js';
+import { h, rnd, btn } from '../shared/dom.js';
+import { S, save } from './state.js';
+// Small sounds, confetti and number tweens. Motion is skipped when the system asks for less.
+export const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+export const move = (e, f, o) => (calm ? null : e.animate(f, o));
+let fxc;
+export function fx(kind) {
+  if (S.mute) return;
+  try {
+    fxc = fxc || new AudioContext();
+    fxc.resume();
+    const T = {
+      ok: [
+        [660, 0, 0.09],
+        [990, 0.08, 0.14],
+      ],
+      bad: [
+        [200, 0, 0.12],
+        [150, 0.1, 0.16],
+      ],
+      pad0: [[262, 0, 0.3]],
+      pad1: [[330, 0, 0.3]],
+      pad2: [[392, 0, 0.3]],
+      pad3: [[523, 0, 0.3]],
+      tick: [[520, 0, 0.035]],
+      hint: [
+        [740, 0, 0.08],
+        [880, 0.07, 0.08],
+      ],
+      win: [
+        [523, 0, 0.1],
+        [659, 0.1, 0.1],
+        [784, 0.2, 0.1],
+        [1047, 0.3, 0.28],
+      ],
+      key: [
+        [392, 0, 0.12],
+        [523, 0.12, 0.12],
+        [659, 0.24, 0.12],
+        [784, 0.36, 0.12],
+        [1047, 0.48, 0.45],
+      ],
+    }[kind];
+    for (const [f, at, len] of T) {
+      const o = fxc.createOscillator(),
+        g = fxc.createGain(),
+        t = fxc.currentTime + at + 0.01;
+      o.type = kind === 'bad' ? 'sawtooth' : 'triangle';
+      o.frequency.value = f;
+      g.gain.setValueAtTime(kind === 'bad' ? 0.035 : 0.07, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + len);
+      o.connect(g).connect(fxc.destination);
+      o.start(t);
+      o.stop(t + len + 0.02);
+    }
+  } catch (e) {}
+}
+export const soundBtn = () => {
+  const b = btn(
+      '',
+      () => {
+        S.mute = !S.mute;
+        save();
+        set();
+        fx('tick');
+      },
+      { className: 'snd' },
+    ),
+    set = () => {
+      b.textContent = S.mute ? '🔇' : '🔊';
+      b.setAttribute('aria-label', S.mute ? tr('Turn sounds on') : tr('Turn sounds off'));
+    };
+  set();
+  return b;
+};
+export function confetti(n = 90) {
+  if (calm) return;
+  const c = h('canvas', { className: 'conf', width: innerWidth, height: innerHeight }),
+    x = c.getContext('2d'),
+    C = ['#ffb950', '#e5566a', '#6fcf97', '#8fd6de', '#eaf0e8'],
+    ps = Array.from({ length: n }, () => ({
+      x: innerWidth / 2 + (Math.random() - 0.5) * 240,
+      y: innerHeight * 0.35,
+      a: (Math.random() - 0.5) * 13,
+      b: -4 - Math.random() * 10,
+      r: Math.random() * 6,
+      s: 4 + Math.random() * 6,
+      c: C[rnd(5)],
+    }));
+  document.body.append(c);
+  let k = 0;
+  (function f() {
+    x.clearRect(0, 0, c.width, c.height);
+    for (const p of ps) {
+      p.x += p.a;
+      p.y += p.b;
+      p.b += 0.32;
+      p.a *= 0.985;
+      p.r += 0.15;
+      x.save();
+      x.translate(p.x, p.y);
+      x.rotate(p.r);
+      x.fillStyle = p.c;
+      x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+      x.restore();
+    }
+    if (++k < 150) requestAnimationFrame(f);
+    else c.remove();
+  })();
+}
+export function count(e, a, b, ms = 600) {
+  if (calm || a === b) {
+    e.textContent = b;
+    return;
+  }
+  const t0 = performance.now(),
+    id = (e.dataset.t = String(t0));
+  (function f() {
+    if (e.dataset.t !== id) return;
+    const k = Math.min(1, (performance.now() - t0) / ms);
+    e.textContent = Math.round(a + (b - a) * (1 - (1 - k) ** 3));
+    if (k < 1) requestAnimationFrame(f);
+  })();
+}

@@ -1,0 +1,24 @@
+{
+  "name": "key-hunt",
+  "version": "0.1.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "npm run test:unit && npm run test:games && npm run build && npm run test:browser",
+    "test:unit": "esbuild test/unit.mjs --bundle --platform=node --format=esm --loader:.txt=text --outfile=node_modules/.cache/unit.mjs --log-level=error && node node_modules/.cache/unit.mjs",
+    "test:games": "node test/games.mjs",
+    "test:browser": "node test/browser.mjs && node test/creator.mjs && node test/polish.mjs && node test/start.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "acorn": "^8.19.2",
+    "acorn-walk": "^8.3.5",
+    "esbuild": "^0.28.2",
+    "flag-icons": "^7.10.0",
+    "prettier": "^3.10.3"
+  },
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@breezystack/lamejs": "^1.2.7"
+  }
+}
