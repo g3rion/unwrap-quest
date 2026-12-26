@@ -2,9 +2,9 @@ import { tr } from '../shared/i18n.js';
 import { h, btn } from '../shared/dom.js';
 import { un } from '../shared/bytes.js';
 import { norm } from '../shared/text.js';
-import { face } from '../shared/games.js';
+import { face, clock } from '../shared/games.js';
 import { safeUrl } from '../shared/gift.js';
-import { D, S, save, sync, reset, total, next, needs, opened } from './state.js';
+import { D, S, save, sync, reset, total, next, needs, opened, rest, resting } from './state.js';
 import { leave, every } from './loop.js';
 import { fx, move, calm, confetti, soundBtn } from './fx.js';
 import { manual, PLAYER } from '../shared/manual.js';
@@ -374,10 +374,10 @@ export function board(goBack = back, preview = trying) {
       e.style.setProperty('--b', (best || 0) / 100);
       e.dataset.game = id;
       const tick = () => {
-        const w = Math.ceil(((S.wait[id] || 0) - Date.now()) / 1000);
+        const w = resting(id);
         e.disabled = w > 0;
-        pt.textContent = w > 0 ? `${w}s` : (best ?? '');
-        e.style.setProperty('--w', Math.max(0, Math.min(1, w / 45)));
+        pt.textContent = w > 0 ? clock(w) : (best ?? '');
+        e.style.setProperty('--w', Math.max(0, Math.min(1, w / rest())));
       };
       tick();
       every(tick, 500);

@@ -1,71 +1,83 @@
 # unwrap-quest
 
-Turn any digital gift into a game. Pick the rewards, mini-games, topics and theme, then send one link. The recipient plays, collects points and unwraps game keys, codes, messages or files. Works for any occasion, in English and Polish, right in the browser. No server, no accounts.
+**Hide a digital gift behind small games. The person who gets it has to play for it.**
 
----
+A game key pasted into a chat takes five seconds to unwrap. Here you hide it instead: pick the rewards, the games and the look, and send one link. They open it, play, collect points and unlock what's inside, one reward at a time.
 
-Prezent ukryty za mini-grami. Strona startowa ma dwie drogi:
+It works for game keys, vouchers, tickets, letters, pictures and any other file or link. It runs in the browser, in English and Polish, with no account, no server and no ads.
 
-- **Kreator** (`create.html`) dla osoby, która robi prezent: nagrody, wygląd, gry, pytania i muzyka, zabezpieczenia, wysyłka.
-- **Graj** (`index.html`) dla osoby obdarowanej: otwiera link lub plik, zbiera punkty i otwiera nagrody. Link prowadzi od razu do prezentu.
+**[Open the app](https://g3rion.github.io/unwrap-quest/)**
 
-Nic nie jest wysyłane na żaden serwer. Wszystko działa w przeglądarce. Przed kreatorem i przed grami pojawia się krótka instrukcja, do której można wrócić przyciskiem.
+| Start | Play | Wait for the day |
+| --- | --- | --- |
+| ![The start page with two tiles, Creator and Play](images/start.png) | ![The page with the rewards, the points and the games](images/play.png) | ![A countdown in front of cracked glass](images/countdown.png) |
 
-## Publikacja na GitHub Pages (za darmo)
+## What you can put together
 
-1. Wejdź w **Settings → Pages**, wybierz **Deploy from a branch**, gałąź `main` i folder `/docs`.
-2. Po minucie lub dwóch strona jest pod adresem `https://g3rion.github.io/unwrap-quest/`.
+- **Rewards:** one or several, each with its own target, a message, and a scratch card or a box to open.
+- **34 games:** words, music, flags, chess puzzles, sudoku, snake, pairs, reflexes and more. Every game explains itself before the first try and gives up to 100 points. Only the best try counts.
+- **21 topics:** films, food, sport, science, myths and others. Tell the app how well they know each one, and narrow some down to a single series, sport or mythology.
+- **Nine looks:** birthday, Christmas, Halloween, for someone you love and more, with an opening animation to match.
+- **Your own touches:** their name, your messages, songs, pictures and questions.
+- **An opening date:** send the gift early, and until the day they see a countdown behind a wall of glass that slowly falls apart.
+- **A password,** if the link alone isn't enough.
 
-## Co można ustawić
+## Make a gift
 
-- **Nagrody:** jedna lub kilka, każda z własnym progiem punktów, wiadomością i opakowaniem (zdrapka albo pudełko).
-- **Wygląd:** dziewięć motywów, imię odbiorcy, wiadomość na start i na koniec.
-- **Gry:** 34 do wyboru, gotowe zestawy i trzy poziomy trudności. Przed pierwszą próbą każda gra pokazuje krótki tutorial.
-- **Tematy:** dwadzieścia tematów. Przy każdym zaznaczasz, czy ktoś zna go trochę, czy bardzo dobrze. Od tego zależą pytania, słowa i wygląd niektórych gier.
-- **Muzyka, obrazki i pytania:** własne, jeśli chcesz.
+1. Open the app and choose **Creator**. A short manual comes first.
+2. Go through the six steps. Only the reward itself is required, the rest is filled in.
+3. Press **Try it** and play a round yourself.
+4. Send it in one of two ways:
+   - **Make a link.** A small gift fits into the link itself. With songs, pictures or files you also get a `.keyhunt` file that has to be uploaded to the site, so this way needs [your own copy](#run-your-own-copy).
+   - **Make a file.** You get a `.gift` file to send like any other. They open it on the start page under **Play**. This works for gifts of any kind.
+5. Press **Save my copy** and keep that file. It lets you change the gift later or on another computer.
 
-## Robienie prezentu
+Points are kept in the player's browser, so they can take a break and come back on the same device.
 
-1. Uzupełnij pola w kreatorze i sprawdź całość przyciskiem **Wypróbuj**.
-2. Wybierz sposób wysłania:
-   - **Zrób link.** Mały prezent mieści się cały w linku. Prezent z muzyką, obrazkami lub plikami zapisze też plik `.keyhunt`, który wgrywasz do folderu `docs/gifts`. Link zadziała po minucie lub dwóch.
-   - **Zrób plik.** Dostajesz plik `.gift`, który wysyłasz tej osobie. Otwiera go na stronie startowej pod **Graj**. Niczego nie wgrywasz.
-3. Ustaw hasło, jeśli chcesz, i wyślij je osobno. Bez hasła prezent otworzy każdy, kto ma link lub plik.
-4. Kliknij **Zapisz moją kopię**. Dzięki niej poprawisz prezent na innym komputerze. Kopia też może mieć hasło.
+## Is it safe?
 
-Po poprawce zrób link lub plik jeszcze raz. Zdobyte punkty zostają.
+Nothing you type is sent to a server. The gift is made in your browser and leaves it only when you send the link or the file. Still, know the limits:
 
-## Czego nie wgrywać do repozytorium
+- **Without a password, anyone who has the link or the file can open the gift.** The part of a link after `#` isn't sent to the site, but the chat or mail app you send it with can see it.
+- **The games are not a lock.** Somebody technical who has the gift can read the rewards without playing. The same goes for the opening date, which follows the clock on their device.
+- **The password is real protection.** The gift is encrypted with AES-256, and nobody can recover a forgotten password. Pick a long one and send it separately.
+- **Your own copy shows the rewards** unless you lock it with a password.
+- **Songs and files are up to you.** Only share what you are allowed to share.
 
-- plików `...-MY-COPY`, bo bez hasła pokazują nagrody,
-- plików `.gift`, bo bez hasła otworzy je każdy,
-- linków do prezentów.
+## Good to know
 
-Plik `.keyhunt` jest zaszyfrowany (AES-256), a klucz jest tylko w linku, więc może leżeć w publicznym repozytorium.
+- Questions and answers in the games are in English. The rest of the app is in English or Polish.
+- You need a current browser. The app is tested in Chromium; if something breaks in another browser, please open an issue.
+- Clearing the browser's data erases points and gifts that aren't saved as a copy.
 
-## Punkty
+## Run your own copy
 
-Każda gra daje do 100 punktów i liczy się najlepszy wynik. Kreator sam proponuje progi: przy jednej nagrodzie około 35% wszystkich punktów, przy kilku trochę więcej, najwyżej 50%. Zmieniają się razem z liczbą wybranych gier, a każdy próg można wpisać ręcznie.
+You need this only for links to gifts with songs, pictures or files, or if you want to change the app.
 
-## Język
+1. Fork this repository.
+2. Go to **Settings → Pages**, choose **Deploy from a branch**, then `main` and `/docs`. GitHub Pages is free for public repositories.
+3. After a minute or two the app is at `https://YOUR-NAME.github.io/unwrap-quest/`.
+4. Upload `.keyhunt` files to `docs/gifts`. They are encrypted and the key is only in the link, so they can sit in a public repository.
 
-Polski lub angielski. Pytania i odpowiedzi w grach są na razie po angielsku.
+Never upload `.gift` files, your own copies or links to gifts.
 
-## Zmiany w kodzie
+## Change the code
+
+Plain JavaScript modules, bundled with esbuild. There is no framework.
 
 ```
 npm install
-npm run build        # buduje docs/ oraz key-hunt-try.html, czyli całość w jednym pliku do otwarcia z dysku
+npm run build         # docs/ and key-hunt-try.html, the whole app in one file that opens from disk
 npm run test:unit
-npm run test:games   # automat przechodzi wszystkie gry
-npm run test:browser # cała droga od kreatora do nagrody, w obu językach
+npm run test:games    # robots play every game
+npm run test:browser  # from the creator to the reward, in both languages
 ```
 
-Dwa ostatnie testy wymagają Playwrighta zainstalowanego globalnie. Po zmianie w `src/` lub `data/` uruchom `npm run build` i dodaj też `docs/`, bo to z niego działa strona.
+The last two need Playwright installed globally. Commit `docs/` together with your change, because the site is served from there.
 
-- `src/creator/`, `src/player/`, `src/shared/`: kreator, gry i wspólne części.
-- Nowa gra: plik w `src/player/games/`, wpis w `src/player/games/index.js` i `src/shared/games.js`, kroki tutorialu w `src/shared/how.js` i robot w `test/arcade.js`.
-- Pytania: `data/questions/`. Nagłówek `[temat]` zaczyna temat, `[temat+]` oznacza wpisy tylko dla osób, które znają go bardzo dobrze.
-- Teksty w kodzie są po angielsku, a polskie wersje w `src/shared/pl.js`. `test:unit` pilnuje, żeby żadnej nie brakowało.
+- `src/creator/`, `src/player/`, `src/shared/`: the creator, the games and what they share.
+- **A new game** is a file in `src/player/games/`, an entry in `src/player/games/index.js` and `src/shared/games.js`, its steps in `src/shared/how.js` and a robot in `test/arcade.js`.
+- **Questions** are plain text in `data/questions/`. `[myths]` starts a topic, `[myths/norse]` a part of it, and a `+` before the bracket closes marks entries for people who know the topic very well.
+- **Texts** are English in the code, and the Polish ones are in `src/shared/pl.js`. The unit test finds missing ones.
 
-Źródła danych i licencje: `NOTICE.md`.
+Polish manual: [INSTRUKCJA.md](INSTRUKCJA.md). Data sources and their licences: [NOTICE.md](NOTICE.md).

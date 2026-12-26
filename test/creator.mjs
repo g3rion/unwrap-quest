@@ -43,6 +43,40 @@ async function creator() {
   assert.deepEqual(await inside(), ['TWO', 'ONE']);
   step('order and undo');
 
+  await at(2);
+  await p.getByLabel('Myths and legends', { exact: true }).check();
+  await b('Slavic').click();
+  assert.equal(await b('Slavic').getAttribute('aria-pressed'), 'true');
+  await b('Slavic').click();
+  assert.equal(await b('Slavic').getAttribute('aria-pressed'), 'false');
+  await p.getByLabel('Myths and legends', { exact: true }).uncheck();
+  step('parts of a topic');
+
+  await at(4);
+  await p.getByLabel(/^Teaser/).fill('Soon');
+  await b('See the countdown').click();
+  const gone = async () => +(await p.locator('.wall').getAttribute('data-gone'));
+  for (const [stage, share] of [
+    ['2 weeks', 0],
+    ['24 hours', 0.24],
+    ['10 minutes', 0.8],
+  ]) {
+    await b(stage).click();
+    await p.waitForTimeout(400);
+    assert.ok(Math.abs((await gone()) - share) < 0.03, stage);
+  }
+  assert.equal(await p.locator('.tease').innerText(), 'Soon');
+  await b('The last 5 seconds').click();
+  await p.waitForTimeout(1500);
+  assert.match(await p.locator('.huge').innerText(), /^[1-5]$/);
+  // The burst, and then the rehearsal begins again
+  await p.locator('.big:not(.huge)', { hasText: 'days' }).waitFor();
+  await b('Back to the creator').click();
+  assert.equal(await p.getByLabel(/^Teaser/).inputValue(), 'Soon');
+  assert.equal(await p.locator('body.waiting').count(), 0);
+  await p.getByLabel(/^Teaser/).fill('');
+  step('every stage of the countdown');
+
   await at(5);
   await b('Make the link').click();
   await p.getByLabel('Link to send').waitFor();
@@ -58,12 +92,12 @@ async function creator() {
     const d = new Date(Date.now() + 65000);
     return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
   });
-  await p.getByLabel('Not before').fill('2020-01-01T10:00');
+  await p.getByLabel(/^Opening date/).fill('2020-01-01T10:00');
   await at(5);
   await b('Make the link').click();
   await p.getByText('already passed').waitFor();
   await at(4);
-  await p.getByLabel('Not before').fill(soon);
+  await p.getByLabel(/^Opening date/).fill(soon);
   await at(5);
   await b('Make the link').click();
   await p.getByLabel('Link to send').waitFor();

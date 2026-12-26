@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { suggest } from '../src/creator/analyze.js';
 import { toHash, toFile, openHash, openFile, lockCopy, safeUrl, newKey } from '../src/shared/gift.js';
-import { questionsFor, DEFAULTS } from '../src/shared/content.js';
+import { questionsFor, DEFAULTS, SUBS } from '../src/shared/content.js';
 import { puzzle, solutions } from '../src/player/picross-puzzle.js';
-import { fresh, newReward, recommended, tune, problems, picked, readDraft } from '../src/creator/draft.js';
+import { fresh, newReward, recommended, tune, problems, picked, readDraft, toGift } from '../src/creator/draft.js';
 import { tr, setLang } from '../src/shared/i18n.js';
 import pl from '../src/shared/pl.js';
 import { THEMES } from '../src/shared/theme.js';
@@ -16,8 +16,10 @@ import { board, square, white, after, moves, mate } from '../src/player/chess-ru
 import { make, solve } from '../src/player/sudoku-grid.js';
 import { deal, solve as solvePour } from '../src/player/pour-rules.js';
 import { push } from '../src/player/push.js';
+import { STAGES, gone } from '../src/player/glass.js';
 import { GIVER, PLAYER } from '../src/shared/manual.js';
 import { HOW } from '../src/shared/how.js';
+import * as state from '../src/player/state.js';
 import { GAMES, LOOKS } from '../src/shared/games.js';
 import { FMT, parse } from '../src/shared/questions.js';
 import { norm } from '../src/shared/text.js';
@@ -174,6 +176,37 @@ for (const topic of Object.keys(TOPICS)) {
     topic,
   );
 }
+// Every part of a topic has questions of its own for the big games, and a gift narrowed to it starts with those.
+for (const [topic, parts] of Object.entries(SUBS))
+  for (const sub of Object.keys(parts)) {
+    const { questions: q } = questionsFor([topic], {}, [topic], { [topic]: [sub] }),
+      own = (id) => q[id].filter((e) => e.sub === sub).length;
+    assert.ok(own('quick') >= 9 && own('groups') >= 3 && own('clues') >= 2 && own('emoji') >= 2, `${topic}/${sub}`);
+    assert.ok(own('dive') >= 1 && own('wordle') >= 5, `${topic}/${sub}`);
+    assert.ok(q.dive.length >= 5 && q.groups.length >= 8 && q.quick.length >= 10 && q.ranks.length, sub);
+  }
+for (const id of Object.keys(FMT))
+  for (const e of parse(id, DEFAULTS[id]).entries) assert.ok(!e.sub || e.sub in SUBS[e.topic], e.sub);
+{
+  const st = fresh();
+  st.rewards[0].text = 'x';
+  st.topics = ['myths'];
+  st.subs = { myths: ['norse'], films: ['bond'] };
+  Object.assign(st, { who: 'Ola', teaser: 'For {name}', openAt: '2099-01-01T10:00', rest: '0' });
+  tune(st);
+  const g = toGift(st);
+  assert.deepEqual([g.subs, g.teaser, g.rest], [{ myths: ['norse'] }, 'For Ola', 0]);
+  assert.ok(g.openAt > Date.now());
+}
+// The glass before the opening date only ever loses pieces
+{
+  let was = -1;
+  for (let s = 20 * 86400; s >= 0; s -= s > 7200 ? 600 : 1) {
+    assert.ok(gone(s) >= was && gone(s) <= 1, String(s));
+    was = gone(s);
+  }
+  assert.equal(gone(0), 1);
+}
 // Recommended points follow the number of games, for every number of games and up to six rewards
 setLang('en');
 const ids = Object.keys(GAMES);
@@ -250,6 +283,8 @@ for (const x of [
   ...Object.values(HOW).flat(),
   ...[...GIVER, ...PLAYER].flat(),
   ...Object.values(TOPICS),
+  ...Object.values(SUBS).flatMap((x) => Object.values(x)),
+  ...STAGES.map((x) => x[2]).filter(Boolean),
   ...Object.values(FMT).flatMap((f) => f.slice(0, 2)),
   ...Object.keys(SETS),
   ...[
@@ -292,4 +327,20 @@ assert.deepEqual(
     'Do nagrody brakuje 25 punktów.',
   ],
 );
+// After a try a game rests, but a player is never left without anything to play.
+const rests = (n, more = {}) => {
+  const games = Object.keys(GAMES).slice(0, n);
+  state.open({ id: 'x', topics: ['general'], games, rewards: [{ id: 'a', need: 1 }], ...more }, { preview: true });
+  games.forEach((g, i) => (state.S.wait[g] = Date.now() + state.rest() * 1000 - (n - i) * 1000));
+  return games.map((g) => state.resting(g) > 0);
+};
+assert.equal(rests(34).filter((x) => !x).length, 3);
+assert.equal(state.rest(), 340);
+assert.equal(rests(34)[33], true);
+assert.deepEqual(rests(2), [false, true]);
+assert.deepEqual(rests(1), [false]);
+assert.deepEqual(rests(5, { rest: 0 }), [false, false, false, false, false]);
+rests(34);
+state.S.found.a = true;
+assert.equal(state.resting('wordle'), 0);
 console.log('unit tests passed');

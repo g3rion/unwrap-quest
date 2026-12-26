@@ -186,4 +186,9 @@ export function opening(names, done) {
   );
   at(3400, end);
 }
+// The closed thing of a theme, for the screen that waits for the opening date.
+export const sceneOf = (theme) => {
+  const s = SCENES[theme] || SCENES.neutral;
+  return { out: s.out, parts: [s.back ? g(s.back) : null, g(s.body), g(s.lid)] };
+};
 export const sceneNames = Object.keys(SCENES);

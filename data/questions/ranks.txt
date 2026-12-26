@@ -148,6 +148,18 @@ Breaking Bad = 2008
 Game of Thrones = 2011
 Stranger Things = 2016
 Squid Game = 2021
+[series]
+# When did the series start? ; later ; earlier ; Sort by the year of the first episode, oldest first
+Columbo = 1971
+The Simpsons = 1989
+Friends = 1994
+The Sopranos = 1999
+Lost = 2004
+Breaking Bad = 2008
+Game of Thrones = 2011
+Stranger Things = 2016
+The Witcher = 2019
+Squid Game = 2021
 [music]
 # When was the musician born? ; later ; earlier ; Sort by year of birth, oldest first
 Johann Sebastian Bach = 1685

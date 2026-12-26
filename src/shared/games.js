@@ -56,3 +56,7 @@ export const lookOf = (id, { topics, theme }) =>
       : '';
 // Icon, name and description of a game, as this gift shows it.
 export const face = (id, gift) => LOOKS[id]?.[lookOf(id, gift)] || GAMES[id];
+// After a try a game rests, so that the others get their turn: ten seconds for every game in the gift, unless the giver
+// chose a time. In seconds.
+export const restOf = (games, own) => (own === undefined || own === '' ? Math.max(30, games * 10) : +own);
+export const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;

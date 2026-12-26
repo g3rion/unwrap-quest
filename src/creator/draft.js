@@ -61,6 +61,7 @@ export const fresh = () => ({
   mercy: true,
   password: '',
   openAt: '',
+  teaser: '',
   theme: 'neutral',
   lang: getLang(),
   title: tr(THEMES.neutral.title),
@@ -69,8 +70,10 @@ export const fresh = () => ({
   rewards: [newReward()],
   topics: ['general', 'food', 'nature'],
   easy: ['general', 'food', 'nature'],
+  subs: {},
   level: 'normal',
   hints: 'normal',
+  rest: '',
   off: [],
   packs: {},
   songs: [],
@@ -119,10 +122,27 @@ const USES = {
   ranks: ['ranks', 'order'],
   groups: ['groups', 'odd'],
 };
+// {name} in any text turns into the name, and disappears neatly when there is none.
+const named = (st) => (s) =>
+  s.replace(st.who.trim() ? /\{(name|imi[eę])\}/gi : /,? *\{(name|imi[eę])\}/gi, () => st.who.trim()).trim();
+const early = (st) => ({
+  ...(new Date(st.openAt) > Date.now() && { openAt: new Date(st.openAt).getTime() }),
+  ...(st.teaser?.trim() && { teaser: named(st)(st.teaser) }),
+});
+// Just enough of a gift to look at the countdown before the rest is filled in.
+export const waitOnly = (st) => ({
+  id: st.id,
+  title: named(st)(st.title) || 'Key Hunt',
+  theme: st.theme,
+  topics: ['general'],
+  games: ['odd'],
+  rewards: [],
+  ...early(st),
+});
 export function toGift(st) {
   const errors = problems(st),
     bar = (s) => list(s, '|'),
-    { errors: bad, questions } = questionsFor(st.topics, st.packs, st.easy);
+    { errors: bad, questions } = questionsFor(st.topics, st.packs, st.easy, st.subs);
   // Shell shock only has Linux questions, so it needs that topic.
   const games = picked(st);
   for (const id of Object.keys(FMT)) if ((USES[id] || [id]).some((g) => games.includes(g))) errors.push(...bad[id]);
@@ -133,10 +153,9 @@ export function toGift(st) {
   if (games.includes('search') && questions.wordle.filter((x) => x.w.length <= 8).length < 6)
     errors.push(tr`${tr(FMT.wordle[0])}: Word search needs six words of up to 8 letters.`);
   if (errors.length) throw Object.assign(Error(errors.join('\n')), { list: errors });
-  // {name} in any text turns into the name, and disappears neatly when there is none.
-  const name = (s) =>
-      s.replace(st.who.trim() ? /\{(name|imi[eę])\}/gi : /,? *\{(name|imi[eę])\}/gi, () => st.who.trim()).trim(),
-    easy = st.topics.filter((t) => st.easy.includes(t));
+  const name = named(st),
+    easy = st.topics.filter((t) => st.easy.includes(t)),
+    subs = Object.fromEntries(st.topics.filter((t) => st.subs?.[t]?.length).map((t) => [t, st.subs[t]]));
   const rewards = st.rewards.map((r, i) => {
     const b = {
       id: r.id,
@@ -166,12 +185,14 @@ export function toGift(st) {
     mercy: st.mercy,
     level: st.level,
     hints: st.hints,
+    ...(st.rest && { rest: +st.rest }),
     topics: st.topics,
     ...(easy.length && { easy }),
+    ...(Object.keys(subs).length && { subs }),
     games,
     rewards,
   };
-  if (new Date(st.openAt) > Date.now()) gift.openAt = new Date(st.openAt).getTime();
+  if (st.openAt) Object.assign(gift, early(st));
   const packs = Object.fromEntries(Object.entries(st.packs).filter(([k, v]) => v.trim() !== DEFAULTS[k]));
   if (Object.keys(packs).length) gift.packs = packs;
   if (songs.length && games.includes('tunes'))

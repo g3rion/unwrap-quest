@@ -4,6 +4,7 @@ import './style.css';
 import { setTheme } from './shared/theme.js';
 import { open } from './player/state.js';
 import { board } from './player/board.js';
+import { rehearse } from './player/wait.js';
 import { leave } from './player/loop.js';
 import { enter, back } from './shared/nav.js';
 import { creator } from './creator/index.js';
@@ -11,10 +12,11 @@ const make = async () => {
   leave();
   await creator(tryOut);
 };
-const tryOut = (gift) => {
+const tryOut = (gift, waiting) => {
   open(gift, { preview: true });
   setTheme(gift.theme);
   enter(make);
+  if (waiting) return rehearse(document.getElementById('app'), back);
   board(back, true);
   scrollTo(0, 0);
 };

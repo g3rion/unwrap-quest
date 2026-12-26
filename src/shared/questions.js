@@ -143,10 +143,10 @@ export function parse(id, text) {
     .map((x) => x.trim())
     .forEach((l, i) => {
       if (!l) return;
-      const head = /^\[(\w+)(\+?)\]$/.exec(l);
+      const head = /^\[(\w+)(?:\/(\w+))?(\+?)\]$/.exec(l);
       if (head) {
         topic = head[1];
-        hard = head[2] ? { hard: true } : {};
+        hard = { ...(head[2] && { sub: head[2] }), ...(head[3] && { hard: true }) };
         return;
       }
       try {

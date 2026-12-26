@@ -17,7 +17,7 @@ export const GIVER = [
   ],
   [
     '3. Games',
-    'Take a ready-made set or tick the games yourself. Then choose what they like and how well they know it, so nobody gets questions about things they have never heard of.',
+    'Take a ready-made set or tick the games yourself. Then choose what they like and how well they know it, so nobody gets questions about things they have never heard of. Some topics can be narrowed down, for example to one mythology or one series.',
   ],
   [
     '4. Questions and music',
@@ -25,7 +25,7 @@ export const GIVER = [
   ],
   [
     '5. Safety',
-    'A password locks the gift for real, in the link and in the file. A date keeps it closed until then. There is also a hidden way out in case they have had enough: they double-click or double-tap an empty spot on the page with the games, type your secret word and press Enter, and everything opens. The game never mentions it, so only you can tell them.',
+    'A password locks the gift for real, in the link and in the file. You can also set an opening date, for example their birthday. Then you can send the gift early: until that moment they can’t play and only see a countdown behind a wall of glass, which breaks more and more as the time comes closer. After it the games open by themselves. See the countdown shows you every stage. Without a date they can play at once. There is also a hidden way out in case they have had enough: they double-click or double-tap an empty spot on the page with the games, type your secret word and press Enter, and everything opens. The game never mentions it, so only you can tell them.',
   ],
   [
     '6. Send',
@@ -48,7 +48,7 @@ export const PLAYER = [
   ],
   [
     'Choosing games',
-    'Play whatever you like, in any order. You don’t need all the games. After a try, a game rests for a moment, so take another one meanwhile.',
+    'Play whatever you like, in any order. You don’t need all the games. After a try, a game rests for a few minutes and shows how long, so take another one meanwhile. There is always something open.',
   ],
   [
     'If you don’t know a game',

@@ -2,13 +2,13 @@ import { tr } from '../shared/i18n.js';
 import { h, btn } from '../shared/dom.js';
 import { face } from '../shared/games.js';
 import { HOW } from '../shared/how.js';
-import { D, S, save, total, next, needs } from './state.js';
+import { D, S, save, total, next, needs, rest } from './state.js';
 import { leave, every, later, setKeys, now, pause } from './loop.js';
 import { enter, back } from '../shared/nav.js';
 import { fx, move, calm, count, confetti, soundBtn } from './fx.js';
 import { RUN } from './games/index.js';
-// Difficulty changes how long the timers run and the wait before the same game opens again. Points stay the same.
-const LEVEL = { easy: { time: 1.5, wait: 20 }, normal: { time: 1, wait: 45 }, hard: { time: 0.75, wait: 60 } };
+// Difficulty changes how long the timers run. Points stay the same.
+const LEVEL = { easy: { time: 1.5 }, normal: { time: 1 }, hard: { time: 0.75 } };
 const level = () => LEVEL[D.level] || LEVEL.normal;
 const app = document.getElementById('app');
 
@@ -49,7 +49,7 @@ export function play(id, board) {
     begun = true;
     S.guide = { ...S.guide, [id]: 1 };
     S.plays[k] = (S.plays[k] || 0) + 1;
-    S.wait[id] = Date.now() + level().wait * 1000;
+    S.wait[id] = Date.now() + rest() * 1000;
     save();
     RUN[id](ui);
   };
@@ -97,7 +97,7 @@ export function play(id, board) {
     const old = S.best[k] || 0,
       was_ = total();
     S.best[k] = Math.max(old, score);
-    S.wait[id] = Date.now() + level().wait * 1000;
+    S.wait[id] = Date.now() + rest() * 1000;
     save();
     const show = () => {
       leave();

@@ -52,6 +52,12 @@
 📺 = Television | TV ?? you watch it from the sofa
 🧛 = Vampire | Dracula ?? never invites himself in
 🎥 = Camera | Film camera ?? it rolls
+[series]
+📺 = TV | Television | TV set ?? the screen everyone watches
+🛋️ = Sofa | Couch ?? the best seat for a series
+🍿 = Popcorn ?? it goes with every episode
+🧪 = Test tube ?? Walter White taught with these
+🐺 = Wolf | Direwolf ?? the sign of House Stark
 [music]
 🎹 = Piano | Keyboard ?? black and white
 🎻 = Violin | Fiddle ?? needs a bow

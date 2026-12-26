@@ -23,34 +23,30 @@
 [gaming]
 🐦😡🐷 = Angry Birds ?? a slingshot and some pigs
 🧱⬇️🎵 = Tetris ?? a famous Russian tune
-⚡🐭🔴⚪ = Pokémon | Pokemon | Pikachu ?? catch them all
 🦔💨💍 = Sonic | Sonic the Hedgehog ?? gotta go fast
 🟡👻🍒 = Pac-Man | Pacman ?? waka waka
-🍄👨‍🔧🐢 = Super Mario | Mario ?? it's-a me
-⛏️🟩💥 = Minecraft ?? think blocks
-🚗⚽🚀 = Rocket League ?? sport, but with engines
 👨‍🚀🔪🤫 = Among Us ?? someone here is lying
 [gaming+]
-🕳️⚔️🐞 = Hollow Knight ?? a very small bug with a sword
-🌧️⚠️2️⃣ = Risk of Rain 2 | Risk of Rain ?? the reason you're here
 🧛🧄⏱️ = Vampire Survivors ?? you survive for thirty minutes
 🥤⚡🏃 = Energy Drink ?? a white item for runners
-🍀5️⃣7️⃣ = 57 Leaf Clover | Clover ?? a very lucky red item
-👽🗣️ = Alien Head ?? a red item for impatient people
-🐐🦶 = Paul's Goat Hoof | Goat Hoof ?? a white item from a farm animal
-🔥❄️💍💍 = Kjaro's Band and Runald's Band | Bands | Runald's Band | Kjaro's Band ?? a pair of green items
-🐻🛡️ = Tougher Times ?? a teddy that blocks hits
-🥩🐃 = Bison Steak ?? a white item, medium rare
-☠️🐀🐶🟢 = Acrid ?? a survivor who bites
-👨‍🍳🤖🔪 = CHEF ?? a survivor from the kitchen
-🐉🗣️❄️🗻 = Skyrim | The Elder Scrolls V: Skyrim | TES 5 ?? shouting at lizards
 🏝️🧟🍹 = Dead Island ?? the worst holiday
 🌃🧟🏃‍♂️🏙️ = Dying Light ?? parkour until sunset
 🧙🛡️🏹3️⃣ = Trine ?? three heroes, one artifact
 🌌🍔 = Galaxy Burger ?? fast food, far away
 🌙💤🎨 = Shape of Dreams ?? a co-op roguelite you can only play asleep
 👨‍🚀📦🏢💀 = Lethal Company ?? great assets, terrible employer
-🏹🛡️🦵 = Arrow to the knee | Arrow in the knee ?? every Skyrim guard has the same story
+[gaming/nintendo]
+⚡🐭🔴⚪ = Pokémon | Pokemon | Pikachu ?? catch them all
+🍄👨‍🔧🐢 = Super Mario | Mario ?? it's-a me
+🏎️🍌🐢💥 = Mario Kart ?? watch out for the blue shell
+🗡️🛡️🧝👸 = Zelda | The Legend of Zelda | Legend of Zelda ?? he isn't Zelda, by the way
+[gaming/minecraft]
+⛏️🟩💥 = Minecraft ?? think blocks
+🟩💣🤫 = Creeper ?? sssss
+🐉🟣🥚 = Ender Dragon | The Ender Dragon ?? the end, literally
+[gaming/lol]
+🚗⚽🚀 = Rocket League ?? sport, but with engines
+[gaming/lol+]
 🦊9️⃣ = Ahri ?? League champion starting with A, a fox with nine tails
 🍄🐿️ = Teemo ?? League champion starting with T, and his mushrooms explode
 🌪️🗡️😤 = Yasuo ?? League champion starting with Y, a swordsman who fights with wind
@@ -59,10 +55,25 @@
 💥💙👧 = Jinx ?? League champion starting with J, with blue braids, also in Arcane
 🧊🏹👸 = Ashe ?? League champion starting with A, an archer who slows you
 🪱👑💜 = Baron Nashor | Baron ?? the biggest monster in League, starting with B
+[gaming/skyrim+]
+🐉🗣️❄️🗻 = Skyrim | The Elder Scrolls V: Skyrim | TES 5 ?? shouting at lizards
+🏹🛡️🦵 = Arrow to the knee | Arrow in the knee ?? every Skyrim guard has the same story
+[gaming/hollow+]
+🕳️⚔️🐞 = Hollow Knight ?? a very small bug with a sword
 🌧️🏙️😢 = City of Tears ?? a place in Hollow Knight that needs an umbrella
 💩🛡️🪲 = Dung Defender ?? he fights in the sewers of Hallownest, and he smells
 🎪🔥🦇 = Grimm | The Grimm Troupe | Grimm Troupe ?? the circus came to Dirtmouth
 💎⛰️ = Crystal Peak ?? a sparkling mine in Hollow Knight
+[gaming/ror+]
+🌧️⚠️2️⃣ = Risk of Rain 2 | Risk of Rain ?? the reason you're here
+🍀5️⃣7️⃣ = 57 Leaf Clover | Clover ?? a very lucky red item
+👽🗣️ = Alien Head ?? a red item for impatient people
+🐐🦶 = Paul's Goat Hoof | Goat Hoof ?? a white item from a farm animal
+🔥❄️💍💍 = Kjaro's Band and Runald's Band | Bands | Runald's Band | Kjaro's Band ?? a pair of green items
+🐻🛡️ = Tougher Times ?? a teddy that blocks hits
+🥩🐃 = Bison Steak ?? a white item, medium rare
+☠️🐀🐶🟢 = Acrid ?? a survivor who bites
+👨‍🍳🤖🔪 = CHEF ?? a survivor from the kitchen
 [tech]
 📧🗑️ = Spam ?? you never won that lottery
 🔋1️⃣% = Low battery | Battery ?? where is that charger?
@@ -90,23 +101,73 @@
 🧘🧎 = Yoga ?? downward dog
 🏃‍♂️➡️🔁 = Treadmill ?? running and staying in place
 [films]
-🤖🔙🕶️ = The Terminator | Terminator ?? he said he'd return
 🦍🏙️ = King Kong ?? he climbs a famous building
-👻🚫 = Ghostbusters ?? who you gonna call?
-🧪👨‍🏫🚐 = Breaking Bad ?? a teacher changes career
-🐉👑❄️ = Game of Thrones ?? winter is coming
 🍫🏭🎫 = Charlie and the Chocolate Factory | Willy Wonka ?? five golden tickets
 🐼🥋 = Kung Fu Panda ?? noodles and fists
+[films/starwars]
+⚔️🌟👨‍👦🖤 = Star Wars | Darth Vader ?? I am your father
+🌑💥🛰️ = Death Star | The Death Star ?? that's no moon
+[films/marvel]
+🕷️👦🏙️ = Spider-Man | Spiderman ?? friendly, from the neighbourhood
+🌳🗣️👶 = Groot | Baby Groot ?? he only has one line
+🫰💎💎💜 = Thanos ?? snap
+[films/bond]
+🍸🔫🤵 = James Bond | Bond | 007 ?? shaken, not stirred
+👑💛👉 = Goldfinger ?? he has the Midas touch
+[films/eighties]
+🤖🔙🕶️ = The Terminator | Terminator ?? he said he'd return
+👻🚫 = Ghostbusters ?? who you gonna call?
 👽🚲🌕 = E.T. | ET ?? a bicycle ride past the moon
-[music]
+🚗⚡🕰️ = Back to the Future ?? eighty-eight miles per hour
+🦖🏝️🥚 = Jurassic Park ?? life finds a way
+🏠👦🎄🪤 = Home Alone ?? they forgot somebody
+🏃🍫🪑 = Forrest Gump ?? a box of chocolates
+[series]
+🦑🎮🔴 = Squid Game ?? don't move
+🧛‍♀️🗡️🏫 = Buffy | Buffy the Vampire Slayer ?? high school is hell
+✈️🏝️❓ = Lost ?? what's in the hatch?
+🩺🏠💊 = House | House M.D. | Dr House ?? it's never lupus
+🍩🟡👨‍👩‍👧‍👦 = The Simpsons | Simpsons ?? d'oh
+🧟🚶🤠 = The Walking Dead | Walking Dead ?? they're slow, but there are many
+📞🟦📦⏳ = Doctor Who ?? a blue box
+🐺⚔️🛁 = The Witcher | Witcher ?? toss a coin
+[series/friends]
+🛋️🔄😤 = Pivot | Pivot! ?? moving a sofa up the stairs
+🐱👃🎸 = Smelly Cat ?? what are they feeding you?
+[series/breaking]
+🧪👨‍🏫🚐 = Breaking Bad ?? a teacher changes career
+🍗👔💀 = Gus Fring | Gus | Los Pollos Hermanos ?? the chicken brothers
+⚖️📞 = Better Call Saul | Saul Goodman ?? the lawyer has his own series
+[series/thrones]
+🐉👑❄️ = Game of Thrones ?? winter is coming
+🐉🐉🐉👱‍♀️ = Daenerys | Daenerys Targaryen | Khaleesi | Mother of Dragons ?? mother of three
+🚪✋🧍 = Hodor ?? hold it!
+[series/stranger]
+🧇👧🩸👃 = Eleven | El ?? she's a number
+🙃🌍👹 = The Upside Down | Upside Down | Stranger Things ?? the same town, but wrong
+[series/office]
+📎🟡🍮 = Stapler in jelly | Stapler in jello | Stapler ?? Jim's best-known joke
+📄🏢🎥 = The Office | Office | Dunder Mifflin ?? somebody is always filming
+[music/rock]
 👑🎸🎤 = Queen ?? we will rock you
 🪨🪨🎸👅 = The Rolling Stones | Rolling Stones ?? no satisfaction
 🐞🎸 = The Beatles | Beatles ?? four men from Liverpool
-💜🌧️ = Purple Rain ?? by Prince
 🛤️🔥😈 = Highway to Hell ?? by AC/DC
 🟡🌊🚢 = Yellow Submarine ?? we all live there
+🟫🧱🎸 = Pink Floyd | The Wall ?? just another one
+🔫🌹🎸 = Guns N' Roses | Guns and Roses ?? welcome to the jungle
+[music/pop]
+💜🌧️ = Purple Rain ?? by Prince
 👠💃👑 = Dancing Queen ?? young and sweet, only seventeen
+🧟‍♂️🕺🌙 = Thriller | Michael Jackson ?? dance like the dead
+☔👩🎤 = Umbrella | Rihanna ?? ella, ella
+[music/hiphop]
+🐶🎤🌿 = Snoop Dogg | Snoop ?? a dog in his name
+5️⃣0️⃣🪙🎤 = 50 Cent ?? half a dollar
+[music/classical]
 🎻4️⃣ = String quartet | Quartet ?? two violins, a viola and a cello
+🦢🩰🌊 = Swan Lake ?? a ballet with feathers
+🌙🎹 = Moonlight Sonata ?? Beethoven at night
 [food]
 🍝🍅🥩 = Spaghetti bolognese | Spaghetti | Bolognese ?? Italian, more or less
 🥑🍞 = Avocado toast ?? breakfast for a whole generation
@@ -126,23 +187,50 @@
 🌻🌞 = Sunflower ?? it follows the light
 🐻‍❄️🧊 = Polar bear ?? white, on ice
 [sport]
-⚽🧤 = Goalkeeper | Goalie ?? the only one who may use hands
 🚴🇫🇷💛 = Tour de France ?? three weeks on two wheels
-🎾👑🍓 = Wimbledon ?? white clothes only
 🏃‍♀️4️⃣2️⃣ = Marathon ?? forty-two of something
-🏀🙌💥 = Slam dunk | Dunk ?? two points with a bang
 🥇🥈🥉 = Medals | Podium | Olympics ?? three steps
 🏈🏆🇺🇸 = Super Bowl ?? famous for its adverts
 🥊🔔 = Boxing | Boxing match ?? twelve rounds
+[sport/football]
+⚽🧤 = Goalkeeper | Goalie ?? the only one who may use hands
+🐐🇦🇷⚽ = Lionel Messi | Messi ?? the greatest, many say
+🟨🟨🟥 = Second yellow card | Red card | Sending off | Two yellow cards ?? off you go
+[sport/basketball]
+🏀🙌💥 = Slam dunk | Dunk ?? two points with a bang
+🐂🏀🔴 = Chicago Bulls | Bulls ?? Jordan's team
+👨‍🦲🐰🏀 = Space Jam | Michael Jordan ?? cartoons help out
+[sport/tennis]
+🎾👑🍓 = Wimbledon ?? white clothes only
+🎾🧱🇫🇷 = Roland Garros | French Open ?? it's played on clay
+🎾💛🤲🏻0️⃣ = Love | Zero ?? nothing, but it sounds nice
+[sport/winter]
+⛷️🔫🎯 = Biathlon ?? ski, breathe, shoot
+🧹🪨🧊 = Curling ?? housework at the Olympics
+[sport/racing]
+🏎️🏁🍾 = Formula 1 | F1 | Grand Prix ?? twenty cars and a lot of champagne
+🐎🔴🇮🇹 = Ferrari | Scuderia Ferrari ?? a prancing horse
 [books]
-🐋⚓📖 = Moby Dick | Moby-Dick ?? call me Ishmael
 🐇🕳️👧 = Alice in Wonderland | Alice's Adventures in Wonderland ?? curiouser and curiouser
+🌹👦🪐 = The Little Prince | Little Prince ?? he lives on an asteroid
+[books/potter]
+⚡👓🧙 = Harry Potter ?? the boy who lived
+🧦🧝🎉 = Dobby ?? free at last
+[books/tolkien]
 🧙‍♂️💍🌋 = The Lord of the Rings | Lord of the Rings ?? a very long walk
+💍🌋🦶 = Frodo | The Lord of the Rings | Lord of the Rings ?? a long walk with jewellery
+🐉💰⛰️ = Smaug | The Hobbit ?? he sleeps on gold
+[books/crime]
+🚂🔪❄️ = Murder on the Orient Express | Orient Express ?? stuck in the snow
+🐕🌫️🔍 = The Hound of the Baskervilles | Hound of the Baskervilles ?? something howls on the moor
+[books/classics]
+🐋⚓📖 = Moby Dick | Moby-Dick ?? call me Ishmael
 🐖👑🚜 = Animal Farm ?? some are more equal than others
 🏴‍☠️🏝️💰 = Treasure Island ?? X marks the spot
 👫☠️🌹 = Romeo and Juliet ?? their families didn't get along
 🧟‍♂️⚡🔬 = Frankenstein ?? it's alive!
-🌹👦🪐 = The Little Prince | Little Prince ?? he lives on an asteroid
+💀🤔👑🇩🇰 = Hamlet ?? that is the question
+👻👻👻🎄💰 = A Christmas Carol | Christmas Carol | Scrooge ?? humbug
 [science]
 🍎⬇️🧠 = Gravity | Newton | Isaac Newton ?? it fell on his head, they say
 🕳️⚫⭐ = Black hole ?? nothing gets out
@@ -153,14 +241,26 @@
 🦖☄️ = Extinction | Extinction of the dinosaurs | Dinosaur extinction ?? a bad day, 66 million years ago
 🌌🥛 = Milky Way ?? we live in it
 [history]
-🐴🎁🏛️ = Trojan horse | Trojan War ?? don't trust big presents
 🚢🧊1️⃣9️⃣1️⃣2️⃣ = Titanic ?? unsinkable, they said
-🌋🏛️😱 = Pompeii ?? a bad day near Naples
 👑🪓 = Beheading | Execution | Guillotine | French Revolution ?? the king lost his head
-🧱🇩🇪🔨 = Berlin Wall | Fall of the Berlin Wall | The Berlin Wall ?? 1989
 🐫🧵🌏 = Silk Road | The Silk Road ?? merchants travelled it for months
+[history/ancient]
+🐴🎁🏛️ = Trojan horse | Trojan War ?? don't trust big presents
+🌋🏛️😱 = Pompeii ?? a bad day near Naples
 🔺🐫👑 = Pyramids | Pyramid | Ancient Egypt ?? very big graves
+🗡️🏟️🦁 = Gladiator | Gladiators | Colosseum ?? thumbs up or down?
+🐘🏔️⚔️ = Hannibal ?? an unusual way over the Alps
+[history/medieval]
 ⚔️🌹🌹 = Wars of the Roses | War of the Roses ?? red against white
+🏰🐉🛡️ = Knight | Saint George | Castle ?? shining armour included
+🐀🦠☠️ = Black Death | The Black Death | Plague | The plague ?? the rats got the blame
+[history/wars]
+🧱🇩🇪🔨 = Berlin Wall | Fall of the Berlin Wall | The Berlin Wall ?? 1989
+🔐⌨️🤫 = Enigma | The Enigma ?? Poles read it first
+🏖️🚢🪖 = D-Day | Normandy | Normandy landings ?? June 1944
+[history/poland]
+🪽🐎⚔️ = Winged hussars | Hussars | Hussar | Winged hussar ?? cavalry with feathers
+☀️🌍🔭 = Copernicus | Nicolaus Copernicus ?? he changed the middle
 [travel]
 🗼🥐🇫🇷 = Paris | Eiffel Tower ?? the city of light
 🗽🍎 = New York | New York City | Statue of Liberty ?? the Big Apple
@@ -207,14 +307,32 @@
 👧🐻🐻🐻 = Goldilocks | Goldilocks and the Three Bears ?? just right
 🐱👢🗡️ = Puss in Boots ?? he has very big eyes
 [myths]
-🐂🧍🌀 = Minotaur | The Minotaur ?? lost in the maze
-🐍👩🪨 = Medusa ?? bad hair, worse look
 👼🏹❤️ = Cupid | Eros ?? he shoots, you fall in love
-🗡️🪨👑 = Excalibur | King Arthur | The Sword in the Stone | Sword in the Stone ?? pull it out if you can
 🔥🐦 = Phoenix ?? it comes back from ashes
-☀️🪽💦 = Icarus ?? he should have listened to his father
 🐴🦄✨ = Unicorn ?? with one horn
 🏞️🦕🏴󠁧󠁢󠁳󠁣󠁴󠁿 = Loch Ness Monster | Nessie | The Loch Ness Monster ?? something in the lake
+[myths/greek]
+🐂🧍🌀 = Minotaur | The Minotaur ?? lost in the maze
+🐍👩🪨 = Medusa ?? bad hair, worse look
+☀️🪽💦 = Icarus ?? he should have listened to his father
+🐴🪵🏛️ = Trojan horse | The Trojan horse ?? beware of Greeks bringing gifts
+🐕🐕🐕🔥 = Cerberus ?? good boys, three of them
+[myths/norse]
+🔨⚡🧔 = Thor ?? he gave us Thursday
+🌈🌉 = Bifrost | Rainbow bridge ?? the way to Asgard
+[myths/slavic]
+🏠🐔🦵👵 = Baba Yaga ?? knock politely
+🐉🐑💥🏰 = Wawel Dragon | The Wawel Dragon | Smok Wawelski ?? a shoemaker's idea in Kraków
+[myths/chinese]
+🐒👑☁️ = Monkey King | The Monkey King | Sun Wukong | Wukong ?? he travels west
+🌕🐇💊 = Moon rabbit | Jade rabbit | The Moon rabbit ?? look closely at the full Moon
+[myths/egypt]
+🐱👑🏺 = Bastet | Bast ?? purr, or else
+☀️🦅⛵ = Ra | Re ?? he sails the sky every day
+[myths/arthur]
+🗡️🪨👑 = Excalibur | King Arthur | The Sword in the Stone | Sword in the Stone ?? pull it out if you can
+🧙‍♂️🔮🏰 = Merlin ?? King Arthur's adviser
+🏆✨🔍 = Holy Grail | The Holy Grail | Grail ?? every knight wants to find it
 [christmas]
 🏠👦😱🎄 = Home Alone ?? a film about bad parenting
 🟢👹🎁 = The Grinch | Grinch | How the Grinch Stole Christmas ?? he stole a holiday

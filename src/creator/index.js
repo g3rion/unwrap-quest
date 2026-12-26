@@ -1,10 +1,10 @@
 import { tr, setLang, LANGS } from '../shared/i18n.js';
 import { h, btn } from '../shared/dom.js';
 import { b64 } from '../shared/bytes.js';
-import { GAMES, face } from '../shared/games.js';
+import { GAMES, face, restOf, clock } from '../shared/games.js';
 import { FMT, HINTED } from '../shared/questions.js';
 import { THEMES, setTheme } from '../shared/theme.js';
-import { DEFAULTS, TOPICS } from '../shared/content.js';
+import { DEFAULTS, TOPICS, SUBS } from '../shared/content.js';
 import { manual, GIVER } from '../shared/manual.js';
 import { get, put } from '../shared/store.js';
 import { toHash, toFile, newKey, lockCopy } from '../shared/gift.js';
@@ -12,7 +12,7 @@ import * as gifts from './gifts.js';
 import { SETS } from './sets.js';
 import { drop, forget } from './undo.js';
 import { field, bind, check, save } from './form.js';
-import { fresh, newReward, newWord, picked, recommended, tune, toGift, readDraft } from './draft.js';
+import { fresh, newReward, newWord, picked, recommended, tune, toGift, waitOnly, readDraft } from './draft.js';
 import { songs, hush } from './songs.js';
 const app = document.getElementById('app');
 const BIG = 15e6;
@@ -42,6 +42,7 @@ const touch = () => {
   demo();
 };
 // The points follow the games until the giver types their own.
+const automatic = () => tr`Automatic, now ${clock(restOf(picked(st).length))}`;
 const tally = () => {
   tune(st);
   const n = picked(st).length,
@@ -49,6 +50,8 @@ const tally = () => {
     text = tr`${n} ${n === 1 ? 'game gives' : 'games give'} up to ${n * 100} points. Recommended: ${best.join(', ')}.`;
   document.querySelectorAll('.tally').forEach((e) => (e.textContent = text));
   document.querySelectorAll('.need').forEach((e, i) => e !== document.activeElement && (e.value = st.rewards[i].need));
+  const auto = document.querySelector('select.rest option');
+  if (auto) auto.textContent = automatic();
   document.getElementById('retune').hidden = !st.rewards.some((r) => r.own);
 };
 addEventListener('pagehide', () => timer && keep());
@@ -302,6 +305,26 @@ function topic(id) {
     h('option', { value: '', textContent: tr('very well') }),
   );
   level.value = st.easy.includes(id) ? '1' : '';
+  // Some topics have parts. Nothing picked means the whole topic.
+  const parts =
+    SUBS[id] && st.topics.includes(id)
+      ? h(
+          'div',
+          { className: 'subs', role: 'group', ariaLabel: tr`Only some of it: ${tr(TOPICS[id])}` },
+          h('small', { className: 'mut', textContent: tr('All of it, or only:') }),
+          ...Object.entries(SUBS[id]).map(([k, n]) => {
+            const on = () => !!st.subs[id]?.includes(k),
+              b = btn(tr(n), () => {
+                const now = st.subs[id] || [];
+                st.subs = { ...st.subs, [id]: on() ? now.filter((x) => x !== k) : [...now, k] };
+                b.setAttribute('aria-pressed', on());
+                touch();
+              });
+            b.setAttribute('aria-pressed', on());
+            return b;
+          }),
+        )
+      : '';
   return h(
     'div',
     { className: 'topic' },
@@ -314,6 +337,7 @@ function topic(id) {
       render();
     }),
     level,
+    parts,
   );
 }
 
@@ -326,8 +350,12 @@ function choose(o, k, options) {
         touch();
       },
     },
-    ...Object.entries(options).map(([value, textContent]) => h('option', { value, textContent })),
+    // The empty one is the usual choice, so it comes first, also before numbers.
+    ...Object.entries(options)
+      .sort(([a], [b]) => !!a - !!b)
+      .map(([value, textContent]) => h('option', { value, textContent })),
   );
+  s.className = k;
   s.value = o[k] ?? '';
   return s;
 }
@@ -732,7 +760,9 @@ function render() {
     section(
       4,
       tr('Lock'),
-      tr('Both are optional. The password is real protection. The date goes by the clock on their computer.'),
+      tr(
+        'Both are optional. The password is real protection. The date is for a surprise you send early: until that day and time they only see a countdown and can’t play, then the games open by themselves. It goes by the clock on their device.',
+      ),
       h(
         'div',
         { className: 'two' },
@@ -741,7 +771,30 @@ function render() {
           tr('six characters or more'),
           bind(st, 'password', touch, { autocomplete: 'off', spellcheck: false }),
         ),
-        field(tr('Not before'), '', bind(st, 'openAt', touch, { type: 'datetime-local' })),
+        field(
+          tr('Opening date'),
+          tr('leave it empty and they can play at once'),
+          bind(st, 'openAt', touch, { type: 'datetime-local' }),
+        ),
+      ),
+      field(
+        tr('Teaser for the countdown'),
+        tr('optional, it shows behind the glass bit by bit, so don’t give the reward away'),
+        bind(st, 'teaser', touch, { maxLength: 120 }),
+      ),
+      h(
+        'p',
+        { className: 'row', style: 'margin-top:14px' },
+        btn(tr('See the countdown'), async () => {
+          await leave();
+          preview(waitOnly(st), true);
+        }),
+        h('span', {
+          className: 'small mut',
+          textContent: tr(
+            'A wall of glass cracks and falls apart as the date comes closer. Here you can look at every stage.',
+          ),
+        }),
       ),
     ),
     section(
@@ -783,12 +836,25 @@ function render() {
           tr('Pace'),
           '',
           choose(st, 'level', {
-            easy: tr('Relaxed: longer timers, short waits'),
+            easy: tr('Relaxed: longer timers'),
             normal: tr('Normal'),
-            hard: tr('Tough: shorter timers, longer waits'),
+            hard: tr('Tough: shorter timers'),
           }),
         ),
         field(tr('Hints'), '', choose(st, 'hints', { free: tr('Free'), normal: tr('Cost points'), off: tr('None') })),
+        field(
+          tr('Break before the same game again'),
+          tr('a few other games are always open'),
+          choose(st, 'rest', {
+            '': automatic(),
+            0: tr('None'),
+            60: tr('1 minute'),
+            180: tr('3 minutes'),
+            300: tr('5 minutes'),
+            600: tr('10 minutes'),
+            900: tr('15 minutes'),
+          }),
+        ),
         field(
           tr('How to play'),
           tr('a few short steps for each game'),

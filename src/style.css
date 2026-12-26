@@ -2223,3 +2223,166 @@ dialog::backdrop {
     flex-wrap: wrap;
   }
 }
+.topics {
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  align-items: start;
+}
+.topic {
+  flex-wrap: wrap;
+}
+.subs {
+  flex: 1 0 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 0 0 8px 26px;
+}
+.subs small {
+  flex: 1 0 100%;
+}
+.subs button {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 400;
+}
+.subs [aria-pressed='true'] {
+  background: var(--hot);
+  border-color: var(--hot);
+  color: #1d1712;
+}
+/* The wait before the opening date. --g is how much of the glass has gone. */
+.wall {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+.wall > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.wall polygon {
+  fill: color-mix(in srgb, var(--up) var(--s), var(--card));
+  stroke: color-mix(in srgb, var(--hot) calc(var(--g) * 100%), var(--line));
+  stroke-width: calc(var(--g) * 1.6px + 0.5px);
+  stroke-opacity: min(1, calc(var(--g) * 9));
+  vector-effect: non-scaling-stroke;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.behind {
+  position: absolute;
+  inset: 0;
+}
+.behind .stage {
+  position: absolute;
+  left: 50%;
+  top: 36%;
+  width: min(56vw, 38vh, 330px);
+  translate: -50% -50%;
+}
+.behind .glow {
+  inset: -30%;
+  opacity: calc(var(--g) * 0.9 + 0.1);
+  animation: breathe 3.4s ease-in-out infinite alternate;
+}
+.behind > i {
+  position: absolute;
+  font-style: normal;
+  font-size: 34px;
+  animation: float 5s ease-in-out infinite alternate;
+}
+.behind .tease {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 6%;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(19px, 5vw, 30px);
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.near .stage {
+  animation: shiver 1.6s linear infinite;
+}
+.now .stage {
+  animation-duration: 0.5s;
+}
+@keyframes breathe {
+  from {
+    scale: 0.82;
+  }
+}
+@keyframes float {
+  to {
+    transform: translateY(-22px) rotate(12deg);
+  }
+}
+@keyframes shiver {
+  0%,
+  60%,
+  100% {
+    rotate: 0deg;
+  }
+  70%,
+  86% {
+    rotate: -4deg;
+  }
+  78%,
+  94% {
+    rotate: 4deg;
+  }
+}
+.waiting #app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 26px;
+}
+.until {
+  position: relative;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  text-align: center;
+}
+.until h1 {
+  font-size: clamp(22px, 5.5vw, 34px);
+  margin: 0 0 8px;
+}
+.until .big {
+  border: 0;
+  padding: 4px;
+  background: none;
+  font-size: clamp(26px, 7.5vw, 46px);
+}
+.until .huge {
+  font-size: clamp(60px, 18vw, 110px);
+  line-height: 1.05;
+  color: var(--hot);
+}
+.until p {
+  margin: 6px 0 0;
+}
+.stagesay {
+  min-height: 1.5em;
+}
+.rehearse {
+  justify-content: center;
+  gap: 6px;
+  margin-top: 14px;
+}
+.rehearse button {
+  padding: 6px 11px;
+  font-size: 14px;
+}

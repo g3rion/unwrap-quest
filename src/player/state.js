@@ -2,6 +2,7 @@ import words from '../../data/words.txt';
 import flags from '../../data/flags.json';
 import places from '../../data/places.json';
 import { questionsOf } from '../shared/content.js';
+import { restOf } from '../shared/games.js';
 import { norm } from '../shared/text.js';
 import { shuffle, rnd } from '../shared/dom.js';
 
@@ -82,6 +83,15 @@ export const total = () => D.games.reduce((a, g) => a + (S.best[g] || 0), 0);
 export const next = () => D.rewards.find((r) => !S.found[r.id]);
 // The quiet helping hand: after 20 tries without opening anything, the target sinks a little with every try, down to 70%.
 const tries = () => Object.values(S.plays).reduce((a, b) => a + b, 0);
+export const rest = () => restOf(D.games.length, D.rest);
+// Seconds until a game opens again. A few games are always open: when too many rest, the ones that are ready soonest open
+// early, except the one played last. Once every reward is open, nothing rests.
+export function resting(id) {
+  const left = (g) => Math.max(0, Math.ceil(((S.wait[g] || 0) - Date.now()) / 1000)),
+    open = Math.max(1, Math.min(3, D.games.length - 1)),
+    first = [...D.games].sort((a, b) => left(a) - left(b)).slice(0, open);
+  return next() && !first.includes(id) ? left(id) : 0;
+}
 export const needs = (r) =>
   D.mercy
     ? Math.ceil((r.need * Math.max(0.7, 1 - 0.02 * Math.max(0, tries() - (S.mark || 0) - 20))) / 10) * 10

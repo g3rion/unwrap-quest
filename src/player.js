@@ -9,6 +9,7 @@ import { get, put, del, keys } from './shared/store.js';
 import { enter } from './shared/nav.js';
 import { open } from './player/state.js';
 import { board, before } from './player/board.js';
+import { countdown } from './player/wait.js';
 const app = document.getElementById('app');
 const load = async (path) => {
   const r = await fetch(path, { cache: 'no-cache' });
@@ -53,32 +54,6 @@ const passwords = (hash) => {
     },
   };
 };
-// A soft lock: it goes by this computer's clock.
-function wait(gift) {
-  const left = h('div', { className: 'big' }),
-    tick = () => {
-      const s = Math.ceil((gift.openAt - Date.now()) / 1000);
-      if (s <= 0) {
-        leave();
-        return before();
-      }
-      const d = Math.floor(s / 86400),
-        two = (n) => String(n).padStart(2, '0');
-      left.textContent = `${d ? tr`${d} ${d === 1 ? 'day' : 'days'} ` : ''}${two(Math.floor(s / 3600) % 24)}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`;
-    };
-  app.replaceChildren(
-    h('h1', { textContent: gift.title }),
-    h('p', {
-      className: 'intro',
-      style: 'margin-bottom:24px',
-      textContent: tr`Not yet. This opens on ${new Date(gift.openAt).toLocaleString(getLang(), { dateStyle: 'full', timeStyle: 'short' })}.`,
-    }),
-    left,
-  );
-  tick();
-  if (gift.openAt > Date.now()) every(tick, 500);
-}
-
 // Puts an opened gift on screen and remembers how to find it again without the message it came in.
 function begin(gift, found) {
   put('gift:' + gift.id, { title: gift.title, at: Date.now(), ...found });
@@ -86,7 +61,8 @@ function begin(gift, found) {
   open(gift);
   setTheme(gift.theme);
   document.title = gift.title;
-  if (gift.openAt > Date.now()) wait(gift);
+  // A soft lock: it goes by this computer's clock.
+  if (gift.openAt > Date.now()) countdown(app, () => gift.openAt - Date.now(), before);
   else before();
   scrollTo(0, 0);
 }
