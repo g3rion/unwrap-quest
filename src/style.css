@@ -2900,3 +2900,10 @@ body[data-theme='paper'] :is(.hello, .pt, .live b, .facts b, .score, .sign, .fly
   text-transform: uppercase;
   color: var(--hot);
 }
+.sets {
+  margin-bottom: 12px;
+}
+#app:has(.games) .note {
+  padding-left: 0;
+  border: 0;
+}
