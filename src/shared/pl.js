@@ -1094,4 +1094,7 @@ export default {
   'A wall of glass cracks and falls apart as the date comes closer. Here you can look at every stage.':
     'Im bliżej daty, tym bardziej szyba pęka i się rozpada. Tutaj obejrzysz każdy etap.',
   'Version {0}': 'Wersja {0}',
+  'Counted “{0}” as {1}. ': 'Liczę „{0}” jako {1}. ',
+  'There is a new version of this page.': 'Jest nowa wersja tej strony.',
+  'Load it': 'Wczytaj ją',
 };

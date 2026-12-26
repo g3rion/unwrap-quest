@@ -130,7 +130,18 @@ export function play(id, board) {
         ),
       );
       count(big, 0, score, 900);
-      if (score >= 80 || (next() && was_ < need && pts >= need)) confetti();
+      // Once the number has arrived, it swells and the confetti flies out of it.
+      if (score >= 80 || (next() && was_ < need && pts >= need))
+        later(
+          () => {
+            confetti(110, big);
+            move(big, [{ scale: 1 }, { scale: 1.35, offset: 0.3 }, { scale: 1 }], {
+              duration: 500,
+              easing: 'ease-out',
+            });
+          },
+          calm ? 0 : 820,
+        );
       fx(score >= 50 ? 'win' : score ? 'ok' : 'bad');
       later(() => b.focus(), 400);
       scrollTo(0, 0);

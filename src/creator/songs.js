@@ -1,4 +1,5 @@
 import { drop as takeOff } from './undo.js';
+import { watch } from './unfold.js';
 import { tr } from '../shared/i18n.js';
 import { h, btn } from '../shared/dom.js';
 import { un } from '../shared/bytes.js';
@@ -16,6 +17,13 @@ const samples = async (s) => {
   return last.d;
 };
 let playing = null;
+// Songs have no id of their own, so they get a number for as long as the page is open.
+const keys = new WeakMap();
+let count = 0;
+const keyOf = (s) => {
+  if (!keys.has(s)) keys.set(s, `song-${++count}`);
+  return keys.get(s);
+};
 export const hush = () => {
   playing?.c.close();
   if (playing) playing.b.textContent = '▶';
@@ -175,7 +183,7 @@ export function songs(st, touch) {
         say(tr('Recorded.'));
       });
     });
-    return h(
+    const item = h(
       'div',
       { className: 'item' + (s.clips ? ' ready' : '') },
       h(
@@ -210,6 +218,8 @@ export function songs(st, touch) {
         }),
       ),
     );
+    item.dataset.key = keyOf(s);
+    return item;
   };
   const all = h('input', {
     type: 'file',
@@ -239,6 +249,7 @@ export function songs(st, touch) {
     addFiles(e.dataTransfer.files);
   };
   const draw = () => {
+    const moved = watch(box);
     hush();
     const n = st.songs.filter((s) => s.clips).length;
     box.replaceChildren(
@@ -265,6 +276,7 @@ export function songs(st, touch) {
         draw();
       }),
     );
+    moved();
   };
   draw();
   return box;

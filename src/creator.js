@@ -8,6 +8,8 @@ import { rehearse } from './player/wait.js';
 import { leave } from './player/loop.js';
 import { enter, back } from './shared/nav.js';
 import { creator } from './creator/index.js';
+import { refresh, outdated } from './shared/newest.js';
+import { h, btn } from './shared/dom.js';
 const make = async () => {
   leave();
   await creator(tryOut);
@@ -20,5 +22,22 @@ const tryOut = (gift, waiting) => {
   board(back, true);
   scrollTo(0, 0);
 };
+refresh();
+// Everything typed is kept in the browser, so loading again loses nothing. It still waits for the giver to say so.
+let told;
+outdated(() => {
+  if (told) return;
+  told = h(
+    'div',
+    { className: 'undo' },
+    h('span', { textContent: tr('There is a new version of this page.') }),
+    btn(tr('Load it'), async () => {
+      await refresh();
+      location.reload();
+    }),
+  );
+  told.setAttribute('role', 'status');
+  document.body.append(told);
+});
 if (crypto.subtle) make();
 else document.getElementById('app').textContent = tr('This page needs a secure address (https) and a current browser.');

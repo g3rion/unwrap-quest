@@ -1,7 +1,7 @@
 import { tr } from '../../shared/i18n.js';
 import { h, rnd } from '../../shared/dom.js';
 import { P, draw } from '../state.js';
-import { fix, was } from '../match.js';
+import { fix, simpler, was } from '../match.js';
 import { calm, fx, count } from '../fx.js';
 import { later } from '../loop.js';
 import { norm } from '../../shared/text.js';
@@ -88,12 +88,13 @@ export default function dive(u) {
     );
     left.append(
       u.ask(tr('Your answer'), (g) => {
-        const f = fix(g, p.t.flat());
+        const same = fix(g, p.t.flat()),
+          f = same || simpler(g, p.t.flat(), p.q);
         if (!f) return u.say(tr`“${g}” isn’t on my list. Try another.`, 'bad');
         go(
           f.e[0],
           p.t.findIndex((x) => x.includes(f.e)),
-          was(g, { typo: f.typo && f.e[0] }),
+          same ? was(g, { typo: f.typo && f.e[0] }) : tr`Counted “${g}” as ${f.e[0]}. `,
         );
       }),
       h(

@@ -1076,7 +1076,7 @@ input[type='range'] {
 .ck {
   display: flex;
   gap: 10px;
-  align-items: flex-start;
+  align-items: center;
   font-weight: 400;
   font-size: 16px;
   margin: 0;
@@ -1603,27 +1603,32 @@ body[data-theme='paper'] .tip {
   overflow: hidden;
 }
 .chess button {
+  position: relative;
   aspect-ratio: 1;
   min-width: 0;
   padding: 0;
   border: 0;
   border-radius: 0;
-  background: #d8c7a3;
-  font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'Apple Symbols', sans-serif;
-  font-size: clamp(24px, 9.4vw, 44px);
-  line-height: 1;
+  background: #e6d7b8;
   touch-action: manipulation;
+  transition: background 0.18s;
 }
 .chess .dark {
-  background: #8f7250;
+  background: #a5815a;
 }
-.chess .white {
-  color: #fffdf6;
-  -webkit-text-stroke: 2.4px #2b2118;
-  paint-order: stroke fill;
+.chess img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 3%;
+  filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.35));
+  pointer-events: none;
+  transition: transform 0.15s;
 }
-.chess .black {
-  color: #1d1712;
+.chess .white:hover img,
+.chess .from img {
+  transform: translateY(-5%) scale(1.06);
 }
 .chess .last {
   background: #c9b257;
@@ -1631,8 +1636,27 @@ body[data-theme='paper'] .tip {
 .chess .from {
   background: #7fb069;
 }
-.chess .to {
-  box-shadow: inset 0 0 0 5px #7fb069;
+.chess .to::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: rgb(46 110 52 / 0.75);
+  animation: dot 0.18s ease-out;
+}
+.chess .black.to::after {
+  width: 92%;
+  height: 92%;
+  border: 5px solid rgb(46 110 52 / 0.75);
+  background: none;
+}
+@keyframes dot {
+  from {
+    scale: 0;
+  }
 }
 .sudoku {
   display: grid;
@@ -2348,10 +2372,6 @@ dialog::backdrop {
     margin: 10px 0 14px;
   }
 }
-.chess span {
-  display: block;
-  pointer-events: none;
-}
 @media (max-width: 350px) {
   .card .top .row {
     flex-wrap: wrap;
@@ -2534,7 +2554,7 @@ body {
 html {
   overflow-x: clip;
 }
-#scene {
+.place {
   position: fixed;
   inset: 0;
   z-index: -1;
@@ -2544,72 +2564,72 @@ html {
     radial-gradient(90% 60% at 50% 104%, color-mix(in srgb, var(--hot) 24%, transparent), transparent 75%),
     linear-gradient(var(--deep), var(--bg) 45%, color-mix(in srgb, var(--hot) 8%, var(--bg)));
 }
-#scene svg {
+.place svg {
   position: absolute;
 }
-#scene .land {
+.place .land {
   left: 0;
   bottom: 0;
   width: 100%;
   height: min(56vh, 62vw);
   min-height: 300px;
 }
-#scene .stars,
-#scene .top-row {
+.place .stars,
+.place .top-row {
   inset: 0;
   width: 100%;
   height: 100%;
 }
-#scene .top-row {
+.place .top-row {
   height: auto;
   aspect-ratio: 16 / 9;
   opacity: 0.5;
 }
-#scene .sky {
+.place .sky {
   bottom: 34vh;
   left: 5vw;
   width: clamp(150px, 17vw, 400px);
   filter: drop-shadow(0 0 50px color-mix(in srgb, var(--hot) 40%, transparent));
 }
-#scene .a {
+.place .a {
   fill: var(--a);
 }
-#scene .b {
+.place .b {
   fill: var(--b);
 }
-#scene .c {
+.place .c {
   fill: var(--c);
 }
-#scene .disc {
+.place .disc {
   fill: color-mix(in srgb, var(--hot) 62%, var(--bg));
 }
-#scene .hole {
+.place .hole {
   fill: var(--bg);
 }
-#scene .star {
+.place .star {
   fill: var(--ink);
   opacity: 0.4;
 }
-#scene .one {
+.place .one {
   fill: color-mix(in srgb, var(--one) 55%, var(--bg));
 }
-#scene .two {
+.place .two {
   fill: color-mix(in srgb, var(--two) 55%, var(--bg));
 }
-#scene .three {
+.place .three {
   fill: color-mix(in srgb, var(--three) 55%, var(--bg));
 }
-#scene .glow {
+.place .glow {
   fill: color-mix(in srgb, var(--hot) 85%, var(--bg));
 }
-#scene .string,
-#scene .grid path {
+.place .string,
+.place .grid path {
   fill: none;
   stroke: color-mix(in srgb, var(--hot) 36%, var(--bg));
   stroke-width: 2;
 }
-#scene .ray,
-#scene .beam {
+.place .ray,
+.place .beam {
   fill: var(--hot);
   opacity: 0.1;
 }
@@ -2623,7 +2643,7 @@ body[data-theme='paper'] {
   --c: #d8ccb1;
   --edge: #c9bd9f;
 }
-body[data-theme='paper'] #scene {
+body[data-theme='paper'] .place {
   background: linear-gradient(#f3ecdc, #fbf8f1 60%);
 }
 body[data-theme='arcade'] {
@@ -2788,7 +2808,7 @@ section[class*='step'] {
   .games {
     --n: 3;
   }
-  #scene .sky {
+  .place .sky {
     left: -30px;
     opacity: 0.6;
   }
@@ -2832,7 +2852,7 @@ section[class*='step'] {
   font-size: clamp(14px, 1.7vh, 22px);
 }
 @media (max-width: 760px) {
-  body:has(.games, .steps) #scene .sky {
+  body:has(.games, .steps) .place .sky {
     opacity: 0.16;
   }
   .steps button {
@@ -2906,4 +2926,206 @@ body[data-theme='paper'] :is(.hello, .pt, .live b, .facts b, .score, .sign, .fly
 #app:has(.games) .note {
   padding-left: 0;
   border: 0;
+}
+
+.score {
+  width: fit-content;
+  margin-inline: auto;
+}
+.mines button {
+  position: relative;
+  transition: filter 0.12s;
+}
+.mines button:not(.open):hover {
+  filter: brightness(1.25);
+}
+.mines button:not(.open):active {
+  scale: 0.92;
+}
+.mines span {
+  display: block;
+}
+.mines .boom {
+  z-index: 1;
+  background: color-mix(in srgb, var(--red) 55%, var(--deep));
+}
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3c4, #ff9a3c 45%, transparent 70%);
+  pointer-events: none;
+}
+
+/* The creator moves too. What comes and goes with a change is in unfold.js. */
+input[type='checkbox'] {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--mut);
+  border-radius: 7px;
+  background: var(--deep);
+  cursor: pointer;
+  transition:
+    background 0.18s,
+    border-color 0.18s;
+}
+input[type='checkbox']::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background: #1c1503;
+  clip-path: polygon(12% 48%, 0 62%, 40% 100%, 100% 20%, 86% 8%, 38% 72%);
+  scale: 0;
+  transition: scale 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+input[type='checkbox']:checked {
+  border-color: var(--hot);
+  background: var(--hot);
+}
+input[type='checkbox']:checked::before {
+  scale: 1;
+}
+.ck {
+  min-height: 34px;
+  cursor: pointer;
+}
+.ck span {
+  transition: color 0.18s;
+}
+.ck:hover span {
+  color: var(--hot);
+}
+button,
+input,
+select,
+textarea {
+  transition:
+    background 0.18s,
+    border-color 0.18s,
+    color 0.18s,
+    opacity 0.18s,
+    box-shadow 0.15s,
+    transform 0.15s;
+}
+:is(input, select, textarea):hover {
+  border-color: var(--mut);
+}
+.undo {
+  animation: rise 0.28s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 30px;
+  }
+}
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      height 0.3s cubic-bezier(0.2, 0.8, 0.3, 1),
+      opacity 0.25s,
+      content-visibility 0.3s allow-discrete;
+  }
+  details[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+}
+summary {
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 12px 2px 2px;
+  border: solid currentcolor;
+  border-width: 0 2px 2px 0;
+  rotate: -45deg;
+  transition: rotate 0.25s;
+}
+details[open] > summary::before {
+  rotate: 45deg;
+}
+
+/* Another look comes in softly: the colours are real colours to the browser, so it can blend them. */
+@property --bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0b1312;
+}
+@property --card {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0b1312;
+}
+@property --up {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0b1312;
+}
+@property --line {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0b1312;
+}
+@property --ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0b1312;
+}
+@property --mut {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0b1312;
+}
+@property --hot {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0b1312;
+}
+@property --deep {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0b1312;
+}
+@property --cover {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0b1312;
+}
+body.turning {
+  transition:
+    --bg 0.5s,
+    --card 0.5s,
+    --up 0.5s,
+    --line 0.5s,
+    --ink 0.5s,
+    --mut 0.5s,
+    --hot 0.5s,
+    --deep 0.5s,
+    --cover 0.5s;
+}
+.place:not([id]) {
+  animation: away 0.6s forwards;
+}
+@keyframes away {
+  to {
+    opacity: 0;
+  }
 }

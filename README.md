@@ -79,7 +79,7 @@ The last two need Playwright installed globally. Commit `docs/` together with yo
 - **A new game** is a file in `src/player/games/`, an entry in `src/player/games/index.js` and `src/shared/games.js`, its steps in `src/shared/how.js` and a robot in `test/arcade.js`.
 - **Questions** are plain text in `data/questions/`. `[myths]` starts a topic, `[myths/norse]` a part of it, and a `+` before the bracket closes marks entries for people who know the topic very well.
 - **Versions:** the number in `package.json` goes up with every change, `minor` for something new and `patch` for a fix, with a note in `CHANGELOG.md`. A check on pull requests looks after that, and merging makes the tag and the release. New versions open gifts from all the older ones.
-- **Looks** are in `src/shared/theme.js`, the landscapes in `src/shared/scene.js` and the colours in `src/style.css`. Every new screen goes through `screen()` in `src/shared/screen.js`, which slides it in.
+- **Looks** are in `src/shared/theme.js`, the landscapes in `src/shared/scene.js` and the colours in `src/style.css`. Every new screen goes through `screen()` in `src/shared/screen.js`, which slides it in. In the creator, `data-key` tells `src/creator/unfold.js` what to unfold, fold up or move.
 - **Texts** are English in the code, and the Polish ones are in `src/shared/pl.js`. The unit test finds missing ones.
 
 Polish manual: [INSTRUKCJA.md](INSTRUKCJA.md). Data sources and their licences: [NOTICE.md](NOTICE.md).

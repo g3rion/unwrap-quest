@@ -15,6 +15,7 @@ import { SETS } from './sets.js';
 import { drop, forget } from './undo.js';
 import { field, bind, check, save } from './form.js';
 import { fresh, newReward, newWord, picked, recommended, tune, toGift, waitOnly, readDraft } from './draft.js';
+import { watch, unfold } from './unfold.js';
 import { songs, hush } from './songs.js';
 const app = document.getElementById('app');
 const BIG = 15e6;
@@ -171,6 +172,12 @@ function demo() {
   );
 }
 
+// For watch(): this is the same thing as before the page was drawn anew.
+const keyed = (k, ...c) => {
+  const e = h('div', {}, ...c);
+  e.dataset.key = k;
+  return e;
+};
 function reward(r, i) {
   const KIND = { text: tr('Code or message'), link: tr('Link'), file: tr('File') };
   const kind = h(
@@ -225,7 +232,8 @@ function reward(r, i) {
       f,
     );
   }
-  return h(
+  what.dataset.key = `what-${r.id}-${r.type}`;
+  const item = h(
     'div',
     { className: 'item' },
     h(
@@ -281,6 +289,9 @@ function reward(r, i) {
         )
       : null,
   );
+  item.dataset.key = 'reward-' + r.id;
+  item.dataset.move = '';
+  return item;
 }
 
 // Rewards change places, but the points belong to the place.
@@ -310,6 +321,8 @@ function topic(id) {
     h('option', { value: '', textContent: tr('very well') }),
   );
   level.value = st.easy.includes(id) ? '1' : '';
+  if (!level.hidden) level.dataset.key = 'level-' + id;
+  level.dataset.pop = '';
   // Some topics have parts. Nothing picked means the whole topic.
   const parts =
     SUBS[id] && st.topics.includes(id)
@@ -330,7 +343,8 @@ function topic(id) {
           }),
         )
       : '';
-  return h(
+  if (parts) parts.dataset.key = 'parts-' + id;
+  const e = h(
     'div',
     { className: 'topic' },
     check(tr(TOPICS[id]), st.topics.includes(id), (v) => {
@@ -344,6 +358,8 @@ function topic(id) {
     level,
     parts,
   );
+  e.dataset.key = 'topic-' + id;
+  return e;
 }
 
 function choose(o, k, options) {
@@ -547,9 +563,11 @@ async function deliver() {
       : tr('Anyone with the link can open the gift, so send it only to them.'),
   );
   box.append(h('p', { className: 'mut small', style: 'margin-top:10px', textContent: notes.join('\n') }));
+  unfold(box);
 }
 
 function render() {
+  const moved = watch(app);
   hush();
   setLang(st.lang);
   document.title = tr('Make a gift') + ' · Unwrap Quest';
@@ -820,11 +838,14 @@ function render() {
         'div',
         { className: 'gl' },
         ...Object.keys(GAMES).map((id) =>
-          check(`${face(id, st)[0]} ${tr(face(id, st)[1])}`, !st.off.includes(id), (v) => {
-            st.off = v ? st.off.filter((x) => x !== id) : [...st.off, id];
-            tally();
-            touch();
-          }),
+          keyed(
+            'game-' + id,
+            check(`${face(id, st)[0]} ${tr(face(id, st)[1])}`, !st.off.includes(id), (v) => {
+              st.off = v ? st.off.filter((x) => x !== id) : [...st.off, id];
+              tally();
+              touch();
+            }),
+          ),
         ),
       ),
     ),
@@ -950,6 +971,7 @@ function render() {
   show();
   demo();
   scrollTo(0, y);
+  moved();
 }
 
 const STEPS = ['Rewards', 'Look', 'Games', 'Questions and music', 'Safety', 'Send'];

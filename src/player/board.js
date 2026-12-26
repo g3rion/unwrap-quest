@@ -48,8 +48,8 @@ function wrapped(r) {
     S.seen = { ...S.seen, [r.id]: true };
     save();
     fx('win');
-    confetti();
     board();
+    confetti(90, app.querySelector(`[data-id="${CSS.escape(r.id)}"]`));
   };
   if (r.wrap === 'box') {
     let knocks = 0;

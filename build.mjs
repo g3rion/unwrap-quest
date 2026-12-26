@@ -1,5 +1,6 @@
 // Builds the static site into docs/, which GitHub Pages can serve as it is. All paths are relative, so any subfolder works.
 import { build } from 'esbuild';
+import { createHash } from 'node:crypto';
 import { copyFileSync, readFileSync, writeFileSync, rmSync, mkdirSync, readdirSync } from 'node:fs';
 // docs/gifts holds gifts that were uploaded, so it is never cleared.
 mkdirSync('docs/gifts', { recursive: true });
@@ -20,14 +21,22 @@ await build({
   target: 'es2022',
   outdir: 'docs',
 });
-const page = readFileSync('src/page.html', 'utf8');
+// The address of a file changes with what is in it, so browsers never mix an old file with a new one.
+const hash = (...files) => {
+  const h = createHash('sha256');
+  for (const f of files) h.update(readFileSync('docs/' + f));
+  return h.digest('hex').slice(0, 10);
+};
+const page = readFileSync('src/page.html', 'utf8'),
+  stamp = hash('player.js', 'player.css', 'creator.js', 'creator.css');
+writeFileSync('docs/version.json', JSON.stringify({ build: stamp }) + '\n');
 writeFileSync(
   'docs/index.html',
-  page.replace('{{create}}', './create.html').replaceAll('{{name}}', 'player').replace('{{play}}', './').replace('{{title}}', 'Unwrap Quest'),
+  page.replace('{{create}}', './create.html').replaceAll('{{build}}', stamp).replaceAll('{{name}}', 'player').replace('{{play}}', './').replace('{{title}}', 'Unwrap Quest'),
 );
 writeFileSync(
   'docs/create.html',
-  page.replace('{{create}}', './create.html').replaceAll('{{name}}', 'creator').replace('{{play}}', './').replace('{{title}}', 'Make a gift'),
+  page.replace('{{create}}', './create.html').replaceAll('{{build}}', stamp).replaceAll('{{name}}', 'creator').replace('{{play}}', './').replace('{{title}}', 'Make a gift'),
 );
 copyFileSync('NOTICE.md', 'docs/NOTICE.md');
 writeFileSync('docs/.nojekyll', '');
@@ -49,6 +58,7 @@ const [js, css] = ['.js', '.css'].map((x) => one.outputFiles.find((f) => f.path.
 writeFileSync(
   'unwrap-quest-try.html',
   page
+    .replace('data-build="{{build}}"', '')
     .replace('{{play}}', '')
     .replace('{{create}}', '#create')
     .replace('{{title}}', 'Unwrap Quest')

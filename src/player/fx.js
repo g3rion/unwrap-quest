@@ -74,16 +74,18 @@ export const soundBtn = () => {
   set();
   return b;
 };
-export function confetti(n = 90) {
+// Flies out of `from` in every direction, or out of the upper middle of the window.
+export function confetti(n = 90, from = null) {
   if (calm) return;
   const c = h('canvas', { className: 'conf', width: innerWidth, height: innerHeight }),
     x = c.getContext('2d'),
     C = ['#ffb950', '#e5566a', '#6fcf97', '#8fd6de', '#eaf0e8'],
+    at = from?.getBoundingClientRect(),
     ps = Array.from({ length: n }, () => ({
-      x: innerWidth / 2 + (Math.random() - 0.5) * 240,
-      y: innerHeight * 0.35,
-      a: (Math.random() - 0.5) * 13,
-      b: -4 - Math.random() * 10,
+      x: at ? at.left + at.width * Math.random() : innerWidth / 2 + (Math.random() - 0.5) * 240,
+      y: at ? at.top + at.height * (0.3 + 0.4 * Math.random()) : innerHeight * 0.35,
+      a: (Math.random() - 0.5) * (at ? 17 : 13),
+      b: (at ? -2 : -4) - Math.random() * 10,
       r: Math.random() * 6,
       s: 4 + Math.random() * 6,
       c: C[rnd(5)],

@@ -17,6 +17,7 @@ import { make, solve } from '../src/player/sudoku-grid.js';
 import { deal, solve as solvePour } from '../src/player/pour-rules.js';
 import { push } from '../src/player/push.js';
 import { STAGES, gone } from '../src/player/glass.js';
+import { simpler } from '../src/player/match.js';
 import { GIVER, PLAYER } from '../src/shared/manual.js';
 import { HOW } from '../src/shared/how.js';
 import * as state from '../src/player/state.js';
@@ -155,6 +156,30 @@ assert.ok(
   questionsFor(['gaming'], {}, ['gaming']).questions.quick.every((e) => !e.hard) &&
     questionsFor(['gaming']).questions.quick.some((e) => e.hard),
 );
+// Deep dive takes an answer that says more than the list does, but not one that only sounds alike
+{
+  const dive = parse('dive', readFileSync('data/questions/dive.txt', 'utf8')).entries,
+    ask = (start, g) => {
+      const p = dive.find((x) => x.q.startsWith(start));
+      assert.ok(p, start);
+      return simpler(g, p.t.flat(), p.q)?.e[0];
+    };
+  for (const [q, g, want] of [
+    ['Name an animal that lives in the sea', 'sakura shrimp', 'Shrimp'],
+    ['Name an animal that lives in the sea', 'giant pacific octopus', 'Octopus'],
+    ['Name an animal that lives in the sea', 'great white shark', 'Shark'],
+    ['Name an animal that lives in the sea', 'sakura shrimps', 'Shrimp'],
+    ['Name a vegetable', 'baby carrots', 'Carrot'],
+    ['Name a tree', 'japanese red maple', 'Maple'],
+    ['Name a piece of furniture', 'wooden kitchen table', 'Table'],
+    ['Name a vegetable', 'sweet potato', undefined],
+    ['Name an animal that lives in the sea', 'prairie dog', undefined],
+    ['Name a country whose English name starts with the letter M', 'New Mexico', undefined],
+    ['Name a feature film made by Pixar', 'The Fast Cars', undefined],
+    ['Name a tree', 'oak table', undefined],
+  ])
+    assert.equal(ask(q, g), want, `${g} for “${q}”`);
+}
 // The player's manual keeps the secrets
 assert.doesNotMatch(JSON.stringify(PLAYER), /way out|double|secret|word|slowly/i);
 assert.deepEqual(Object.keys(HOW).sort(), Object.keys(GAMES).sort());
