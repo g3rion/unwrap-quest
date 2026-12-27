@@ -6,9 +6,10 @@ import { mix, clamp } from './paint.js';
 import { valley } from './valley.js';
 import { heap } from './heap.js';
 import { stars } from './stars.js';
-const SCENES = { valley, heap, stars },
+import { city } from './city.js';
+const SCENES = { valley, heap, stars, city },
   still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-let canvas, scene, wanted, last, slow, frames, tick, before, enough;
+let canvas, scene, wanted, last, slow, frames, tick, before, enough, old;
 
 // For trying things out: ?look=halloween,night,valley
 const asked = () => (new URLSearchParams(location.search).get('look') || '').split(',');
@@ -27,12 +28,12 @@ export function show(only = {}) {
   canvas.id = 'live';
   canvas.setAttribute('aria-hidden', 'true');
   document.body.append(canvas);
-  document.body.dataset.sky = scene.light?.() || 'dark';
+  document.body.dataset.sky = light();
   stage.x = canvas.getContext('2d');
   stage.now = 0;
   clearBits();
   frames = slow = 0;
-  before = null;
+  before = old = null;
   enough = false;
   stage.density = Math.min(devicePixelRatio || 1, 2);
   size(true);
@@ -65,7 +66,7 @@ function size(first) {
   canvas.width = stage.W * d;
   canvas.height = stage.H * d;
   measure();
-  if (!first) scene.size();
+  if (!first) (scene.size || scene.paint).call(scene);
 }
 // Presents can lie on the tiles and on whatever else is on the page.
 function measure() {
@@ -114,6 +115,19 @@ function frame(t) {
   draw(dt);
   if (!still) tick = requestAnimationFrame(frame);
 }
+stage.turn = () => {
+  const order = Object.keys(TIMES),
+    c = document.createElement('canvas');
+  c.width = canvas.width;
+  c.height = canvas.height;
+  c.getContext('2d').drawImage(canvas, 0, 0);
+  old = { c, t: 1 };
+  stage.time = order[(order.indexOf(stage.time) + 1) % order.length];
+  document.body.dataset.sky = light();
+  scene.turned();
+};
+// Dark words don't exist here, but over a bright sky the light ones get a stronger shadow.
+const light = () => (stage.time === 'day' && scene.bright ? 'day' : 'dark');
 let since = 0;
 function draw(dt) {
   const { mouse, view, W, H, density: d, x } = stage;
@@ -130,6 +144,12 @@ function draw(dt) {
   x.setTransform(d, 0, 0, d, 0, 0);
   x.globalAlpha = 1;
   scene.draw(dt);
+  // Another hour fades in over the one before.
+  if (old && (old.t -= dt * 0.9) > 0) {
+    x.globalAlpha = old.t;
+    x.drawImage(old.c, 0, 0, W, H);
+    x.globalAlpha = 1;
+  } else old = null;
   drawBits(dt);
 }
 const onPage = (e) => e.target.closest?.('a, button, input, select, textarea, summary, label, dialog, .ways'),

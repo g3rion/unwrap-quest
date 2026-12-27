@@ -1,10 +1,11 @@
 // A sky whose stars join into pictures. Which picture, where, how it is turned and which stars make it is new every time.
 import { stage, burst, spark, prize, ring, layer, near, deal } from './stage.js';
 import { TAU, rnd, mix, one, clamp, disc, alpha, blend } from './paint.js';
+import { halo } from './light.js';
 import { picturesOf, linesOf } from './shapes.js';
 const TINTS = ['#ffffff', '#ffffff', '#ffffff', '#f2c14e', '#9fd6ff', '#ffc9b0', '#cdbcff'],
   GOLD = '#ffe2a0';
-let all, pics, wait, chain, dust, planet, guest, later;
+let all, pics, wait, chain, dust, planet, guest, later, earth;
 
 const fresh = () => {
   const deep = Math.random();
@@ -30,15 +31,26 @@ function zones() {
   if (phone || !b) {
     const doors = document.querySelector('#app .doors')?.getBoundingClientRect(),
       top = doors ? doors.bottom : H * 0.6;
-    return [{ l: 0, r: W, t: Math.min(top, H * 0.72), b: H }];
+    return [{ l: 0, r: W, t: Math.min(top, H * 0.66), b: H * 0.92 }];
   }
   return [
-    { l: 0, r: b.l, t: H * 0.06, b: H * 0.98 },
-    { l: b.r, r: W, t: H * 0.06, b: H * 0.98 },
+    { l: 0, r: b.l, t: H * 0.06, b: H * 0.84 },
+    { l: b.r, r: W, t: H * 0.06, b: H * 0.84 },
     // Under the tiles the middle stays free, because there is text.
-    { l: b.l, r: W / 2 - 80, t: b.b, b: H },
-    { l: W / 2 + 80, r: b.r, t: b.b, b: H },
+    { l: b.l, r: W / 2 - 80, t: b.b, b: H * 0.88 },
+    { l: W / 2 + 80, r: b.r, t: b.b, b: H * 0.88 },
   ].filter((z) => z.r - z.l > 130 && z.b - z.t > 130);
+}
+// Where the Earth is, and the sun or the moon behind it
+function globe() {
+  const { W, H, view, phone, time } = stage,
+    R = Math.max(W * 1.15, H * 0.9),
+    x = W / 2 - view.x * 12,
+    y = H * (phone ? 0.91 : 0.87) + R - view.y * 6,
+    r = phone ? 20 : 34,
+    a = -TAU / 4 + (phone ? 0.13 : 0.3) * ({ dawn: -1, day: 0.86, dusk: 1, night: -0.92 }[time] || 0),
+    up = { dawn: 0.5, dusk: 0.5, day: 2.6, night: 2.8 }[time];
+  return { x, y, R, r, sun: [x + Math.cos(a) * (R + r * up), y + Math.sin(a) * (R + r * up)] };
 }
 const taken = (x, y, r) => pics.some((p) => !p.over && Math.hypot(p.x - x, p.y - y) < p.r + r);
 function place() {
@@ -397,7 +409,7 @@ export const stars = {
     this.guest = rnd(5, 11);
     planet = {
       x: phone ? rnd(0.1, 0.55) : one([rnd(0.05, 0.13), rnd(0.87, 0.95)]),
-      y: phone ? 0.05 : one([rnd(0.1, 0.2), rnd(0.82, 0.92)]),
+      y: phone ? 0.05 : one([rnd(0.1, 0.2), rnd(0.6, 0.7)]),
       r: phone ? 17 : rnd(26, 44),
       c: one(look.gifts),
       tilt: rnd(-0.5, 0.5),
@@ -406,9 +418,24 @@ export const stars = {
       hot: 0,
     };
     planet.to = planet.c;
-    this.size();
+    earth = {
+      spin: rnd(0, TAU),
+      push: 0,
+      flare: 0,
+      land: Array.from({ length: 26 }, (_, i) => ({
+        a: (i / 26) * TAU + rnd(-0.08, 0.08),
+        d: rnd(0.02, 0.2),
+        w: rnd(0.03, 0.085),
+        h: rnd(0.012, 0.034),
+        t: rnd(-0.4, 0.4),
+      })),
+      lights: Array.from({ length: 780 }, (_, i) => ({ k: i % 26, u: rnd(-1, 1), v: rnd(-1, 1), p: rnd(0, 9) })),
+      clouds: Array.from({ length: 18 }, () => ({ a: rnd(0, TAU), d: rnd(0, 0.17), w: rnd(0.03, 0.1) })),
+    };
+    this.paint();
   },
-  size() {
+  turned() {},
+  paint() {
     const { W, H, look } = stage,
       band = rnd(-0.55, 0.55);
     // Far stars that never move, with a milky way across them
@@ -443,7 +470,10 @@ export const stars = {
     });
   },
   hit() {
-    const p = planet;
+    const p = planet,
+      e = globe();
+    if (near(...e.sun, e.r * 1.2)) return { sun: true };
+    if (Math.hypot(stage.mouse.x - e.x, stage.mouse.y - e.y) < e.R) return { earth };
     if (guest && near(guest.x, guest.y, 46)) return { guest };
     if (near(p.x * stage.W, p.y * stage.H, p.r * 1.7)) return { planet };
     const pic = pics.find((q) => !q.over && q.t > 1 && near(q.x, q.y, q.r * 0.8));
@@ -457,6 +487,17 @@ export const stars = {
       planet.push += 9;
       planet.to = one(look.gifts.filter((c) => c !== planet.to));
       burst(planet.x * stage.W, planet.y * stage.H, 22, [planet.c, planet.to, '#fff'], 0.8);
+      return;
+    }
+    if (hit?.sun) {
+      ring(...globe().sun, '#ffe9b0', 160);
+      return stage.turn();
+    }
+    if (hit?.earth) {
+      // Everybody down there turns the light on for a moment.
+      earth.push = 1;
+      earth.flare = 1;
+      ring(mouse.x, mouse.y, '#9fd6ff', 90);
       return;
     }
     chain = { from: [mouse.x, mouse.y], pic: hit?.pic, stars: [], links: [] };
@@ -576,6 +617,7 @@ export const stars = {
       }
     }
     x.globalAlpha = 1;
+    this.earth(dt);
     this.visit(dt);
   },
   lines(p, links, shown) {
@@ -665,6 +707,97 @@ export const stars = {
     x.restore();
     half(0);
     x.restore();
+  },
+  // The Earth below, in the colours of the season and with the hour of this computer
+  earth(dt) {
+    const { x, W, now, look, time, season } = stage,
+      { x: cx, y: cy, R, sun, r } = globe(),
+      day = { night: 0, dawn: 0.5, day: 1, dusk: 0.42 }[time],
+      warm = time === 'dawn' || time === 'dusk',
+      air = blend('#3f6fd8', warm ? '#ff9a5a' : '#8fd0ff', warm ? 0.55 : day),
+      at = (a, d) => [cx + Math.cos(a) * R * (1 - d), cy + Math.sin(a) * R * (1 - d)],
+      seen = (a) => Math.sin(a) < -0.6;
+    earth.push = Math.max(0, earth.push - dt * 0.4);
+    earth.flare = Math.max(0, earth.flare - dt * 0.35);
+    earth.spin += dt * (0.012 + earth.push * 0.16);
+    if (time !== 'night') {
+      halo(...sun, r * 5, warm ? '255,170,90' : '255,240,200', 0.55);
+      x.fillStyle = warm ? '#ffd9a0' : '#fffbe6';
+      disc(x, ...sun, r * (1 + 0.04 * Math.sin(now * 2)));
+    } else {
+      halo(...sun, r * 3, '200,215,255', 0.25);
+      x.fillStyle = '#dfe6fa';
+      disc(x, ...sun, r * 0.8);
+      x.fillStyle = '#b9c4e4';
+      disc(x, sun[0] - r * 0.25, sun[1] - r * 0.1, r * 0.17);
+      disc(x, sun[0] + r * 0.2, sun[1] + r * 0.25, r * 0.12);
+    }
+    let g = x.createRadialGradient(cx, cy, R * 0.985, cx, cy, R * 1.05);
+    g.addColorStop(0, alpha(air, 0.75));
+    g.addColorStop(1, alpha(air, 0));
+    x.fillStyle = g;
+    disc(x, cx, cy, R * 1.05);
+    x.save();
+    x.beginPath();
+    x.arc(cx, cy, R, 0, TAU);
+    x.clip();
+    x.fillStyle = blend('#0b1730', '#2f79bd', 0.12 + day * 0.88);
+    x.fillRect(0, cy - R - 2, W, R);
+    const ground = blend('#111c30', look.hill, 0.16 + day * 0.84);
+    for (const l of earth.land) {
+      const a = l.a + earth.spin;
+      if (!seen(a % TAU)) continue;
+      const [px, py] = at(a, l.d);
+      x.fillStyle = ground;
+      x.beginPath();
+      x.ellipse(px, py, l.w * R, l.h * R, a + TAU / 4 + l.t, 0, TAU);
+      x.ellipse(px + l.w * R * 0.5, py + l.h * R * 0.6, l.w * R * 0.6, l.h * R * 0.9, a + TAU / 4 - l.t, 0, TAU);
+      x.fill();
+    }
+    // Towns: gold, and at a feast in its colours
+    const lamps = {
+        christmas: ['#ff7a6a', '#7fe39a', '#ffe08a'],
+        halloween: ['#ff9a3c', '#b98aff'],
+        valentine: ['#ff8fae'],
+        newyear: look.gifts,
+      }[season] || ['#ffd98a'],
+      on = Math.max(1 - day * 1.5, earth.flare * 0.9);
+    if (on > 0.02)
+      for (const l of earth.lights) {
+        const home = earth.land[l.k],
+          a = home.a + earth.spin + l.u * home.w * 0.9;
+        if (!seen(a % TAU)) continue;
+        const [px, py] = at(a, home.d + l.v * home.h * 0.9);
+        x.globalAlpha = on * (0.55 + 0.45 * Math.sin(now * 1.6 + l.p)) * (1 - earth.flare * 0.2);
+        x.fillStyle = lamps[Math.floor(l.p) % lamps.length];
+        disc(x, px, py, 1.3 + earth.flare * 1.4);
+      }
+    x.globalAlpha = 0.12 + day * 0.5;
+    x.fillStyle = blend('#8fa0cc', '#ffffff', day);
+    for (const c of earth.clouds) {
+      const a = c.a + earth.spin * 1.5;
+      if (!seen(a % TAU)) continue;
+      const [px, py] = at(a, c.d);
+      x.beginPath();
+      x.ellipse(px, py, c.w * R, c.w * R * 0.13, a + TAU / 4, 0, TAU);
+      x.fill();
+    }
+    x.globalAlpha = 1;
+    // The side away from the sun stays dark.
+    if (warm) {
+      g = x.createLinearGradient(time === 'dawn' ? 0 : W, 0, time === 'dawn' ? W : 0, 0);
+      g.addColorStop(0, 'rgba(255,170,100,.28)');
+      g.addColorStop(0.35, 'rgba(8,12,30,0)');
+      g.addColorStop(1, 'rgba(8,12,30,.72)');
+      x.fillStyle = g;
+      x.fillRect(0, cy - R, W, R);
+    }
+    x.restore();
+    x.strokeStyle = alpha(blend(air, '#ffffff', 0.4), 0.6);
+    x.lineWidth = 2;
+    x.beginPath();
+    x.arc(cx, cy, R, 0, TAU);
+    x.stroke();
   },
   visit(dt) {
     const { x, W } = stage;

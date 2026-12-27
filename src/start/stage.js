@@ -51,7 +51,7 @@ export const prize = (x, y, what = one(Object.keys(PRIZES)), r = 17) =>
   add({ kind: 'prize', what, x, y, vy: -190, r, c: '#ffe08a', pull: 130, life: 1.6 });
 // Snow, petals or leaves that come down from a tree or a cloud
 export function shed(what, x, y, n, wide = 20, high = 20, colours = COLOURS[what]) {
-  const up = what === 'bat';
+  const up = what === 'bat' || what === 'bird';
   for (let i = 0; i < n; i++)
     add({
       kind: 'piece',

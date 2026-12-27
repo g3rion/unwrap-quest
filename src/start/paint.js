@@ -76,6 +76,17 @@ export function piece(x, kind, r, colour, t = 0) {
     x.quadraticCurveTo(r, -r * 0.1, 0, r * 0.7);
     return x.fill();
   }
+  if (kind === 'bird') {
+    const f = Math.sin(t * 11) * r;
+    x.strokeStyle = colour;
+    x.lineWidth = r * 0.42;
+    x.lineCap = 'round';
+    x.beginPath();
+    x.moveTo(-r * 1.8, -f);
+    x.quadraticCurveTo(-r * 0.8, -r * 0.7, 0, 0);
+    x.quadraticCurveTo(r * 0.8, -r * 0.7, r * 1.8, -f);
+    return x.stroke();
+  }
   if (kind === 'needle') return x.fillRect(-r * 1.8, -r * 0.35, r * 3.6, r * 0.7);
   if (kind === 'petal' || kind === 'leaf') {
     const s = kind === 'leaf' ? r * 1.9 : r * 1.4;
@@ -102,6 +113,7 @@ export const COLOURS = {
   petal: ['#f7b8cd', '#fbdbe4', '#ffffff'],
   leaf: ['#d9772e', '#e8a93a', '#b8473d'],
   bat: ['#1a1024'],
+  bird: ['#eef1fb', '#c9d0e4'],
   firefly: ['#ffe88a'],
 };
 
@@ -490,3 +502,17 @@ export const TOYS = {
     balloon(x, 0, 0, r * 0.95, c);
   },
 };
+export function box(x, c, a, b, w, h, r = 0) {
+  x.fillStyle = c;
+  if (!r) return x.fillRect(a, b, w, h);
+  x.beginPath();
+  x.roundRect(a, b, w, h, r);
+  x.fill();
+}
+export function shape(x, c, ...points) {
+  x.fillStyle = c;
+  x.beginPath();
+  points.forEach(([a, b]) => x.lineTo(a, b));
+  x.closePath();
+  x.fill();
+}

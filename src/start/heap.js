@@ -1,5 +1,7 @@
 // A heap of presents to throw around, open, blow up and drop into the open one that hangs from balloons.
 import { stage, burst, prize, ring, spark, shed, firework, layer } from './stage.js';
+import { air } from './air.js';
+import { lit, pale } from './light.js';
 import { TAU, rnd, mix, one, clamp, gift, ribbon, blend, disc, chick, TOYS, RAINBOW } from './paint.js';
 let things, held, since, from, left, wait, box, whirl, back, shake;
 const HEAVY = 1500;
@@ -135,21 +137,41 @@ function explode(b) {
   close.forEach((q) => ACTS.gift(q));
 }
 export const heap = {
+  bright: true,
   start() {
     things = [];
+    air.start(0.7);
     held = whirl = null;
     wait = shake = 0;
     left = stage.phone ? 24 : Math.round(clamp((stage.W * stage.H) / 25000, 34, 72));
     box = { n: 1, open: 0, gulp: 0, grow: 1, stay: 0, up: 0, x: 0, y: -200 };
-    this.size();
+    this.paint();
   },
-  size() {
+  turned() {
+    this.paint();
+  },
+  paint() {
     const { W, H, look, blocks, phone } = stage;
     back = layer(W, H, (x) => {
       const g = x.createRadialGradient(W / 2, H * 0.95, 0, W / 2, H * 0.95, Math.max(W, H) * 0.85);
-      look.heap.forEach((c, i) => g.addColorStop(i / 2, c));
+      // The hour colours the rays and the air behind the heap.
+      const [k, ...tint] = {
+        night: [0, '#000000', '#000000', '#000000'],
+        dawn: [0.42, '#f6b48c', '#a8688a', '#3c4680'],
+        day: [0.74, '#ffe9b0', '#6fb4dc', '#2a6cb0'],
+        dusk: [0.45, '#f59a4e', '#9a4a78', '#2c2458'],
+      }[stage.time];
+      look.heap.forEach((c, i) => g.addColorStop(i / 2, blend(c, tint[i], k)));
       x.fillStyle = g;
       x.fillRect(0, 0, W, H);
+      // The heap lies on the ground of the season.
+      const y = (u) => H * 0.95 + Math.sin(u * 9 + 1) * H * 0.012;
+      x.fillStyle = look.white ? pale(look.hill) : lit(look.hill);
+      x.beginPath();
+      x.moveTo(0, H);
+      for (let i = 0; i <= W + 20; i += 20) x.lineTo(i, y(i / W));
+      x.lineTo(W, H);
+      x.fill();
     });
     box.room = blocks[0] ? W - blocks[0].r : 0;
     box.on = !phone && box.room > 170;
@@ -339,7 +361,7 @@ export const heap = {
     x.save();
     x.translate(W / 2 - view.x * 10, H * 0.42);
     x.rotate(now * 0.03);
-    x.fillStyle = 'rgba(255,214,120,.035)';
+    x.fillStyle = `rgba(255,${stage.time === 'day' ? '255,255,.09' : '214,120,.045'})`;
     for (let i = 0; i < 14; i++) {
       x.rotate(TAU / 14);
       x.beginPath();
@@ -365,6 +387,7 @@ export const heap = {
         x.stroke();
       }
     }
+    air.draw(dt);
     if (box.on) {
       this.fly(dt);
       this.box(false);
