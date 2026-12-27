@@ -19,6 +19,10 @@ The games ask their questions in Polish, too, with words and answers a Polish pl
 - **Gifts you made before** keep their English questions, also when you correct them. You can switch them to Polish in the creator.
 - **The countdown to an opening date** asks less of a slow computer. The glass isn't drawn anew with every move behind it, and the picture stands still if that's still too much.
 
+### Fixed
+
+- **Deep dive** could ask about Shakespeare's plays or Formula 1 champions twice in one gift and pay differently for the same answer.
+
 ## 0.5.1
 
 The start page has a living picture behind it, and it follows the calendar and the clock of your computer.

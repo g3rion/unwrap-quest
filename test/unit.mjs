@@ -349,6 +349,14 @@ for (const topic of Object.keys(TOPICS)) {
     topic,
   );
 }
+// No prompt stands in two topics, or one gift could ask it twice and pay differently.
+{
+  const all = parse('dive', DEFAULTS.dive).entries.map((d) => d.q);
+  assert.deepEqual(
+    all.filter((q, i) => all.indexOf(q) < i),
+    [],
+  );
+}
 // The Polish questions: every topic has enough of its own, and nothing is left in English by mistake.
 await ready('pl');
 {
@@ -366,6 +374,10 @@ await ready('pl');
     assert.ok(own('dive') >= 3 && own('emoji') >= 5 && own('clues') >= 4 && own('groups') >= 4, 'pl/' + topic);
     assert.ok(own('quick') >= 9 && q.wordle.filter((w) => w.w.length === 5).length >= 5, 'pl/' + topic);
   }
+  assert.equal(
+    new Set(parse('dive', lists.dive).entries.map((d) => d.q)).size,
+    parse('dive', lists.dive).entries.length,
+  );
   // No answer in two tiers of the same prompt
   for (const d of parse('dive', lists.dive).entries) {
     const seen = new Map();
