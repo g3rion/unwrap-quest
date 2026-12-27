@@ -3,7 +3,9 @@ import { tr, setLang, keptLang, keepLang } from './shared/i18n.js';
 import { version } from '../package.json';
 import './style.css';
 import { h, btn } from './shared/dom.js';
-import { screen } from './shared/screen.js';
+import { screen, fade } from './shared/screen.js';
+import { watch, tell } from './shared/unfold.js';
+import { sure } from './shared/dialog.js';
 import { icon } from './shared/icons.js';
 import { flags } from './shared/flags.js';
 import { every, leave } from './player/loop.js';
@@ -86,13 +88,19 @@ let looking;
 async function start(from = load) {
   if (!/^#[gpfc]=/.test(location.hash)) return home();
   clearInterval(looking);
-  app.replaceChildren(h('p', { className: 'mut', textContent: tr('Opening…') }));
+  // Most gifts open at once. Only a longer wait gets a line of its own.
+  const slow = setTimeout(
+    () => screen(app, 'opening', 0, h('p', { className: 'mut', textContent: tr('Opening…') })),
+    300,
+  );
   try {
     const pass = passwords(location.hash),
-      gift = await openHash(location.hash, from, pass.ask);
+      gift = await openHash(location.hash, from, (wrong) => (clearTimeout(slow), pass.ask(wrong)));
+    clearTimeout(slow);
     pass.done();
     begin(gift, { hash: location.hash });
   } catch (e) {
+    clearTimeout(slow);
     e.missing ? notYet(e.missing, e.stored) : home(e.message);
   }
 }
@@ -156,6 +164,11 @@ async function fromFile(text) {
     home(e.message);
   }
 }
+const keyed = (key, ...parts) => {
+  const e = h(...parts);
+  e.dataset.key = key;
+  return e;
+};
 // The start page: make a gift, or play one that came as a file. A link goes straight to the game instead.
 async function home(problem) {
   setLang(keptLang());
@@ -164,6 +177,7 @@ async function home(problem) {
   const old = [];
   for (const k of (await keys()).filter((k) => k.startsWith('gift:'))) old.push([k, await get(k)]);
   old.sort((a, b) => b[1].at - a[1].at);
+  const moved = watch(app);
   const file = h('input', {
       type: 'file',
       hidden: true,
@@ -171,9 +185,9 @@ async function home(problem) {
     }),
     language = flags((l) => {
       keepLang(l);
-      home();
+      home().then(() => fade(app));
     });
-  const msg = h('p', { className: 'msg bad', role: 'status', textContent: problem || '' }),
+  const msg = h('p', { className: 'msg bad', role: 'status' }),
     link = h('input', {
       ariaLabel: tr('Link to the gift'),
       placeholder: tr('Paste the link here'),
@@ -184,7 +198,7 @@ async function home(problem) {
     go = () => {
       const m = /#[gpfc]=[\w.-]+/.exec(link.value);
       if (m) location.hash = m[0];
-      else msg.textContent = tr('That isn’t a link to a gift.');
+      else tell(msg, tr('That isn’t a link to a gift.'));
     };
   screen(
     app,
@@ -222,7 +236,7 @@ async function home(problem) {
       ),
       h(
         'details',
-        { open: !!link.value },
+        {},
         h('summary', { textContent: tr('I have a link') }),
         h(
           'div',
@@ -235,14 +249,21 @@ async function home(problem) {
         ? [
             h('h2', { textContent: tr('Carry on'), style: 'margin:28px 0 12px' }),
             ...old.map(([k, g]) =>
-              h(
+              keyed(
+                k,
                 'div',
                 { className: 'row', style: 'margin-bottom:8px' },
                 btn(g.title, () => (g.file ? fromFile(g.file) : (location.hash = g.hash))),
                 btn(
                   tr('Forget'),
                   async () => {
-                    if (!confirm(tr`Remove “${g.title}” from this list? The link or file will still work.`)) return;
+                    if (
+                      !(await sure(
+                        tr`Remove “${g.title}” from this list? The link or file will still work.`,
+                        tr('Forget'),
+                      ))
+                    )
+                      return;
                     await del(k);
                     home();
                   },
@@ -259,6 +280,8 @@ async function home(problem) {
       }),
     ),
   );
+  moved();
+  tell(msg, problem || '');
 }
 // A gift file can also be dropped on the start page.
 const drops = (e) =>

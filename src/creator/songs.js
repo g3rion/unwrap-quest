@@ -1,13 +1,13 @@
 import { drop as takeOff } from './undo.js';
-import { watch } from './unfold.js';
+import { watch, toggle, refit, tell } from '../shared/unfold.js';
 import { tr } from '../shared/i18n.js';
 import { h, btn } from '../shared/dom.js';
 import { un } from '../shared/bytes.js';
 import { norm } from '../shared/text.js';
-import { crunch } from '../shared/sound.js';
 import { suggest } from './analyze.js';
-import { mono, clip, nameOf, record, RATE } from './audio.js';
-import { bind, check } from './form.js';
+import { mono, clip, nameOf, record, canRecord, RATE } from './audio.js';
+import { bind, field } from './form.js';
+import { spot } from './checks.js';
 
 // The full sound of files added in this visit, so the clip can still be moved. Only the last one is kept decoded.
 const SOURCE = new WeakMap();
@@ -38,7 +38,7 @@ async function listen(s, i, b) {
     x = await c.decodeAudioData(un(s.clips[i]).buffer),
     o = c.createBufferSource();
   if (playing !== me) return;
-  o.buffer = s.bit ? crunch(c, x) : x;
+  o.buffer = x;
   o.connect(c.destination);
   o.onended = () => playing === me && hush();
   o.start();
@@ -65,8 +65,8 @@ export function songs(st, touch) {
   const box = h('div'),
     msg = h('p', { className: 'msg', role: 'status' });
   const say = (t, bad) => {
-    msg.textContent = t;
     msg.className = 'msg' + (bad ? ' bad' : '');
+    tell(msg, t);
   };
   let busy = false;
   const work = async (f) => {
@@ -92,7 +92,6 @@ export function songs(st, touch) {
         const s = st.songs.find((x) => !x.clips && t && norm(x.n.split('|')[0]) === t) || {
           n: title,
           hint: artist && tr`it’s by ${artist}`,
-          bit: false,
         };
         try {
           await prepare(s, f);
@@ -126,7 +125,10 @@ export function songs(st, touch) {
           { className: s.pick === j ? 'on' : '' },
         );
         choose.setAttribute('aria-pressed', s.pick === j);
-        return h('span', { className: 'pick' }, play, choose);
+        const both = h('span', { className: 'pick' }, play, choose);
+        both.dataset.key = `${keyOf(s)}-${p.name}`;
+        both.dataset.pop = '';
+        return both;
       }),
     );
     let move = null;
@@ -167,29 +169,21 @@ export function songs(st, touch) {
           say('');
         }),
     });
-    let stop = false;
-    const rec = btn(tr('Record a tab'), () => {
-      if (busy) {
-        stop = true;
-        return;
-      }
-      work(async () => {
-        rec.textContent = tr('Stop');
-        const b = await record(
-          (t) => say(t),
-          () => stop,
-        );
-        await prepare(s, b);
-        say(tr('Recorded.'));
-      });
-    });
+    const rec = btn(tr('Record a tab'), () => guide(s));
     const item = h(
       'div',
       { className: 'item' + (s.clips ? ' ready' : '') },
       h(
         'div',
         { className: 'two' },
-        bind(s, 'n', touch, { ariaLabel: tr('Song title'), placeholder: tr('Title | other accepted title') }),
+        spot(
+          'song-' + i,
+          h(
+            'div',
+            {},
+            bind(s, 'n', touch, { ariaLabel: tr('Song title'), placeholder: tr('Title | other accepted title') }),
+          ),
+        ),
         bind(s, 'hint', touch, { ariaLabel: tr('Hint'), placeholder: tr('Hint (optional)') }),
       ),
       s.clips
@@ -206,10 +200,6 @@ export function songs(st, touch) {
         btn(s.clips ? tr('Replace the file') : tr('Add a file'), () => file.click()),
         rec,
         file,
-        check(tr('8-bit sound'), !!s.bit, (v) => {
-          s.bit = v;
-          touch();
-        }),
         btn(tr('Remove'), () => {
           takeOff(st.songs, i, s.n || tr('Song title'), () => {
             touch();
@@ -220,6 +210,104 @@ export function songs(st, touch) {
     );
     item.dataset.key = keyOf(s);
     return item;
+  };
+  // Recording step by step. `song` is the one that gets the clip, or none for a new song.
+  const studio = h('div', { className: 'studio', hidden: true });
+  const guide = (song) => {
+    if (busy) return;
+    const title = h('input', { value: song?.n || '', placeholder: tr('Title | other accepted title') }),
+      close = btn(tr('Close'), () => toggle(studio, false));
+    const steps = canRecord()
+      ? [
+          [tr('Open the song in another tab'), tr('Any player will do. Stop it just before the part you want.')],
+          [
+            tr('Press Start here and pick that tab'),
+            tr('Your browser asks what to share. Choose the tab with the song and leave “Also share tab audio” on.'),
+          ],
+          [tr('Press play'), tr('Recording starts with the first sound and stops by itself after 20 seconds.')],
+        ]
+      : [];
+    const go = btn(tr('Start'), () => listenIn(song, title.value.trim()), { className: 'main' });
+    studio.replaceChildren(
+      h('h3', { textContent: tr('Record a song from a tab') }),
+      steps.length
+        ? h(
+            'ol',
+            {},
+            ...steps.map(([a, b]) =>
+              h('li', {}, h('b', { textContent: a }), h('span', { className: 'mut', textContent: b })),
+            ),
+          )
+        : h('p', {
+            textContent: tr('This needs Chrome or Edge on a computer. Here you can add music files instead.'),
+          }),
+      ...(steps.length
+        ? [
+            field(tr('Song title'), '', title),
+            h('div', { className: 'row' }, go, close),
+            h('p', {
+              className: 'mut small',
+              textContent: tr('Record only what you are allowed to use. Some services forbid recording.'),
+            }),
+          ]
+        : [close]),
+    );
+    toggle(studio, true);
+    studio.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  };
+  const listenIn = (song, name) => {
+    let stop = false;
+    const page = document.title,
+      text = h('b', { textContent: tr('Pick the tab with the song') }),
+      bar = h('i'),
+      meter = h('div', { className: 'level', ariaHidden: 'true' }, bar);
+    refit(studio, () =>
+      studio.replaceChildren(
+        h('div', { className: 'live', role: 'status' }, h('span', { className: 'dot', ariaHidden: 'true' }), text),
+        meter,
+        btn(tr('Stop'), () => (stop = true)),
+      ),
+    );
+    work(async () => {
+      const s = song || { n: name, hint: '' };
+      if (name) s.n = name;
+      try {
+        const b = await record(
+          (left, loud) => {
+            const t = left === null ? tr('Press play on the song') : tr`Recording, ${left}s left`;
+            if (text.textContent !== t) {
+              text.textContent = t;
+              // The tab with the song is in front, so the countdown is in the name of this one too.
+              document.title = left === null ? '▶ …' : `● ${left}`;
+            }
+            studio.classList.toggle('on', left !== null);
+            bar.style.scale = `${Math.min(1, loud * 1.4)} 1`;
+          },
+          () => stop,
+        );
+        text.textContent = tr('Finding the best part…');
+        await prepare(s, b);
+        if (!st.songs.includes(s)) st.songs.push(s);
+        toggle(studio, false);
+        say(
+          s.n
+            ? tr`Recorded “${s.n.split('|')[0].trim()}”. Listen to the suggestions and keep the one you like.`
+            : tr('Recorded. Now type the title of the song below.'),
+        );
+      } catch (e) {
+        guide.again = [song, name];
+        throw e;
+      } finally {
+        studio.classList.remove('on');
+        document.title = page;
+      }
+    }).then(() => {
+      if (!guide.again) return;
+      const [a, n] = guide.again;
+      guide.again = null;
+      guide(a);
+      if (n) studio.querySelector('input').value = n;
+    });
   };
   const all = h('input', {
     type: 'file',
@@ -233,8 +321,9 @@ export function songs(st, touch) {
   const drop = h(
     'div',
     { className: 'drop' },
+    btn(tr('Record a song'), () => guide(), { className: 'main' }),
     btn(tr('Add music files'), () => all.click(), { className: 'main' }),
-    h('span', { className: 'mut', textContent: tr('or drop them here. Several at once is fine.') }),
+    h('span', { className: 'mut', textContent: tr('You can also drop files here, several at once.') }),
     all,
   );
   drop.ondragover = (e) => {
@@ -254,24 +343,17 @@ export function songs(st, touch) {
     const n = st.songs.filter((s) => s.clips).length;
     box.replaceChildren(
       drop,
+      studio,
       msg,
       h('p', {
         className: n && n < 5 ? 'few' : 'mut',
         textContent: n
           ? tr`${n} ${n === 1 ? 'song is' : 'songs are'} ready.${n < 5 ? tr(' Add at least 5, or songs repeat too soon.') : ''}`
-          : tr('No songs yet, so the game plays old 8-bit classics.'),
+          : tr('No songs yet, so Name that tune isn’t in the gift.'),
       }),
       ...st.songs.map(row),
-      ...(st.songs.length
-        ? [
-            check(tr('Use only my songs'), st.ownSongs, (v) => {
-              st.ownSongs = v;
-              touch();
-            }),
-          ]
-        : []),
       btn(tr('Add a song without a file'), () => {
-        st.songs.push({ n: '', hint: '', bit: false });
+        st.songs.push({ n: '', hint: '' });
         touch();
         draw();
       }),

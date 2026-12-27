@@ -1,10 +1,20 @@
 import { tr } from '../shared/i18n.js';
 import { h, btn } from '../shared/dom.js';
 // Takes something off a list and offers to put it back for a while.
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let bar, timer;
 export const forget = () => {
   clearTimeout(timer);
-  bar?.remove();
+  const old = bar;
+  bar = null;
+  if (!old) return;
+  if (still) return old.remove();
+  old.inert = true;
+  old.animate([{ opacity: 1 }, { opacity: 0, translate: '0 30px' }], {
+    duration: 200,
+    easing: 'ease-in',
+    fill: 'forwards',
+  }).onfinish = () => old.remove();
 };
 export function drop(list, i, what, redraw) {
   const [x] = list.splice(i, 1);

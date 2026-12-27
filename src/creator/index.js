@@ -1,5 +1,5 @@
 import { tr, setLang, keepLang, getLang } from '../shared/i18n.js';
-import { screen, slide } from '../shared/screen.js';
+import { screen, slide, fade } from '../shared/screen.js';
 import { flags } from '../shared/flags.js';
 import { h, btn } from '../shared/dom.js';
 import { b64 } from '../shared/bytes.js';
@@ -17,8 +17,25 @@ import * as gifts from './gifts.js';
 import { SETS } from './sets.js';
 import { drop, forget } from './undo.js';
 import { field, bind, check, tile, save, chooser } from './form.js';
-import { fresh, newReward, newWord, picked, recommended, tune, toGift, waitOnly, readDraft } from './draft.js';
-import { watch, held, unfold } from './unfold.js';
+import {
+  fresh,
+  newReward,
+  newWord,
+  picked,
+  ready,
+  recommended,
+  tune,
+  toGift,
+  waitOnly,
+  readDraft,
+  basics,
+  extras,
+  short,
+  PASSWORD,
+} from './draft.js';
+import { watch, held, unfold, toggle, empty, refit, tell } from '../shared/unfold.js';
+import { dialog, sure } from '../shared/dialog.js';
+import { checks, spot } from './checks.js';
 import { songs, hush } from './songs.js';
 const app = document.getElementById('app');
 const BIG = 15e6;
@@ -42,10 +59,11 @@ const touch = () => {
   // A link made before this change would still bring the old gift.
   const link = document.getElementById('link');
   if (link?.firstChild) {
-    link.replaceChildren();
+    empty(link);
     say(tr('You changed something, so make the link again.'));
   }
   demo();
+  flaws.later();
 };
 // The points follow the games until the giver types their own.
 const automatic = () => tr`Automatic, now ${clock(restOf(picked(st).length))}`;
@@ -56,6 +74,8 @@ const tally = () => {
     text = tr`${n} ${n === 1 ? 'game gives' : 'games give'} up to ${n * 100} points. Recommended: ${best.join(', ')}.`;
   app.querySelectorAll('.tally').forEach((e) => (e.textContent = text));
   app.querySelectorAll('.need').forEach((e, i) => e !== document.activeElement && (e.value = st.rewards[i].need));
+  const songless = app.querySelector('.songless');
+  if (songless) toggle(songless, !st.off.includes('tunes') && !ready(st).length);
   const auto = app.querySelector('select.rest option');
   if (auto) auto.textContent = automatic();
   document.getElementById('retune').hidden = !st.rewards.some((r) => r.own);
@@ -67,10 +87,48 @@ const leave = async () => {
 };
 const say = (t, c = '') => {
   const o = document.getElementById('out');
-  o.textContent = t;
   o.className = 'msg ' + c;
-  if (t) unfold(o);
+  tell(o, t);
 };
+// The same line with buttons in it
+const news = (parts, c) => {
+  const o = document.getElementById('out'),
+    was = o.textContent;
+  o.className = 'msg ' + c;
+  const text = parts.map((x) => x.textContent ?? x).join('');
+  if (text === was) return;
+  o.replaceChildren(...parts);
+  if (!was) unfold(o);
+};
+// The password for the giver's own copy isn't part of the gift, so it is looked at apart.
+let secret,
+  rest = [];
+const TOO_SHORT = () => tr('The password needs at least six characters.');
+const enough = (word) => word.length >= PASSWORD && tr('✓ Long enough');
+const flaws = checks(app, {
+  find(quick) {
+    if (!st) return [];
+    if (!quick) rest = extras(st);
+    const word = secret?.value.trim(),
+      copy = word && word.length < PASSWORD;
+    return [
+      ...basics(st),
+      ...rest,
+      ...(copy ? [{ at: 'secret', aside: true, text: TOO_SHORT(), soon: short(word, PASSWORD) }] : []),
+    ];
+  },
+  // Undefined for fields that don't count letters
+  praise: (key) =>
+    key === 'password'
+      ? enough(st.password.trim())
+      : key === 'secret'
+        ? enough(secret.value.trim())
+        : key === 'word'
+          ? ''
+          : undefined,
+  go: (i) => i !== step && go(i),
+  news,
+});
 const size = (n) => (n > 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.ceil(n / 1000) + ' KB');
 const fileName = (s) =>
   s
@@ -114,14 +172,16 @@ const askPass = (wrong) =>
         autocomplete: 'off',
         ariaLabel: tr('Password'),
       }),
-      box = h(
-        'dialog',
-        { className: 'card', onclose: () => (box.remove(), no(Error(tr('The copy stays closed.')))) },
+      shut = dialog(
+        () => no(Error(tr('The copy stays closed.'))),
         h(
           'form',
           {
-            method: 'dialog',
-            onsubmit: () => inp.value.trim() && ok(inp.value),
+            onsubmit: (e) => {
+              e.preventDefault();
+              if (inp.value.trim()) ok(inp.value);
+              shut();
+            },
           },
           h('h3', { textContent: tr('This copy has a password') }),
           h('p', { className: 'msg bad', textContent: wrong ? tr('That isn’t the password.') : '' }),
@@ -129,13 +189,13 @@ const askPass = (wrong) =>
           h('p', { style: 'margin:14px 0 0' }, h('button', { className: 'main', textContent: tr('Open') })),
         ),
       );
-    document.body.append(box);
-    box.showModal();
+    inp.focus();
   });
 // Puts another gift on screen, after the one there is safe.
 async function open(next) {
   if (timer) await keep();
   forget();
+  flaws.forget();
   st = next;
   step = 0;
   render();
@@ -207,7 +267,17 @@ function reward(r, i) {
     what = field(
       tr('Link'),
       tr('an e-ticket, album, video, gift page…'),
-      bind(r, 'url', touch, { type: 'url', placeholder: 'https://' }),
+      bind(r, 'url', touch, {
+        type: 'url',
+        placeholder: 'https://',
+        // www.example.com is as good as the whole address.
+        onblur: (e) => {
+          const v = r.url.trim();
+          if (!/^[\w-]+(\.[\w-]+)+([/?#]\S*)?$/.test(v)) return;
+          e.target.value = r.url = 'https://' + v;
+          touch();
+        },
+      }),
     );
   else {
     const take = async ([x]) => {
@@ -237,7 +307,8 @@ function reward(r, i) {
       chooser(r.data ? tr('Choose another file') : tr('Choose a file'), '', take),
     );
   }
-  what.dataset.key = `what-${r.id}-${r.type}`;
+  spot('what-' + r.id, what);
+  what.dataset.key = `what-${r.id}-${r.type}-${(r.type === 'file' && r.file) || ''}`;
   const item = h(
     'div',
     { className: 'item' },
@@ -246,23 +317,26 @@ function reward(r, i) {
       { className: 'three' },
       field(tr('Name'), tr('they see this'), bind(r, 'name', touch, { placeholder: tr`Reward ${i + 1}` })),
       field(tr('Kind'), '', kind),
-      field(
-        tr('Points'),
-        '',
-        h('input', {
-          type: 'number',
-          className: 'need',
-          min: 10,
-          step: 10,
-          value: r.need,
-          oninput: (e) => {
-            r.need = +e.target.value;
-            r.own = r.need > 0; // an empty field goes back to the recommended number
-            tally();
-            touch();
-          },
-          onblur: () => setTimeout(tally),
-        }),
+      spot(
+        'need-' + r.id,
+        field(
+          tr('Points'),
+          '',
+          h('input', {
+            type: 'number',
+            className: 'need',
+            min: 10,
+            step: 10,
+            value: r.need,
+            oninput: (e) => {
+              r.need = +e.target.value;
+              r.own = r.need > 0; // an empty field goes back to the recommended number
+              tally();
+              touch();
+            },
+            onblur: () => setTimeout(tally),
+          }),
+        ),
       ),
     ),
     what,
@@ -430,45 +504,47 @@ async function picture(f) {
 function pictures() {
   const box = h('div'),
     draw = () =>
-      box.replaceChildren(
-        h('h3', { textContent: tr('Your own pictures'), style: 'margin:16px 0 6px' }),
-        h('p', {
-          className: 'mut small',
-          textContent: tr('The middle square is used. The name is the answer.'),
-        }),
-        ...st.pics.map((p, i) =>
-          h(
-            'div',
-            { className: 'row', style: 'margin-bottom:8px' },
-            h('img', { src: p.img, alt: '', width: 44, height: 44 }),
-            h('div', { style: 'flex:1' }, bind(p, 'n', touch, { ariaLabel: tr('Answer') })),
-            btn(tr('Remove'), () => {
-              drop(st.pics, i, p.n || tr('Answer'), () => {
-                touch();
-                draw();
-              });
-            }),
+      refit(box, () =>
+        box.replaceChildren(
+          h('h3', { textContent: tr('Your own pictures'), style: 'margin:16px 0 6px' }),
+          h('p', {
+            className: 'mut small',
+            textContent: tr('The middle square is used. The name is the answer.'),
+          }),
+          ...st.pics.map((p, i) =>
+            h(
+              'div',
+              { className: 'row', style: 'margin-bottom:8px' },
+              h('img', { src: p.img, alt: '', width: 44, height: 44 }),
+              spot('pic-' + i, h('div', { style: 'flex:1' }, bind(p, 'n', touch, { ariaLabel: tr('Answer') }))),
+              btn(tr('Remove'), () => {
+                drop(st.pics, i, p.n || tr('Answer'), () => {
+                  touch();
+                  draw();
+                });
+              }),
+            ),
           ),
-        ),
-        chooser(
-          tr('Add pictures'),
-          '',
-          async (files) => {
-            for (const f of files)
-              try {
-                st.pics.push({ n: f.name.replace(/\.[^.]+$/, ''), img: await picture(f) });
-              } catch (x) {
-                say(tr`Can’t read ${f.name}.`, 'bad');
-              }
+          chooser(
+            tr('Add pictures'),
+            '',
+            async (files) => {
+              for (const f of files)
+                try {
+                  st.pics.push({ n: f.name.replace(/\.[^.]+$/, ''), img: await picture(f) });
+                } catch (x) {
+                  say(tr`Can’t read ${f.name}.`, 'bad');
+                }
+              touch();
+              draw();
+            },
+            { accept: 'image/*', multiple: true },
+          ),
+          check(tr('Use only my pictures'), st.ownPics, (v) => {
+            st.ownPics = v;
             touch();
-            draw();
-          },
-          { accept: 'image/*', multiple: true },
+          }),
         ),
-        check(tr('Use only my pictures'), st.ownPics, (v) => {
-          st.ownPics = v;
-          touch();
-        }),
       );
   draw();
   return box;
@@ -500,8 +576,8 @@ function questions(id) {
       h(
         'p',
         { style: 'margin:8px 0 0' },
-        btn(tr('Restore the original'), () => {
-          if (confirm(tr`Restore the original “${label}”?`)) {
+        btn(tr('Restore the original'), async () => {
+          if (await sure(tr`Restore the original “${label}”?`, tr('Restore the original'))) {
             delete st.packs[id];
             tally();
             t.value = DEFAULTS[id];
@@ -512,19 +588,15 @@ function questions(id) {
       id === 'pixel' ? pictures() : null,
     ),
   );
-  return d;
+  return spot('pack-' + id, d);
 }
 async function run(b, f) {
   b.disabled = true;
   try {
     await f();
   } catch (e) {
-    say(
-      e.list
-        ? e.list.slice(0, 12).join('\n') + (e.list.length > 12 ? tr`\nAnd ${e.list.length - 12} more.` : '')
-        : e.message,
-      'bad',
-    );
+    if (e.flaws) flaws.refuse();
+    else say(e.message, 'bad');
   }
   b.disabled = false;
 }
@@ -537,7 +609,7 @@ async function asFile() {
     file = fileName(st.title) + '.gift',
     text = await toFile(gift, newKey(), st.password.trim(), true);
   save(file, text, 'application/octet-stream');
-  document.getElementById('link').replaceChildren();
+  empty(document.getElementById('link'));
   st.sentAt = st.openAt;
   keep();
   say(
@@ -586,8 +658,8 @@ const online = () =>
             await takeBack(st.pen);
             st.online = 0;
             keep();
-            document.getElementById('link').replaceChildren();
-            document.getElementById('online').replaceChildren();
+            empty(document.getElementById('link'));
+            empty(document.getElementById('online'));
             say(tr('Taken back. In a minute the link stops working. To send it again, make the link again.'), 'ok');
           }),
         ),
@@ -695,7 +767,8 @@ function render() {
           // A copy of a gift that is already here replaces it, so ask first. Any other copy becomes one more gift.
           if (r.st !== st) {
             const same = (await gifts.all()).some((g) => g.id === r.st.id);
-            if (same && !confirm(tr('This gift is already here. Replace it with the copy?'))) return say('');
+            if (same && !(await sure(tr('This gift is already here. Replace it with the copy?'), tr('Replace it'))))
+              return say('');
             await open(r.st);
           }
           touch();
@@ -705,7 +778,7 @@ function render() {
           say(r.text, 'ok');
         }),
     });
-  const secret = h('input', {
+  secret = h('input', {
     autocomplete: 'off',
     spellcheck: false,
     ariaLabel: tr('Password for your copy'),
@@ -722,6 +795,7 @@ function render() {
     mark.textContent = '';
     touch();
     render();
+    fade(app);
   });
   const section = (at, title, text, ...c) =>
     h(
@@ -757,7 +831,13 @@ function render() {
     btn(tr('New'), () => open(fresh())),
     btn(tr('Duplicate'), () => open(gifts.copyOf(st)).then(touch)),
     btn(tr('Delete gift'), async () => {
-      if (!confirm(tr`Delete “${st.who || st.title}” from this browser? Links you already sent keep working.`)) return;
+      if (
+        !(await sure(
+          tr`Delete “${st.who || st.title}” from this browser? Links you already sent keep working.`,
+          tr('Delete gift'),
+        ))
+      )
+        return;
       clearTimeout(timer);
       timer = 0;
       await gifts.drop(st.id);
@@ -857,7 +937,7 @@ function render() {
       h(
         'div',
         { className: 'row' },
-        h('div', { style: 'flex:1 1 240px' }, bind(st, 'word', touch, { ariaLabel: tr('Way-out word') })),
+        spot('word', h('div', { style: 'flex:1 1 240px' }, bind(st, 'word', touch, { ariaLabel: tr('Way-out word') }))),
         btn(tr('Another word'), () => {
           st.word = newWord();
           touch();
@@ -882,15 +962,21 @@ function render() {
       h(
         'div',
         { className: 'two' },
-        field(
-          tr('Password to open it'),
-          tr('six characters or more'),
-          bind(st, 'password', touch, { autocomplete: 'off', spellcheck: false }),
+        spot(
+          'password',
+          field(
+            tr('Password to open it'),
+            tr('six characters or more'),
+            bind(st, 'password', touch, { autocomplete: 'off', spellcheck: false }),
+          ),
         ),
-        field(
-          tr('Opening date'),
-          tr('leave it empty and they can play at once'),
-          bind(st, 'openAt', touch, { type: 'datetime-local' }),
+        spot(
+          'openAt',
+          field(
+            tr('Opening date'),
+            tr('leave it empty and they can play at once'),
+            bind(st, 'openAt', touch, { type: 'datetime-local' }),
+          ),
         ),
       ),
       field(
@@ -929,6 +1015,13 @@ function render() {
         ),
       ),
       h('p', { className: 'tip tally' }),
+      spot('games', h('div')),
+      h(
+        'p',
+        { className: 'tip songless' },
+        tr('Name that tune joins in once you add songs.') + ' ',
+        btn(tr('Add songs'), () => go(3)),
+      ),
       ...Object.values(GROUPS).map(([name, ids]) =>
         h(
           'div',
@@ -991,15 +1084,19 @@ function render() {
       tr(
         'Pick what they like and how well they know it. Questions, words and the look of some games follow. If a topic runs short for a game, a bit of everything fills in. Shell shock needs computers.',
       ),
+      spot('topics', h('div')),
       h('div', { className: 'pick topics' }, ...Object.keys(TOPICS).flatMap(topic)),
     ),
     section(
       3,
       tr('Songs for Name that tune'),
       tr(
-        'Add music files and the app suggests clips: the start, the chorus and the biggest moment. The chorus is a guess, so give it a listen.',
+        'Record a song from another tab or add music files. The app suggests clips: the start, the chorus and the biggest moment. The chorus is a guess, so give it a listen.',
       ),
-      songs(st, touch),
+      songs(st, () => {
+        tally();
+        touch();
+      }),
     ),
     section(
       3,
@@ -1007,7 +1104,9 @@ function render() {
       tr(
         'Everything is filled in already. Open a block to change it, one entry per line. A line like [gaming] starts a topic.',
       ),
-      ...Object.keys(FMT).map(questions),
+      ...Object.keys(FMT)
+        .filter((id) => id !== 'tunes')
+        .map(questions),
     ),
     section(
       5,
@@ -1044,11 +1143,11 @@ function render() {
       h(
         'div',
         { className: 'row' },
-        h('div', { style: 'flex:0 1 260px' }, secret),
+        spot('secret', h('div', { style: 'flex:0 1 260px' }, secret)),
         btn(tr('Save my copy'), (e) =>
           run(e.target, async () => {
             const word = secret.value.trim();
-            if (word && word.length < 6) throw Error(tr('The password needs at least six characters.'));
+            if (word && word.length < PASSWORD) return flaws.refuse('secret');
             save(fileName(st.title) + '-MY-COPY.json', await lockCopy(st, word), 'application/json');
             say(
               word
@@ -1076,6 +1175,7 @@ function render() {
   demo();
   scrollTo(0, y);
   focus();
+  flaws.paint();
   moved();
 }
 
@@ -1087,7 +1187,7 @@ function show() {
     if (at) e.hidden = +at[1] !== step;
   });
   app.querySelectorAll('.steps button').forEach((b, i) => {
-    b.className = i === step ? 'on' : '';
+    b.classList.toggle('on', i === step);
     b.setAttribute('aria-current', i === step ? 'step' : 'false');
   });
   document.getElementById('locked').textContent = st.password.trim()
@@ -1099,6 +1199,7 @@ function show() {
 function go(i) {
   const way = i < step ? -1 : 1,
     same = i === step;
+  if (!same) flaws.leave(step);
   step = i;
   hush();
   show();

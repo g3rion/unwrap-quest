@@ -4,7 +4,6 @@ import { P, draw } from '../state.js';
 import { read, was, start } from '../match.js';
 import { cleanup } from '../loop.js';
 import { un } from '../../shared/bytes.js';
-import { crunch } from '../../shared/sound.js';
 const STEP = [100, 90, 80, 65, 50, 30];
 
 export default function tunes(u) {
@@ -38,8 +37,7 @@ export default function tunes(u) {
       end = t0 + LEN[r];
     if (t.wav) {
       if (!t.buf) {
-        const b = await ctx.decodeAudioData(un(t.wav).buffer);
-        t.buf = t.crunch ? crunch(ctx, b) : b;
+        t.buf = await ctx.decodeAudioData(un(t.wav).buffer);
       }
       const s = ctx.createBufferSource();
       s.buffer = t.buf;

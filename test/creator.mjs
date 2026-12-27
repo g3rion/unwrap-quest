@@ -99,7 +99,7 @@ async function creator() {
   await p.getByLabel(/^Opening date/).fill('2020-01-01T10:00');
   await at(5);
   await b('Make the link').click();
-  await p.getByText('already passed').waitFor();
+  await p.locator('.fix', { hasText: 'already passed' }).waitFor();
   await at(4);
   await p.getByLabel(/^Opening date/).fill(soon);
   await at(5);
@@ -154,8 +154,12 @@ async function creator() {
   await p.waitForFunction(() => document.querySelector('.shelf select').options.length === 3);
   assert.deepEqual(await inside(), ['THREE', 'ONE']);
   await b('Delete gift').click();
+  await p.locator('dialog').getByRole('button', { name: 'Cancel' }).click();
+  await p.locator('dialog').waitFor({ state: 'detached' });
+  assert.equal(await list.locator('option').count(), 3);
+  await b('Delete gift').click();
+  await p.locator('dialog').getByRole('button', { name: 'Delete gift' }).click();
   await p.waitForFunction(() => document.querySelector('.shelf select').options.length === 2);
-  assert.equal(p.asked.length, 1);
   step('several gifts side by side');
 }
 
@@ -217,7 +221,46 @@ async function player() {
   assert.ok(before - (await left()) < 0.06, 'the timer ran on');
   step('the clock waits while the page is hidden');
 }
-await Promise.all([creator(), player()]);
+// Mistakes show at their field, and a try to send leads to the first one.
+async function mistakes() {
+  const { p, b, at } = await start();
+  const said = (t) => p.locator('.flaw', { hasText: t }).filter({ visible: true }).waitFor(),
+    red = () => p.locator('.steps button').evaluateAll((l) => l.map((e) => +e.classList.contains('bad')).join(''));
+  await at(4);
+  const word = p.getByLabel('Password to open it');
+  await word.pressSequentially('abc');
+  await p.waitForTimeout(500);
+  assert.equal(await p.locator('.flaw:visible').count(), 0);
+  await word.press('d');
+  await said('At least 6 characters, 2 more.');
+  await word.press('Tab');
+  await said('The password needs at least six characters.');
+  assert.equal(await red(), '100010');
+  step('a short password is told while typing');
+  await at(5);
+  await b('Make the link').click();
+  await said('It’s still empty.');
+  await p.waitForFunction(() => document.activeElement.matches('[data-check^=what] textarea'));
+  assert.equal(await p.locator('.steps .on').innerText(), '1. Rewards');
+  await p.keyboard.type('KEY');
+  await b('The password needs at least six characters.').click();
+  await p.waitForFunction(() => document.activeElement.closest('[data-check=password]'));
+  await p.keyboard.press('End');
+  await p.keyboard.type('ef');
+  await p.getByText('All fixed. You can send it now.').waitFor();
+  assert.equal(await red(), '000000');
+  // An address without its beginning gets one.
+  await at(0);
+  await p.getByLabel('Kind of reward').selectOption('link');
+  const link = p.locator('[data-check^=what] input').last();
+  await link.fill('example.com/gift');
+  await link.press('Tab');
+  await p.waitForFunction(() =>
+    document.querySelector('[data-check^=what]:not([inert]) input').value.startsWith('https://e'),
+  );
+  step('a try to send leads to what is wrong');
+}
+await Promise.all([creator(), player(), mistakes()]);
 assert.deepEqual(errors, []);
 await browser.close();
 console.log('creator tests passed');

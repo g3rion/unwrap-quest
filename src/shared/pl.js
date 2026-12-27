@@ -86,8 +86,6 @@ export default {
   'Computers and Linux': 'Komputery i Linux',
   Christmas: 'Boże Narodzenie',
   'Songs for Name that tune': 'Piosenki do gry „Co to za piosenka”',
-  'Add music files and the app suggests clips: the start, the chorus and the biggest moment. The chorus is a guess, so give it a listen.':
-    'Dodaj pliki z muzyką, a aplikacja zaproponuje fragmenty: początek, refren i najmocniejszy moment. Refren jest zgadywany, więc go przesłuchaj.',
   Questions: 'Pytania',
   'Everything is filled in already. Open a block to change it, one entry per line. A line like [gaming] starts a topic.':
     'Wszystko jest już wypełnione, na razie po angielsku. Otwórz blok, żeby go zmienić, jeden wpis w wierszu. Wiersz taki jak [gaming] zaczyna temat.',
@@ -99,7 +97,6 @@ export default {
   'Saved. Keep it to yourself: it shows the rewards.':
     'Zapisane. Zachowaj ten plik dla siebie, bo widać w nim nagrody.',
   'Load a copy or old songs': 'Wczytaj kopię lub stare piosenki',
-  '\nAnd {0} more.': '\nI jeszcze {0}.',
   'Saved {0}, {1}. Upload it to the folder docs/gifts in your repository. The link works a minute or two later.':
     'Zapisano {0}, {1}. Wgraj ten plik do folderu docs/gifts w swoim repozytorium. Link zadziała po minucie lub dwóch.',
   'Ready. The whole gift is in this link.': 'Gotowe. Cały prezent jest w tym linku.',
@@ -122,6 +119,23 @@ export default {
 
   New: 'Nowy',
   Duplicate: 'Powiel',
+  'one more': 'brakuje jednego',
+  '{0} more': 'brakuje {0}',
+  'At least {0} characters, {1}.': 'Co najmniej {0} znaków, {1}.',
+  '✓ Long enough': '✓ Wystarczająco długie',
+  'It’s still empty. Write what they get.': 'Tu jest jeszcze pusto. Wpisz, co dostaną.',
+  'Paste the whole address. It starts with https://.': 'Wklej cały adres. Zaczyna się od https://.',
+  'There is no file yet.': 'Nie ma jeszcze pliku.',
+  'Set the points.': 'Ustaw punkty.',
+  'At least {0}, like the reward before.': 'Co najmniej {0}, jak w poprzedniej nagrodzie.',
+  'Too many. At most {0}.': 'Za dużo. Najwyżej {0}.',
+  'Something here needs a fix': 'Coś tu wymaga poprawki',
+  'One thing to fix:': 'Jedna rzecz do poprawy:',
+  '{0} things to fix:': 'Rzeczy do poprawy: {0}',
+  'All fixed. You can send it now.': 'Wszystko poprawione. Możesz już wysłać.',
+  'And {0} more.': 'I jeszcze {0}.',
+  Cancel: 'Anuluj',
+  'Replace it': 'Zastąp',
   'Delete gift': 'Usuń prezent',
   'Delete “{0}” from this browser? Links you already sent keep working.':
     'Usunąć „{0}” z tej przeglądarki? Wysłane już linki nadal będą działać.',
@@ -169,8 +183,6 @@ export default {
   'Task = command | other accepted command': 'Zadanie = komenda | inna dobra komenda',
   'Emoji = answer | other accepted answer. You can add your own pictures below.':
     'Emoji = odpowiedź | inna dobra odpowiedź. Niżej możesz dodać własne obrazki.',
-  'Title | other title = speed | notes. Only used until you add real songs above.':
-    'Tytuł | inny tytuł = tempo | nuty. Używane tylko do czasu, aż dodasz wyżej prawdziwe piosenki.',
   '{0}, line {1}: can’t read “{2}”.': '{0}, wiersz {1}: nie rozumiem „{2}”.',
   '{0}: “{1}” needs six different numbers.': '{0}: „{1}” wymaga sześciu różnych liczb.',
   '{0}: needs at least {1} entries.': (label, n) =>
@@ -218,7 +230,6 @@ export default {
   'That share had no sound. Pick the tab with the song and turn on “Also share tab audio”.':
     'Udostępniona karta nie miała dźwięku. Wybierz kartę z piosenką i włącz udostępnianie jej dźwięku.',
   'Recording, {0}s left': 'Nagrywam, zostało {0} s',
-  'Listening. Press play on the song.': 'Słucham. Włącz piosenkę.',
   'I didn’t hear anything.': 'Nic nie było słychać.',
   'That’s too short. A clip needs at least three seconds.': 'Za krótko. Fragment musi mieć co najmniej trzy sekundy.',
   'Listening to {0}, {1} of {2}…': 'Słucham pliku {0}, {1} z {2}…',
@@ -233,7 +244,6 @@ export default {
   'Listening…': 'Słucham…',
   'Record a tab': 'Nagraj kartę',
   Stop: 'Zatrzymaj',
-  'Recorded.': 'Nagrane.',
   'Song title': 'Tytuł piosenki',
   'Title | other accepted title': 'Tytuł | inny dobry tytuł',
   Hint: 'Podpowiedź',
@@ -241,14 +251,9 @@ export default {
   'No sound yet, so the game skips this one.': 'Nie ma jeszcze dźwięku, więc gra ją pomija.',
   'Replace the file': 'Podmień plik',
   'Add a file': 'Dodaj plik',
-  '8-bit sound': 'Dźwięk 8-bitowy',
   'Add music files': 'Dodaj pliki z muzyką',
-  'or drop them here. Several at once is fine.': 'albo upuść je tutaj. Może być kilka naraz.',
   ' Add at least 5, or songs repeat too soon.': ' Dodaj co najmniej 5, inaczej szybko zaczną się powtarzać.',
   '{0} {1} ready.{2}': (n, _, more) => `Gotowe piosenki: ${n}.${more}`,
-  'No songs yet, so the game plays old 8-bit classics.':
-    'Nie ma jeszcze piosenek, więc gra używa starych 8-bitowych melodii.',
-  'Use only my songs': 'Używaj tylko moich piosenek',
   'Add a song without a file': 'Dodaj piosenkę bez pliku',
 
   // Looks
@@ -965,8 +970,6 @@ export default {
   'Take a ready-made set or tick the games yourself. Then choose what they like and how well they know it, so nobody gets questions about things they have never heard of. Some topics can be narrowed down, for example to one mythology or one series.':
     'Weź gotowy zestaw albo zaznacz gry samodzielnie. Potem wybierz, co ta osoba lubi i jak dobrze się na tym zna, żeby nie dostała pytań o rzeczy, o których nigdy nie słyszała. Niektóre tematy możesz zawęzić, na przykład do jednej mitologii albo jednego serialu.',
   '4. Questions and music': '4. Pytania i muzyka',
-  'You can skip this step, everything is filled in. Add songs, your own pictures or your own questions if you want it personal.':
-    'Ten krok możesz pominąć, bo wszystko jest już wypełnione. Jeśli prezent ma być bardziej osobisty, dodaj piosenki, własne obrazki albo własne pytania.',
   '5. Safety: a password': '5. Zabezpieczenia: hasło',
   'A password locks the gift for real, in the link and in the file.':
     'Hasło naprawdę zamyka prezent, zarówno w linku, jak i w pliku.',
@@ -1149,4 +1152,36 @@ export default {
     'Naciśnij „Wypróbuj” i zagraj rundę na próbę. Potem zrób link albo plik, który otwiera się na stronie startowej pod „Graj”. Pliki, obrazki i piosenki nie mieszczą się w linku, więc taki prezent zostaje zapieczętowany i leży w sieci do 90 dni po tym, jak można go otworzyć. Hasło wyślij osobno. Zapisz też swoją kopię, bo tylko dzięki niej zmienisz prezent na innym komputerze. Kopia też może mieć hasło.',
   'Everything stays in this browser until you make the link. What goes online is sealed, and only the link opens it. Whoever has the link or the file and the password can open the gift. The questions and answers in the games are in English.':
     'Wszystko zostaje w tej przeglądarce, dopóki nie zrobisz linku. Do sieci trafia tylko zapieczętowany prezent, a otwiera go sam link. Prezent otworzy każdy, kto ma link lub plik, a jeśli ustawisz hasło, musi znać także hasło. Pytania i odpowiedzi w grach są po angielsku.',
+  // Version 0.5
+  Close: 'Zamknij',
+  'Title | other title = speed | notes': 'Tytuł | inny tytuł = tempo | nuty',
+  'Open the song in another tab': 'Otwórz piosenkę w innej karcie',
+  'Any player will do. Stop it just before the part you want.':
+    'Może być dowolny odtwarzacz. Zatrzymaj ją tuż przed fragmentem, który chcesz.',
+  'Press Start here and pick that tab': 'Kliknij tutaj Start i wskaż tę kartę',
+  'Your browser asks what to share. Choose the tab with the song and leave “Also share tab audio” on.':
+    'Przeglądarka zapyta, co udostępnić. Wybierz kartę z piosenką i zostaw włączone udostępnianie dźwięku z karty.',
+  'Press play': 'Puść piosenkę',
+  'Recording starts with the first sound and stops by itself after 20 seconds.':
+    'Nagrywanie rusza od pierwszego dźwięku i samo kończy się po 20 sekundach.',
+  'Record a song from a tab': 'Nagraj piosenkę z karty',
+  'This needs Chrome or Edge on a computer. Here you can add music files instead.':
+    'Do tego trzeba Chrome lub Edge na komputerze. Tutaj możesz dodać pliki z muzyką.',
+  'Record only what you are allowed to use. Some services forbid recording.':
+    'Nagrywaj tylko to, czego wolno Ci używać. Niektóre serwisy zabraniają nagrywania.',
+  'Pick the tab with the song': 'Wskaż kartę z piosenką',
+  'Press play on the song': 'Puść piosenkę w tamtej karcie',
+  'Finding the best part…': 'Szukam najlepszego fragmentu…',
+  'Recorded “{0}”. Listen to the suggestions and keep the one you like.':
+    'Nagrano „{0}”. Posłuchaj propozycji i zostaw tę, która Ci się podoba.',
+  'Recorded. Now type the title of the song below.': 'Nagrano. Teraz wpisz niżej tytuł piosenki.',
+  'Record a song': 'Nagraj piosenkę',
+  'You can also drop files here, several at once.': 'Pliki możesz też tu upuścić, kilka naraz.',
+  'Name that tune joins in once you add songs.': '„Co to za piosenka” dołączy, gdy dodasz piosenki.',
+  'Add songs': 'Dodaj piosenki',
+  'No songs yet, so Name that tune isn’t in the gift.': 'Nie ma jeszcze piosenek, więc tej gry nie ma w prezencie.',
+  'Record a song from another tab or add music files. The app suggests clips: the start, the chorus and the biggest moment. The chorus is a guess, so give it a listen.':
+    'Nagraj piosenkę z innej karty albo dodaj pliki z muzyką. Aplikacja zaproponuje fragmenty: początek, refren i najmocniejszy moment. Refren jest zgadywany, więc go posłuchaj.',
+  'You can skip this step. Name that tune needs your songs: record them from another tab or add files. Your own pictures and questions make it personal, but the rest is filled in.':
+    'Ten krok możesz pominąć. Tylko gra z piosenkami potrzebuje Twojej muzyki: nagraj ją z innej karty albo dodaj pliki. Własne obrazki i pytania dodadzą osobisty akcent, ale reszta jest już uzupełniona.',
 };

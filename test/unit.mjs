@@ -5,7 +5,17 @@ import { suggest } from '../src/creator/analyze.js';
 import { toHash, toFile, openHash, openFile, lockCopy, safeUrl, newKey } from '../src/shared/gift.js';
 import { questionsFor, DEFAULTS, SUBS } from '../src/shared/content.js';
 import { puzzle, solutions } from '../src/player/picross-puzzle.js';
-import { fresh, newReward, recommended, tune, problems, picked, readDraft, toGift } from '../src/creator/draft.js';
+import {
+  fresh,
+  newReward,
+  recommended,
+  tune,
+  basics,
+  extras,
+  picked,
+  readDraft,
+  toGift,
+} from '../src/creator/draft.js';
 import { tr, setLang } from '../src/shared/i18n.js';
 import pl from '../src/shared/pl.js';
 import { THEMES } from '../src/shared/theme.js';
@@ -351,6 +361,7 @@ for (const id of Object.keys(FMT))
   st.topics = ['myths'];
   st.subs = { myths: ['norse'], films: ['bond'] };
   Object.assign(st, { who: 'Ola', teaser: 'For {name}', openAt: '2099-01-01T10:00', rest: '0' });
+  setLang('en');
   tune(st);
   const g = toGift(st);
   assert.deepEqual([g.subs, g.teaser, g.rest], [{ myths: ['norse'] }, 'For Ola', 0]);
@@ -402,18 +413,21 @@ for (let n = 1; n <= ids.length; n++)
     st.rewards = Array.from({ length: k }, () => ({ ...newReward(), text: 'x' }));
     tune(st);
     const need = st.rewards.map((r) => r.need);
-    assert.deepEqual(problems(st), [], `${n} games, ${k} rewards: ${need}`);
+    assert.deepEqual(basics(st), [], `${n} games, ${k} rewards: ${need}`);
     assert.ok(need[0] >= 10 && need.at(-1) <= Math.max(k * 10, n * 55));
   }
 {
   const st = fresh();
+  setLang('en');
   tune(st);
-  assert.equal(st.rewards[0].need, 1150);
+  assert.equal(st.rewards[0].need, 1100);
   st.off = ids.slice(20);
+  setLang('en');
   tune(st);
   assert.equal(st.rewards[0].need, 650);
   // A number the giver typed stays, and the ones after it never fall below it.
   st.rewards = [{ ...newReward(), need: 800, own: true }, newReward()];
+  setLang('en');
   tune(st);
   assert.equal(st.rewards[0].need, 800);
   assert.ok(st.rewards[1].need >= 800);
@@ -529,4 +543,30 @@ assert.deepEqual(rests(5, { rest: 0 }), [false, false, false, false, false]);
 rests(34);
 state.S.found.a = true;
 assert.equal(state.resting('wordle'), 0);
+// The creator says what is wrong and where. Passwords get a hint from the fourth letter on.
+{
+  const st = fresh();
+  setLang('en');
+  tune(st);
+  const at = () => Object.fromEntries([...basics(st), ...extras(st)].map((m) => [m.at, m.soon || m.text]));
+  const what = 'what-' + st.rewards[0].id;
+  assert.deepEqual(Object.keys(at()), [what]);
+  Object.assign(st.rewards[0], { type: 'link', url: 'http' });
+  assert.match(at()[what], /has to start/);
+  st.rewards[0].url = 'www.exa';
+  assert.match(at()[what], /whole address/);
+  st.rewards[0].url = 'https://example.com';
+  assert.deepEqual(at(), {});
+  st.password = 'abc';
+  assert.match(at().password, /at least six/);
+  st.password = 'abcd';
+  assert.equal(at().password, 'At least 6 characters, 2 more.');
+  st.password = 'abcdef';
+  st.packs = { emoji: 'one line' };
+  assert.deepEqual(Object.keys(at()), ['pack-emoji']);
+  assert.throws(
+    () => toGift(st),
+    (e) => e.flaws.every((m) => m.at === 'pack-emoji'),
+  );
+}
 console.log('unit tests passed');

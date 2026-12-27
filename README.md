@@ -1,90 +1,58 @@
 # Unwrap Quest
 
-**Hide a digital gift behind small games. The person who gets it has to play for it.**
+**Unwrap Quest** turns a digital gift into something to play for. You hide a game key, a voucher, a ticket, a letter or any other file or link behind small games and send one link. The other person plays, collects points and opens the rewards one by one.
 
-A game key pasted into a chat takes five seconds to unwrap. Here you hide it instead: pick the rewards, the games and the look, and send one link. They open it, play, collect points and unlock what's inside, one reward at a time.
-
-It works for game keys, vouchers, tickets, letters, pictures and any other file or link. It runs in the browser, in English and Polish, with no account, no server and no ads.
-
-**[Open the app](https://g3rion.github.io/unwrap-quest/)** · [What changed](CHANGELOG.md)
+**Open it:** https://g3rion.github.io/unwrap-quest/
 
 | Start | Play | Wait for the day |
 | --- | --- | --- |
 | ![The start page with two tiles, Creator and Play](images/start.png) | ![The page with the rewards, the points and the games](images/play.png) | ![A countdown in front of cracked glass](images/countdown.png) |
 
-## What you can put together
+## How it works
 
-- **Rewards:** one or several, each with its own target, a message, and a scratch card or a box to open.
-- **34 games:** words, music, flags, chess puzzles, sudoku, snake, pairs, reflexes and more. Every game explains itself before the first try and gives up to 100 points. Only the best try counts.
-- **21 topics:** films, food, sport, science, myths and others. Tell the app how well they know each one, and narrow some down to a single series, sport or mythology.
-- **Ten looks:** birthday, thank you, Christmas, Halloween, for someone you love and more, each with its own landscape behind the page and an opening animation to match.
-- **Your own touches:** their name, your messages, songs, pictures and questions.
-- **An opening date:** send the gift early, and until the day they see a countdown behind a wall of glass that slowly falls apart.
-- **A password,** if the link alone isn't enough.
-
-## Make a gift
-
-1. Open the app and choose **Creator**. A short manual comes first.
-2. Go through the six steps. Only the reward itself is required, the rest is filled in.
+1. Open **Creator** and add your rewards.
+2. Pick a look, the games and the topics they like. All of it is filled in already, so you can skip what you don't care about.
 3. Press **Try it** and play a round yourself.
-4. Send it in one of two ways:
-   - **Make a link.** A small gift fits into the link itself. One with songs, pictures or files, up to 25 MB, is encrypted in your browser and put online by itself until 90 days after it can be opened. You can take it back earlier.
-   - **Make a file.** You get a `.gift` file to send like any other. They open it on the start page under **Play**. This works for gifts of any kind.
-5. Press **Save my copy** and keep that file. It lets you change the gift later or on another computer.
+4. Press **Make the link** and send it. If you'd rather send a file, press **Make a file**. They open it on the start page under **Play**.
+5. Press **Save my copy** and keep that file. With it you can change the gift later or on another computer.
 
-Points are kept in the player's browser, so they can take a break and come back on the same device.
+If something is wrong, like a password that's too short, the creator tells you at the field while you type.
 
-## Is it safe?
+## What you get
 
-The gift is made in your browser. A small one never reaches a server. A big one is encrypted first and then kept in an online store at Cloudflare, without the key: that is only in the link. The store sees the size of a gift, when it came and, like any website, the address of the connection. Still, know the limits:
+- **Rewards:** one or more, each with its own points, a message, and a scratch card or a box to unwrap.
+- **34 games:** words, flags, chess puzzles, sudoku, snake, pairs, reflexes and more. Each one gives up to 100 points and only the best try counts, so playing again never costs anything.
+- **21 topics:** films, food, sport, science, myths and others. You set how well they know each one, and some can be narrowed down, for example to one series or one mythology.
+- **Ten looks:** birthday, thank you, Christmas, Halloween, love and more, each with its own landscape and opening animation.
+- **Songs:** record a piece from another browser tab (Chrome and Edge on a computer) or add music files, and they have to name that tune.
+- **Your own pictures and questions,** if you want it personal.
+- **Opening date:** send the gift early. Until that day they see a countdown behind a wall of glass that slowly falls apart.
+- **Password,** if the link alone isn't enough.
 
-- **Without a password, anyone who has the link or the file can open the gift.** The part of a link after `#` isn't sent to the site, but the chat or mail app you send it with can see it.
-- **The games are not a lock.** Somebody technical who has the gift can read the rewards without playing. The same goes for the opening date, which follows the clock on their device.
-- **The password is real protection.** The gift is encrypted with AES-256, and nobody can recover a forgotten password. Pick a long one and send it separately.
-- **Your own copy shows the rewards** unless you lock it with a password.
-- **Songs and files are up to you.** Only share what you are allowed to share.
+## The app
 
-## Good to know
+- **Nothing to install** and no accounts, for you or for them.
+- **Works on phones** and computers. It's tested in Chromium only, so if something breaks in another browser, please open an issue.
+- **English and Polish:** the flags at the top switch the language. Questions and answers in the games are in English.
+- **Breaks are fine:** points are kept in the player's browser, so they can come back later on the same device.
 
-- Questions and answers in the games are in English. The rest of the app starts in English, and the flags at the top switch it to Polish.
-- You need a current browser. The app is tested in Chromium; if something breaks in another browser, please open an issue.
-- Clearing the browser's data erases points and gifts that aren't saved as a copy.
+## Your gift and your data
 
-## Run your own copy
+- A small gift is in the link itself and never reaches a server. One with songs, pictures or files (up to 25 MB) is encrypted in your browser and kept online until 90 days after it can be opened. The key is only in the link. You can take the gift back earlier.
+- Anyone with the link or the file can open the gift, unless you set a password. Send the password separately, because nobody can recover it.
+- The games aren't a lock. Somebody technical who has the gift can read the rewards without playing, and the opening date goes by the clock on their device. Only the password really protects it.
+- Your own copy shows the rewards. Keep it to yourself or lock it with a password.
+- Clearing the browser's data deletes points, and gifts you haven't saved as a copy.
+- Only share songs and files you're allowed to share.
 
-You need this only if you want to change the app or keep big gifts in a store of your own.
+## Changes
 
-1. Fork this repository.
-2. Go to **Settings → Pages**, choose **Deploy from a branch**, then `main` and `/docs`. GitHub Pages is free for public repositories.
-3. After a minute or two the app is at `https://YOUR-NAME.github.io/unwrap-quest/`.
-4. Big gifts need a store, because the one of this site doesn't take gifts from other sites. The folder `store` has one for [Cloudflare Workers](https://developers.cloudflare.com/workers/), and the free plan is enough:
-   - In `store/wrangler.jsonc` put the address of your site into `SITES` and remove the `id` of the place for gifts.
-   - In the Cloudflare dashboard, create a Worker from your repository with `store` as the root directory.
-   - Put the address of the Worker into `src/shared/online.js`, run `npm run build` and commit `docs/`.
+See [CHANGELOG.md](CHANGELOG.md).
 
-Without a store, leave the address in `src/shared/online.js` empty. The creator then makes `.gift` files, or `.keyhunt` files that you upload to `docs/gifts` yourself. Those are encrypted and the key is only in the link, so they can sit in a public repository.
+## For developers
 
-Never upload `.gift` files, your own copies or links to gifts.
+Plain JavaScript without a framework. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to run your own copy, build, test and add a game.
 
-## Change the code
+## Credits
 
-Plain JavaScript modules, bundled with esbuild. There is no framework.
-
-```
-npm install
-npm run build         # docs/ and unwrap-quest-try.html, the whole app in one file that opens from disk
-npm run test:unit
-npm run test:games    # robots play every game
-npm run test:browser  # from the creator to the reward, in both languages
-```
-
-The last two need Playwright installed globally. Commit `docs/` together with your change, because the site is served from there.
-
-- `src/creator/`, `src/player/`, `src/shared/`: the creator, the games and what they share.
-- **A new game** is a file in `src/player/games/`, an entry in `src/player/games/index.js` and `src/shared/games.js`, an icon in `src/shared/icons.js`, its steps in `src/shared/how.js` and a robot in `test/arcade.js`.
-- **Questions** are plain text in `data/questions/`. `[myths]` starts a topic, `[myths/norse]` a part of it, and a `+` before the bracket closes marks entries for people who know the topic very well. In `dive.txt` a ` / ` starts the next depth, and `src/player/kinds.js` lists exact words and the simpler ones they count as.
-- **Versions:** the number in `package.json` goes up with every change, `minor` for something new and `patch` for a fix, with a note in `CHANGELOG.md`. A check on pull requests looks after that, and merging makes the tag and the release. New versions open gifts from all the older ones.
-- **Looks** are in `src/shared/theme.js`, the landscapes in `src/shared/scene.js` and the colours in `src/style.css`. Every new screen goes through `screen()` in `src/shared/screen.js`, which slides it in. In the creator, `data-key` tells `src/creator/unfold.js` what to unfold, fold up or move.
-- **Texts** are English in the code, and the Polish ones are in `src/shared/pl.js`. The unit test finds missing ones.
-
-Polish manual: [INSTRUKCJA.md](INSTRUKCJA.md). Data sources and their licences: [NOTICE.md](NOTICE.md).
+Data sources and their licences are in [NOTICE.md](NOTICE.md). The Polish manual is [INSTRUKCJA.md](INSTRUKCJA.md).

@@ -4,13 +4,17 @@ import { h } from './dom.js';
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let name, depth, ghost;
 export function screen(app, to, deep, ...nodes) {
-  const same = name === to || name === undefined || still,
+  const first = name === undefined,
+    same = name === to || first || still,
     way = deep < depth ? -1 : 1;
   name = to;
   depth = deep;
   ghost?.remove();
   ghost = null;
-  if (same) return app.replaceChildren(...nodes);
+  if (same) {
+    app.replaceChildren(...nodes);
+    return first && fade(app);
+  }
   const page = h('div', { className: 'page' }),
     out = h('div', { className: 'ghost', inert: true }, page);
   out.setAttribute('aria-hidden', 'true');
@@ -49,6 +53,8 @@ export function ghostOf(e) {
     fill: 'forwards',
   }).onfinish = () => out.remove();
 }
+// The same page in other words, such as another language
+export const fade = (e) => still || e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
 export function slide(e, way) {
   if (still) return;
   e.getAnimations().forEach((a) => a.cancel());

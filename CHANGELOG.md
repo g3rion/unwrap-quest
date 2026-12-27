@@ -2,6 +2,31 @@
 
 The number is in `package.json`, and the start page shows it.
 
+## 0.4.1
+
+Record songs instead of looking for files, and a creator that tells you what's wrong while you type.
+
+### New
+
+- **Record a song** takes you step by step through recording a piece from another browser tab, with a live level and a countdown. It works in Chrome and Edge on a computer.
+- **Mistakes show at the field:** a password that's too short, an empty reward, a broken address, too many points. You get a yellow hint while you type and red once you move on. The step with the mistake turns red too.
+- **Sending with a mistake** shakes the page and takes you to the first one. A list leads to the others.
+
+### Changed
+
+- **Name that tune** plays only songs you add, and joins the gift once there are some. Gifts sent earlier keep their old melodies.
+- **Everything that opens or closes** now does it smoothly in every browser: "I have a link" on the start page, blocks of questions, messages, windows and hints.
+- **Questions like "Start over?"** come in the app's own window instead of the browser's.
+- **An address without https://** gets it by itself.
+
+### Removed
+
+- The computer-made 8-bit melodies and the 8-bit sound.
+
+### Fixed
+
+- **The play button** of a song clip no longer sits on top of its name.
+
 ## 0.4
 
 - Big gifts get a link too. The creator seals a gift with files, pictures or songs in your browser, puts it online by itself and gives you the link. Nobody needs an account.

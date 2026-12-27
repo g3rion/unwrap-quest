@@ -73,7 +73,10 @@ export function nameOf(name, buf) {
   };
 }
 
+export const canRecord = () =>
+  !!navigator.mediaDevices?.getDisplayMedia && !/Android|iPhone|iPad|Firefox/.test(navigator.userAgent);
 // Records what a browser tab is playing. Waits for sound, then keeps 20 seconds. The picture is thrown away.
+// `status` gets the seconds left, or null while it's still quiet, and how loud it is now, from 0 to 1.
 export async function record(status, stopped) {
   if (!navigator.mediaDevices?.getDisplayMedia)
     throw Error(tr('This browser can’t record. Use Chrome or Edge on a computer, or add a file.'));
@@ -116,10 +119,11 @@ export async function record(status, stopped) {
       await new Promise((r) => setTimeout(r, 60));
       an.getFloatTimeDomainData(buf);
       const now = performance.now();
-      if (!heard && buf.some((v) => Math.abs(v) > 0.012)) heard = now;
+      const loud = buf.reduce((a, v) => Math.max(a, Math.abs(v)), 0);
+      if (!heard && loud > 0.012) heard = now;
       const left = heard ? Math.ceil(20 - (now - heard) / 1000) : 0;
       if ((heard && left <= 0) || (!heard && now - t0 > 90000)) break;
-      status(heard ? tr`Recording, ${left}s left` : tr('Listening. Press play on the song.'));
+      status(heard ? left : null, loud);
     }
   } finally {
     if (rec.state !== 'inactive') rec.stop();

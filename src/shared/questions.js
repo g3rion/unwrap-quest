@@ -119,7 +119,7 @@ export const FMT = {
   ],
   tunes: [
     'Name that tune',
-    'Title | other title = speed | notes. Only used until you add real songs above.',
+    'Title | other title = speed | notes',
     1,
     (l) => {
       const [n, a] = eq(l);
