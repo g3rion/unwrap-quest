@@ -1503,6 +1503,9 @@ details > div {
   color: var(--bad);
   text-decoration: underline;
 }
+.typing .extra {
+  box-shadow: 2px 0 0 var(--bad);
+}
 .typing .at {
   border-left: 2px solid var(--hot);
   margin-left: -2px;
@@ -1748,9 +1751,7 @@ details > div {
   font-size: 24px;
   touch-action: none;
   cursor: grab;
-  transition:
-    left 0.15s,
-    top 0.15s;
+  will-change: translate;
 }
 .car.mine {
   background: var(--red);
@@ -3443,5 +3444,81 @@ dialog[open]::backdrop {
 @keyframes dim {
   from {
     opacity: 0;
+  }
+}
+
+/* A file in a reward: what is chosen stands out, with a picture of it if it is one. */
+.filed {
+  margin: 0 0 14px;
+  padding: 14px;
+  border: 2px dashed var(--line);
+  border-radius: 14px;
+  background: var(--deep);
+}
+.filed.ready {
+  border: 2px solid var(--ok);
+}
+.filed p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 0 0 12px;
+}
+.filed b {
+  overflow-wrap: anywhere;
+}
+.filed small {
+  color: var(--mut);
+}
+.filed i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ok);
+  color: var(--deep);
+  font: 700 18px/1 sans-serif;
+}
+.filed img {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.ways {
+  padding: 16px;
+  border: 1px solid var(--hot);
+  border-radius: 14px;
+}
+.ways details {
+  margin-top: 14px;
+}
+.looking {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 22px 0;
+  color: var(--mut);
+}
+.looking i {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--hot);
+  animation: looking 1.6s ease-in-out infinite alternate;
+}
+@keyframes looking {
+  from {
+    opacity: 0.25;
+    scale: 0.7;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .looking i {
+    animation: none;
   }
 }

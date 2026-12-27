@@ -81,17 +81,64 @@ function begin(gift, found) {
   else before();
   scrollTo(0, 0);
 }
-async function start() {
+let looking;
+async function start(from = load) {
   if (!/^#[gpf]=/.test(location.hash)) return home();
+  clearInterval(looking);
   app.replaceChildren(h('p', { className: 'mut', textContent: tr('Opening…') }));
   try {
     const pass = passwords(location.hash),
-      gift = await openHash(location.hash, load, pass.ask);
+      gift = await openHash(location.hash, from, pass.ask);
     pass.done();
     begin(gift, { hash: location.hash });
   } catch (e) {
-    home(e.message);
+    e.missing ? notYet(e.missing) : home(e.message);
   }
+}
+// The link is right, but its file isn't on the site. The page keeps looking for it, so there is nothing to press.
+async function notYet(name) {
+  setLang(keptLang());
+  setTheme('neutral');
+  const made = await get('made:' + name),
+    path = `gifts/${name}.keyhunt`,
+    look = async () => {
+      if (document.hidden) return;
+      try {
+        // An address of its own each time, or the site would repeat its old answer.
+        await load(`${path}?${Date.now()}`);
+        location.reload();
+      } catch (e) {}
+    };
+  screen(
+    app,
+    'notyet',
+    1,
+    h(
+      'div',
+      { className: 'welcome' },
+      h('h1', { textContent: tr('This gift isn’t online yet') }),
+      h('p', {
+        className: 'intro',
+        textContent: made
+          ? tr`You made it in this browser, but its file ${name + '.keyhunt'} hasn’t been uploaded to the site. Until it is there, nobody else can open the link.`
+          : tr('The link is fine, but the person who sent it hasn’t put the gift on the site yet. Let them know.'),
+      }),
+      h(
+        'p',
+        { className: 'looking', role: 'status' },
+        h('i', { ariaHidden: 'true' }),
+        tr('This page looks for it every 20 seconds and opens it by itself.'),
+      ),
+      h(
+        'div',
+        { className: 'row', style: 'justify-content:center' },
+        made ? btn(tr('Open it here now'), () => start(async () => made), { className: 'main' }) : null,
+        btn(tr('To the start page'), () => (location.href = location.pathname)),
+      ),
+    ),
+  );
+  clearInterval(looking);
+  looking = setInterval(look, 20000);
 }
 async function fromFile(text) {
   try {

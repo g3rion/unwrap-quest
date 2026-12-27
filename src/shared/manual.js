@@ -43,7 +43,7 @@ export const GIVER = [
   ],
   [
     '6. Send',
-    'Press Try it and play a round yourself. Then make a link, or a file they open on the start page under Play. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well.',
+    'Press Try it and play a round yourself. Then make a link, or a file they open on the start page under Play. A gift with files, pictures or songs is too big for a link, so it goes as a file. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well.',
     'send',
   ],
   [

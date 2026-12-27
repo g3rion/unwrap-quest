@@ -351,7 +351,10 @@ export function board(goBack = back, preview = trying) {
         tr('You’re trying it out. Points aren’t kept. '),
         btn(tr('Give me 100 points'), () => {
           const g = D.games.find((x) => !S.best[x]);
-          if (g) S.best[g] = 100;
+          if (g) {
+            S.best[g] = 100;
+            S.plays[g] = S.plays[g] || 1;
+          }
           board();
         }),
       ),

@@ -101,7 +101,7 @@ export const HOW = {
   ],
   typing: [
     'Copy the sentence exactly as it stands.',
-    'The clock starts with your first letter. Speed and accuracy both count.',
+    'The clock starts with your first letter. Speed counts, and every mistake you leave in costs points.',
   ],
   sums: ['Solve the sum, type the answer and press Enter.', 'You have one minute. Do as many as you can.'],
   picross: [
@@ -122,7 +122,7 @@ export const HOW = {
   parking: [
     'The car with the present has to leave through the gap on the right.',
     'Cars only move forwards and backwards. Drag the ones in the way.',
-    'A few spare moves are free, after that each costs a little.',
+    'The number of free moves stands under the car park. After that each one costs a little, and undoing gives it back.',
   ],
   pour: [
     'Tap a glass to lift it, then tap another to pour.',

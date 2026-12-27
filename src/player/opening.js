@@ -114,7 +114,8 @@ const g = (inner) => {
   e.innerHTML = `<svg viewBox="0 0 200 200" aria-hidden="true">${inner}</svg>`;
   return e;
 };
-// Plays the scene, then calls `done`. A click or a key skips it. Without motion there's nothing to wait for.
+// Plays the scene, then calls `done`. A click or a key before the lid is off opens it at once, and after that it ends the
+// scene. So a double click can't run past the best part, nor land on whatever lies underneath. Without motion there's nothing to wait for.
 export function opening(names, done) {
   if (calm) {
     fx('key');
@@ -129,22 +130,32 @@ export function opening(names, done) {
     thing = h('div', { className: 'thing' }, s.back && !s.under ? g(s.back) : null, glow, ...bits, body, lid),
     stage = h('div', { className: 'stage' }, s.under ? g(s.back) : null, thing),
     veil = h('div', { className: 'veil', role: 'status' }, stage, name);
-  let over = false;
-  const timers = [],
-    at = (ms, f) => timers.push(setTimeout(f, ms));
+  let over = false,
+    wide = 0;
+  let timers = [];
+  const at = (ms, f) => timers.push(setTimeout(f, ms));
   const end = () => {
     if (over) return;
     over = true;
     timers.forEach(clearTimeout);
     removeEventListener('keydown', key);
-    veil.remove();
     done();
+    // It fades over the page and keeps catching clicks until it is gone.
+    veil.onclick = null;
+    veil.animate([{ opacity: 1 }, { opacity: 0 }], 260).onfinish = () => veil.remove();
+  };
+  const skip = () => {
+    if (over) return;
+    if (wide) return performance.now() - wide > 700 && end();
+    timers.forEach(clearTimeout);
+    timers = [];
+    burst();
   };
   const key = (e) => {
     e.preventDefault();
-    end();
+    if (!e.repeat) skip();
   };
-  veil.onclick = end;
+  veil.onclick = skip;
   document.body.append(veil);
   addEventListener('keydown', key);
   veil.animate([{ opacity: 0 }, { opacity: 1 }], 250);
@@ -152,16 +163,18 @@ export function opening(names, done) {
   if (s.under)
     move(thing, [{ transform: 'translateY(-6px) scale(.35)' }, { transform: 'translateY(24px) scale(1.05)' }], {
       ...late,
-      duration: 700,
-      delay: 250,
+      duration: 500,
+      delay: 120,
     });
-  else move(thing, [{ transform: 'translateY(-260px)' }, { transform: 'none' }], { ...late, duration: 550 });
-  at(950, () => {
+  else move(thing, [{ transform: 'translateY(-260px)' }, { transform: 'none' }], { ...late, duration: 420 });
+  at(600, () => {
     fx('tick');
     const turn = [0, -5, 5, -6, 6, 0].map((d) => ({ rotate: `${d}deg` }));
-    move(thing, turn, 420);
+    move(thing, turn, 320);
   });
-  at(1500, () => {
+  const burst = () => {
+    wide = performance.now();
+    thing.getAnimations().forEach((a) => a.finish());
     fx('key');
     confetti(120);
     const to = s.flap
@@ -196,16 +209,18 @@ export function opening(names, done) {
         { duration: 1100 + (i % 4) * 120, delay: (i % 5) * 40, easing: 'cubic-bezier(.1,.7,.4,1)', fill: 'both' },
       );
     });
-  });
-  move(
-    name,
-    [
-      { opacity: 0, transform: 'translateY(16px) scale(.8)' },
-      { opacity: 1, transform: 'none' },
-    ],
-    { ...late, duration: 450, delay: 1800 },
-  );
-  at(3400, end);
+    move(
+      name,
+      [
+        { opacity: 0, transform: 'translateY(16px) scale(.8)' },
+        { opacity: 1, transform: 'none' },
+      ],
+      { ...late, duration: 350, delay: 150 },
+    );
+    at(1500, end);
+  };
+  name.style.opacity = 0;
+  at(950, burst);
 }
 // The closed thing of a theme, for the screen that waits for the opening date.
 export const sceneOf = (theme) => {

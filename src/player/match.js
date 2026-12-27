@@ -15,6 +15,33 @@ export const lev = (a, b) => {
   }
   return d[a.length][b.length];
 };
+// How far along `text` somebody is who has typed `v`, with how many mistakes. One letter too many is one mistake, and what
+// follows still counts as right. `marks` says for every letter up to there if it is right, `extra` where one was put in.
+export const follow = (v, text) => {
+  const d = Array.from({ length: v.length + 1 }, (_, i) => [i]);
+  for (let j = 0; j <= text.length; j++) d[0][j] = j;
+  for (let i = 1; i <= v.length; i++)
+    for (let j = 1; j <= text.length; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (v[i - 1] !== text[j - 1]));
+      if (i > 1 && j > 1 && v[i - 1] === text[j - 2] && v[i - 2] === text[j - 1])
+        d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+  const row = d[v.length];
+  let at = 0;
+  for (let j = 1; j <= text.length; j++)
+    if (row[j] < row[at] || (row[j] === row[at] && Math.abs(j - v.length) < Math.abs(at - v.length))) at = j;
+  const marks = Array(at).fill(false),
+    extra = new Set();
+  for (let i = v.length, j = at; i || j;) {
+    if (i && j && v[i - 1] === text[j - 1] && d[i][j] === d[i - 1][j - 1]) ((marks[--j] = true), i--);
+    else if (i > 1 && j > 1 && v[i - 1] === text[j - 2] && v[i - 2] === text[j - 1] && d[i][j] === d[i - 2][j - 2] + 1)
+      ((i -= 2), (j -= 2));
+    else if (i && j && d[i][j] === d[i - 1][j - 1] + 1) (i--, j--);
+    else if (i && d[i][j] === d[i - 1][j] + 1) (extra.add(j), i--);
+    else j--;
+  }
+  return { at, wrong: row[at], marks, extra };
+};
 // `both` also gives the length when only the first letter is new.
 export const start = (t, tried = [], both = false) => {
   const w = norm(t),

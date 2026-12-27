@@ -17,7 +17,8 @@ import { make, solve } from '../src/player/sudoku-grid.js';
 import { deal, solve as solvePour } from '../src/player/pour-rules.js';
 import { push } from '../src/player/push.js';
 import { STAGES, gone } from '../src/player/glass.js';
-import { read, simpler } from '../src/player/match.js';
+import { read, simpler, fix, follow } from '../src/player/match.js';
+import { others } from '../src/player/countries.js';
 import { GIVER, PLAYER } from '../src/shared/manual.js';
 import { HOW } from '../src/shared/how.js';
 import * as state from '../src/player/state.js';
@@ -104,7 +105,7 @@ await assert.rejects(
   openHash(`#f=name.${newKey()}`, async () => file),
   /don’t fit together/,
 );
-await assert.rejects(openHash(`#f=name.${key}`, none), /isn’t here yet/);
+await assert.rejects(openHash(`#f=name.${key}`, none), /isn’t online yet/);
 await assert.rejects(openHash('#f=../x.' + key, none), /isn’t complete/);
 // With a password: a wrong one is asked again
 for (const [hash, load] of [
@@ -207,6 +208,38 @@ assert.ok(read('golden key', ['Key'], []).ok && read('some keys', ['Key'], []).o
 assert.ok(read('Harry Potter and the Goblet of Fire', ['Harry Potter'], []).ok);
 assert.ok(!read('monkey', ['Key'], []).ok && !read('hot dog', ['Dog'], []).ok);
 assert.ok(!read('northern Ireland', ['Ireland'], [], false).ok);
+// Typing: one letter too many is one mistake, and the rest still counts as right
+{
+  const text = 'the cat sat on the mat.',
+    typed = (v) => {
+      const f = follow(v, text);
+      return [f.at, f.wrong];
+    };
+  assert.deepEqual(typed('the cat'), [7, 0]);
+  assert.deepEqual(typed('thee cat sat on the mat.'), [23, 1]);
+  assert.deepEqual(typed('the ct sat on the mat.'), [23, 1]);
+  assert.deepEqual(typed('the cta sat on the mat.'), [23, 1]);
+  assert.deepEqual(typed('the bat zat on the mat.'), [23, 2]);
+  assert.ok(follow('thee cat', text).marks.every(Boolean));
+}
+// Short and Polish names of countries
+{
+  const say = (g) => fix(g, others(flags.map((f) => f.n)))?.e[0];
+  for (const [g, want] of [
+    ['salvador', 'El Salvador'],
+    ['Salwador', 'El Salvador'],
+    ['Niemcy', 'Germany'],
+    ['Emirates', 'United Arab Emirates'],
+    ['Papua', 'Papua New Guinea'],
+    ['Lucia', 'Saint Lucia'],
+    ['Czechy', 'Czechia'],
+    ['Dominika', 'Dominica'],
+    ['Dominikana', 'Dominican Republic'],
+    ['Republic', undefined],
+    ['Saint', undefined],
+  ])
+    assert.equal(say(g), want, g);
+}
 // The player's manual keeps the secrets
 assert.doesNotMatch(JSON.stringify(PLAYER), /way out|double|secret|word|slowly/i);
 assert.deepEqual(Object.keys(HOW).sort(), Object.keys(GAMES).sort());

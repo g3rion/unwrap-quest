@@ -28,7 +28,7 @@ It works for game keys, vouchers, tickets, letters, pictures and any other file 
 2. Go through the six steps. Only the reward itself is required, the rest is filled in.
 3. Press **Try it** and play a round yourself.
 4. Send it in one of two ways:
-   - **Make a link.** A small gift fits into the link itself. With songs, pictures or files you also get a `.keyhunt` file that has to be uploaded to the site, so this way needs [your own copy](#run-your-own-copy).
+   - **Make a link.** A small gift fits into the link itself. A gift with songs, pictures or files is too big for that, so the creator offers a file instead. With [your own copy](#run-your-own-copy) of the site you can also upload such a gift and send a link.
    - **Make a file.** You get a `.gift` file to send like any other. They open it on the start page under **Play**. This works for gifts of any kind.
 5. Press **Save my copy** and keep that file. It lets you change the gift later or on another computer.
 

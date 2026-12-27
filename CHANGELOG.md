@@ -2,6 +2,19 @@
 
 The number is in `package.json`, and the start page shows it.
 
+## 0.3.1
+
+- The creator shows clearly which file is in a reward, with its name, size and a small picture of it.
+- A gift with files, pictures or songs is sent as one file. The creator offers it by itself, and nobody needs an account anywhere.
+- A link to a gift that isn't online yet says so, looks for the gift every 20 seconds and opens it by itself.
+- Speed typing: one letter too many is one mistake and no longer spoils the rest of the text. Every mistake you leave in costs points.
+- Pest control is harder: the bugs are quicker, and sometimes two come at once.
+- Parking: cars slide smoothly, you can see how many free moves are left, and a move can be undone.
+- Flag peek knows short and Polish names, such as Salvador for El Salvador or Niemcy for Germany.
+- Pixelated says which name it was looking for when you answer with a similar one, such as hamburger for burger.
+- The opening of a reward is shorter, and a click opens it at once.
+- In a trial round, adding points to a game counts it as played.
+
 ## 0.3
 
 - Every game and topic has an icon of its own, drawn in one style and in the colours of the look.
