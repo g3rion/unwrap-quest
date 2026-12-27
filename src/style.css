@@ -4583,3 +4583,75 @@ html.reach body {
   color: inherit;
   font-weight: 600;
 }
+
+/* The link as a QR code */
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+.share > div:last-child {
+  flex: 1 1 260px;
+}
+.share p {
+  margin: 4px 0 12px;
+}
+.qr {
+  flex: none;
+  width: 148px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.qr svg {
+  display: block;
+  width: 100%;
+}
+.paper-card {
+  display: none;
+}
+@media print {
+  html:has(.printing),
+  body.printing {
+    background: #fff !important;
+  }
+  body.printing > :not(.paper-card) {
+    display: none !important;
+  }
+  .paper-card {
+    display: grid;
+    place-content: center;
+    min-height: 95vh;
+    color: #000;
+    print-color-adjust: exact;
+  }
+  .paper-card > div {
+    width: 105mm;
+    padding: 9mm 8mm;
+    border: 0.5mm dashed #999;
+    border-radius: 4mm;
+    text-align: center;
+  }
+  .paper-card h2 {
+    margin: 2mm 0 5mm;
+    font-size: 20pt;
+  }
+  .paper-card p {
+    margin: 1mm 0;
+    font-size: 11pt;
+  }
+  .paper-card .qr {
+    width: 60mm;
+    margin: 0 auto 4mm;
+  }
+  .paper-card .bow {
+    display: inline-block;
+    width: 12mm;
+    height: 12mm;
+  }
+}

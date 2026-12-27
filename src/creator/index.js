@@ -43,6 +43,7 @@ import { checks, spot } from './checks.js';
 import { withWishes } from './suggest.js';
 import { timer as playtime, inWords } from './time.js';
 import { ownQuestions, hasForm } from './own.js';
+import { share, FITS } from './card.js';
 import { minute } from './minute.js';
 import { songs, hush } from './songs.js';
 const app = document.getElementById('app');
@@ -837,7 +838,8 @@ const online = () =>
         ),
       ]
     : [];
-async function deliver(own) {
+// `tiny` puts a gift online that would also fit into the link, so that the link gets short.
+async function deliver(own, tiny) {
   const gift = toGift(st),
     box = document.getElementById('link'),
     web = /^https?:$/.test(location.protocol);
@@ -847,7 +849,8 @@ async function deliver(own) {
         ? ''
         : await toHash(gift, st.password.trim()),
     file = '';
-  const big = !hash || hash.length > LONGEST;
+  const small = hash;
+  const big = !hash || hash.length > LONGEST || (tiny && STORE && web);
   if (big && !own) {
     if (!STORE || !web) return tooBig(box);
     try {
@@ -858,7 +861,9 @@ async function deliver(own) {
       hash = `#c=${sent.id}.${st.key}`;
       st.online = sent.until;
     } catch (e) {
-      return tooBig(box, e.message);
+      if (!small || small.length > LONGEST) return tooBig(box, e.message);
+      await deliver();
+      return say(e.message + ' ' + tr('The long link works all the same.'), 'bad');
     }
     say(tr('Ready. The gift is online, sealed, and this link opens it.'), 'ok');
   } else if (big) {
@@ -893,6 +898,26 @@ async function deliver(own) {
     { className: 'main' },
   );
   box.append(h('div', { className: 'row' }, h('div', { style: 'flex:1 1 260px' }, inp), copy));
+  if (url.length <= FITS) box.append(share(url, gift));
+  else if (web && STORE && !file)
+    box.append(
+      h(
+        'div',
+        { className: 'share' },
+        h(
+          'div',
+          {},
+          h('b', { textContent: tr('Shorter link and QR code') }),
+          h('p', {
+            className: 'mut small',
+            textContent: tr(
+              'The gift goes online, sealed, and the link gets short enough for any chat and for a card to print. It stays there until 90 days after it can be opened.',
+            ),
+          }),
+          btn(tr('Make it short'), (e) => run(e.target, () => deliver(false, true))),
+        ),
+      ),
+    );
   const notes = [];
   if (!web)
     notes.push(
