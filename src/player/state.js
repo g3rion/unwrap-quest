@@ -68,7 +68,7 @@ const merge = () => {
     return;
   }
   for (const k of ['best', 'plays', 'wait']) S[k] = both(S[k], o[k], Math.max);
-  for (const k of ['found', 'seen']) S[k] = { ...o[k], ...S[k] };
+  for (const k of ['found', 'seen', 'torn']) S[k] = { ...o[k], ...S[k] };
   S.used = both(S.used, o.used, (a, b) => (a.length < b.length ? b : a));
   S.mark = Math.max(S.mark || 0, o.mark || 0);
 };

@@ -1,7 +1,7 @@
 import { tr, setLang, keepLang, getLang } from '../shared/i18n.js';
 import { screen, slide, fade } from '../shared/screen.js';
 import { flags } from '../shared/flags.js';
-import { h, btn } from '../shared/dom.js';
+import { h, btn, save } from '../shared/dom.js';
 import { b64 } from '../shared/bytes.js';
 import { GAMES, GROUPS, face, restOf, clock } from '../shared/games.js';
 import { gameIcon, topicIcon } from '../shared/icons.js';
@@ -17,7 +17,7 @@ import * as gifts from './gifts.js';
 import { SETS } from './sets.js';
 import { FORMS } from './forms.js';
 import { drop, forget } from './undo.js';
-import { field, bind, check, tile, save, chooser } from './form.js';
+import { field, bind, check, tile, chooser } from './form.js';
 import {
   fresh,
   newReward,
@@ -264,6 +264,7 @@ function inside(r) {
     text: tr('Code or message'),
     link: tr('Link'),
     file: tr('File'),
+    coupon: tr('Coupon from you'),
   };
   const kind = h(
     'select',
@@ -296,6 +297,17 @@ function content(r, show) {
       tr('What’s inside'),
       tr('a game key, voucher code, password, letter…'),
       bind(r, 'text', touch, { autocomplete: 'off', spellcheck: false, className: 'short' }, 'textarea'),
+    );
+  else if (r.type === 'coupon')
+    what = h(
+      'div',
+      { className: 'two' },
+      field(
+        tr('What is it good for?'),
+        tr('something you do for them'),
+        bind(r, 'text', touch, { placeholder: tr('One dinner, cooked by me'), maxLength: 160 }),
+      ),
+      field(tr('Good until'), tr('optional'), bind(r, 'until', touch, { type: 'date' })),
     );
   else if (r.type === 'link')
     what = field(

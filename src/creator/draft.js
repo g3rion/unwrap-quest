@@ -54,6 +54,7 @@ export const newReward = (need = 0) => ({
   data: '',
   note: '',
   wrap: '',
+  until: '', // the last day of a coupon
 });
 export const fresh = () => ({
   app: 'keyhunt-draft',
@@ -153,7 +154,7 @@ export function basics(st) {
       what = 'what-' + r.id,
       points = 'need-' + r.id,
       url = r.url.trim();
-    if (r.type === 'text' && !r.text.trim())
+    if ((r.type === 'text' || r.type === 'coupon') && !r.text.trim())
       add(what, tr`${n}: the text is empty.`, { note: tr('It’s still empty. Write what they get.') });
     if (r.type === 'link' && !isLink(url)) {
       const note = tr('Paste the whole address. It starts with https://.');
@@ -278,7 +279,7 @@ export function toGift(st) {
       ? { ...b, url: r.url.trim() }
       : r.type === 'file'
         ? { ...b, file: r.file, mime: r.mime, data: r.data }
-        : { ...b, text: r.text.trim() };
+        : { ...b, text: r.text.trim(), ...(r.type === 'coupon' && r.until && { until: r.until }) };
   });
   const gift = {
     id: st.id,

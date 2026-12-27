@@ -2,7 +2,8 @@
 import { tr, setLang, keptLang, keepLang } from './shared/i18n.js';
 import { version } from '../package.json';
 import './style.css';
-import { h, btn } from './shared/dom.js';
+import { h, btn, save } from './shared/dom.js';
+import { calendar } from './shared/calendar.js';
 import { screen, fade } from './shared/screen.js';
 import { watch, tell, toggle } from './shared/unfold.js';
 import { sure } from './shared/dialog.js';
@@ -74,6 +75,20 @@ const passwords = (hash) => {
     },
   };
 };
+// The opening date for their calendar. The link goes in too, so the reminder leads straight to the gift.
+const remember = (gift) =>
+  btn(tr('Add to my calendar'), () =>
+    save(
+      'unwrap-quest.ics',
+      calendar({
+        id: gift.id,
+        title: tr`Open ${gift.title}`,
+        at: gift.openAt,
+        url: /^https?:$/.test(location.protocol) && location.hash ? location.href : '',
+      }),
+      'text/calendar',
+    ),
+  );
 // Puts an opened gift on screen and remembers how to find it again without the message it came in.
 async function begin(gift, found) {
   await ready(gift.ask);
@@ -83,7 +98,7 @@ async function begin(gift, found) {
   setTheme(gift.theme, gift.kids);
   document.title = gift.title;
   // A soft lock: it goes by this computer's clock.
-  if (gift.openAt > Date.now()) countdown(app, () => gift.openAt - Date.now(), before);
+  if (gift.openAt > Date.now()) countdown(app, () => gift.openAt - Date.now(), before, remember(gift));
   else before();
   scrollTo(0, 0);
 }
