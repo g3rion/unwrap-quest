@@ -1,7 +1,7 @@
 import words from '../../data/words.txt';
 import flags from '../../data/flags.json';
 import places from '../../data/places.json';
-import { questionsOf } from '../shared/content.js';
+import { questionsOf, listsIn } from '../shared/content.js';
 import { restOf } from '../shared/games.js';
 import { norm } from '../shared/text.js';
 import { shuffle, rnd } from '../shared/dom.js';
@@ -26,6 +26,7 @@ export function open(gift, { preview = false } = {}) {
   S = { ...fresh(), ...S };
   if (first) save();
   W = new Set(words.split('\n'));
+  if (inPolish()) for (const w of listsIn('pl').words?.split('\n') || []) W.add(w);
   JSON.stringify([
     P.wordle,
     P.dive,
@@ -101,9 +102,12 @@ export const opened = (rewards) => {
   S.mark = tries();
   save();
 };
+// Are the questions in Polish?
+export const inPolish = () => D?.ask === 'pl';
 export const known = (w) => W.has(norm(w));
 // Phrases pass if one real word is in there. Words longer than the list covers get the benefit of the doubt.
-export const sensible = (g) => g.split(/[^\p{L}\p{N}]+/u).some((w) => norm(w).length > 12 || known(w));
+export const sensible = (g) =>
+  g.split(/[^\p{L}\p{N}]+/u).some((w) => norm(w).length > (inPolish() ? 10 : 12) || known(w));
 
 // Mostly new puzzles. `again` seen ones are mixed in so a second try is easier; pass 0 for none while new ones are left.
 export function draw(id, n, pool, again) {

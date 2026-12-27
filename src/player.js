@@ -15,6 +15,7 @@ import { setTheme } from './shared/theme.js';
 import { get, put, del, keys } from './shared/store.js';
 import { enter } from './shared/nav.js';
 import { open } from './player/state.js';
+import { ready } from './shared/content.js';
 import { board, before } from './player/board.js';
 import { refresh, outdated } from './shared/newest.js';
 import { countdown } from './player/wait.js';
@@ -73,7 +74,8 @@ const passwords = (hash) => {
   };
 };
 // Puts an opened gift on screen and remembers how to find it again without the message it came in.
-function begin(gift, found) {
+async function begin(gift, found) {
+  await ready(gift.ask);
   put('gift:' + gift.id, { title: gift.title, at: Date.now(), ...found });
   setLang(gift.lang);
   open(gift);
@@ -98,7 +100,7 @@ async function start(from = load) {
       gift = await openHash(location.hash, from, (wrong) => (clearTimeout(slow), pass.ask(wrong)));
     clearTimeout(slow);
     pass.done();
-    begin(gift, { hash: location.hash });
+    await begin(gift, { hash: location.hash });
   } catch (e) {
     clearTimeout(slow);
     e.missing ? notYet(e.missing, e.stored) : home(e.message);
@@ -159,7 +161,7 @@ async function fromFile(text) {
       gift = await openFile(text, pass.ask);
     pass.done();
     enter(() => home());
-    begin(gift, { file: text });
+    await begin(gift, { file: text });
   } catch (e) {
     home(e.message);
   }

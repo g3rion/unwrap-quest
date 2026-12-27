@@ -6,10 +6,10 @@ const bar = (s) => list(s, '|'),
   ANSWER = ['answer', 'Answer', 'other spellings after a |'];
 export const FORMS = {
   wordle: {
-    fields: [['word', 'Word', '4 to 10 letters, a to z'], HINT],
-    read: (v) => /^[a-z]{4,10}$/i.test(v.word) && { w: v.word.toLowerCase() },
+    fields: [['word', 'Word', '4 to 10 letters'], HINT],
+    read: (v) => /^[a-ząćęłńóśźż]{4,10}$/i.test(v.word) && { w: v.word.toLowerCase() },
     show: (e) => [e.w, ''],
-    wrong: 'One word with 4 to 10 letters, only a to z.',
+    wrong: 'One word with 4 to 10 letters.',
   },
   quick: {
     fields: [

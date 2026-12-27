@@ -1,0 +1,234 @@
+[general]
+# Które zwierzę biega szybciej? (km/h, najwyższa prędkość) ; szybsze ; wolniejsze ; Ułóż od najwolniejszego
+Mysz domowa = 13
+Słoń = 40
+Kot domowy = 48
+Koń = 70
+Lew = 80
+Antylopa gnu = 85
+Gepard = 110
+# Co ma więcej? ; więcej ; mniej ; Ułóż od najmniejszej liczby
+Kolory tęczy = 7
+Pola do gry w kółko i krzyżyk = 9
+Miesiące w roku = 12
+Zawodnicy na boisku w meczu piłki nożnej = 22
+Litery w polskim alfabecie = 32
+Karty w talii bez jokerów = 52
+Klawisze fortepianu = 88
+[world]
+# Który kraj jest większy? (tys. km²) ; większy ; mniejszy ; Ułóż od najmniejszego kraju
+Czechy = 79
+Włochy = 301
+Polska = 313
+Niemcy = 357
+Francja = 551
+Egipt = 1002
+Brazylia = 8516
+Rosja = 17098
+# Które polskie miasto ma więcej mieszkańców? (tys., w przybliżeniu) ; więcej ; mniej ; Ułóż od najmniejszego miasta
+Zakopane = 26
+Toruń = 196
+Lublin = 330
+Gdańsk = 487
+Poznań = 540
+Wrocław = 674
+Kraków = 804
+Warszawa = 1862
+[gaming]
+# Kiedy wyszła gra? ; później ; wcześniej ; Ułóż od najstarszej
+Pac-Man = 1980
+Tetris = 1984
+Super Mario Bros. = 1985
+Doom = 1993
+Gothic = 2001
+Wiedźmin = 2007
+Minecraft (pełna wersja) = 2011
+Wiedźmin 3 = 2015
+Cyberpunk 2077 = 2020
+# Kiedy wyszła konsola? ; później ; wcześniej ; Ułóż od najstarszej
+NES w Japonii = 1983
+Game Boy = 1989
+PlayStation = 1994
+PlayStation 2 = 2000
+Xbox 360 = 2005
+PlayStation 4 = 2013
+Nintendo Switch = 2017
+[tech]
+# Kiedy to powstało? ; później ; wcześniej ; Ułóż od najstarszego
+Pierwszy e-mail = 1971
+Commodore 64 = 1982
+Windows 95 = 1995
+Google = 1998
+Wikipedia = 2001
+YouTube = 2005
+iPhone = 2007
+ChatGPT = 2022
+[gym]
+# Co ma więcej kalorii w 100 g? ; więcej ; mniej ; Ułóż od najmniej kalorycznego
+Ogórek = 15
+Jabłko = 52
+Banan = 89
+Pierś z kurczaka = 165
+Awokado = 160
+Migdały = 579
+Masło = 717
+[films]
+# Kiedy film wszedł do kin? ; później ; wcześniej ; Ułóż od najstarszego
+Krzyżacy = 1960
+Rejs = 1970
+Seksmisja = 1984
+Kiler = 1997
+Pan Tadeusz = 1999
+Pianista = 2002
+Ida = 2013
+Zimna wojna = 2018
+# Kiedy film wszedł do kin na świecie? ; później ; wcześniej ; Ułóż od najstarszego
+Gwiezdne wojny = 1977
+Park Jurajski = 1993
+Titanic = 1997
+Shrek = 2001
+Avatar = 2009
+Joker = 2019
+[series]
+# Kiedy serial miał premierę? ; później ; wcześniej ; Ułóż od najstarszego
+Czterej pancerni i pies = 1966
+Janosik = 1974
+Alternatywy 4 = 1986
+Przyjaciele = 1994
+Świat według Kiepskich = 1999
+Ranczo = 2006
+Gra o tron = 2011
+Stranger Things = 2016
+Squid Game = 2021
+[music]
+# Kto urodził się później? ; później ; wcześniej ; Ułóż od najwcześniej urodzonej osoby
+Bach = 1685
+Mozart = 1756
+Beethoven = 1770
+Chopin = 1810
+Elvis Presley = 1935
+Freddie Mercury = 1946
+Michael Jackson = 1958
+Adele = 1988
+[food]
+# Co ma więcej kalorii w 100 g? ; więcej ; mniej ; Ułóż od najmniej kalorycznego
+Pomidor = 18
+Truskawki = 32
+Ziemniaki gotowane = 87
+Jajko = 143
+Chleb żytni = 259
+Miód = 304
+Czekolada mleczna = 535
+Olej = 884
+[nature]
+# Które zwierzę może ważyć więcej? (kg, w przybliżeniu) ; więcej ; mniej ; Ułóż od najlżejszego
+Jeż = 1
+Lis = 7
+Bóbr = 25
+Wilk = 50
+Dzik = 150
+Łoś = 500
+Żubr = 800
+Słoń afrykański = 6000
+[sport]
+# Ilu zawodników jednej drużyny jest naraz w grze? ; więcej ; mniej ; Ułóż od najmniejszej liczby
+Siatkówka plażowa = 2
+Koszykówka = 5
+Siatkówka = 6
+Piłka ręczna = 7
+Piłka nożna = 11
+Rugby union = 15
+Futbol australijski = 18
+[books]
+# Kiedy wydano książkę? ; później ; wcześniej ; Ułóż od najstarszej
+Pan Tadeusz = 1834
+Lalka (jako książka) = 1890
+Quo vadis (jako książka) = 1896
+Mały Książę = 1943
+Solaris = 1961
+Harry Potter i Kamień Filozoficzny = 1997
+Bieguni = 2007
+Księgi Jakubowe = 2014
+[science]
+# Która planeta jest dalej od Słońca? (mln km) ; dalej ; bliżej ; Ułóż od najbliższej Słońcu
+Merkury = 58
+Wenus = 108
+Ziemia = 150
+Mars = 228
+Jowisz = 778
+Saturn = 1434
+Uran = 2871
+Neptun = 4495
+[history]
+# Co było później? ; później ; wcześniej ; Ułóż od najdawniejszego
+Chrzest Polski = 966
+Bitwa pod Grunwaldem = 1410
+Wyprawa Kolumba do Ameryki = 1492
+Bitwa pod Wiedniem = 1683
+Konstytucja 3 maja = 1791
+Odzyskanie niepodległości przez Polskę = 1918
+Lądowanie na Księżycu = 1969
+Wejście Polski do Unii Europejskiej = 2004
+[travel]
+# Która góra jest wyższa? (m n.p.m.) ; wyższa ; niższa ; Ułóż od najniższej
+Tarnica = 1346
+Śnieżka = 1603
+Babia Góra = 1725
+Giewont = 1894
+Rysy (polski wierzchołek) = 2499
+Mont Blanc = 4806
+Kilimandżaro = 5895
+Mount Everest = 8849
+[cars]
+# Kiedy zaczęto to produkować? ; później ; wcześniej ; Ułóż od najstarszego
+Ford T = 1908
+Syrena = 1957
+Fiat 126p w Polsce = 1973
+Volkswagen Golf = 1974
+Polonez = 1978
+Toyota Prius = 1997
+Tesla Model 3 = 2017
+[home]
+# Kiedy to wynaleziono lub opatentowano? ; później ; wcześniej ; Ułóż od najdawniejszego
+Kosiarka do trawy = 1830
+Agrafka = 1849
+Telefon = 1876
+Kuchenka mikrofalowa = 1945
+Rzep = 1955
+Kostka Rubika = 1974
+[fashion]
+# Kiedy założono markę? ; później ; wcześniej ; Ułóż od najstarszej
+Hermès = 1837
+Levi’s = 1853
+Chanel = 1910
+Adidas = 1949
+Nike (jeszcze jako Blue Ribbon Sports) = 1964
+Zara = 1975
+Reserved = 1999
+[cartoons]
+# Kiedy bajka miała premierę? ; później ; wcześniej ; Ułóż od najstarszej
+Królewna Śnieżka i siedmiu krasnoludków = 1937
+Bolek i Lolek = 1963
+Reksio = 1967
+Król Lew = 1994
+Toy Story = 1995
+Shrek = 2001
+Kraina lodu = 2013
+Coco = 2017
+[myths]
+# Gdzie jest większa liczba? ; większa ; mniejsza ; Ułóż od najmniejszej liczby
+Oczy cyklopa = 1
+Głowy Cerbera = 3
+Nogi konia Sleipnira = 8
+Muzy = 9
+Prace Heraklesa = 12
+Oczy Argusa = 100
+[christmas]
+# Czego jest więcej? ; więcej ; mniej ; Ułóż od najmniejszej liczby
+Święty Mikołaj = 1
+Królowie przy żłóbku = 3
+Świece w wieńcu adwentowym = 4
+Renifery z Rudolfem = 9
+Potrawy na Wigilię = 12
+Okienka zwykłego kalendarza adwentowego = 24
+Dni grudnia = 31

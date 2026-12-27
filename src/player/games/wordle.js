@@ -1,7 +1,8 @@
 import { tr } from '../../shared/i18n.js';
 import { h, btn, rnd } from '../../shared/dom.js';
-import { P, known, draw } from '../state.js';
+import { P, known, draw, inPolish } from '../state.js';
 import { was, start } from '../match.js';
+import { plain, POLISH } from '../../shared/text.js';
 import { move, calm, fx } from '../fx.js';
 import { later, setKeys } from '../loop.js';
 const WG = [100, 100, 95, 85, 70, 50];
@@ -15,6 +16,8 @@ export default function wordle(u) {
     n = w.length,
     rows = [],
     green = new Set();
+  // The row with Polish letters doesn't depend on the word itself, or it would give it away.
+  const tails = inPolish() || P.wordle.some((x) => plain(x.w) !== x.w);
   let cur = '',
     st = {},
     r = 0,
@@ -90,7 +93,7 @@ export default function wordle(u) {
     }
     if (r < 6) paint();
   };
-  for (const line of ['qwertyuiop', 'asdfghjkl', '>zxcvbnm<'])
+  for (const line of ['qwertyuiop', 'asdfghjkl', '>zxcvbnm<', ...(tails ? [POLISH] : [])])
     kb.append(
       h(
         'div',
@@ -110,7 +113,7 @@ export default function wordle(u) {
       e.preventDefault();
       key('enter');
     } else if (e.key === 'Backspace') key('del');
-    else if (/^[a-z]$/i.test(e.key)) key(e.key.toLowerCase());
+    else if (/^[a-ząćęłńóśźż]$/i.test(e.key)) key(e.key.toLowerCase());
   });
   document.activeElement && document.activeElement.blur();
   u.body.append(

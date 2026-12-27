@@ -20,7 +20,7 @@ const open = async (locale) => {
   await p.goto(file + '#create');
   return p;
 };
-// Common English words in anything a person or a screen reader gets. Questions, answers and formats stay English for now.
+// Common English words in anything a person or a screen reader gets, the questions included.
 const english = (p) =>
   p.evaluate(() => {
     const out = [],
@@ -28,12 +28,7 @@ const english = (p) =>
         /\b(the|you|your|of|is|are|and|with|this|that|add|remove|points?|right|left|row|tile|card|hint|skip|optional|reward|null|undefined)\b/i;
     const see = (s, e) => {
       // This line is made of two names from the questions.
-      if (
-        word.test(s) &&
-        !s.includes('w porównaniu z:') &&
-        !e.closest('textarea,.typing,h3,.opts,.tiles,.term,.sort,.vs,.search,.names,.q,option[lang]')
-      )
-        out.push(s);
+      if (word.test(s) && !s.includes('w porównaniu z:') && !e.closest('textarea,.term,.q,option[lang]')) out.push(s);
     };
     const walk = document.createTreeWalker(document.getElementById('app'), NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) see(walk.currentNode.textContent, walk.currentNode.parentElement);

@@ -27,11 +27,11 @@ const need = (c) => {
 export const FMT = {
   wordle: [
     'Words for Word guess, Unscramble and Decrypt',
-    'One word per line, 4 to 10 letters, plain a to z. Word guess only uses the 5-letter ones.',
+    'One word per line, 4 to 10 letters. Word guess only uses the 5-letter ones.',
     10,
     (l) => {
       const w = l.toLowerCase();
-      need(/^[a-z]{4,10}$/.test(w));
+      need(/^[a-ząćęłńóśźż]{4,10}$/.test(w));
       return { w };
     },
   ],

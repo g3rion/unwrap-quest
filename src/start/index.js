@@ -13,7 +13,7 @@ import { factory } from './factory.js';
 import { water } from './pond.js';
 const SCENES = { valley, heap, stars, city, sea, room, factory, pond: water },
   still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-let canvas, home, scene, wanted, last, slow, seen, rest, tick, pause, before, enough, old;
+let canvas, home, scene, wanted, last, slow, seen, rest, stuck, away, tick, pause, before, enough, old;
 
 // For trying things out: ?look=halloween,night,valley
 const asked = () => (new URLSearchParams(location.search).get('look') || '').split(',');
@@ -39,7 +39,8 @@ export function show(only = {}) {
   stage.x = canvas.getContext('2d');
   stage.now = 0;
   clearBits();
-  seen = slow = rest = 0;
+  seen = slow = rest = stuck = 0;
+  away = false;
   before = old = null;
   enough = false;
   stage.density = Math.min(devicePixelRatio || 1, 2);
@@ -110,14 +111,16 @@ function measure() {
   }
 }
 function frame(t) {
-  const took = t - last - rest,
-    dt = Math.min(0.04, Math.max(0.001, (t - last) / 1000));
-  // A computer that can't keep up gets a coarser picture instead of a slow one. Longer than a second was another tab.
-  if (took < 1000 && (seen += took) > 1000) {
+  const dt = Math.min(0.04, Math.max(0.001, (t - last) / 1000));
+  // A computer that can't keep up gets a coarser picture instead of a slow one. Time in another tab doesn't count.
+  const took = away ? 0 : Math.min(1500, t - last - rest);
+  away = false;
+  stuck = took > 400 ? stuck + 1 : 0;
+  if ((seen += took) > 1000) {
     slow = mix(slow || 16, took, 1 - Math.exp(-took / 320));
     // When that didn't help, the screen itself is slow, and the picture gets its detail back.
     if (before && seen > 2000) {
-      if (slow > before.slow * 0.85) {
+      if (slow < 60 && slow > before.slow * 0.85) {
         stage.density = before.density;
         size();
         enough = true;
@@ -133,8 +136,10 @@ function frame(t) {
   last = t;
   draw(dt);
   if (still) return;
+  // Behind the glass nothing waits for a click, so there the picture can stand still when even that is too much.
+  if (home && stuck > 1) return;
   // And one that still can't gets a break after every frame, so that the page itself answers at once.
-  rest = slow > 60 ? Math.min(slow, 300) : 0;
+  rest = slow > 60 ? Math.min(slow, 900) : 0;
   const next = () => (tick = requestAnimationFrame(frame));
   if (rest) pause = setTimeout(next, rest);
   else next();
@@ -217,9 +222,12 @@ const HANDLERS = {
     scene.release?.();
     stage.mouse.x = stage.mouse.y = -999;
   },
+  visibilitychange() {
+    away = true;
+  },
   resize() {
     size();
-    if (still) draw(0.001);
+    if (still || (home && stuck > 1)) draw(0.001);
   },
 };
 const listen = (how) => Object.entries(HANDLERS).forEach(([k, f]) => how(k, f));

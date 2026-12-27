@@ -27,7 +27,9 @@ Po poprawce zrób link lub plik jeszcze raz. Zdobyte punkty zostają.
 
 Przy każdym temacie zaznaczasz, czy ktoś zna go trochę, czy bardzo dobrze. Gry, filmy, seriale, muzykę, sport, książki, historię i mity możesz zawęzić, na przykład do mitologii słowiańskiej albo jednego serialu. Gdy wybranych pytań jest za mało, dochodzi reszta tematu, a potem „Po trochu wszystkiego”.
 
-## Własne pytania
+## Pytania
+
+Pytania, hasła i odpowiedzi w grach są w tym samym języku co prezent. W kroku „Pytania i muzyka”, w polu **Język pytań**, możesz wybrać inny, na przykład polską stronę z angielskimi pytaniami. Odpowiedzi można pisać bez polskich znaków.
 
 W kroku „Pytania i muzyka” otwórz blok wybranej gry i wpisz pytanie w pola. Twoje pytania pojawiają się w grze jako pierwsze, a resztę uzupełniają gotowe. Możesz też zaznaczyć **Używaj tu tylko moich pytań**, gdy masz ich dość na całą grę.
 

@@ -3,7 +3,7 @@ import { h, btn, rnd, shuffle } from '../../shared/dom.js';
 import { D, P, known, draw } from '../state.js';
 import { was, start } from '../match.js';
 import { lookOf } from '../../shared/games.js';
-import { norm } from '../../shared/text.js';
+import { norm, plain as bare } from '../../shared/text.js';
 
 export default function cipher(u) {
   const M = {
@@ -76,7 +76,8 @@ export default function cipher(u) {
   u.rounds(ws.length);
   const next = () => {
     if (i >= ws.length) return u.end((sum * 4) / ws.length, log.join('\n'));
-    const { w, hint } = ws[i],
+    const { w: full, hint } = ws[i],
+      w = bare(full),
       [n, f] = cs[i++];
     let v = 25;
     const hb = btn(tr('Name the cipher (costs 10)'), () => {
@@ -89,6 +90,9 @@ export default function cipher(u) {
       h('p', { className: 'mut small', textContent: tr`Message ${i} of ${ws.length}. Each hides one word.` }),
       ...(plain ? [h('p', { textContent: tr`The key: ${n}.` })] : []),
       h('div', { className: 'big', textContent: f(w) }),
+      w === full
+        ? ''
+        : h('p', { className: 'mut small', textContent: tr('Polish signs are left out here: ł is l, ż is z.') }),
       ...(plain && /Morse/.test(n)
         ? [
             h('p', {
@@ -105,7 +109,7 @@ export default function cipher(u) {
         if (norm(g) === w) {
           sum += v;
           u.add((v * 4) / ws.length, 25);
-          log.push(`${w}: ${n}`);
+          log.push(`${full}: ${n}`);
           u.say(tr('Correct.'), 'ok');
           next();
         } else if (!known(g)) u.say(tr`“${g}” isn’t in my dictionary. That was free.`, 'bad');
@@ -128,7 +132,7 @@ export default function cipher(u) {
         plain ? null : hb,
         btn(tr('Skip'), () => {
           u.add(0, 25);
-          log.push(tr`${w}: ${n} (skipped)`);
+          log.push(tr`${full}: ${n} (skipped)`);
           u.say('');
           next();
         }),

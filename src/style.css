@@ -2399,6 +2399,8 @@ dialog::backdrop {
   background: var(--bg);
 }
 .wall > svg {
+  /* A layer of its own, or the glass is drawn anew with every frame of the picture behind it. */
+  will-change: transform;
   position: absolute;
   inset: 0;
   width: 100%;
@@ -3879,6 +3881,7 @@ textarea.short {
 }
 /* Behind the glass of a gift with an opening date */
 .wall > #live {
+  will-change: transform;
   position: absolute;
   z-index: 0;
 }

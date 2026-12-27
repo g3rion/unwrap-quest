@@ -313,9 +313,10 @@ async function minute() {
   await box.locator('.mine', { hasText: 'Paris' }).waitFor();
   step('own questions in fields');
 }
-// Firefox gives the keyboard to one page at a time, so there they take turns.
+// Firefox gives the keyboard to one page at a time, and WebKit without a graphics card draws so slowly that a living
+// picture on one page holds up the others. There they take turns.
 const parts = [creator, player, mistakes, minute];
-if (process.env.BROWSER === 'firefox') for (const f of parts) await f();
+if (['firefox', 'webkit'].includes(process.env.BROWSER)) for (const f of parts) await f();
 else await Promise.all(parts.map((f) => f()));
 assert.deepEqual(errors, []);
 await browser.close();

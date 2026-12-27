@@ -401,15 +401,11 @@ for (const [k, word] of words.entries()) {
       ].map(([dx, dy]) => [...word].map((_, n) => [(i % 10) + dx * n, ((i / 10) | 0) + dy * n])),
     )
     .find((c) => c.every(([x, y], n) => x < 10 && y < 10 && letters[y * 10 + x] === word[n]));
-  const box = async ([x, y]) => {
-      const q = await p
-        .locator('.search button')
-        .nth(y * 10 + x)
-        .boundingBox();
-      return [q.x + 9, q.y + 9];
-    },
-    s = await box(at[0]),
-    e = await box(at.at(-1));
+  // From the whole grid, because a letter that has just been found grows for a moment.
+  const q = await place(p.locator('.search')),
+    box = ([x, y]) => [q.x + ((x + 0.3) * q.width) / 10, q.y + ((y + 0.3) * q.height) / 10],
+    s = box(at[0]),
+    e = box(at.at(-1));
   if (k % 2) {
     await p.mouse.click(...s);
     await p.mouse.click(...e);
@@ -419,6 +415,7 @@ for (const [k, word] of words.entries()) {
     await p.mouse.move(...e, { steps: 4 });
     await p.mouse.up();
   }
+  await p.locator('.names .okay').nth(k).waitFor();
 }
 await b('Continue').click();
 await p.getByText('You found every word.').waitFor();

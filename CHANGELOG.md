@@ -2,6 +2,28 @@
 
 The number is in `package.json`, and the start page shows it.
 
+## 0.6
+
+The games ask their questions in Polish, too, with words and answers a Polish player knows.
+
+### New
+
+- **Polish questions** in all 21 topics, about 1,600 of them, and nearly 6,000 answers for Deep dive. They were written for Polish players, so there are Polish films, dishes, sayings and athletes in them, not just translations.
+- **Polish words** in the word games. Word guess has keys with Polish letters, Word search hides them in the grid, and the dictionary knows about 175,000 forms.
+- **Language of the questions:** they follow the language of the gift. In the step Questions and music you can pick the other one, for example for somebody who learns English.
+
+### Changed
+
+- **Answers in Polish** don't need Polish letters, and the ending doesn't matter: kot, koty and kotów are the same answer.
+- **Flag peek** shows the names of countries in Polish when the questions are in Polish. English names still count.
+- **Gifts you made before** keep their English questions, also when you correct them. You can switch them to Polish in the creator.
+- **The countdown to an opening date** asks less of a slow computer. The glass isn't drawn anew with every move behind it, and the picture stands still if that's still too much.
+
+### Fixed
+
+- **Deep dive** could ask about Shakespeare's plays or Formula 1 champions twice in one gift and pay differently for the same answer.
+- **Word search** could take the letter next to the one you pressed, right after you had found a word.
+
 ## 0.5.1
 
 The start page has a living picture behind it, and it follows the calendar and the clock of your computer.

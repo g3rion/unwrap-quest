@@ -8,7 +8,7 @@ import { gameIcon, topicIcon } from '../shared/icons.js';
 import { scene } from '../shared/scene.js';
 import { FMT, HINTED } from '../shared/questions.js';
 import { THEMES, setTheme } from '../shared/theme.js';
-import { DEFAULTS, TOPICS, SUBS } from '../shared/content.js';
+import { listsIn, ready as load, TOPICS, SUBS } from '../shared/content.js';
 import { manual, GIVER } from '../shared/manual.js';
 import { STORE, sendUp, takeBack } from '../shared/online.js';
 import { get, put, del, keys } from '../shared/store.js';
@@ -31,6 +31,8 @@ import {
   basics,
   extras,
   short,
+  askOf,
+  restored,
   PASSWORD,
 } from './draft.js';
 import { watch, held, unfold, toggle, empty, refit, tell } from '../shared/unfold.js';
@@ -154,7 +156,8 @@ const fileName = (s) =>
 export async function creator(play) {
   preview = play;
   const kept = await gifts.load();
-  st = kept ? { ...fresh(), lang: 'en', ...kept } : fresh();
+  st = kept ? restored(kept) : fresh();
+  await loaded(askOf(st));
   // The manual comes first, once. A button brings it back.
   brief = !kept;
   if (kept || (await get('manual'))) render();
@@ -206,6 +209,7 @@ const askPass = (wrong) =>
 // Puts another gift on screen, after the one there is safe.
 async function open(next, quickly = false) {
   if (timer) await keep();
+  await loaded(askOf(next));
   forget();
   flaws.forget();
   st = next;
@@ -580,7 +584,7 @@ function questions(id) {
       className: 'q',
       spellcheck: false,
       ariaLabel: label,
-      value: st.packs[id] ?? DEFAULTS[id],
+      value: st.packs[id] ?? listsIn(askOf(st))[id],
       oninput: () => {
         st.packs[id] = t.value;
         tally();
@@ -602,7 +606,7 @@ function questions(id) {
         if (await sure(tr`Restore the original “${label}”?`, tr('Restore the original'))) {
           delete st.packs[id];
           tally();
-          t.value = DEFAULTS[id];
+          t.value = listsIn(askOf(st))[id];
           touch();
         }
       }),
@@ -789,9 +793,17 @@ async function deliver(own) {
   unfold(box);
 }
 
+// The questions can be in another language than the page. Without them the English ones stay in the fields.
+const loaded = (ask) => load(ask).catch((e) => document.getElementById('out') && say(e.message, 'bad'));
+const asking = () => {
+  const e = choose(st, 'ask', { '': tr('Like the rest of the gift'), en: tr('English'), pl: tr('Polish') });
+  e.addEventListener('change', () => loaded(askOf(st)).then(render));
+  return e;
+};
 // The player sees the same language. Texts the giver hasn't touched switch along.
 const language = () =>
-  flags((l) => {
+  flags(async (l) => {
+    await loaded(st.ask || l);
     const t = THEMES[st.theme],
       same = { title: st.title === tr(t.title), intro: st.intro === tr(t.intro) };
     st.lang = l;
@@ -903,7 +915,7 @@ function render() {
   // One gift at a time is on screen, the others wait here.
   const list = h('select', {
       ariaLabel: tr('Your gifts'),
-      onchange: async () => open({ ...fresh(), ...(await gifts.load(list.value)) }),
+      onchange: async () => open(restored(await gifts.load(list.value))),
     }),
     label = (g) => (g.who ? g.who + ': ' : '') + (g.title || 'Unwrap Quest'),
     fill = async () => {
@@ -948,7 +960,7 @@ function render() {
       timer = 0;
       await gifts.drop(st.id);
       const next = await gifts.load();
-      open(next ? { ...fresh(), ...next } : fresh());
+      open(next ? restored(next) : fresh());
     }),
   );
   const nav = h(
@@ -1223,6 +1235,7 @@ function render() {
       3,
       tr('Questions'),
       tr('Everything is filled in already. Open a block to add questions of your own.'),
+      field(tr('Language of the questions'), tr('the page itself follows the flags at the top'), asking()),
       ...Object.keys(FMT)
         .filter((id) => id !== 'tunes')
         .map(questions),

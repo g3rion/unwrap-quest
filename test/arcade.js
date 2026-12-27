@@ -3,6 +3,7 @@ import '../src/style.css';
 import * as state from '../src/player/state.js';
 import { play } from '../src/player/play.js';
 import { GAMES } from '../src/shared/games.js';
+import { ready } from '../src/shared/content.js';
 import { tr, setLang } from '../src/shared/i18n.js';
 import { norm } from '../src/shared/text.js';
 import { solve } from '../src/player/sudoku-grid.js';
@@ -91,7 +92,7 @@ const ROBOTS = {
       abc = (w, f) => [...w].map((c) => String.fromCharCode(97 + f(c.charCodeAt(0) - 97))).join('');
     const w = state.S.used.cipher
       .slice(-4)
-      .map((i) => state.P.wordle[i].w)
+      .map((i) => norm(state.P.wordle[i].w))
       .find((w) => {
         const rail = [...w].filter((_, i) => i % 2 === 0).join('') + [...w].filter((_, i) => i % 2).join('');
         const num = (b) =>
@@ -494,8 +495,9 @@ window.T = {
   norm,
   start,
   tr,
-  open: (gift) => {
+  open: async (gift) => {
     setLang(gift.lang || 'en');
+    await ready(gift.ask);
     state.open(
       {
         id: 't',

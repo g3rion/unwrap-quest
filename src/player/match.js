@@ -1,6 +1,6 @@
 import { tr } from '../shared/i18n.js';
-import { norm } from '../shared/text.js';
-import { P, W } from './state.js';
+import { norm, plain } from '../shared/text.js';
+import { P, W, inPolish } from './state.js';
 import { kinds } from './kinds.js';
 // Reads a typed answer: typos are corrected, and swapped letters count as one typo.
 export const lev = (a, b) => {
@@ -44,13 +44,15 @@ export const follow = (v, text) => {
 };
 // `both` also gives the length when only the first letter is new.
 export const start = (t, tried = [], both = false) => {
-  const w = norm(t),
+  const n = norm(t),
+    // With its Polish letters, if there are any
+    w = plain(t.toLowerCase()) === n ? t.toLowerCase() : n,
     k = Math.max(
       0,
       ...tried.map((x) => {
         x = norm(x);
         let i = 0;
-        while (i < w.length && x[i] === w[i]) i++;
+        while (i < n.length && x[i] === n[i]) i++;
         return i;
       }),
     );
@@ -63,7 +65,15 @@ export const start = (t, tried = [], both = false) => {
         : tr`It starts with ${[...t][0].toUpperCase()}.`;
 };
 // One thing or many of it is the same answer.
-const one = (n) => (n.length < 4 ? n : n.replace(/ies$/, 'y').replace(/(?<=[sxz]|ch|sh)es$|(?<!s)s$/, ''));
+// In Polish only the stem of the last word has to be the same: kot, koty and kotów.
+const END =
+  /(?<=...)(iego|ego|iej|ej|ami|iami|ach|iach|owie|owi|iom|om|iem|em|iow|ow|ych|ich|ym|im|ie|ia|iu|io|y|i|a|e|o|u)$/;
+const one = (n) =>
+  inPolish()
+    ? n.replace(END, '')
+    : n.length < 4
+      ? n
+      : n.replace(/ies$/, 'y').replace(/(?<=[sxz]|ch|sh)es$|(?<!s)s$/, '');
 export function fix(g, list) {
   const n = norm(g);
   if (!n) return null;
@@ -116,7 +126,25 @@ const cut = (w, front, back) => {
   while (back && b - a > 1 && BACK.test(w[b - 1])) b--;
   return w.slice(a, b).join(' ');
 };
+// In Polish the thing comes first and what it is like comes after it: "ser żółty" is cheese. Titles still stand in front.
+const TITLES =
+  /^(pan|pani|król|królowa|cesarz|książę|księżna|święty|święta|św|bóg|bogini|papież|dr|mój|moja|moje|polski|polska|polskie)$/i;
+const simplerPl = (g, list) => {
+  let w = g.trim().split(/\s+/);
+  const exact = (x) => {
+    const f = x && fix(x, list);
+    return f && !f.typo ? f : null;
+  };
+  while (w.length > 1 && TITLES.test(w[0])) w = w.slice(1);
+  for (let i = w.length; i > 0; i--) {
+    const f = exact(w.slice(0, i).join(' '));
+    if (f) return f;
+  }
+  // "żółty ser"
+  return w.length === 2 ? exact(w[1]) : null;
+};
 export function simpler(g, list, prompt) {
+  if (inPolish()) return simplerPl(g, list);
   const words = g.trim().split(/[\s-]+/),
     exact = (x) => {
       const f = x !== g && fix(x, list);

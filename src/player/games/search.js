@@ -1,6 +1,6 @@
 import { tr } from '../../shared/i18n.js';
 import { h, rnd } from '../../shared/dom.js';
-import { P, D, draw } from '../state.js';
+import { P, D, draw, inPolish } from '../state.js';
 import { fx, move } from '../fx.js';
 const N = 10;
 
@@ -30,6 +30,7 @@ export default function search(u) {
             [0, 1],
             [1, 1],
           ];
+  const LETTERS = inPolish() ? 'AAABCDEEFGHIIJKLŁMNOOPRSTUWYZĄĘÓŚŻ' : 'ABCDEFGHIKLMNOPRSTUWY';
   let grid;
   // Longest words first. In the rare case one doesn't fit, start again.
   const lay = () => {
@@ -53,7 +54,7 @@ export default function search(u) {
       });
   };
   while (!lay());
-  grid = grid.map((c) => c || 'ABCDEFGHIKLMNOPRSTUWY'[rnd(21)]);
+  grid = grid.map((c) => c || LETTERS[rnd(LETTERS.length)]);
   const found = new Set();
   let from = null,
     down = null;
@@ -96,7 +97,13 @@ export default function search(u) {
       mark([]);
     } else pick(from, i);
   };
-  const over = (e) => cells.indexOf(document.elementFromPoint(e.clientX, e.clientY));
+  // Goes by the place in the grid: a letter that has just been found grows for a moment and lies over the ones beside it.
+  const over = (e) => {
+    const r = box.getBoundingClientRect(),
+      x = Math.floor(((e.clientX - r.left) / r.width) * N),
+      y = Math.floor(((e.clientY - r.top) / r.height) * N);
+    return x < 0 || y < 0 || x >= N || y >= N ? -1 : y * N + x;
+  };
   const cells = grid.map((c, i) =>
     h('button', {
       type: 'button',

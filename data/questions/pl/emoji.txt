@@ -1,0 +1,221 @@
+[general]
+🧊🚢💔 = Titanic ?? na tych drzwiach było miejsce dla dwojga
+🦁👑 = Król Lew ?? on już nie może się doczekać tronu
+🐺⚔️🧙 = Wiedźmin | Geralt | Geralt z Rivii ?? grosza daj
+💍🌋 = Władca Pierścieni ?? jeden, by wszystkimi rządzić
+⚡👓🧙 = Harry Potter ?? mieszkał w komórce pod schodami
+👻🚫 = Pogromcy duchów | Ghostbusters ?? do kogo zadzwonisz?
+👦🏠🎄😱 = Kevin sam w domu | Kevin sam w domu 1 | Kevin ?? co roku w telewizji
+🧀🕳️🐭 = Mysia dziura | Mysz | Ser z dziurami | Dziura w serze ?? tędy ucieka mały złodziej sera
+🐘🏺🧱 = Słoń w składzie porcelany | Jak słoń w składzie porcelany ?? ktoś bardzo niezdarny
+🐱👜 = Kupić kota w worku | Kot w worku ?? nie wiesz, co kupujesz
+🥖🧈 = Bułka z masłem ?? bardzo łatwe
+☁️🚶 = Bujać w obłokach | Chodzić z głową w chmurach | Głowa w chmurach | Z głową w chmurach ?? ktoś się rozmarzył
+🐺🐑👕 = Wilk w owczej skórze ?? udaje niewiniątko
+⏰💰 = Czas to pieniądz ?? nie trać ani minuty
+🗣️🥈🤐🥇 = Mowa jest srebrem a milczenie złotem | Milczenie jest złotem ?? czasem lepiej nic nie mówić
+🍎🌳📏 = Niedaleko pada jabłko od jabłoni ?? jaki ojciec, taki syn
+🐦🌅🪱 = Kto rano wstaje temu Pan Bóg daje | Ranny ptaszek ?? wstaje przed wszystkimi
+🌧️➡️🚿 = Z deszczu pod rynnę ?? z jednego kłopotu w drugi
+💡🧠 = Pomysł | Mieć pomysł | Genialny pomysł ?? eureka!
+🎂🕯️🎁🎈 = Urodziny ?? sto lat, sto lat
+[world]
+🍕🍝🏛️ = Włochy ?? państwo w kształcie buta
+🗼🥐🧀 = Francja ?? tu jada się żaby i ślimaki
+🍣🗻🌸 = Japonia ?? kraj kwitnącej wiśni
+🦘🐨🏄 = Australia ?? święta spędza się tam na plaży
+🌷🚲🧀 = Holandia | Niderlandy ?? sporo jej leży poniżej poziomu morza
+🐂💃🥘 = Hiszpania ?? flamenco i paella
+🌵🌮💀 = Meksyk ?? w listopadzie świętują tam zmarłych
+[gaming]
+🧱⛏️🟩 = Minecraft ?? pierwszej nocy zbuduj schron
+🍄👨🏰👸 = Super Mario | Mario | Super Mario Bros ?? jego księżniczka jest w innym zamku
+👻🟡🍒 = Pac-Man | Pacman ?? je kropki od 1980 roku
+🚗🔫🌴💵 = GTA | Grand Theft Auto | GTA Vice City | GTA 5 | GTA 6 ?? skrót od wielkiej kradzieży auta
+🐍🍎📱 = Snake | Wąż ?? był w każdej Nokii
+🏝️💯🔫🕺 = Fortnite ?? sto osób, jedna wyspa i tańce
+🚀👨‍🚀🔪🤫 = Among Us ?? ktoś tu jest podejrzany
+🤖🌃🦾 = Cyberpunk 2077 | Cyberpunk ?? obudź się, samuraju
+🐦😡🐷 = Angry Birds | Wściekłe ptaki ?? proca i skradzione jaja
+🏠💃🟢💎 = The Sims | Simsy ?? ktoś zabrał drabinkę z basenu
+🦔💨💍 = Sonic | Sonic the Hedgehog ?? niebieski i bardzo szybki
+[tech]
+🔋🪫😱 = Rozładowana bateria | Pusta bateria | Słaba bateria | Rozładowany telefon ?? jeden procent
+🖱️🐭 = Myszka | Mysz | Myszka komputerowa ?? klika, ale nie je sera
+☁️💾 = Chmura ?? pliki są gdzieś, ale nie u ciebie
+🐛💻 = Bug | Błąd | Błąd w programie | Robak ?? raz była to prawdziwa ćma
+🔥🧱🛡️ = Firewall | Zapora sieciowa | Zapora ?? pilnuje, co wchodzi z sieci
+📧🗑️🥫 = Spam ?? nazwa pochodzi od mielonki w puszce
+🔒🔑🤔 = Zapomniane hasło | Hasło | Zapomniałem hasła ?? link do zmiany przyjdzie mailem
+🤳📸 = Selfie ?? nikt inny nie trzyma aparatu
+[gym]
+🏋️‍♂️🛏️ = Wyciskanie | Wyciskanie leżąc | Wyciskanie na ławce | Wyciskanie sztangi ?? w poniedziałek wszystkie ławki zajęte
+🦵🚫📅 = Dzień nóg | Pominięty dzień nóg | Opuszczony dzień nóg ?? omijany najczęściej ze wszystkich
+💀🏋️ = Martwy ciąg ?? nazwa brzmi groźnie, a sztanga leży na ziemi
+🥤💪 = Odżywka białkowa | Białko | Szejk białkowy | Shake białkowy ?? w szejkerze, pół godziny po treningu
+🐸🦘 = Żabki | Skoki żabki | Żabka ?? ćwiczenie z lekcji wuefu
+🔥🐝🦋🥊 = Boks | Muhammad Ali | Ali ?? fruwaj jak motyl, żądl jak pszczoła
+🧘‍♀️🕉️ = Joga ?? pies z głową w dół
+[films]
+🤵🍸🔫 = James Bond | Bond | 007 | Agent 007 ?? wstrząśnięte, nie zmieszane
+🐠🔍 = Gdzie jest Nemo | Nemo ?? tata przepłynął pół oceanu
+🧅🟢🏰 = Shrek ?? ma warstwy, jak cebula
+🚕🚘🇵🇱🔫😅 = Kiler ?? taksówkarz wzięty za płatnego mordercę
+🐻🍵📼 = Miś ?? jest prawdą ekranu
+👨‍🚀🔴🥔 = Marsjanin ?? ziemniaki na obcej planecie
+🛸👨🚲🌕 = E.T. | ET ?? chce zadzwonić do domu
+🐀👨‍🍳🇫🇷 = Ratatuj ?? każdy może gotować
+🏠🎈👴 = Odlot ?? pierwsze dziesięć minut wyciska łzy
+👨‍🌾🐱🧱🤬 = Sami swoi ?? podejdź no do płota
+[films/starwars]
+⚔️🟢👴👂 = Yoda | Mistrz Yoda ?? szyk zdania dziwny on ma
+[films/marvel]
+🕷️🧑 = Spider-Man | Spiderman | Człowiek pająk ?? przyjazny i z sąsiedztwa
+[films/eighties]
+🚗⚡⏰ = Powrót do przyszłości ?? 88 mil na godzinę
+[series]
+🧪👨‍🏫💊 = Breaking Bad ?? nauczyciel chemii zmienia branżę
+🐉👑❄️ = Gra o tron ?? nadchodzi zima
+☕🛋️👫👫👫 = Przyjaciele ?? szóstka na pomarańczowej kanapie
+🦑🟢🔺⬜ = Squid Game ?? w czerwone i zielone lepiej się nie ruszać
+💰🎭🔴🏦 = Dom z papieru ?? wszyscy mają imiona od miast
+🌾⛪🍷🪑 = Ranczo ?? ławeczka w Wilkowyjach
+🚲💡👧🩸 = Stranger Things ?? po drugiej stronie wszystko jest odwrócone
+🐕🚜🇵🇱💥 = Czterej pancerni i pies | Czterej pancerni ?? załoga ma czworonoga
+🕵️🎻🔎 = Sherlock | Sherlock Holmes ?? Baker Street 221B
+👨‍🦯💊🩺🏥 = Dr House | House | Doktor House ?? to nigdy nie jest toczeń
+[music]
+👑🎤🎸 = Queen ?? nie chcą przestać i nic ich nie zatrzyma
+🪲🪲🪲🪲 = The Beatles | Beatlesi | Beatles ?? czwórka z Liverpoolu
+🕺🌕🧤 = Michael Jackson | Jackson ?? król popu
+💧🌧️🟣 = Purple Rain ?? Prince i jego deszcz
+🟡🚤🌊 = Żółta łódź podwodna | Yellow Submarine ?? wszyscy w niej mieszkamy
+🛣️👹 = Highway to Hell | Autostrada do piekła ?? AC/DC jedzie bez hamulców
+👧👧👨👨🇸🇪 = ABBA ?? Waterloo wygrało Eurowizję
+🌊🎻🧑‍🤝‍🧑🎹🇵🇱 = Chopin | Fryderyk Chopin ?? jego serce wróciło do Warszawy
+🎄💔📅 = Last Christmas ?? w grudniu nie da się przed tym uciec
+🔥🎸🏕️ = Ognisko | Piosenki przy ognisku ?? kiełbaski i trzy akordy
+[food]
+🥟🥔🧀 = Pierogi ruskie | Pierogi | Ruskie ?? nazwa nie od tego kraju, o którym myślisz
+🥚🥖🧀🔥 = Jajecznica | Tost z serem | Tost | Zapiekanka | Tosty ?? ciepłe śniadanie albo nocny ratunek
+🍅🍜 = Zupa pomidorowa | Pomidorowa ?? w poniedziałek po niedzielnym rosole
+🥒🧂🫙 = Ogórki kiszone | Kiszone ogórki | Ogórek kiszony | Ogórek małosolny ?? w słoiku z koprem i czosnkiem
+🍓🥛🍧 = Lody truskawkowe | Truskawki ze śmietaną | Koktajl truskawkowy ?? smak lata
+🍩🌹 = Pączek | Pączek z różą | Pączki ?? kolejka w tłusty czwartek
+🌭🥖 = Hot dog | Hotdog ?? na stacji benzynowej z trzema sosami
+🍎🥧 = Szarlotka | Jabłecznik ?? na ciepło, z gałką lodów
+🐔🍲🥕 = Rosół ?? niedziela, godzina trzynasta
+[nature]
+🐻🍯 = Niedźwiedź | Miś ?? ma słabość do miodu i śpi całą zimę
+🌈🌧️☀️ = Tęcza ?? na jej końcu ma być garnek złota
+🐛➡️🦋 = Gąsienica i motyl | Motyl | Przeobrażenie | Przepoczwarzenie | Metamorfoza ?? najpierw kokon, potem skrzydła
+🦉🌙 = Sowa | Nocna sowa ?? dopiero się budzi, gdy ty idziesz spać
+🌋🔥 = Wulkan | Erupcja wulkanu | Wybuch wulkanu ?? góra z charakterem
+🐿️🌰 = Wiewiórka ?? zapomina, gdzie zakopała orzechy
+🌊🏄💨 = Fala | Surfing | Surfowanie | Tsunami ?? na niej się staje, żeby płynąć
+🍄🔴⚪ = Muchomor | Muchomor czerwony ?? ładny, ale nie do koszyka
+🦢🏞️ = Łabędź ?? w bajce był brzydkim kaczątkiem
+[sport]
+⚽🥅👟 = Gol | Piłka nożna | Bramka ?? komentator bardzo przeciąga to słowo
+🎿🦅🇵🇱 = Skoki narciarskie | Adam Małysz | Małysz | Kamil Stoch ?? bułka z bananem przed startem
+🎾👩🇵🇱🏆 = Iga Świątek | Świątek ?? królowa Paryża
+🏀🗑️ = Koszykówka | Kosz ?? wsad albo za trzy
+🏃‍♂️4️⃣2️⃣ = Maraton ?? trochę ponad czterdzieści dwa kilometry
+🚴🟡👕🇫🇷 = Tour de France ?? lider nosi żółtą koszulkę
+🥊🔔 = Boks ?? gong i dziesięć sekund na wstanie
+🏍️🏟️🇵🇱 = Żużel ?? cztery okrążenia w lewo, bez hamulców
+🏐🙌 = Siatkówka ?? zagrywka, przyjęcie, atak
+[books]
+👑🦊🌹🪐 = Mały Książę ?? najważniejsze jest niewidoczne dla oczu
+🐘🏜️🌴👦👧 = W pustyni i w puszczy ?? Staś, Nel i Saba
+👩‍🦰🏡🟩 = Ania z Zielonego Wzgórza | Ania Shirley ?? nie waż się nazwać jej marchewką
+🪨🏰🎖️👦👦👦 = Kamienie na szaniec ?? Rudy, Alek i Zośka
+👁️👁️📺 = Rok 1984 | 1984 ?? Wielki Brat patrzy
+🐷🐴🏚️ = Folwark zwierzęcy ?? wszystkie są równe, ale niektóre równiejsze
+🌍8️⃣0️⃣🎈 = W 80 dni dookoła świata | 80 dni dookoła świata ?? zakład pana Fogga
+👦🪵👃 = Pinokio ?? kłamstwo ma długi nos
+🐰⏱️👧🃏 = Alicja w Krainie Czarów | Alicja ?? wpadła do króliczej nory
+[science]
+🍎👨‍🔬⬇️ = Grawitacja | Newton | Isaac Newton | Prawo grawitacji ?? podobno wszystko zaczęło się pod drzewem
+🌍🔄☀️ = Kopernik | Mikołaj Kopernik | Ruch Ziemi | Teoria heliocentryczna ?? wstrzymał Słońce, ruszył Ziemię
+🧬 = DNA | Kwas DNA | Geny | Genetyka ?? podwójna spirala
+🕳️⚫🌌 = Czarna dziura ?? nawet światło stąd nie ucieknie
+👩‍🔬☢️🏅🏅 = Maria Skłodowska-Curie | Skłodowska | Maria Skłodowska | Maria Curie-Skłodowska ?? dwa Noble i polon
+🌙👨‍🚀👣 = Lądowanie na Księżycu | Człowiek na Księżycu | Neil Armstrong | Armstrong ?? mały krok dla człowieka
+💧➡️🧊 = Zamarzanie | Krzepnięcie | Lód ?? dzieje się w zerze stopni
+🦖☄️💥 = Wyginięcie dinozaurów | Zagłada dinozaurów | Dinozaury ?? bardzo zły dzień 66 milionów lat temu
+[history]
+🗡️🗡️🏰👑🇵🇱 = Bitwa pod Grunwaldem | Grunwald ?? dwa nagie miecze
+🐴🎁🏛️ = Koń trojański | Wojna trojańska ?? prezent, którego nie warto wpuszczać
+🧱🔨🇩🇪 = Upadek muru berlińskiego | Mur berliński ?? David Hasselhoff śpiewał na nim w sylwestra
+🐀🤒💀 = Dżuma | Czarna śmierć | Epidemia dżumy ?? zabrała jedną trzecią Europy
+🔺🐫👑 = Starożytny Egipt | Egipt | Piramidy | Faraon ?? grobowce, które widać z daleka
+⛵🌎1️⃣4️⃣9️⃣2️⃣ = Odkrycie Ameryki | Krzysztof Kolumb | Kolumb ?? szukał Indii
+💧✝️🇵🇱 = Chrzest Polski | Chrzest Mieszka ?? rok 966
+🪶🐎🗡️🇵🇱 = Husaria | Husarze | Husarz ?? skrzydlata jazda
+[travel]
+⛰️🧀🎿🐑 = Zakopane | Tatry ?? zimowa stolica Polski
+🏖️🌬️⛱️🐟 = Bałtyk | Morze Bałtyckie | Wakacje nad Bałtykiem | Wakacje nad morzem ?? parawan od szóstej rano
+🐉🏰🎺 = Kraków | Smok Wawelski | Wawel ?? hejnał urywa się w pół nuty
+🛶🏛️🎭 = Wenecja ?? ulice pełne wody
+🧳❌✈️ = Zgubiony bagaż | Zgubiona walizka | Zagubiony bagaż ?? pusta taśma na lotnisku
+🏕️🔥⭐ = Biwak | Pole namiotowe | Kemping | Pod namiotem | Nocleg pod gwiazdami ?? śpisz na karimacie
+🗽🌃🚕 = Nowy Jork ?? miasto, które nigdy nie śpi
+🧂⛏️🏰 = Wieliczka | Kopalnia soli | Kopalnia soli w Wieliczce ?? można lizać ściany
+[cars]
+🐎🇮🇹🔴 = Ferrari ?? czarny koń na masce
+👶🚗🇵🇱 = Maluch | Fiat 126p | Mały Fiat ?? cztery osoby, bagaż na dachu
+🚗🚗🚗🚗😤 = Korek | Korki ?? piątek po pracy
+⛽💸 = Drogie paliwo | Tankowanie | Benzyna | Drogie tankowanie ?? portfel boli przy kasie
+🪲🚗 = Garbus | Volkswagen Garbus ?? żuk z silnikiem z tyłu
+📸🚗💨 = Fotoradar | Mandat | Mandat za prędkość ?? zdjęcie, którego nikt nie chce dostać
+🛞💥 = Kapeć | Przebita opona | Guma | Złapać gumę | Flak ?? czas znaleźć lewarek
+🅿️❓😩 = Szukanie parkingu | Brak miejsc parkingowych | Parkowanie | Szukanie miejsca parkingowego ?? piąte kółko wokół bloku
+[home]
+🧦❓ = Zgubiona skarpetka | Skarpetka bez pary | Zaginiona skarpetka ?? pralka zjadła
+🛋️📺🍿 = Wieczór filmowy | Oglądanie telewizji | Wieczór z filmem ?? kto ma pilota?
+🌵💧❌ = Kaktus ?? przeżyje, gdy zapomnisz podlać
+🧹✨🏠 = Sprzątanie | Porządki | Wielkie sprzątanie ?? goście za godzinę
+🔧🪑📄😵 = Skręcanie mebli | Składanie mebli | Meble z IKEI | IKEA ?? zostały trzy śrubki
+🛏️🌅😴 = Drzemka | Zaspać | Zaspanie | Budzik ?? jeszcze pięć minut
+🐜🍯🏠 = Mrówki | Mrówki w domu ?? idą gęsiego do cukierniczki
+🌱🍅🪴 = Ogródek | Pomidory | Ogród | Własne warzywa ?? działka w lipcu
+[fashion]
+👠🕛🎃 = Kopciuszek | Pantofelek | Pantofelek Kopciuszka ?? zgubiony o północy
+👖💙 = Dżinsy | Jeansy ?? najpierw dla poszukiwaczy złota
+🧦🩴 = Skarpetki do sandałów | Skarpety do sandałów | Skarpetki i sandały ?? słynne wakacyjne połączenie
+👗⚫ = Mała czarna ?? Coco Chanel i Śniadanie u Tiffany'ego
+💅✨ = Manicure | Paznokcie | Malowanie paznokci | Hybryda ?? nic nie dotykaj przez godzinę
+🎩🐇 = Cylinder | Kapelusz | Królik z kapelusza | Magik ?? nakrycie głowy iluzjonisty
+👕🧺🔥📉 = Skurczony sweter | Skurczona koszulka | Skurczone ubranie | Skurczyło się w praniu ?? sześćdziesiąt stopni to było za dużo
+🕶️😎 = Okulary przeciwsłoneczne | Okulary słoneczne ?? gwiazda bez nich nie wychodzi
+[cartoons]
+🍍🌊🧽 = SpongeBob | SpongeBob Kanciastoporty ?? mieszka w ananasie na dnie morza
+🐱🐭🔨 = Tom i Jerry ?? gonią się od 1940 roku
+🔵🍄🏘️ = Smerfy ?? wysokie na trzy jabłka
+🐕👨‍🌾🐔🇵🇱 = Reksio ?? kundelek w łatki z polskiej bajki
+👦👦⚽🇵🇱 = Bolek i Lolek ?? dwaj bracia, jeden wyższy
+🐻🍯🎈 = Kubuś Puchatek ?? miś o bardzo małym rozumku
+🐶👻🚐 = Scooby-Doo | Scooby Doo ?? zrobi wszystko za chrupkę
+🐷💦👢 = Świnka Peppa | Peppa ?? skacze w błotnistych kałużach
+👸❄️⛄ = Kraina lodu ?? mam tę moc
+🧞🪔🐒 = Aladyn ?? trzy życzenia
+[myths]
+⚡👴⛰️ = Zeus ?? szef na Olimpie
+🐍👩🪨 = Meduza ?? nie patrz jej w oczy
+☀️🪽💦 = Ikar | Dedal i Ikar ?? nie posłuchał ojca i leciał za wysoko
+🐂🧍🌀 = Minotaur | Labirynt ?? mieszka na końcu labiryntu
+🔨⚡🧔 = Thor ?? tylko godny podniesie jego młot
+🐉🐑🔥💧 = Smok Wawelski ?? owca z siarką go wykończyła
+🎁📦😱 = Puszka Pandory | Pandora ?? na dnie została nadzieja
+🐺🌕🧔 = Wilkołak ?? w pełnię lepiej go omijać
+[christmas]
+🎅🛷🦌 = Święty Mikołaj | Mikołaj ?? komin to dla niego drzwi
+🐟🛁 = Karp | Karp w wannie ?? przed Wigilią nie było gdzie się wykąpać
+🌲⭐🔴 = Choinka ?? w styczniu wszędzie są igły
+🍜🔴👂 = Barszcz z uszkami | Barszcz | Uszka ?? pierwsze danie na Wigilię
+👦🏠🔥🪤 = Kevin sam w domu | Kevin ?? dwóch włamywaczy i jeden ośmiolatek
+🌙🤫🎶 = Cicha noc ?? kolęda, która powstała w Austrii
+⭐👀🍽️ = Pierwsza gwiazdka | Wigilia ?? dopiero wtedy siada się do stołu
+💋🌿 = Jemioła | Pocałunek pod jemiołą ?? stań pod nią z kimś miłym
+🍪👨🏠 = Piernik | Pierniczki | Piernikowy ludzik | Domek z piernika | Pierniki ?? pachnie cynamonem i goździkami

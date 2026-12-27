@@ -1,8 +1,10 @@
 import { tr } from '../../shared/i18n.js';
 import { h } from '../../shared/dom.js';
-import { D, draw } from '../state.js';
+import { D, draw, inPolish } from '../state.js';
 import { later, now } from '../loop.js';
 import { follow } from '../match.js';
+import { listsIn } from '../../shared/content.js';
+import { plain } from '../../shared/text.js';
 // What every mistake left in the text costs.
 const SLIP = 5;
 const TEXTS = [
@@ -19,7 +21,9 @@ const TEXTS = [
 ];
 
 export default function typing(u) {
-  const text = draw('typing', 1, TEXTS)[0],
+  const text = draw('typing', 1, (inPolish() && listsIn('pl').typing?.trim().split('\n')) || TEXTS)[0],
+    // A keyboard without Polish letters is no mistake.
+    along = (v) => follow(plain(v), plain(text)),
     goal = { easy: 30, hard: 55 }[D.level] || 42,
     show = h('p', { className: 'typing', ariaLabel: text });
   let t0 = 0,
@@ -40,7 +44,7 @@ export default function typing(u) {
     done = true;
     const v = inp.value.trim(),
       min = Math.max(1, now() - t0) / 60000,
-      { at, wrong } = follow(v, text),
+      { at, wrong } = along(v),
       right = Math.max(0, at - wrong),
       wpm = right / 5 / min;
     // Speed counts for the part that was typed, and stopping early costs the missing share. Being faster than needed
@@ -58,7 +62,7 @@ export default function typing(u) {
   inp.onkeydown = (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
-      if (follow(inp.value, text).at > text.length * 0.9) finish();
+      if (along(inp.value).at > text.length * 0.9) finish();
     }
   };
   inp.oninput = () => {
@@ -67,13 +71,13 @@ export default function typing(u) {
       u.timer(90, finish);
     }
     const v = inp.value,
-      { at, marks, extra } = follow(v, text);
+      { at, marks, extra } = along(v);
     chars.forEach((c, i) => {
       c.className = i >= at ? (i === at ? 'at' : '') : marks[i] ? 'yes' : 'no';
       if (extra.has(i + 1)) c.classList.add('extra');
     });
     // The end is the last letter of the text, not the number of letters typed.
-    if (at === text.length && (v.length >= text.length || v.at(-1) === text.at(-1))) finish();
+    if (at === text.length && (v.length >= text.length || plain(v).at(-1) === plain(text).at(-1))) finish();
   };
   u.body.append(show, inp);
   later(() => inp.focus(), 50);
