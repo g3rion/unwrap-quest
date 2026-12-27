@@ -54,6 +54,14 @@ export default function snake(u) {
     if ((out && walls) || (eat ? body : body.slice(0, -1)).includes(to)) {
       lives--;
       paint();
+      // It blinks from head to tail.
+      body.forEach((c, i) =>
+        animate(cells[c], [{ opacity: 1 }, { opacity: 0.15 }, { opacity: 1 }], {
+          duration: 260,
+          delay: i * 25,
+          iterations: 2,
+        }),
+      );
       if (!lives) return u.end((ate / GOAL) * 100, tr`You ate ${ate} of ${GOAL}.`, 700);
       u.say(tr('Ouch. One more life.'), 'bad');
       return later(reset, 900);

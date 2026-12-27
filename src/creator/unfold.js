@@ -4,7 +4,7 @@ const still = matchMedia('(prefers-reduced-motion:reduce)').matches,
   EASE = 'cubic-bezier(.2,.8,.3,1)';
 const all = (root) => new Map([...root.querySelectorAll('[data-key]')].map((e) => [e.dataset.key, e]));
 const outer = (e) => e.parentElement.closest('[data-key]')?.dataset.key;
-const tick = (e) => e.querySelector(':scope > .ck input');
+const tick = (e) => e.querySelector(':scope > :is([type=checkbox], [type=radio])');
 const FLAT = {
   height: '0px',
   marginTop: '0px',
@@ -29,6 +29,15 @@ export function unfold(e) {
     );
   e.style.overflow = 'hidden';
   e.animate([FLAT, full(e)], { duration: 300, easing: EASE }).onfinish = () => (e.style.overflow = '');
+}
+// Whoever moves around with the keyboard stays where they were when the page is drawn anew. Used like watch().
+const STOPS = 'button, input, select, textarea';
+export function held(root) {
+  const e = document.activeElement,
+    box = root.contains(e) ? e.closest('[data-key]') : null,
+    k = box?.dataset.key,
+    i = box && [...box.querySelectorAll(STOPS)].indexOf(e);
+  return () => box && all(root).get(k)?.querySelectorAll(STOPS)[i]?.focus({ preventScroll: true });
 }
 // Call it before the page changes, and what it returns afterwards.
 export function watch(root) {

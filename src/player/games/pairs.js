@@ -1,6 +1,8 @@
 import { tr } from '../../shared/i18n.js';
 import { h, shuffle } from '../../shared/dom.js';
-import { fx } from '../fx.js';
+import { fx, move } from '../fx.js';
+const turn = (e) =>
+  move(e, [{ transform: 'rotateY(90deg)' }, { transform: 'none' }], { duration: 200, easing: 'ease-out' });
 import { later } from '../loop.js';
 const ART = '🍓 🐙 🚲 🎈 🦊 🌵 🎧 🍩 🦉 ⛵ 🧦 🍋 🐢 🪁 🎲 🌻 🦆 🔭'.split(' ');
 
@@ -25,6 +27,7 @@ export default function pairs(u) {
         if (u.over() || up.length === 2 || up.includes(i) || c.classList.contains('hit')) return;
         c.textContent = a;
         c.classList.add('up');
+        turn(c);
         c.setAttribute('aria-label', tr`Card ${i + 1}, ${a}`);
         fx('tick');
         up.push(i);
@@ -36,6 +39,8 @@ export default function pairs(u) {
           up = [];
           cards[x].classList.add('hit');
           cards[y].classList.add('hit');
+          for (const k of [x, y])
+            move(cards[k], [{ scale: 1 }, { scale: 1.14 }, { scale: 1 }], { duration: 300, delay: 160 });
           fx('ok');
           u.set(worth());
           if (++found === 8) u.end(worth(), tr`All eight pairs in ${turns} turns.`, 500);
@@ -46,6 +51,7 @@ export default function pairs(u) {
           for (const k of up) {
             cards[k].textContent = '';
             cards[k].classList.remove('up');
+            turn(cards[k]);
             cards[k].setAttribute('aria-label', tr`Card ${k + 1}, face down`);
           }
           up = [];

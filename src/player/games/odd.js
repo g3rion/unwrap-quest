@@ -37,6 +37,7 @@ export default function odd(u) {
       u.say(tr`${ok ? tr('Yes.') : x ? tr('No.') : tr('Too slow.')} The others: ${g.n}.`, ok ? 'ok' : 'bad');
       later(next, 1700);
     };
+    u.turn();
     u.body.replaceChildren(
       h('h3', { textContent: tr('Three belong together. Which one doesn’t?'), style: 'margin-bottom:16px' }),
       h('div', { className: 'opts' }, ...bs),

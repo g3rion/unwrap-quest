@@ -15,6 +15,7 @@ export default function typed(u, qs, sec, view, exact) {
     const q = qs[i++];
     let tries = 0,
       cost = 0;
+    u.turn();
     u.body.replaceChildren(h('p', { className: 'mut small', textContent: tr`${i} of ${qs.length}` }), view(q));
     u.body.append(
       u.ask(tr('Your answer'), (g) => {

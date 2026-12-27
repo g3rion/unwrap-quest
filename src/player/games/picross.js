@@ -1,6 +1,6 @@
 import { tr } from '../../shared/i18n.js';
 import { h, btn, rnd } from '../../shared/dom.js';
-import { fx } from '../fx.js';
+import { fx, move } from '../fx.js';
 import { every, now } from '../loop.js';
 import { puzzle, runs, same } from '../picross-puzzle.js';
 
@@ -20,6 +20,7 @@ export default function picross(u) {
             on[y][x] = (on[y][x] + 1) % 3;
             fx('tick');
             paint();
+            move(cells[y][x], [{ scale: 0.6 }, { scale: 1.08 }, { scale: 1 }], 170);
           }
         },
         oncontextmenu: (e) => {

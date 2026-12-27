@@ -4,10 +4,10 @@ Coffee = A legend says goats discovered me | I grow as a cherry | I'm traded all
 Penguin = I'm a bird, but not the usual kind | My kind gives pebbles as presents | I swim better than I walk | I look dressed for a wedding
 Moon = I was visited by twelve people | I drift away by about four centimetres a year | I pull the seas around | I'm up there at night
 Chocolate = I was once used as money | I began as a bitter drink | I'm dangerous for dogs | I come in milk, white and dark
-Umbrella = My name comes from the Latin for shade | I was made for the sun first | It's bad luck to open me indoors | You forget me on the bus when it rains
+Umbrella | Parasol = My name comes from the Latin for shade | I was made for the sun first | It's bad luck to open me indoors | You forget me on the bus when it rains
 Sherlock Holmes | Holmes | Sherlock = My author killed me and had to bring me back | I keep bees when I retire | I play the violin | I live at 221B Baker Street
 Mona Lisa | The Mona Lisa | La Gioconda = I was stolen in 1911 | I'm painted on wood, not canvas | I'm much smaller than people expect | I live in the Louvre, and I smile a little
-Bicycle | Bike = My early relative was called the penny-farthing | I'm among the most efficient ways to travel | The Netherlands has more of me than people | I have two wheels and pedals
+Bicycle | Bike | Push bike | Cycle = My early relative was called the penny-farthing | I'm among the most efficient ways to travel | The Netherlands has more of me than people | I have two wheels and pedals
 Chess = I came from India about 1500 years ago | A computer beat my champion in 1997 | My longest-ranging piece is also the most powerful | It ends with the king
 [world]
 Nepal = It's a country | Its capital is Kathmandu | It shares the highest mountain on Earth | Its flag isn't a rectangle
@@ -16,7 +16,7 @@ Bhutan = It's a country | It's in Asia | Its capital is Thimphu | There's a whit
 Kiribati = It's a country | It's in the Pacific | It lies in all four hemispheres | Its flag has a bird above a rising sun
 Iceland = My parliament is over a thousand years old | I have no army | My phone book is sorted by first name | I'm all volcanoes, ice and hot springs
 Australia = I once lost a war against birds | I'm both a country and a continent | More than half of my people live near the coast | I have kangaroos
-Venice = I stand on millions of wooden poles | My name was on a merchant in a play | I'm slowly sinking | My streets are canals
+Venice | Gondola = I stand on millions of wooden poles | My name was on a merchant in a play | I'm slowly sinking | My streets are canals
 [gaming]
 Pac-Man | Pacman = My shape is said to come from a pizza | I'm afraid of four colours | I turn the tables with a big dot | I'm yellow and I eat everything
 Tetris = I come from Moscow | I made the Game Boy famous | You always wait for the long one | My blocks fall
@@ -75,7 +75,7 @@ Mithrix = It's a boss | Two brothers, one grudge | He waits on the moon | He ste
 Magma Worm = It's a boss | You usually hear it first | It spends half the fight underground | It's long and on fire
 [tech]
 Printer = I have a tray | I say I'm out of cyan when you need black | I jam before deadlines | I put your files on paper
-Password = "123456" is the most popular one of me, sadly | I should be long | You forget me after a holiday | You type me and see only dots
+Password | Passphrase | Secret password = "123456" is the most popular one of me, sadly | I should be long | You forget me after a holiday | You type me and see only dots
 Wi-Fi | Wifi | WiFi = My name means nothing, a company made it up | Walls make me weaker | Guests ask for me before they ask for tea | I'm the internet without cables
 Computer mouse | Mouse = My first model was made of wood | I had a ball inside me once | I click | I sit next to your keyboard, sometimes with a tail
 Firewall = It's used in networks | It can be hardware or software | It works from a list of rules | It decides which traffic gets through
@@ -89,9 +89,9 @@ Mimikatz = It's a program | It runs on Windows | Its name includes a cat, in Fre
 Honeypot = It's used in security | It's fake on purpose | It wants to be attacked | It's named after a sweet trap
 Docker = It's software | Its logo carries boxes | It came out in 2013 | It runs apps in containers
 [gym]
-Bench press = It's an exercise | It's one of the three powerlifting lifts | You need a spotter for a heavy one | You do it lying down
+Bench press | Bench | Benching = It's an exercise | It's one of the three powerlifting lifts | You need a spotter for a heavy one | You do it lying down
 Pull-up | Pullup = It's an exercise | It needs almost no equipment | It trains the back | You hang from a bar and go up
-Treadmill = I was once a punishment in prisons | I take you nowhere | You can set my speed and slope | You run on my belt
+Treadmill | Running machine | Cardio = I was once a punishment in prisons | I take you nowhere | You can set my speed and slope | You run on my belt
 Kettlebell = I come from Russia | I was once used for weighing grain | People swing me between their knees | I look like a cannonball with a handle
 Plank = I use nothing but your own body | I look easy | Seconds last for minutes with me | You hold still on your elbows and toes
 [films]
@@ -118,11 +118,11 @@ Marty McFly | Marty = I play the guitar louder than my school likes | My best fr
 Forrest Gump | Forrest = I've met several presidents | I'm good at table tennis | I ran across America because I felt like running | I sit on a bench with chocolates
 Kevin McCallister | Kevin = I ordered a cheese pizza just for me | I use a lot of aftershave once | My family flew without me | I guard my house with paint tins
 [series]
-Doctor Who | The Doctor = Nobody knows my real name | My home is bigger on the inside | I've had many faces | I travel through time in a blue police box
+Doctor Who | The Doctor | Tardis | Dr Who = Nobody knows my real name | My home is bigger on the inside | I've had many faces | I travel through time in a blue police box
 Homer Simpson | Homer = I work in safety, sadly | I have yellow skin and two hairs | I love doughnuts | D'oh!
 Sherlock Holmes | Sherlock = I play the violin when I'm bored | My landlady is Mrs Hudson | A doctor writes about me | I solve crimes in Baker Street
 Columbo = I drive an old Peugeot | My wife is never seen | I wear a crumpled raincoat | I always have just one more thing
-Squid Game = I come from Korea | My guards wear pink | A giant doll says red light, green light | 456 people play me for money
+Squid Game | Round 6 = I come from Korea | My guards wear pink | A giant doll says red light, green light | 456 people play me for money
 [series/friends]
 Joey Tribbiani | Joey = I played a doctor on television | My stuffed penguin is called Hugsy | I have seven sisters | How you doin'?
 Janice = I keep coming back | I love leopard print | Chandler told me he was moving to Yemen | Oh. My. God!
@@ -165,8 +165,8 @@ Claude Debussy | Debussy = I was born near Paris in 1862 | I disliked being call
 Pizza = A queen is said to have given her name to one of my kinds | Naples is proud of me | People argue about pineapple on me | I'm round and come in a square box
 Egg = I'm poached, but nobody goes to jail | I'm in cakes and in pasta | I shouldn't all be in one basket | A hen lays me
 Honey = I practically never go bad | I'm made from something sweet and carried home | A bear in a red shirt loves me | Bees make me
-Ice cream | Icecream | Gelato = I give some people a headache | I'm mostly eaten in one season | I come in scoops | I drip down your hand from a cone
-Croissant = My shape is a moon | I have a great many layers | I leave crumbs everywhere | France eats me for breakfast
+Ice cream | Icecream | Gelato | Ice-cream cone = I give some people a headache | I'm mostly eaten in one season | I come in scoops | I drip down your hand from a cone
+Croissant | Pastry = My shape is a moon | I have a great many layers | I leave crumbs everywhere | France eats me for breakfast
 [food+]
 Saffron = I'm picked by hand, early in the morning | I come from a crocus | I colour paella yellow | I'm the most expensive spice there is
 [nature]
@@ -203,7 +203,7 @@ Michael Schumacher | Schumacher = My father ran a kart track | My brother raced 
 Monaco | Monaco Grand Prix = Cars drive slower on me than anywhere else | There's a tunnel | Yachts watch me | I'm the race through Monte Carlo
 [books]
 The Little Prince | Little Prince = I was written by a pilot | I met a king, a drunk and a businessman | A fox asked me to tame it | I live on a very small planet with a rose
-Library = The most famous one of me burned down in Alexandria | I'm full, but very quiet | You bring things back or pay | I lend you books for free
+Library | Public library = The most famous one of me burned down in Alexandria | I'm full, but very quiet | You bring things back or pay | I lend you books for free
 [books/potter]
 Albus Dumbledore | Dumbledore = I have a scar shaped like the London Underground | I like sherbet lemons | My phoenix is called Fawkes | I'm the headmaster of Hogwarts
 Severus Snape | Snape = I invented a few spells of my own | I loved the same woman always | I teach Potions | I look like I dislike Harry
@@ -252,7 +252,7 @@ Marie Curie | Maria Skłodowska-Curie | Curie | Maria Sklodowska-Curie = My note
 Nicolaus Copernicus | Copernicus | Kopernik = I worked for the Church | My book came out when I was dying | Toruń is proud of me | I stopped the Sun and moved the Earth
 [travel]
 Eiffel Tower | The Eiffel Tower = I was meant to stand for only twenty years | I grow in summer | Artists protested against me | I'm made of iron and stand in Paris
-Suitcase | Luggage = I got wheels surprisingly late | I'm weighed before I fly | I sometimes go to another country without you | You pack me before a holiday
+Suitcase | Luggage | Bag | Baggage = I got wheels surprisingly late | I'm weighed before I fly | I sometimes go to another country without you | You pack me before a holiday
 Statue of Liberty | The Statue of Liberty = I used to be brown | I came in 350 pieces | I wear a crown with seven spikes | I hold a torch in New York
 Leaning Tower of Pisa | Tower of Pisa | The Leaning Tower of Pisa = I needed two hundred years to be finished | My problem is the soft ground | Tourists pretend to hold me up | I lean, in Italy
 Amsterdam = I stand on wooden piles | I have more bikes than people | My houses are narrow | I have canals and I'm in the Netherlands
@@ -262,14 +262,14 @@ Petra = I'm more than two thousand years old | I'm called the rose-red city | In
 Tesla = I was named after an inventor | One of my cars was sent into space | I don't need a petrol station | Elon Musk runs me
 Volkswagen Beetle | Beetle | VW Beetle = My engine is in the back | A film gave me the number 53 | People punch each other when they see me | I'm named after an insect
 Seat belt | Seatbelt | Safety belt = A Swede from Volvo made me what I am today | My patent was given away | I go across you | Click me before you drive
-Traffic light | Traffic lights = The first one of me ran on gas and exploded | I work day and night at a crossing | I stop everybody for a while | I'm red, yellow and green
+Traffic light | Traffic lights | Stoplight | Stop light | Lights | Semaphore | Signal = The first one of me ran on gas and exploded | I work day and night at a crossing | I stop everybody for a while | I'm red, yellow and green
 Ferrari = I also made a tractor maker angry enough to build sports cars | My home is Maranello | My favourite colour is red | A horse prances on my badge
 [cars+]
 Citroën 2CV | 2CV | Citroen 2CV | Duck = I was meant to carry eggs across a ploughed field | My windows flap up | Sisters in Saint-Tropez drove me in films | Some people call me the ugly duckling, and I'm French
 [home]
 Vacuum cleaner | Hoover | Vacuum = My first version came on a horse cart | Cats hate me | I'm loud and hungry | I eat dust
 Door = I can be a jar, says an old joke | I have a frame but no picture | You knock on me | You open and close me
-Sofa | Couch | Settee = I swallow coins and remote controls | I'm always too big for the stairs | The best place in front of the television is on me | Three people can sit on me
+Sofa | Couch | Settee | Armchair = I swallow coins and remote controls | I'm always too big for the stairs | The best place in front of the television is on me | Three people can sit on me
 Lawnmower | Lawn mower | Mower = I make noise on Saturday morning | There's a robot version of me now | I need a cable, a battery or petrol | I cut the grass
 Garden gnome | Gnome = I come from Germany | I've been kidnapped and taken on holidays | I wear a red hat | I stand in front gardens and smile
 [home+]
@@ -279,7 +279,7 @@ Coco Chanel | Chanel = I learned to sew in an orphanage | My lucky number was fi
 High heels | Heels = Men wore me first, on horses | Marilyn is said to have cut a bit off one of me | I make you taller | I hurt after two hours
 Necktie | Tie = Croatian soldiers made me popular in Paris | There are at least 85 ways to make my knot | Fathers get me for their birthday | I hang from a collar
 Jeans | Blue jeans = I have rivets because of miners | Schools used to ban me | I'm often sold with holes in me | I'm blue and made of denim
-Lipstick = I sell well in bad times, they say | Cleopatra had one made of beetles | I'm kept in a small tube | I'm usually red, and I leave kisses
+Lipstick | Make-up | Makeup = I sell well in bad times, they say | Cleopatra had one made of beetles | I'm kept in a small tube | I'm usually red, and I leave kisses
 [fashion+]
 Karl Lagerfeld | Lagerfeld = I was born in Hamburg | My cat became famous and rich | I always wore gloves, sunglasses and a white ponytail | I led Chanel for more than thirty years
 [cartoons]
@@ -305,9 +305,9 @@ Thor = I once dressed up as a bride to get my property back | Goats pull my char
 Loki = I cut off a goddess's hair for a joke | I'm the mother of a horse, and it's a long story | I'm friends with the gods until I'm not | I'm the trickster
 Valkyrie | Valkyries = I work on battlefields | I choose | I ride through the sky | I take fallen warriors to Valhalla
 [myths/slavic]
-Baba Yaga = I may help you, or I may eat you | My fence is made of bones | I travel in a mortar | My hut stands on chicken legs
+Baba Yaga | Hut on chicken legs = I may help you, or I may eat you | My fence is made of bones | I travel in a mortar | My hut stands on chicken legs
 Pan Twardowski | Twardowski = I signed a contract about my soul | I should have read the name of the inn | I'm said to have flown on a rooster | I sit on the Moon, a Polish sorcerer
-Vampire | Upir | Upiór = My name came to English from the Slavs | Neighbours blamed me for plagues | A stake would settle it | I drink blood
+Vampire | Upir | Upiór | Nosferatu = My name came to English from the Slavs | Neighbours blamed me for plagues | A stake would settle it | I drink blood
 [myths/chinese]
 Monkey King | The Monkey King | Sun Wukong | Wukong = I was born from a stone | I ate the peaches of immortality | I spent five hundred years under a mountain | I ride a cloud and have a tail
 Chang'e | Change = I took something that wasn't meant for me alone | I float | A rabbit keeps me company | I live on the Moon
@@ -321,8 +321,8 @@ Merlin = Some say I live backwards in time | I can change my shape | I was locke
 Excalibur = I've got a scabbard worth more than me | A lady in a lake lent me out | I ended up back in the water | I'm King Arthur's sword
 Round Table | The Round Table = I was a wedding present | Nobody sits at the top | One of my seats is dangerous | King Arthur's knights meet at me
 [christmas]
-Christmas tree | Tree = I became popular in Britain thanks to Queen Victoria's family | Norway sends one of me to London every year | I drop needles on the floor | You hang baubles on me
+Christmas tree | Tree | Xmas tree = I became popular in Britain thanks to Queen Victoria's family | Norway sends one of me to London every year | I drop needles on the floor | You hang baubles on me
 Santa Claus | Santa | Father Christmas = I'm based on a bishop from what is now Turkey | Finland says my office is in Rovaniemi | I have a list, and I check it twice | I come down the chimney
 Mistletoe = I grow on other trees | Druids liked me | I hang from the ceiling in December | People kiss under me
-Snowman = I'm made of three balls | I hold a broom and never sweep | My nose is a vegetable | I'm afraid of spring
+Snowman | Frosty | Olaf = I'm made of three balls | I hold a broom and never sweep | My nose is a vegetable | I'm afraid of spring
 Rudolph = I was invented for a shop in Chicago | The others laughed at me | I lead the team in fog | My nose is red

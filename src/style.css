@@ -1,4 +1,5 @@
-:root {
+:root,
+[data-theme] {
   --bg: #0b1312;
   --card: #121e1b;
   --up: #1a2925;
@@ -186,7 +187,7 @@ main {
 .key small {
   color: var(--mut);
 }
-.games {
+.gamegrid {
   --n: 5;
   display: flex;
   flex-wrap: wrap;
@@ -502,6 +503,15 @@ main {
 }
 .mem .no {
   visibility: hidden;
+  scale: 0.5;
+  opacity: 0;
+  transition:
+    scale 0.18s,
+    opacity 0.18s,
+    visibility 0.18s;
+}
+.mem .w {
+  background: var(--red);
 }
 .mem .hid {
   background: var(--ink);
@@ -998,7 +1008,7 @@ button:active:not(:disabled) {
   border-color: var(--hot);
 }
 
-body[data-theme='neutral'] {
+[data-theme='neutral'] {
   --bg: #10131a;
   --card: #181d27;
   --up: #222938;
@@ -1007,7 +1017,7 @@ body[data-theme='neutral'] {
   --mut: #a3adbf;
   --hot: #f2c14e;
 }
-body[data-theme='birthday'] {
+[data-theme='birthday'] {
   --bg: #1a1024;
   --card: #261833;
   --up: #332145;
@@ -1059,7 +1069,7 @@ textarea {
 option {
   background: var(--card);
 }
-input[type='checkbox'] {
+:is([type='checkbox'], [type='radio']) {
   width: 18px;
   height: 18px;
   flex: none;
@@ -1121,11 +1131,6 @@ textarea.q {
   .two {
     grid-template-columns: 1fr;
   }
-}
-.gl {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 10px 14px;
 }
 details {
   background: var(--card);
@@ -1191,15 +1196,15 @@ details > div {
   pointer-events: none;
 }
 
-body[data-theme='neutral'] {
+[data-theme='neutral'] {
   --deep: #0c0f15;
   --cover: #2b3447;
 }
-body[data-theme='birthday'] {
+[data-theme='birthday'] {
   --deep: #140b1c;
   --cover: #3b2850;
 }
-body[data-theme='paper'] {
+[data-theme='paper'] {
   color-scheme: light;
   --bg: #f6f3ec;
   --card: #fffdf8;
@@ -1215,7 +1220,7 @@ body[data-theme='paper'] {
   --cover: #cfc7b5;
   --bad: #b3263c;
 }
-body[data-theme='arcade'] {
+[data-theme='arcade'] {
   --bg: #0a0718;
   --card: #140f2b;
   --up: #1f1840;
@@ -1228,7 +1233,7 @@ body[data-theme='arcade'] {
   --deep: #070412;
   --cover: #2a2057;
 }
-body[data-theme='love'] {
+[data-theme='love'] {
   --bg: #1f0f17;
   --card: #2d1722;
   --up: #3d2030;
@@ -1239,7 +1244,7 @@ body[data-theme='love'] {
   --deep: #170a11;
   --cover: #4a2739;
 }
-body[data-theme='halloween'] {
+[data-theme='halloween'] {
   --bg: #120e0b;
   --card: #1f1711;
   --up: #2d2118;
@@ -1251,7 +1256,7 @@ body[data-theme='halloween'] {
   --deep: #0c0907;
   --cover: #3a2a1d;
 }
-body[data-theme='spring'] {
+[data-theme='spring'] {
   --bg: #0f1f18;
   --card: #183026;
   --up: #214034;
@@ -1263,7 +1268,7 @@ body[data-theme='spring'] {
   --deep: #0b1812;
   --cover: #2b5243;
 }
-body[data-theme='thanks'] {
+[data-theme='thanks'] {
   --bg: #0a1c20;
   --card: #122a2f;
   --up: #1b3a41;
@@ -1274,7 +1279,7 @@ body[data-theme='thanks'] {
   --deep: #071418;
   --cover: #24505a;
 }
-body[data-theme='graduation'] {
+[data-theme='graduation'] {
   --bg: #0e1424;
   --card: #172038;
   --up: #212d4d;
@@ -1505,7 +1510,7 @@ body[data-theme='graduation'] {
 .picks .on {
   border-color: var(--hot);
 }
-body[data-theme='paper'] .tip {
+[data-theme='paper'] .tip {
   background: #fdf0cf;
   color: #5c4300;
 }
@@ -2006,14 +2011,14 @@ body[data-theme='paper'] .tip {
   filter: drop-shadow(0 5px 0 color-mix(in srgb, var(--hot) 45%, #000));
   transition: transform 0.3s;
 }
-.ico .cut {
+:is(.ico, .ic) .cut {
   fill: none;
   stroke: var(--deep);
   stroke-width: 3.4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.ico .dots {
+:is(.ico, .ic) .dots {
   fill: var(--deep);
 }
 .door:hover svg {
@@ -2334,17 +2339,6 @@ body[data-theme='paper'] .tip {
   font-size: 36px;
   line-height: 1;
 }
-.topic {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.topic select {
-  width: auto;
-  padding: 5px 8px;
-  font-size: 14px;
-}
 .cable.garden .hot path {
   stroke: #5db8f0;
 }
@@ -2376,36 +2370,6 @@ dialog::backdrop {
   .card .top .row {
     flex-wrap: wrap;
   }
-}
-.topics {
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  align-items: start;
-}
-.topic {
-  flex-wrap: wrap;
-}
-.subs {
-  flex: 1 0 100%;
-  box-sizing: border-box;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  padding: 0 0 8px 26px;
-}
-.subs small {
-  flex: 1 0 100%;
-}
-.subs button {
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 14px;
-  font-weight: 400;
-}
-.subs [aria-pressed='true'] {
-  background: var(--hot);
-  border-color: var(--hot);
-  color: #1d1712;
 }
 /* The wait before the opening date. --g is how much of the glass has gone. */
 .wall {
@@ -2542,7 +2506,7 @@ dialog::backdrop {
 }
 
 /* The place behind the page, see scene.js. a is the farthest row of land and c the nearest. */
-body {
+[data-theme] {
   --edge: color-mix(in srgb, var(--deep) 70%, #000);
   --a: color-mix(in srgb, var(--hot) 9%, var(--bg));
   --b: color-mix(in srgb, var(--hot) 5%, color-mix(in srgb, var(--up) 60%, var(--bg)));
@@ -2633,33 +2597,33 @@ html {
   fill: var(--hot);
   opacity: 0.1;
 }
-body[data-theme='neutral'] {
+[data-theme='neutral'] {
   --a: #202840;
   --b: #181e2f;
 }
-body[data-theme='paper'] {
+[data-theme='paper'] {
   --a: #ece4d2;
   --b: #e2d8c1;
   --c: #d8ccb1;
   --edge: #c9bd9f;
 }
-body[data-theme='paper'] .place {
+[data-theme='paper'] .place {
   background: linear-gradient(#f3ecdc, #fbf8f1 60%);
 }
-body[data-theme='arcade'] {
+[data-theme='arcade'] {
   --one: var(--red);
 }
-body[data-theme='christmas'] {
+[data-theme='christmas'] {
   --a: #17302a;
   --b: #1f3d36;
   --c: #0a1210;
 }
-body[data-theme='spring'] {
+[data-theme='spring'] {
   --a: #1a3a2c;
   --b: #245040;
   --one: #ff9ec4;
 }
-body[data-theme='thanks'] {
+[data-theme='thanks'] {
   --one: #ff8f7a;
   --two: #ffd0a8;
 }
@@ -2800,12 +2764,12 @@ section[class*='step'] {
   background: var(--hot);
 }
 @media (max-width: 1000px) {
-  .games {
+  .gamegrid {
     --n: 4;
   }
 }
 @media (max-width: 760px) {
-  .games {
+  .gamegrid {
     --n: 3;
   }
   .place .sky {
@@ -2820,7 +2784,7 @@ section[class*='step'] {
   .game-card {
     padding: 20px 16px;
   }
-  .games {
+  .gamegrid {
     --n: 2;
   }
   .game {
@@ -2887,8 +2851,10 @@ section[class*='step'] {
   text-align: center;
 }
 #demo .games {
-  --n: 3;
   margin: 18px 0 0;
+}
+#demo .gamegrid {
+  --n: 3;
 }
 #demo > .intro {
   margin: 8px auto 0;
@@ -2902,12 +2868,8 @@ section[class*='step'] {
 .step4 .row + label {
   margin: 14px 0 0;
 }
-.topic {
-  min-height: 42px;
-  align-items: center;
-}
 /* The bright yellow is too pale for letters on paper. */
-body[data-theme='paper'] :is(.hello, .pt, .live b, .facts b, .score, .sign, .fly) {
+[data-theme='paper'] :is(.hello, .pt, .live b, .facts b, .score, .sign, .fly) {
   color: #946200;
 }
 
@@ -2958,7 +2920,7 @@ body[data-theme='paper'] :is(.hello, .pt, .live b, .facts b, .score, .sign, .fly
 }
 
 /* The creator moves too. What comes and goes with a change is in unfold.js. */
-input[type='checkbox'] {
+:is([type='checkbox'], [type='radio']) {
   appearance: none;
   display: grid;
   place-content: center;
@@ -2974,7 +2936,7 @@ input[type='checkbox'] {
     background 0.18s,
     border-color 0.18s;
 }
-input[type='checkbox']::before {
+:is([type='checkbox'], [type='radio'])::before {
   content: '';
   width: 14px;
   height: 14px;
@@ -2983,11 +2945,11 @@ input[type='checkbox']::before {
   scale: 0;
   transition: scale 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
-input[type='checkbox']:checked {
+:is([type='checkbox'], [type='radio']):checked {
   border-color: var(--hot);
   background: var(--hot);
 }
-input[type='checkbox']:checked::before {
+:is([type='checkbox'], [type='radio']):checked::before {
   scale: 1;
 }
 .ck {
@@ -3121,11 +3083,365 @@ body.turning {
     --deep 0.5s,
     --cover 0.5s;
 }
-.place:not([id]) {
+body > .place:not([id]) {
   animation: away 0.6s forwards;
 }
 @keyframes away {
   to {
+    opacity: 0;
+  }
+}
+
+/* Icons of games and topics. A group of games has a colour of its own, taken from the look. */
+.ic svg {
+  display: block;
+  width: 1.3em;
+  height: 1.3em;
+  margin: auto;
+  fill: var(--tint);
+}
+.ic {
+  --tint: var(--hot);
+  --deep: var(--card);
+}
+[data-group='facts'] {
+  --tint: var(--ice);
+}
+[data-group='logic'] {
+  --tint: var(--ok);
+}
+[data-group='quick'] {
+  --tint: color-mix(in srgb, var(--red) 80%, var(--ink));
+}
+.ic .soft {
+  opacity: 0.45;
+}
+.ic .line {
+  fill: none;
+  stroke: var(--tint);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+h2 .ic {
+  display: inline-block;
+  vertical-align: -0.28em;
+}
+.band {
+  border-top: 0;
+  padding: 0;
+}
+.band h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 26px 0 14px;
+}
+.band h3::before,
+.band h3::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line));
+}
+.band h3::after {
+  scale: -1 1;
+}
+.band h3 small {
+  font:
+    400 14px/1 'Segoe UI',
+    system-ui,
+    sans-serif;
+  color: var(--mut);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tiles to pick from in the creator. */
+.pick {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  column-gap: 10px;
+}
+.pick-games h3 {
+  margin: 18px 0 10px;
+}
+.tile {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  min-height: 104px;
+  margin: 0 0 10px;
+  padding: 16px 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(170deg, var(--up), var(--card) 65%);
+  font-weight: 400;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.18s,
+    background-color 0.18s,
+    box-shadow 0.18s,
+    translate 0.15s;
+}
+.tile .ic {
+  font-size: 32px;
+}
+.tile > .ic,
+.tile > .name {
+  transition:
+    opacity 0.2s,
+    scale 0.2s;
+}
+.tile .name {
+  font-size: 15px;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.tile input {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  z-index: 1;
+}
+.tile:has(input:not(:checked)) > .ic {
+  opacity: 0.45;
+  scale: 0.9;
+}
+.tile:has(input:not(:checked)) > .name {
+  opacity: 0.75;
+}
+.tile:hover {
+  border-color: var(--mut);
+  translate: 0 -2px;
+}
+.tile:hover > .ic {
+  opacity: 0.8;
+}
+.tile:active {
+  translate: 0 2px;
+}
+.tile:has(input:checked) {
+  border-color: var(--hot);
+  box-shadow:
+    inset 0 0 0 1px var(--hot),
+    inset 0 0 40px color-mix(in srgb, var(--hot) 12%, transparent);
+}
+.tile:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.tile input:focus-visible {
+  outline: 0;
+}
+.looks {
+  grid-template-columns: repeat(auto-fill, minmax(min(170px, 50% - 5px), 1fr));
+  margin-bottom: 8px;
+}
+.looks .tile {
+  align-content: start;
+  gap: 0;
+  padding: 0 0 10px;
+  overflow: hidden;
+}
+.looks .name {
+  padding: 10px 8px 0;
+}
+.mini {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.mini .place {
+  position: absolute;
+  transition: scale 0.5s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.tile:hover .mini .place {
+  scale: 1.08;
+}
+.mini .land {
+  height: 72%;
+  min-height: 0;
+}
+.mini .sky {
+  bottom: 40%;
+  left: 8%;
+  width: 30%;
+  filter: none;
+  opacity: 1 !important;
+}
+/* The strip under a row of topics. The grid is filled densely, so the row above stays whole. */
+.topics {
+  grid-auto-flow: dense;
+}
+.strip {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--deep);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chips button:nth-child(n) {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 400;
+}
+.chips [aria-pressed='true'] {
+  background: var(--hot);
+  border-color: var(--hot);
+  color: #1d1712;
+}
+.chips button:active {
+  transform: scale(0.94);
+}
+
+/* After a game: stars, and the way to the next reward. */
+.stars-won {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 8px;
+  margin: 18px 0 4px;
+}
+.stars-won svg {
+  width: 52px;
+  height: 52px;
+  fill: var(--cover);
+}
+.stars-won svg:nth-child(2) {
+  width: 66px;
+  height: 66px;
+  margin-bottom: 8px;
+}
+.stars-won .on {
+  fill: var(--hot);
+  filter: drop-shadow(0 4px 0 color-mix(in srgb, var(--hot) 45%, #000));
+}
+.goal {
+  margin: 20px 0 8px;
+}
+.goal .row {
+  justify-content: space-between;
+}
+.goal .gain {
+  color: var(--ok);
+  font-weight: 700;
+}
+.goal .bar {
+  height: 12px;
+  margin: 8px 0 0;
+  border-radius: 6px;
+}
+.goal .bar div {
+  transition: transform 0.8s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+[type='radio'] {
+  border-radius: 50%;
+}
+@media (max-width: 560px) {
+  .pick:not(.looks) {
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    column-gap: 8px;
+  }
+  .tile {
+    min-height: 96px;
+    margin-bottom: 8px;
+    padding: 18px 5px 10px;
+  }
+  .looks .tile {
+    padding: 0 0 10px;
+  }
+  .tile .name {
+    font-size: 13px;
+    hyphens: auto;
+  }
+  .tile .ic {
+    font-size: 28px;
+  }
+}
+
+/* Small movements in the games. What a piece does when it is touched is in the game itself. */
+.ghost > :not(.page) {
+  margin: 0;
+}
+.bar.low {
+  animation: hurry 0.6s ease-in-out infinite alternate;
+}
+@keyframes hurry {
+  to {
+    opacity: 0.55;
+  }
+}
+.pips i {
+  transition:
+    background 0.3s,
+    scale 0.3s;
+}
+.pips .now {
+  scale: 1 1.6;
+}
+.eq i,
+.names span,
+.picross span,
+.typing span {
+  transition:
+    background 0.25s,
+    color 0.2s,
+    opacity 0.25s;
+}
+.opts .w {
+  animation: wrong 0.32s;
+}
+@keyframes wrong {
+  25%,
+  75% {
+    translate: -5px 0;
+  }
+  50% {
+    translate: 5px 0;
+  }
+}
+.typing .at {
+  animation: blink 1s steps(2) infinite;
+}
+@keyframes blink {
+  to {
+    border-color: transparent;
+  }
+}
+.snake .head {
+  z-index: 1;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--hot) 55%, transparent);
+}
+canvas.sharp {
+  image-rendering: auto;
+}
+.aux {
+  animation: in 0.18s ease-out;
+}
+dialog[open] {
+  animation: rise 0.25s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+dialog[open]::backdrop {
+  animation: dim 0.25s;
+}
+@keyframes dim {
+  from {
     opacity: 0;
   }
 }

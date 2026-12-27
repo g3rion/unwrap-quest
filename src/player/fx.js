@@ -4,6 +4,55 @@ import { S, save } from './state.js';
 // Small sounds, confetti and number tweens. Motion is skipped when the system asks for less.
 export const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 export const move = (e, f, o) => (calm ? null : e.animate(f, o));
+// The pieces of a board, whatever the game.
+const PIECES =
+  '.wrow, .cable button, .chess img, .sudoku button, .car, .glass, .mines button, .pairs button, .picross button, .search button, .pad, .scene button, .merge div, .pest button, .tiles button, .sort > div, .opts button, .mem button, .vs > div, .eq i, .kb > div, .digits button, button.ball';
+// They come in one after another, and all are there in under half a second.
+export const deal = (root) => {
+  if (calm) return;
+  const all = [...root.querySelectorAll(PIECES)];
+  all.forEach((e, i) =>
+    e.animate(
+      [
+        { opacity: 0, scale: 0.7 },
+        { opacity: 1, scale: 1 },
+      ],
+      { duration: 220, delay: (i * 240) / all.length, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' },
+    ),
+  );
+};
+// After a win a wave runs across the board.
+export const cheer = (root) => {
+  if (calm) return;
+  const all = [...root.querySelectorAll(PIECES)].filter((e) => !e.matches('.kb > div, .digits button, button.ball'));
+  all.forEach((e, i) =>
+    e.animate([{ translate: '0 0' }, { translate: '0 -7px' }, { translate: '0 0' }], {
+      duration: 320,
+      delay: (i * 380) / all.length,
+      easing: 'ease-in-out',
+    }),
+  );
+};
+// Pieces that change places when the board is drawn anew glide there. `name` tells which piece is which.
+export const glide = (root, pieces, name, change) => {
+  const at = () => new Map([...root.querySelectorAll(pieces)].map((e) => [name(e), [e, e.getBoundingClientRect()]])),
+    old = calm ? null : at();
+  change();
+  if (!old) return;
+  for (const [k, [e, now]] of at()) {
+    const was = old.get(k)?.[1];
+    if (was && Math.hypot(was.left - now.left, was.top - now.top) > 2)
+      e.animate([{ translate: `${was.left - now.left}px ${was.top - now.top}px` }, { translate: '0 0' }], {
+        duration: 300,
+        easing: 'cubic-bezier(.2,.8,.3,1)',
+      });
+  }
+};
+const RISE = [
+  { opacity: 0, translate: '0 10px' },
+  { opacity: 1, translate: '0 0' },
+];
+export const rise = (e, ms = 220) => move(e, RISE, { duration: ms, easing: 'ease-out' });
 let fxc;
 export function fx(kind) {
   if (S.mute) return;
@@ -63,6 +112,7 @@ export const soundBtn = () => {
         S.mute = !S.mute;
         save();
         set();
+        move(b, [{ scale: 0.7 }, { scale: 1.2 }, { scale: 1 }], 220);
         fx('tick');
       },
       { className: 'snd' },

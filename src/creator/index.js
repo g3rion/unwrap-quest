@@ -3,7 +3,9 @@ import { screen, slide } from '../shared/screen.js';
 import { flags } from '../shared/flags.js';
 import { h, btn } from '../shared/dom.js';
 import { b64 } from '../shared/bytes.js';
-import { GAMES, face, restOf, clock } from '../shared/games.js';
+import { GAMES, GROUPS, face, restOf, clock } from '../shared/games.js';
+import { gameIcon, topicIcon } from '../shared/icons.js';
+import { scene } from '../shared/scene.js';
 import { FMT, HINTED } from '../shared/questions.js';
 import { THEMES, setTheme } from '../shared/theme.js';
 import { DEFAULTS, TOPICS, SUBS } from '../shared/content.js';
@@ -13,9 +15,9 @@ import { toHash, toFile, newKey, lockCopy } from '../shared/gift.js';
 import * as gifts from './gifts.js';
 import { SETS } from './sets.js';
 import { drop, forget } from './undo.js';
-import { field, bind, check, save } from './form.js';
+import { field, bind, check, tile, save } from './form.js';
 import { fresh, newReward, newWord, picked, recommended, tune, toGift, waitOnly, readDraft } from './draft.js';
-import { watch, unfold } from './unfold.js';
+import { watch, held, unfold } from './unfold.js';
 import { songs, hush } from './songs.js';
 const app = document.getElementById('app');
 const BIG = 15e6;
@@ -66,6 +68,7 @@ const say = (t, c = '') => {
   const o = document.getElementById('out');
   o.textContent = t;
   o.className = 'msg ' + c;
+  if (t) unfold(o);
 };
 const size = (n) => (n > 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.ceil(n / 1000) + ' KB');
 const fileName = (s) =>
@@ -105,7 +108,11 @@ function read() {
 // Asks for the password of a locked copy, again after a wrong one.
 const askPass = (wrong) =>
   new Promise((ok, no) => {
-    const inp = h('input', { type: 'password', autocomplete: 'off', ariaLabel: tr('Password') }),
+    const inp = h('input', {
+        type: 'password',
+        autocomplete: 'off',
+        ariaLabel: tr('Password'),
+      }),
       box = h(
         'dialog',
         { className: 'card', onclose: () => (box.remove(), no(Error(tr('The copy stays closed.')))) },
@@ -158,28 +165,23 @@ function demo() {
     h(
       'div',
       { className: 'games' },
-      ...picked(st)
-        .slice(0, 3)
-        .map((id) =>
-          h(
-            'div',
-            { className: 'game' },
-            h('span', { className: 'ic', textContent: face(id, st)[0] }),
-            h('b', { textContent: tr(face(id, st)[1]) }),
-          ),
-        ),
+      h(
+        'div',
+        { className: 'gamegrid' },
+        ...picked(st)
+          .slice(0, 3)
+          .map((id) => h('div', { className: 'game' }, gameIcon(id, st), h('b', { textContent: tr(face(id, st)[0]) }))),
+      ),
     ),
   );
 }
 
-// For watch(): this is the same thing as before the page was drawn anew.
-const keyed = (k, ...c) => {
-  const e = h('div', {}, ...c);
-  e.dataset.key = k;
-  return e;
-};
 function reward(r, i) {
-  const KIND = { text: tr('Code or message'), link: tr('Link'), file: tr('File') };
+  const KIND = {
+    text: tr('Code or message'),
+    link: tr('Link'),
+    file: tr('File'),
+  };
   const kind = h(
     'select',
     {
@@ -305,61 +307,92 @@ function swap(i, j) {
   render();
 }
 
-// A topic, and how well they know it. A little leaves out the entries for connoisseurs.
+// A topic is a tile. Under the row of a picked one lies a strip: how well they know it, and which parts of it to use.
 function topic(id) {
-  const level = h(
-    'select',
-    {
-      ariaLabel: tr`How well: ${tr(TOPICS[id])}`,
-      hidden: !st.topics.includes(id) || id === 'general',
-      onchange: () => {
-        st.easy = level.value ? [...st.easy, id] : st.easy.filter((x) => x !== id);
-        touch();
-      },
-    },
-    h('option', { value: '1', textContent: tr('a little') }),
-    h('option', { value: '', textContent: tr('very well') }),
-  );
-  level.value = st.easy.includes(id) ? '1' : '';
-  if (!level.hidden) level.dataset.key = 'level-' + id;
-  level.dataset.pop = '';
-  // Some topics have parts. Nothing picked means the whole topic.
-  const parts =
-    SUBS[id] && st.topics.includes(id)
-      ? h(
-          'div',
-          { className: 'subs', role: 'group', ariaLabel: tr`Only some of it: ${tr(TOPICS[id])}` },
-          h('small', { className: 'mut', textContent: tr('All of it, or only:') }),
-          ...Object.entries(SUBS[id]).map(([k, n]) => {
-            const on = () => !!st.subs[id]?.includes(k),
-              b = btn(tr(n), () => {
-                const now = st.subs[id] || [];
-                st.subs = { ...st.subs, [id]: on() ? now.filter((x) => x !== k) : [...now, k] };
-                b.setAttribute('aria-pressed', on());
-                touch();
-              });
-            b.setAttribute('aria-pressed', on());
-            return b;
-          }),
-        )
-      : '';
-  if (parts) parts.dataset.key = 'parts-' + id;
-  const e = h(
-    'div',
-    { className: 'topic' },
-    check(tr(TOPICS[id]), st.topics.includes(id), (v) => {
+  const on = st.topics.includes(id),
+    e = tile('topic-' + id, tr(TOPICS[id]), topicIcon(id), on, (v) => {
       st.autoTopic = false;
       st.topics = v ? [...st.topics, id] : st.topics.filter((x) => x !== id);
       st.easy = st.easy.filter((x) => x !== id);
       if (v) st.easy.push(id);
       touch();
       render();
-    }),
-    level,
-    parts,
+    });
+  if (!on || id === 'general') return [e];
+  // Buttons of which some are pressed. `is` says which, and `f` changes it.
+  const chips = (label, all, is, f) => {
+    const box = h('div', {
+        className: 'chips',
+        role: 'group',
+        ariaLabel: label,
+      }),
+      set = () => [...box.children].forEach((b, i) => b.setAttribute('aria-pressed', is(all[i][0])));
+    box.append(
+      ...all.map(([k, n]) =>
+        btn(n, () => {
+          f(k);
+          set();
+          touch();
+        }),
+      ),
+    );
+    set();
+    return box;
+  };
+  // A little leaves out the entries for connoisseurs.
+  const level = chips(
+    tr`How well: ${tr(TOPICS[id])}`,
+    [
+      [true, tr('a little')],
+      [false, tr('very well')],
+    ],
+    (easy) => st.easy.includes(id) === easy,
+    (easy) => (st.easy = [...st.easy.filter((x) => x !== id), ...(easy ? [id] : [])]),
   );
-  e.dataset.key = 'topic-' + id;
-  return e;
+  // Some topics have parts. Nothing picked means the whole topic.
+  const now = () => st.subs[id] || [],
+    parts =
+      SUBS[id] &&
+      chips(
+        tr`Only some of it: ${tr(TOPICS[id])}`,
+        Object.entries(SUBS[id]).map(([k, n]) => [k, tr(n)]),
+        (k) => now().includes(k),
+        (k) => (st.subs = { ...st.subs, [id]: now().includes(k) ? now().filter((x) => x !== k) : [...now(), k] }),
+      );
+  const strip = h(
+    'div',
+    { className: 'strip' },
+    h('b', { textContent: tr(TOPICS[id]) }),
+    h('span', { className: 'mut small', textContent: tr('They know it') }),
+    level,
+    parts ? h('span', { className: 'mut small', textContent: tr('All of it, or only:') }) : '',
+    parts || '',
+  );
+  strip.dataset.key = 'parts-' + id;
+  return [e, strip];
+}
+// A look is a small picture of its place, in its own colours.
+function look(id) {
+  const small = h('span', { className: 'mini' }, scene(id));
+  small.dataset.theme = id;
+  return tile('look-' + id, tr(THEMES[id].name), small, st.theme === id, () => wear(id), 'look');
+}
+function wear(id) {
+  const old = THEMES[st.theme],
+    now = THEMES[id];
+  if (st.title === tr(old.title)) st.title = tr(now.title);
+  if (st.intro === tr(old.intro)) st.intro = tr(now.intro);
+  // Christmas brings its questions along, unless the giver has already chosen them.
+  if (id === 'christmas' && !st.topics.includes('christmas')) {
+    st.topics = [...st.topics, 'christmas'];
+    st.autoTopic = true;
+  } else if (st.autoTopic && id !== 'christmas') {
+    st.topics = st.topics.filter((x) => x !== 'christmas');
+    st.autoTopic = false;
+  }
+  st.theme = id;
+  touch();
+  render();
 }
 
 function choose(o, k, options) {
@@ -396,7 +429,10 @@ function pictures() {
     draw = () =>
       box.replaceChildren(
         h('h3', { textContent: tr('Your own pictures'), style: 'margin:16px 0 6px' }),
-        h('p', { className: 'mut small', textContent: tr('The middle square is used. The name is the answer.') }),
+        h('p', {
+          className: 'mut small',
+          textContent: tr('The middle square is used. The name is the answer.'),
+        }),
         ...st.pics.map((p, i) =>
           h(
             'div',
@@ -419,7 +455,10 @@ function pictures() {
           onchange: async (e) => {
             for (const f of e.target.files)
               try {
-                st.pics.push({ n: f.name.replace(/\.[^.]+$/, ''), img: await picture(f) });
+                st.pics.push({
+                  n: f.name.replace(/\.[^.]+$/, ''),
+                  img: await picture(f),
+                });
               } catch (x) {
                 say(tr`Can’t read ${f.name}.`, 'bad');
               }
@@ -562,12 +601,19 @@ async function deliver() {
       ? tr('Tell them the password some other way than the link.')
       : tr('Anyone with the link can open the gift, so send it only to them.'),
   );
-  box.append(h('p', { className: 'mut small', style: 'margin-top:10px', textContent: notes.join('\n') }));
+  box.append(
+    h('p', {
+      className: 'mut small',
+      style: 'margin-top:10px',
+      textContent: notes.join('\n'),
+    }),
+  );
   unfold(box);
 }
 
 function render() {
-  const moved = watch(app);
+  const moved = watch(app),
+    focus = held(app);
   hush();
   setLang(st.lang);
   document.title = tr('Make a gift') + ' · Unwrap Quest';
@@ -600,30 +646,6 @@ function render() {
     ariaLabel: tr('Password for your copy'),
     placeholder: tr('Password, optional'),
   });
-  const theme = h(
-    'select',
-    {
-      onchange: () => {
-        const old = THEMES[st.theme],
-          now = THEMES[theme.value];
-        if (st.title === tr(old.title)) st.title = tr(now.title);
-        if (st.intro === tr(old.intro)) st.intro = tr(now.intro);
-        // Christmas brings its questions along, unless the giver has already chosen them.
-        if (theme.value === 'christmas' && !st.topics.includes('christmas')) {
-          st.topics = [...st.topics, 'christmas'];
-          st.autoTopic = true;
-        } else if (st.autoTopic && theme.value !== 'christmas') {
-          st.topics = st.topics.filter((x) => x !== 'christmas');
-          st.autoTopic = false;
-        }
-        st.theme = theme.value;
-        touch();
-        render();
-      },
-    },
-    ...Object.entries(THEMES).map(([value, t]) => h('option', { value, textContent: tr(t.name) })),
-  );
-  theme.value = st.theme;
   setTheme(st.theme);
   // The player sees the same language. Texts the giver hasn't touched switch along.
   const language = flags((l) => {
@@ -741,7 +763,11 @@ function render() {
       1,
       tr('Occasion'),
       '',
-      field(tr('Look'), '', theme),
+      h(
+        'div',
+        { className: 'pick looks', role: 'radiogroup', ariaLabel: tr('Look') },
+        ...Object.keys(THEMES).map(look),
+      ),
       field(tr('Title'), tr('{name} turns into their name, here and in every message'), bind(st, 'title', touch)),
       field(tr('Opening message'), tr('optional'), bind(st, 'intro', touch, { className: 'short' }, 'textarea')),
       field(
@@ -750,7 +776,11 @@ function render() {
         bind(st, 'finale', touch, { className: 'short' }, 'textarea'),
       ),
       field(tr('Signed'), tr('optional, under the last message'), bind(st, 'from', touch)),
-      h('p', { className: 'mut small', style: 'margin:18px 0 8px', textContent: tr('This is how it will look:') }),
+      h('p', {
+        className: 'mut small',
+        style: 'margin:18px 0 8px',
+        textContent: tr('This is how it will look:'),
+      }),
       h('div', { id: 'demo', inert: true }),
     ),
     section(
@@ -834,17 +864,21 @@ function render() {
         ),
       ),
       h('p', { className: 'tip tally' }),
-      h(
-        'div',
-        { className: 'gl' },
-        ...Object.keys(GAMES).map((id) =>
-          keyed(
-            'game-' + id,
-            check(`${face(id, st)[0]} ${tr(face(id, st)[1])}`, !st.off.includes(id), (v) => {
-              st.off = v ? st.off.filter((x) => x !== id) : [...st.off, id];
-              tally();
-              touch();
-            }),
+      ...Object.values(GROUPS).map(([name, ids]) =>
+        h(
+          'div',
+          { className: 'pick-games' },
+          h('h3', { textContent: tr(name) }),
+          h(
+            'div',
+            { className: 'pick', role: 'group', ariaLabel: tr(name) },
+            ...ids.map((id) =>
+              tile('game-' + id, tr(face(id, st)[0]), gameIcon(id, st), !st.off.includes(id), (v) => {
+                st.off = v ? st.off.filter((x) => x !== id) : [...st.off, id];
+                tally();
+                touch();
+              }),
+            ),
           ),
         ),
       ),
@@ -892,7 +926,7 @@ function render() {
       tr(
         'Pick what they like and how well they know it. Questions, words and the look of some games follow. If a topic runs short for a game, a bit of everything fills in. Shell shock needs computers.',
       ),
-      h('div', { className: 'gl topics' }, ...Object.keys(TOPICS).map(topic)),
+      h('div', { className: 'pick topics' }, ...Object.keys(TOPICS).flatMap(topic)),
     ),
     section(
       3,
@@ -929,7 +963,11 @@ function render() {
           }),
         ),
       ),
-      h('p', { className: 'mut small', style: 'margin:12px 0 0', id: 'locked' }),
+      h('p', {
+        className: 'mut small',
+        style: 'margin:12px 0 0',
+        id: 'locked',
+      }),
     ),
     section(
       5,
@@ -971,6 +1009,7 @@ function render() {
   show();
   demo();
   scrollTo(0, y);
+  focus();
   moved();
 }
 

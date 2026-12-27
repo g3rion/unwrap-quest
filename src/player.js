@@ -36,7 +36,11 @@ const passwords = (hash) => {
         wrong = false;
       }
       return new Promise((ok) => {
-        const inp = h('input', { type: 'password', autocomplete: 'off', ariaLabel: tr('Password') }),
+        const inp = h('input', {
+            type: 'password',
+            autocomplete: 'off',
+            ariaLabel: tr('Password'),
+          }),
           go = btn(
             tr('Open'),
             () => {
@@ -53,7 +57,10 @@ const passwords = (hash) => {
           'password',
           1,
           h('h1', { textContent: tr('This gift has a password') }),
-          h('p', { className: 'intro', textContent: tr('The person who sent it knows it.') }),
+          h('p', {
+            className: 'intro',
+            textContent: tr('The person who sent it knows it.'),
+          }),
           h('div', { className: 'row', style: 'margin-top:20px' }, h('div', { style: 'flex:0 1 260px' }, inp), go),
           h('p', { className: 'msg bad', role: 'status', textContent: wrong ? tr('That isn’t the password.') : '' }),
         );

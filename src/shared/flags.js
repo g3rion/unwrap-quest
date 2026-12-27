@@ -6,11 +6,22 @@ const FLAG = {
   pl: '<path fill="#fff" d="M0 0h60v20H0z"/><path fill="#dc143c" d="M0 20h60v20H0z"/>',
 };
 export const flags = (pick) => {
+  const change = (id) => {
+    pick(id);
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches)
+      document.getElementById('app').animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
+  };
   const box = h(
     'div',
     { className: 'flags' },
     ...Object.entries(LANGS).map(([id, name]) => {
-      const b = h('button', { type: 'button', title: name, ariaLabel: name, lang: id, onclick: () => pick(id) });
+      const b = h('button', {
+        type: 'button',
+        title: name,
+        ariaLabel: name,
+        lang: id,
+        onclick: () => change(id),
+      });
       b.setAttribute('aria-pressed', id === getLang());
       b.innerHTML = `<svg viewBox="0 0 60 40" aria-hidden="true">${FLAG[id]}</svg>`;
       return b;

@@ -29,6 +29,26 @@ export function screen(app, to, deep, ...nodes) {
   }).onfinish = () => out.remove();
   slide(app, app.querySelector('.wall') ? 0 : way);
 }
+// A picture of `e` as it is now fades out over the page, while `e` itself can change at once. It lies outside #app and has
+// no labels, so that nothing finds it instead of the real thing.
+export function ghostOf(e) {
+  if (still || !e.firstChild) return;
+  const at = e.getBoundingClientRect(),
+    copy = e.cloneNode(true),
+    out = h('div', { className: 'ghost', inert: true }, copy);
+  if (!at.height) return;
+  out.setAttribute('aria-hidden', 'true');
+  copy.querySelectorAll('[id], [aria-label], [placeholder]').forEach((x) => {
+    for (const a of ['id', 'aria-label', 'placeholder']) x.removeAttribute(a);
+  });
+  copy.style.cssText = `position:absolute;left:${at.left}px;top:${at.top}px;width:${at.width}px;text-align:${getComputedStyle(e).textAlign}`;
+  document.body.append(out);
+  copy.animate([{ opacity: 1 }, { opacity: 0, translate: '-40px 0' }], {
+    duration: 170,
+    easing: 'ease-in',
+    fill: 'forwards',
+  }).onfinish = () => out.remove();
+}
 export function slide(e, way) {
   if (still) return;
   e.getAnimations().forEach((a) => a.cancel());

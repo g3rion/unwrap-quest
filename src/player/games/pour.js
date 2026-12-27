@@ -2,7 +2,7 @@ import { tr } from '../../shared/i18n.js';
 import { h, btn } from '../../shared/dom.js';
 import { D } from '../state.js';
 import { every, now } from '../loop.js';
-import { fx } from '../fx.js';
+import { fx, move as animate } from '../fx.js';
 import { deal, fits, pour as move, done, solve } from '../pour-rules.js';
 
 export default function pour(u) {
@@ -26,7 +26,22 @@ export default function pour(u) {
     t = move(t, i, j);
     from = -1;
     fx('tick');
+    // The glass leans over the other one and comes back.
+    const [a, b] = [box.children[i], box.children[j]].map((e) => e.getBoundingClientRect()),
+      side = a.left < b.left ? 1 : -1,
+      over = `translate(${b.left - a.left - side * a.width * 0.75}px, ${b.top - a.top - a.height * 0.45}px) rotate(${side * 62}deg)`;
     paint(j);
+    box.children[i].style.zIndex = 1;
+    animate(
+      box.children[i],
+      [
+        { transform: 'translateY(-12px)' },
+        { transform: over, offset: 0.4 },
+        { transform: over, offset: 0.62 },
+        { transform: 'none' },
+      ],
+      { duration: 520, easing: 'ease-in-out' },
+    );
     if (done(t)) u.end(worth(), tr('Every glass has one colour.'), 700);
   };
   const tap = (i) => {
@@ -34,7 +49,14 @@ export default function pour(u) {
     if (from === i) from = -1;
     else if (from >= 0 && fits(t[from], t[i])) return go(from, i);
     else from = t[i].length ? i : -1;
+    const was = from;
     paint();
+    if (was >= 0)
+      animate(box.children[was], [{ transform: 'none' }, { transform: 'translateY(-12px)' }], {
+        duration: 130,
+        easing: 'ease-out',
+      });
+    else animate(box.children[i], [{ transform: 'translateY(-12px)' }, { transform: 'none' }], 130);
   };
   const box = h('div', { className: 'glasses' });
   const paint = (into) =>

@@ -17,11 +17,12 @@ import { make, solve } from '../src/player/sudoku-grid.js';
 import { deal, solve as solvePour } from '../src/player/pour-rules.js';
 import { push } from '../src/player/push.js';
 import { STAGES, gone } from '../src/player/glass.js';
-import { simpler } from '../src/player/match.js';
+import { read, simpler } from '../src/player/match.js';
 import { GIVER, PLAYER } from '../src/shared/manual.js';
 import { HOW } from '../src/shared/how.js';
 import * as state from '../src/player/state.js';
-import { GAMES, LOOKS } from '../src/shared/games.js';
+import { ICON } from '../src/shared/icons.js';
+import { GAMES, GROUPS, LOOKS } from '../src/shared/games.js';
 import { FMT, parse } from '../src/shared/questions.js';
 import { norm } from '../src/shared/text.js';
 
@@ -123,7 +124,11 @@ await assert.rejects(openFile('hello'), /isn’t a gift file/);
 await assert.rejects(openFile(JSON.stringify({ app: 'keyhunt-draft' })), /Open it in the creator/);
 // The giver's copy, plain and locked
 {
-  const st = { ...fresh(), title: 'Mine', rewards: [{ ...newReward(), text: 'SECRET-KEY' }] },
+  const st = {
+      ...fresh(),
+      title: 'Mine',
+      rewards: [{ ...newReward(), text: 'SECRET-KEY' }],
+    },
     text = await lockCopy(st, 'sesame'),
     words = ['wrong', 'sesame'];
   assert.ok(!text.includes('SECRET-KEY') && (await lockCopy(st, '')).includes('SECRET-KEY'));
@@ -177,12 +182,43 @@ assert.ok(
     ['Name a country whose English name starts with the letter M', 'New Mexico', undefined],
     ['Name a feature film made by Pixar', 'The Fast Cars', undefined],
     ['Name a tree', 'oak table', undefined],
+    ['Name a tree', 'an oak tree', 'Oak'],
+    ['Name an animal that lives in the sea', 'mako', 'Shark'],
+    ['Name an animal that lives in the sea', 'shortfin mako shark', 'Shark'],
+    ['Name a piece of clothing', 'stetson', 'Hat'],
+    ['Name a piece of clothing', 'red corduroys', 'Trousers'],
+    ['Name an ingredient', 'ham with cheese', 'Ham'],
+    ['Name an ingredient', 'fresh habanero', 'Jalapeños'],
+    ['Name a fashion or sportswear brand', 'Nike Air Max', 'Nike'],
+    ['Name a car brand', 'Toyota Corolla', 'Toyota'],
+    ['Name a kind of cheese', 'edam cheese', 'Edam'],
+    ['Name somebody you could meet in a castle', 'evil court jester', 'Jester'],
+    ['Name a type of cyberattack', 'WannaCry', 'Ransomware'],
+    ['Name a strength exercise', 'heavy barbell squat', 'Squat'],
+    ['Name a character from Breaking Bad', 'Walter White', 'Walter'],
+    ['Name a great or smaller noble house', 'House Stark', 'Stark'],
+    ['Name a composer', 'Wolfgang Amadeus Mozart', 'Mozart'],
+    ['Name a creature from any myth', 'flying purple unicorn', 'Unicorn'],
   ])
     assert.equal(ask(q, g), want, `${g} for “${q}”`);
 }
+// In the other games the right answer counts when it stands inside a longer one
+assert.ok(read('golden key', ['Key'], []).ok && read('some keys', ['Key'], []).ok);
+assert.ok(read('Harry Potter and the Goblet of Fire', ['Harry Potter'], []).ok);
+assert.ok(!read('monkey', ['Key'], []).ok && !read('hot dog', ['Dog'], []).ok);
+assert.ok(!read('northern Ireland', ['Ireland'], [], false).ok);
 // The player's manual keeps the secrets
 assert.doesNotMatch(JSON.stringify(PLAYER), /way out|double|secret|word|slowly/i);
 assert.deepEqual(Object.keys(HOW).sort(), Object.keys(GAMES).sort());
+// Every game is in one group, and every game and topic has an icon
+assert.deepEqual(
+  Object.values(GROUPS)
+    .flatMap((g) => g[1])
+    .sort(),
+  Object.keys(GAMES).sort(),
+);
+for (const id of [...Object.keys(GAMES), 'cable-garden', 'cable-lights']) assert.ok(id === 'tunes' || ICON[id], id);
+for (const id of Object.keys(TOPICS)) assert.ok(['general', 'gaming'].includes(id) || ICON['t-' + id], id);
 for (const topic of Object.keys(TOPICS)) {
   const { questions: q } = questionsFor([topic]);
   assert.ok(
@@ -204,7 +240,9 @@ for (const topic of Object.keys(TOPICS)) {
 // Every part of a topic has questions of its own for the big games, and a gift narrowed to it starts with those.
 for (const [topic, parts] of Object.entries(SUBS))
   for (const sub of Object.keys(parts)) {
-    const { questions: q } = questionsFor([topic], {}, [topic], { [topic]: [sub] }),
+    const { questions: q } = questionsFor([topic], {}, [topic], {
+        [topic]: [sub],
+      }),
       own = (id) => q[id].filter((e) => e.sub === sub).length;
     assert.ok(own('quick') >= 9 && own('groups') >= 3 && own('clues') >= 2 && own('emoji') >= 2, `${topic}/${sub}`);
     assert.ok(own('dive') >= 1 && own('wordle') >= 5, `${topic}/${sub}`);
@@ -328,9 +366,10 @@ console.log('100 picture puzzles', Math.round(performance.now() - t1) + ' ms');
 // Every text has its Polish version, and no version is left over
 const all = texts();
 for (const x of [
-  ...Object.values(GAMES).flatMap((g) => g.slice(1)),
+  ...Object.values(GAMES).flat(),
+  ...Object.values(GROUPS).map((g) => g[0]),
   ...Object.values(THEMES).flatMap((x) => [x.name, x.title, x.intro]),
-  ...Object.values(LOOKS).flatMap((l) => Object.values(l).flatMap((g) => g.slice(1))),
+  ...Object.values(LOOKS).flatMap((l) => Object.values(l).flat()),
   ...Object.values(HOW).flat(),
   ...[...GIVER, ...PLAYER].flatMap((x) => x.slice(0, 2)),
   ...Object.values(TOPICS),

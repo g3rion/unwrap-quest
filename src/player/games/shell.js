@@ -30,6 +30,7 @@ export default function shell(u) {
     const t = ts[i++];
     tries = 0;
     cost = 0;
+    u.turn();
     u.body.replaceChildren(
       h('p', {
         className: 'mut small',

@@ -10,7 +10,7 @@
 🏠🎈👴 = Up ?? the first ten minutes hurt
 🐀👨‍🍳🇫🇷 = Ratatouille ?? anyone can cook
 🦈🌊😱 = Jaws ?? you're going to need a bigger boat
-🌧️🐱🐶 = Raining cats and dogs | It's raining cats and dogs ?? very bad weather, in English
+🌧️🐱🐶 = Raining cats and dogs | It's raining cats and dogs | Heavy rain | Downpour ?? very bad weather, in English
 🍰🚶 = Piece of cake | Cakewalk ?? very easy
 🥶🦃 = Cold turkey ?? how some people quit
 ⏰💣 = Time bomb ?? it's ticking
@@ -75,16 +75,16 @@
 ☠️🐀🐶🟢 = Acrid ?? a survivor who bites
 👨‍🍳🤖🔪 = CHEF ?? a survivor from the kitchen
 [tech]
-📧🗑️ = Spam ?? you never won that lottery
-🔋1️⃣% = Low battery | Battery ?? where is that charger?
+📧🗑️ = Spam | Junk mail | Junk | Spam mail | Trash ?? you never won that lottery
+🔋1️⃣% = Low battery | Battery | Dead battery | Flat battery | Empty battery | 1% ?? where is that charger?
 ☁️💾 = Cloud | Cloud storage | Cloud backup ?? your files, somewhere else
-🖱️🖱️ = Double click ?? twice, quickly
-📶🏠🔑 = Wi-Fi password | Wifi password | Wi-Fi | WiFi ?? guests want it first
+🖱️🖱️ = Double click | Clicking ?? twice, quickly
+📶🏠🔑 = Wi-Fi password | Wifi password | Wi-Fi | WiFi | Network password | Internet password ?? guests want it first
 🍪🌐❓ = Cookies | Cookie ?? every website asks about them
 🔥🧱 = Firewall ?? it guards a network
-🎣📧 = Phishing ?? never click the link
+🎣📧 = Phishing | Phishing mail | Phishing email | Spear phishing ?? never click the link
 🐧💻 = Linux ?? open source and proud
-🔑📝🤫 = Password ?? you should never reuse one
+🔑📝🤫 = Password | Passphrase | Secret password ?? you should never reuse one
 [tech+]
 🐴🏛️🦠 = Trojan | Trojan horse ?? a gift you shouldn't let in
 💰🔒📁 = Ransomware ?? pay up or lose your files
@@ -95,14 +95,14 @@
 🚪🔙 = Backdoor ?? a secret way in
 [gym]
 🏋️💀 = Deadlift ?? the lift that sounds fatal
-🦵📅 = Leg day ?? the workout people skip
-🥤💪🥛 = Protein shake ?? after the gym
-🏋️🪑 = Bench press ?? an exercise
-🧘🧎 = Yoga ?? downward dog
-🏃‍♂️➡️🔁 = Treadmill ?? running and staying in place
+🦵📅 = Leg day | Leg workout ?? the workout people skip
+🥤💪🥛 = Protein shake | Protein | Whey protein | Whey ?? after the gym
+🏋️🪑 = Bench press | Bench | Benching ?? an exercise
+🧘🧎 = Yoga | Meditation | Stretching | Pilates ?? downward dog
+🏃‍♂️➡️🔁 = Treadmill | Running machine | Cardio ?? running and staying in place
 [films]
 🦍🏙️ = King Kong ?? he climbs a famous building
-🍫🏭🎫 = Charlie and the Chocolate Factory | Willy Wonka ?? five golden tickets
+🍫🏭🎫 = Charlie and the Chocolate Factory | Willy Wonka | Willy Wonka & the Chocolate Factory | Willy Wonka and the Chocolate Factory | Wonka ?? five golden tickets
 🐼🥋 = Kung Fu Panda ?? noodles and fists
 [films/starwars]
 ⚔️🌟👨‍👦🖤 = Star Wars | Darth Vader ?? I am your father
@@ -123,13 +123,13 @@
 🏠👦🎄🪤 = Home Alone ?? they forgot somebody
 🏃🍫🪑 = Forrest Gump ?? a box of chocolates
 [series]
-🦑🎮🔴 = Squid Game ?? don't move
+🦑🎮🔴 = Squid Game | Round 6 ?? don't move
 🧛‍♀️🗡️🏫 = Buffy | Buffy the Vampire Slayer ?? high school is hell
 ✈️🏝️❓ = Lost ?? what's in the hatch?
-🩺🏠💊 = House | House M.D. | Dr House ?? it's never lupus
+🩺🏠💊 = House | House M.D. | Dr House | Dr. House | Doctor House ?? it's never lupus
 🍩🟡👨‍👩‍👧‍👦 = The Simpsons | Simpsons ?? d'oh
 🧟🚶🤠 = The Walking Dead | Walking Dead ?? they're slow, but there are many
-📞🟦📦⏳ = Doctor Who ?? a blue box
+📞🟦📦⏳ = Doctor Who | The Doctor | Tardis | Dr Who ?? a blue box
 🐺⚔️🛁 = The Witcher | Witcher ?? toss a coin
 [series/friends]
 🛋️🔄😤 = Pivot | Pivot! ?? moving a sofa up the stairs
@@ -154,13 +154,13 @@
 🐞🎸 = The Beatles | Beatles ?? four men from Liverpool
 🛤️🔥😈 = Highway to Hell ?? by AC/DC
 🟡🌊🚢 = Yellow Submarine ?? we all live there
-🟫🧱🎸 = Pink Floyd | The Wall ?? just another one
-🔫🌹🎸 = Guns N' Roses | Guns and Roses ?? welcome to the jungle
+🟫🧱🎸 = Pink Floyd | The Wall | Another Brick in the Wall ?? just another one
+🔫🌹🎸 = Guns N' Roses | Guns and Roses | Guns'n'Roses | GNR | Guns & Roses ?? welcome to the jungle
 [music/pop]
 💜🌧️ = Purple Rain ?? by Prince
 👠💃👑 = Dancing Queen ?? young and sweet, only seventeen
 🧟‍♂️🕺🌙 = Thriller | Michael Jackson ?? dance like the dead
-☔👩🎤 = Umbrella | Rihanna ?? ella, ella
+☔👩🎤 = Umbrella | Rihanna | Parasol ?? ella, ella
 [music/hiphop]
 🐶🎤🌿 = Snoop Dogg | Snoop ?? a dog in his name
 5️⃣0️⃣🪙🎤 = 50 Cent ?? half a dollar
@@ -169,33 +169,33 @@
 🦢🩰🌊 = Swan Lake ?? a ballet with feathers
 🌙🎹 = Moonlight Sonata ?? Beethoven at night
 [food]
-🍝🍅🥩 = Spaghetti bolognese | Spaghetti | Bolognese ?? Italian, more or less
-🥑🍞 = Avocado toast ?? breakfast for a whole generation
-🐟🍟 = Fish and chips ?? wrapped in newspaper once
-🥜🧈 = Peanut butter ?? it sticks to the roof of your mouth
+🍝🍅🥩 = Spaghetti bolognese | Spaghetti | Bolognese | Pasta | Spag bol | Spaghetti with meatballs | Spaghetti and meatballs | Pasta bolognese ?? Italian, more or less
+🥑🍞 = Avocado toast | Avocado bread | Avocado on toast | Avocado sandwich ?? breakfast for a whole generation
+🐟🍟 = Fish and chips | Fish & chips | Fish and fries ?? wrapped in newspaper once
+🥜🧈 = Peanut butter | Peanutbutter ?? it sticks to the roof of your mouth
 🍌🍞 = Banana bread ?? everyone baked it in 2020
 🍎🥧 = Apple pie ?? as American as...
-🍓🥤 = Strawberry milkshake | Milkshake | Strawberry smoothie | Smoothie ?? pink, through a straw
-🥚🥓 = Bacon and eggs | Eggs and bacon ?? an English morning
+🍓🥤 = Strawberry milkshake | Milkshake | Strawberry smoothie | Smoothie | Strawberry shake | Strawberry juice | Milk shake ?? pink, through a straw
+🥚🥓 = Bacon and eggs | Eggs and bacon | English breakfast | Breakfast | Full English | Eggs & bacon ?? an English morning
 [nature]
-🐺🌕 = Werewolf | Wolf howling at the moon ?? only on some nights
+🐺🌕 = Werewolf | Wolf howling at the moon | Howling wolf | Full moon ?? only on some nights
 🦋🍽️😖 = Butterflies in your stomach | Butterflies in the stomach | Butterflies ?? you feel them when you're in love
-🐝🍯 = Honey bee | Honeybee | Bee ?? it makes something sweet
+🐝🍯 = Honey bee | Honeybee | Bee | Bees | Honey ?? it makes something sweet
 ⬛🐑 = Black sheep ?? every family has one
 🐘👂 = African elephant | Dumbo | Elephant ?? ears like sails
 🌊🐎 = Seahorse | Sea horse ?? the father gives birth
 🌻🌞 = Sunflower ?? it follows the light
-🐻‍❄️🧊 = Polar bear ?? white, on ice
+🐻‍❄️🧊 = Polar bear | Ice bear ?? white, on ice
 [sport]
 🚴🇫🇷💛 = Tour de France ?? three weeks on two wheels
 🏃‍♀️4️⃣2️⃣ = Marathon ?? forty-two of something
-🥇🥈🥉 = Medals | Podium | Olympics ?? three steps
-🏈🏆🇺🇸 = Super Bowl ?? famous for its adverts
-🥊🔔 = Boxing | Boxing match ?? twelve rounds
+🥇🥈🥉 = Medals | Podium | Olympics | Medal ceremony | Olympic medals | Olympic Games ?? three steps
+🏈🏆🇺🇸 = Super Bowl | Superbowl ?? famous for its adverts
+🥊🔔 = Boxing | Boxing match | Boxing ring | Boxer ?? twelve rounds
 [sport/football]
 ⚽🧤 = Goalkeeper | Goalie ?? the only one who may use hands
 🐐🇦🇷⚽ = Lionel Messi | Messi ?? the greatest, many say
-🟨🟨🟥 = Second yellow card | Red card | Sending off | Two yellow cards ?? off you go
+🟨🟨🟥 = Second yellow card | Red card | Sending off | Two yellow cards | Second yellow | Two yellows ?? off you go
 [sport/basketball]
 🏀🙌💥 = Slam dunk | Dunk ?? two points with a bang
 🐂🏀🔴 = Chicago Bulls | Bulls ?? Jordan's team
@@ -232,71 +232,71 @@
 💀🤔👑🇩🇰 = Hamlet ?? that is the question
 👻👻👻🎄💰 = A Christmas Carol | Christmas Carol | Scrooge ?? humbug
 [science]
-🍎⬇️🧠 = Gravity | Newton | Isaac Newton ?? it fell on his head, they say
+🍎⬇️🧠 = Gravity | Newton | Isaac Newton | Newton's apple | Law of gravity ?? it fell on his head, they say
 🕳️⚫⭐ = Black hole ?? nothing gets out
-🐒➡️🧍 = Evolution ?? Darwin's big idea
-👨‍🚀🌕👣 = Moon landing ?? one small step
-💡⚡ = Electricity | Light bulb ?? it comes out of the wall
-🌍🔥🌡️ = Global warming | Climate change ?? the ice is melting
-🦖☄️ = Extinction | Extinction of the dinosaurs | Dinosaur extinction ?? a bad day, 66 million years ago
-🌌🥛 = Milky Way ?? we live in it
+🐒➡️🧍 = Evolution | Theory of evolution | Darwin ?? Darwin's big idea
+👨‍🚀🌕👣 = Moon landing | Apollo 11 | Man on the Moon | First man on the Moon | Neil Armstrong ?? one small step
+💡⚡ = Electricity | Light bulb | Power | Lightbulb | Idea ?? it comes out of the wall
+🌍🔥🌡️ = Global warming | Climate change | Climate crisis | Greenhouse effect ?? the ice is melting
+🦖☄️ = Extinction | Extinction of the dinosaurs | Dinosaur extinction | Meteor | Asteroid | Death of the dinosaurs | Chicxulub ?? a bad day, 66 million years ago
+🌌🥛 = Milky Way | The Milky Way | Galaxy ?? we live in it
 [history]
 🚢🧊1️⃣9️⃣1️⃣2️⃣ = Titanic ?? unsinkable, they said
-👑🪓 = Beheading | Execution | Guillotine | French Revolution ?? the king lost his head
+👑🪓 = Beheading | Execution | Guillotine | French Revolution | Decapitation | Regicide | Off with his head ?? the king lost his head
 🐫🧵🌏 = Silk Road | The Silk Road ?? merchants travelled it for months
 [history/ancient]
-🐴🎁🏛️ = Trojan horse | Trojan War ?? don't trust big presents
+🐴🎁🏛️ = Trojan horse | Trojan War | Troy | Horse of Troy ?? don't trust big presents
 🌋🏛️😱 = Pompeii ?? a bad day near Naples
-🔺🐫👑 = Pyramids | Pyramid | Ancient Egypt ?? very big graves
-🗡️🏟️🦁 = Gladiator | Gladiators | Colosseum ?? thumbs up or down?
+🔺🐫👑 = Pyramids | Pyramid | Ancient Egypt | Pharaoh | Egypt | Giza ?? very big graves
+🗡️🏟️🦁 = Gladiator | Gladiators | Colosseum | Gladiator fight | Coliseum | Arena ?? thumbs up or down?
 🐘🏔️⚔️ = Hannibal ?? an unusual way over the Alps
 [history/medieval]
 ⚔️🌹🌹 = Wars of the Roses | War of the Roses ?? red against white
 🏰🐉🛡️ = Knight | Saint George | Castle ?? shining armour included
-🐀🦠☠️ = Black Death | The Black Death | Plague | The plague ?? the rats got the blame
+🐀🦠☠️ = Black Death | The Black Death | Plague | The plague | Bubonic plague ?? the rats got the blame
 [history/wars]
 🧱🇩🇪🔨 = Berlin Wall | Fall of the Berlin Wall | The Berlin Wall ?? 1989
 🔐⌨️🤫 = Enigma | The Enigma ?? Poles read it first
-🏖️🚢🪖 = D-Day | Normandy | Normandy landings ?? June 1944
+🏖️🚢🪖 = D-Day | Normandy | Normandy landings | D Day | Normandy invasion | Omaha Beach ?? June 1944
 [history/poland]
-🪽🐎⚔️ = Winged hussars | Hussars | Hussar | Winged hussar ?? cavalry with feathers
+🪽🐎⚔️ = Winged hussars | Hussars | Hussar | Winged hussar | Polish hussars | Hussaria | Cavalry ?? cavalry with feathers
 ☀️🌍🔭 = Copernicus | Nicolaus Copernicus ?? he changed the middle
 [travel]
-🗼🥐🇫🇷 = Paris | Eiffel Tower ?? the city of light
-🗽🍎 = New York | New York City | Statue of Liberty ?? the Big Apple
-🚐⛺🔥 = Camping | Road trip ?? marshmallows after dark
-🏖️🍹☀️ = Beach holiday | Holiday | Vacation | Beach ?? two weeks a year
+🗼🥐🇫🇷 = Paris | Eiffel Tower | France | The Eiffel Tower ?? the city of light
+🗽🍎 = New York | New York City | Statue of Liberty | NYC | Big Apple | The Big Apple | The Statue of Liberty ?? the Big Apple
+🚐⛺🔥 = Camping | Road trip | Camping trip | Campfire | Campervan | Vanlife | Van life ?? marshmallows after dark
+🏖️🍹☀️ = Beach holiday | Holiday | Vacation | Beach | Summer holiday | Summer | Beach vacation | Holidays | Tropical holiday | Summer vacation ?? two weeks a year
 🦘🏄🌏 = Australia ?? down under
-🎡☕🌧️ = London ?? mind the gap
-🚣🍕🏛️ = Venice | Italy ?? streets full of water
-✈️😴🕐 = Jet lag ?? awake at three in the morning
+🎡☕🌧️ = London | England | London Eye ?? mind the gap
+🚣🍕🏛️ = Venice | Italy | Gondola ?? streets full of water
+✈️😴🕐 = Jet lag | Jetlag ?? awake at three in the morning
 [cars]
 🏎️🏁🇲🇨 = Formula 1 | Monaco Grand Prix | Formula One ?? very fast, on Sundays
-🚗🔋🔌 = Electric car | Tesla ?? it's quiet and needs a socket
-🚦🔴✋ = Stop | Red light ?? wait for green
-🚗🌧️🧽 = Windscreen wipers | Car wash | Windshield wipers | Wipers ?? left, right, left, right
-🅿️🎫😡 = Parking ticket | Parking fine ?? found under the wiper
-🏍️🧑‍🎤😎 = Biker | Motorcyclist ?? leather and a loud engine
-🛞💨📌 = Flat tyre | Flat tire | Puncture ?? it needs a pump
-🚚📦🏠 = Moving house | Moving | Delivery ?? your things, in a van
+🚗🔋🔌 = Electric car | Tesla | EV | Electric vehicle | Charging station ?? it's quiet and needs a socket
+🚦🔴✋ = Stop | Red light | Red | Traffic lights | Traffic light ?? wait for green
+🚗🌧️🧽 = Windscreen wipers | Car wash | Windshield wipers | Wipers | Rain wipers | Windshield wiper | Carwash ?? left, right, left, right
+🅿️🎫😡 = Parking ticket | Parking fine | Parking | Fine ?? found under the wiper
+🏍️🧑‍🎤😎 = Biker | Motorcyclist | Motorcycle | Motorbike | Biker gang ?? leather and a loud engine
+🛞💨📌 = Flat tyre | Flat tire | Puncture | Flat | Punctured tyre | Burst tyre ?? it needs a pump
+🚚📦🏠 = Moving house | Moving | Delivery | Moving home | House move | Removal van | Moving day | Moving truck ?? your things, in a van
 [home]
-🌹🌿✂️ = Gardening | Pruning ?? it's good for your back, or not
-🔨🖼️🧱 = Hang a picture | Hanging a picture ?? and now it's crooked
-🛁🦆🫧 = Bath | Bubble bath | Rubber duck ?? relaxing, with foam
-🧹🏠✨ = Spring cleaning | Cleaning | Housework ?? once a year, thoroughly
-🍅🏡🪟 = Greenhouse ?? a house of glass
-🪴💧 = Watering plants | Water the plants | Watering ?? don't forget it on holiday
-🛋️🥔📺 = Couch potato ?? somebody who never gets up
-🧦🌀🫧 = Washing machine | Laundry ?? it eats single socks
+🌹🌿✂️ = Gardening | Pruning | Garden | Cutting roses | Trimming ?? it's good for your back, or not
+🔨🖼️🧱 = Hang a picture | Hanging a picture | Hanging pictures | Hang a painting | Hanging a painting | Nailing a picture ?? and now it's crooked
+🛁🦆🫧 = Bath | Bubble bath | Rubber duck | Bathtub | Bubblebath | Bath time | Taking a bath ?? relaxing, with foam
+🧹🏠✨ = Spring cleaning | Cleaning | Housework | House cleaning | Clean house | Sweeping | Clean the house | Cleaning the house ?? once a year, thoroughly
+🍅🏡🪟 = Greenhouse | Green house ?? a house of glass
+🪴💧 = Watering plants | Water the plants | Watering | Water plants | Houseplant | Watering a plant | Water the plant ?? don't forget it on holiday
+🛋️🥔📺 = Couch potato | Sofa potato ?? somebody who never gets up
+🧦🌀🫧 = Washing machine | Laundry | Washing | Doing laundry | Doing the laundry | Washing socks | Laundry day ?? it eats single socks
 [fashion]
-👗⚫ = Little black dress | Black dress ?? every wardrobe has one
-💅✨ = Manicure | Nail polish ?? let it dry first
-👖✂️ = Shorts | Ripped jeans ?? trousers for summer
-💄👄 = Lipstick ?? red, usually
-🕶️🏖️ = Sunglasses ?? cool people wear them indoors
-💇‍♀️✂️ = Haircut | Hairdresser ?? just a little off the ends
+👗⚫ = Little black dress | Black dress | LBD ?? every wardrobe has one
+💅✨ = Manicure | Nail polish | Nails | Nail varnish | Painting nails | Nail art ?? let it dry first
+👖✂️ = Shorts | Ripped jeans | Cut-off jeans | Cutting jeans | Jorts | Cut jeans | Cutoffs ?? trousers for summer
+💄👄 = Lipstick | Make-up | Makeup ?? red, usually
+🕶️🏖️ = Sunglasses | Shades ?? cool people wear them indoors
+💇‍♀️✂️ = Haircut | Hairdresser | Hair cut | Hair salon | Cutting hair ?? just a little off the ends
 👠🕛👸 = Cinderella | Glass slipper ?? home by midnight
-🐆👜 = Leopard print | Animal print | Leopard print bag ?? spots that never go away
+🐆👜 = Leopard print | Animal print | Leopard print bag | Leopard bag | Leopard print handbag | Animal print bag ?? spots that never go away
 [cartoons]
 🐻🍯🎈 = Winnie-the-Pooh | Winnie the Pooh | Pooh ?? a bear with very little brain
 👸🍎💤 = Snow White | Snow White and the Seven Dwarfs ?? seven small friends
@@ -308,20 +308,20 @@
 🐱👢🗡️ = Puss in Boots ?? he has very big eyes
 [myths]
 👼🏹❤️ = Cupid | Eros ?? he shoots, you fall in love
-🔥🐦 = Phoenix ?? it comes back from ashes
+🔥🐦 = Phoenix | Firebird | Fire bird ?? it comes back from ashes
 🐴🦄✨ = Unicorn ?? with one horn
 🏞️🦕🏴󠁧󠁢󠁳󠁣󠁴󠁿 = Loch Ness Monster | Nessie | The Loch Ness Monster ?? something in the lake
 [myths/greek]
 🐂🧍🌀 = Minotaur | The Minotaur ?? lost in the maze
 🐍👩🪨 = Medusa ?? bad hair, worse look
 ☀️🪽💦 = Icarus ?? he should have listened to his father
-🐴🪵🏛️ = Trojan horse | The Trojan horse ?? beware of Greeks bringing gifts
+🐴🪵🏛️ = Trojan horse | The Trojan horse | Troy | Horse of Troy ?? beware of Greeks bringing gifts
 🐕🐕🐕🔥 = Cerberus ?? good boys, three of them
 [myths/norse]
 🔨⚡🧔 = Thor ?? he gave us Thursday
 🌈🌉 = Bifrost | Rainbow bridge ?? the way to Asgard
 [myths/slavic]
-🏠🐔🦵👵 = Baba Yaga ?? knock politely
+🏠🐔🦵👵 = Baba Yaga | Hut on chicken legs ?? knock politely
 🐉🐑💥🏰 = Wawel Dragon | The Wawel Dragon | Smok Wawelski ?? a shoemaker's idea in Kraków
 [myths/chinese]
 🐒👑☁️ = Monkey King | The Monkey King | Sun Wukong | Wukong ?? he travels west
@@ -337,8 +337,8 @@
 🏠👦😱🎄 = Home Alone ?? a film about bad parenting
 🟢👹🎁 = The Grinch | Grinch | How the Grinch Stole Christmas ?? he stole a holiday
 🦌🔴👃 = Rudolph | Rudolph the Red-Nosed Reindeer ?? he goes in front of the sleigh
-🎅🏭 = Santa's workshop | Workshop ?? it's up north
-🔔🔔🎶 = Jingle Bells ?? all the way
-🎄⭐ = Christmas tree ?? it sheds on the carpet
-☃️🥕 = Snowman ?? he hates spring
+🎅🏭 = Santa's workshop | Workshop | Santa's factory | Toy factory | Santa Claus workshop | North Pole ?? it's up north
+🔔🔔🎶 = Jingle Bells | Jingle bell ?? all the way
+🎄⭐ = Christmas tree | Xmas tree ?? it sheds on the carpet
+☃️🥕 = Snowman | Frosty | Olaf ?? he hates spring
 🎅➡️🏠 = Down the chimney | Santa | Santa Claus is coming to town ?? he sees you when you're sleeping

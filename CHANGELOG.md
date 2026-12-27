@@ -2,6 +2,16 @@
 
 The number is in `package.json`, and the start page shows it.
 
+## 0.3
+
+- Every game and topic has an icon of its own, drawn in one style and in the colours of the look.
+- In the creator you pick looks, games and topics by clicking tiles. A look shows a small picture of its landscape.
+- The games on the page with the rewards stand in groups: words, knowledge, logic, quick hands and memory.
+- After a game you get up to three stars and see how much closer the next reward is.
+- Things move where it helps: cards turn, tiles slide and join, liquid pours, groups gather, and questions come and go.
+- Deep dive knows more than 5000 new answers. One that is too exact counts as the simpler one: a mako is a shark, a stetson is a hat, and a Toyota Corolla is a Toyota.
+- The other guessing games take more names for the same thing, and "golden key" is fine when the answer is a key.
+
 ## 0.2.1
 
 - Chess has a new set of pieces, and they glide to their squares.

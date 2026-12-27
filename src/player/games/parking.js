@@ -2,7 +2,7 @@ import { tr } from '../../shared/i18n.js';
 import { h, btn } from '../../shared/dom.js';
 import levels from '../../../data/parking.txt';
 import { D, draw } from '../state.js';
-import { fx } from '../fx.js';
+import { fx, move } from '../fx.js';
 const N = 6,
   ALL = levels
     .trim()
@@ -58,8 +58,14 @@ export default function parking(u) {
   const slide = (i, by) => {
     const c = cars[i],
       [a, b] = room(c);
+    const want = Math.sign(by);
     by = Math.max(-a, Math.min(b, by));
-    if (!by || u.over()) return place(i);
+    if (!by || u.over()) {
+      // Something is in the way: a small knock.
+      const at = c.dir ? `0 ${want * 5}px` : `${want * 5}px 0`;
+      if (want && !u.over()) move(els[i], [{ translate: '0 0' }, { translate: at }, { translate: '0 0' }], 150);
+      return place(i);
+    }
     c[c.dir ? 'y' : 'x'] += by;
     if (was !== i) count++;
     was = i;
@@ -74,7 +80,11 @@ export default function parking(u) {
   };
   const lot = h('div', { className: 'lot' });
   const els = cars.map((c, i) => {
-    const e = h('button', { type: 'button', className: 'car' + (i ? '' : ' mine'), textContent: i ? '' : '🎁' });
+    const e = h('button', {
+      type: 'button',
+      className: 'car' + (i ? '' : ' mine'),
+      textContent: i ? '' : '🎁',
+    });
     if (i) e.style.background = COLOURS[(i - 1) % COLOURS.length];
     let start = null;
     const size = () => lot.clientWidth / N;

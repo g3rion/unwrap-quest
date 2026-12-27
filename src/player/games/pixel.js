@@ -25,8 +25,22 @@ export default async function pixel(u) {
     c.clearRect(0, 0, 240, 240);
     c.drawImage(t, 0, 0, 240, 240);
   };
+  // The whole picture comes out before the result.
+  const finish = (v) => {
+    cv.getContext('2d').drawImage(src, 0, 0);
+    cv.classList.add('sharp');
+    move(
+      cv,
+      [
+        { filter: 'blur(12px)', scale: 0.94 },
+        { filter: 'none', scale: 1 },
+      ],
+      { duration: 450, easing: 'ease-out' },
+    );
+    u.end(v, tr`It was: ${p.n[0]}.`, 500);
+  };
   const miss = (t) => {
-    if (++r > 5) return u.end(0, tr`It was: ${p.n[0]}.`);
+    if (++r > 5) return finish(0);
     paint();
     u.set(STEP[r] - cost);
     move(cv, [{ filter: 'blur(9px)' }, { filter: 'none' }], 260);
@@ -38,7 +52,7 @@ export default async function pixel(u) {
     u.ask(tr('What is it?'), (g) => {
       const x = read(g, p.n, names());
       x.ok
-        ? u.end(STEP[r] - cost, tr`It was: ${p.n[0]}.`)
+        ? finish(STEP[r] - cost)
         : x.name
           ? miss(tr`${was(g, x)}Not that.`)
           : sensible(g)

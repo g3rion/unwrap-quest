@@ -126,7 +126,9 @@ const USES = {
 const named = (st) => (s) =>
   s.replace(st.who.trim() ? /\{(name|imi[eę])\}/gi : /,? *\{(name|imi[eę])\}/gi, () => st.who.trim()).trim();
 const early = (st) => ({
-  ...(new Date(st.openAt) > Date.now() && { openAt: new Date(st.openAt).getTime() }),
+  ...(new Date(st.openAt) > Date.now() && {
+    openAt: new Date(st.openAt).getTime(),
+  }),
   ...(st.teaser?.trim() && { teaser: named(st)(st.teaser) }),
 });
 // Just enough of a gift to look at the countdown before the rest is filled in.

@@ -84,7 +84,11 @@ export function setTheme(id) {
       document.body.classList.remove('turning');
     }, 600);
   }
-  if (old?.dataset.of !== id) document.body.prepend(scene(id));
+  if (old?.dataset.of !== id) {
+    const now = scene(id);
+    now.id = 'scene';
+    document.body.prepend(now);
+  }
   const kinds = t.fall || t.confetti || (t.snow && ['#eaf0e8']);
   if (!kinds || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const c = h('canvas', { id: 'fall' }),

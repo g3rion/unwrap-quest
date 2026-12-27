@@ -76,8 +76,8 @@ npm run test:browser  # from the creator to the reward, in both languages
 The last two need Playwright installed globally. Commit `docs/` together with your change, because the site is served from there.
 
 - `src/creator/`, `src/player/`, `src/shared/`: the creator, the games and what they share.
-- **A new game** is a file in `src/player/games/`, an entry in `src/player/games/index.js` and `src/shared/games.js`, its steps in `src/shared/how.js` and a robot in `test/arcade.js`.
-- **Questions** are plain text in `data/questions/`. `[myths]` starts a topic, `[myths/norse]` a part of it, and a `+` before the bracket closes marks entries for people who know the topic very well.
+- **A new game** is a file in `src/player/games/`, an entry in `src/player/games/index.js` and `src/shared/games.js`, an icon in `src/shared/icons.js`, its steps in `src/shared/how.js` and a robot in `test/arcade.js`.
+- **Questions** are plain text in `data/questions/`. `[myths]` starts a topic, `[myths/norse]` a part of it, and a `+` before the bracket closes marks entries for people who know the topic very well. In `dive.txt` a ` / ` starts the next depth, and `src/player/kinds.js` lists exact words and the simpler ones they count as.
 - **Versions:** the number in `package.json` goes up with every change, `minor` for something new and `patch` for a fix, with a note in `CHANGELOG.md`. A check on pull requests looks after that, and merging makes the tag and the release. New versions open gifts from all the older ones.
 - **Looks** are in `src/shared/theme.js`, the landscapes in `src/shared/scene.js` and the colours in `src/style.css`. Every new screen goes through `screen()` in `src/shared/screen.js`, which slides it in. In the creator, `data-key` tells `src/creator/unfold.js` what to unfold, fold up or move.
 - **Texts** are English in the code, and the Polish ones are in `src/shared/pl.js`. The unit test finds missing ones.

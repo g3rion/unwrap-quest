@@ -3,7 +3,8 @@ import { h, btn } from '../shared/dom.js';
 import { screen } from '../shared/screen.js';
 import { un } from '../shared/bytes.js';
 import { norm } from '../shared/text.js';
-import { face, clock } from '../shared/games.js';
+import { face, clock, grouped } from '../shared/games.js';
+import { gameIcon } from '../shared/icons.js';
 import { safeUrl } from '../shared/gift.js';
 import { D, S, save, sync, reset, total, next, needs, opened, rest, resting } from './state.js';
 import { leave, every } from './loop.js';
@@ -181,10 +182,7 @@ function finale() {
     top
       ? h('p', {
           className: 'mut',
-          textContent: tr`Played most often: ${face(top, D)
-            .slice(0, 2)
-            .map((x, i) => (i ? tr(x) : x))
-            .join(' ')}.`,
+          textContent: tr`Played most often: ${tr(face(top, D)[0])}.`,
         })
       : null,
   );
@@ -221,7 +219,7 @@ let box = null,
   tap = { t: 0 };
 addEventListener('pointerup', (e) => {
   const blank =
-    [document.documentElement, document.body, app].includes(e.target) || e.target.classList?.contains('games');
+    [document.documentElement, document.body, app].includes(e.target) || e.target.matches?.('.games, .band, .gamegrid');
   if (box || !blank || !D?.word || !next() || !app.querySelector('.games')) return;
   const twice = e.timeStamp - tap.t < 450 && Math.hypot(e.pageX - tap.x, e.pageY - tap.y) < 30;
   tap = { t: twice ? 0 : e.timeStamp, x: e.pageX, y: e.pageY };
@@ -278,7 +276,10 @@ export function board(goBack = back, preview = trying) {
       { className: 'road' },
       bar,
       ...D.rewards.map((r) => {
-        const m = h('i', { textContent: S.found[r.id] ? '✓' : '🎁', title: `${r.name}: ${needs(r)}` });
+        const m = h('i', {
+          textContent: S.found[r.id] ? '✓' : '🎁',
+          title: `${r.name}: ${needs(r)}`,
+        });
         m.className = S.found[r.id] ? 'got' : pts >= needs(r) ? 'ready' : '';
         m.style.left = (needs(r) / most) * 100 + '%';
         return m;
@@ -357,8 +358,9 @@ export function board(goBack = back, preview = trying) {
     );
   {
     const g = h('div', { className: 'games' + (fresh ? '' : ' calm') });
-    D.games.forEach((id, i) => {
-      const [ic, n, d] = face(id, D),
+    let i = 0;
+    const tile = (id) => {
+      const [n, d] = face(id, D),
         best = S.best[id],
         pt = h('span', { className: 'pt' });
       const e = h(
@@ -366,14 +368,14 @@ export function board(goBack = back, preview = trying) {
         {
           type: 'button',
           className: 'game',
-          style: `--i:${i}`,
+          style: `--i:${i++}`,
           onclick: () => {
             fx('tick');
             last = id;
             play(id, () => board());
           },
         },
-        h('span', { className: 'ic', textContent: ic }),
+        gameIcon(id, D),
         h('b', { textContent: tr(n) }),
         pt,
         h('span', { className: 'd', textContent: tr(d) }),
@@ -382,14 +384,32 @@ export function board(goBack = back, preview = trying) {
       e.dataset.game = id;
       const tick = () => {
         const w = resting(id);
+        if (e.disabled && !w)
+          move(e, [{ scale: 1 }, { scale: 1.05 }, { scale: 1 }], { duration: 380, easing: 'ease-out' });
         e.disabled = w > 0;
         pt.textContent = w > 0 ? clock(w) : (best ?? '');
         e.style.setProperty('--w', Math.max(0, Math.min(1, w / rest())));
       };
       tick();
       every(tick, 500);
-      g.append(e);
-    });
+      return e;
+    };
+    for (const [, name, ids] of grouped(D.games))
+      g.append(
+        h(
+          'section',
+          { className: 'band' },
+          name
+            ? h(
+                'h3',
+                {},
+                tr(name),
+                h('small', { textContent: `${ids.filter((id) => S.plays[id]).length}/${ids.length}` }),
+              )
+            : '',
+          h('div', { className: 'gamegrid' }, ...ids.map(tile)),
+        ),
+      );
     app.append(
       h('h2', { textContent: now ? tr('Pick a game') : tr('Play on, just for fun'), style: 'margin:26px 0 6px' }),
       h('p', {

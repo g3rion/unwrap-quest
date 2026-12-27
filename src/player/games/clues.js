@@ -43,6 +43,7 @@ export default function clues(u) {
         add();
         u.say(t, 'bad');
       };
+    u.turn();
     u.body.replaceChildren(h('p', { className: 'mut small', textContent: tr`Mystery ${i} of ${cs.length}` }), ul);
     u.body.append(
       u.ask(tr('Your guess'), (g) => {
