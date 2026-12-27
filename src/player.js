@@ -12,6 +12,7 @@ import { every, leave } from './player/loop.js';
 import { openHash, openFile } from './shared/gift.js';
 import { STORE } from './shared/online.js';
 import { setTheme } from './shared/theme.js';
+import './shared/lively.js';
 import { get, put, del, keys } from './shared/store.js';
 import { enter } from './shared/nav.js';
 import { open } from './player/state.js';

@@ -2,6 +2,7 @@ import { tr } from '../../shared/i18n.js';
 import { h, btn } from '../../shared/dom.js';
 import { sensible } from '../state.js';
 import { read, was, start, names } from '../match.js';
+import { about } from '../category.js';
 import { norm } from '../../shared/text.js';
 
 export default function typed(u, qs, sec, view, exact) {
@@ -16,6 +17,7 @@ export default function typed(u, qs, sec, view, exact) {
     let tries = 0,
       cost = 0;
     u.turn();
+    u.about(about(q, q.n[0]));
     u.body.replaceChildren(h('p', { className: 'mut small', textContent: tr`${i} of ${qs.length}` }), view(q));
     u.body.append(
       u.ask(tr('Your answer'), (g) => {
@@ -30,6 +32,7 @@ export default function typed(u, qs, sec, view, exact) {
         } else if (!x.name && !sensible(g)) u.say(tr`“${g}” isn’t in my dictionary. That was free.`, 'bad');
         else {
           tries++;
+          u.slip();
           u.say(tr`${was(g, x)}Not ${x.name || g}.`, 'bad');
         }
       }),

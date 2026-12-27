@@ -68,6 +68,7 @@ export default function groups(u) {
           tiles = tiles.filter((x) => !sel.includes(x));
           sel = [];
           u.say(tr('Correct.'), 'ok');
+          u.about('');
           u.pip('full');
           draw_();
           move(
@@ -87,6 +88,12 @@ export default function groups(u) {
             (c === 3 ? tr('One away. ') : tr('No. ')) + tr`${lives} ${lives === 1 ? 'mistake' : 'mistakes'} left.`,
             'bad',
           );
+          // The name of a group they haven’t found
+          if (lives === 2) {
+            const left = [0, 1, 2, 3].filter((i) => !solved.includes(i));
+            u.about(tr`One of the groups: ${gs[left[rnd(left.length)]].n}.`, 1);
+            u.slip();
+          }
           if (!lives) return lose(tr('Out of mistakes. These were the groups you missed.'));
           draw_();
         }

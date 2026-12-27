@@ -10,7 +10,7 @@
 
 ## How it works
 
-1. Open **Make a gift** and answer four questions: what you're giving, who it's for, the occasion and how long they should play. Press **My gift is ready**.
+1. Open **Make a gift** and answer four questions: what you're giving, who it's for, the theme and how long they should play. Press **My gift is ready**.
 2. Want more say? Go through the steps and pick the games, the topics they like and your own questions. All of it is filled in already, so you can skip what you don't care about.
 3. Press **Try it** and play a round yourself.
 4. Press **Make the link** and send it. If you'd rather send a file, press **Make a file**. They open it on the start page under **Open a gift**.

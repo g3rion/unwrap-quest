@@ -4,10 +4,10 @@ import { norm } from '../../shared/text.js';
 import typed from './typed.js';
 
 export default function scramble(u) {
-  const ws = draw('scramble', 4, P.wordle).map(({ w, hint }) => {
+  const ws = draw('scramble', 4, P.wordle).map(({ w, hint, topic, sub, mine }) => {
     let s = w;
     for (let k = 0; k < 30 && s === w; k++) s = shuffle(w).join('');
-    return { q: s, n: [w], hint };
+    return { q: s, n: [w], hint, topic, sub, mine };
   });
   typed(
     u,

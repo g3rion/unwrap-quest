@@ -16,6 +16,13 @@ import { opening } from './opening.js';
 import { play } from './play.js';
 const app = document.getElementById('app');
 
+// An arrow that drops into a tray, and a tick once it was pressed
+const saveIcon = () => {
+  const e = h('i', { ariaHidden: 'true' });
+  e.innerHTML =
+    '<svg viewBox="0 0 24 24"><path class="arrow" d="M12 3v11m-5-5 5 5 5-5"/><path class="tray" d="M4 15v5h16v-5"/><path class="check" d="m7 11 4 4 7-9"/></svg>';
+  return e;
+};
 // A reward is { id, name, need, type, ... }: text (a key, code or message), link (url) or file (file, mime, data).
 function contents(r) {
   if (r.type === 'link') {
@@ -31,7 +38,26 @@ function contents(r) {
       'div',
       {},
       picture ? h('img', { src: url, alt: r.name, className: 'gift-pic' }) : null,
-      h('p', {}, h('a', { href: url, download: r.file, textContent: tr('Save ') + r.file })),
+      h(
+        'p',
+        {},
+        h(
+          'a',
+          {
+            href: url,
+            download: r.file,
+            className: 'save',
+            onclick: (e) => {
+              const a = e.currentTarget;
+              a.classList.remove('done');
+              void a.offsetWidth;
+              a.classList.add('done');
+            },
+          },
+          saveIcon(),
+          h('span', { textContent: tr('Save ') + r.file }),
+        ),
+      ),
     );
   }
   const copy = btn(tr('Copy'), async () => {

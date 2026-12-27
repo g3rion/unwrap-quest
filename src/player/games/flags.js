@@ -43,9 +43,11 @@ export default function flags(u) {
         return u.say(tr`That was ${local(f.n[0])}.`, 'bad');
       }
       cover.children[order[r]].className = 'off';
+      u.slip();
       u.say(t, 'bad');
     };
     u.turn();
+    u.about(P.places[f.n[0]] ? tr`Continent: ${localPart(P.places[f.n[0]])}.` : '', 3);
     u.body.replaceChildren(
       h('p', { className: 'mut small', textContent: tr`Flag ${i} of ${fs.length}` }),
       h(

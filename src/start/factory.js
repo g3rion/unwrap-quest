@@ -23,7 +23,7 @@ import {
   CARRIERS,
   COLOURS,
 } from './paint.js';
-import { beam, dark, halo, lit, pale, time } from './light.js';
+import { beam, cone, dark, halo, lit, pale, time } from './light.js';
 let back, view, win, falls, things, gears, bots, u, belt, ground, speed, lever, run, next, wrap, lamps, steam, flying;
 let veil, veiled, press;
 const HALL = {
@@ -289,6 +289,19 @@ function outside() {
 }
 const newBot = (i) => ({ i, x: 0, way: i % 2 ? 1 : -1, hot: 0, jump: 0, hi: 0, hat: 0, v: 0, p: rnd(0, 9), wait: 0 });
 
+// The light below a lamp, that swings with it
+function under(q, l, r, colour, o) {
+  if (l.l < 0.02) return;
+  q.save();
+  q.translate(l.x, 0);
+  q.rotate(-l.a);
+  q.translate(0, l.y + 9 * u);
+  cone(q, 37 * u, r, (g) => {
+    g.addColorStop(0, `rgba(${colour},${o})`);
+    g.addColorStop(1, `rgba(${colour},0)`);
+  });
+  q.restore();
+}
 export const factory = {
   start() {
     things = [];
@@ -445,6 +458,7 @@ export const factory = {
     press = Math.max(0, press - dt * 0.8);
     steam = Math.max(0, steam - dt);
     x.drawImage(back.c, -30 - v.x * 5, 0, back.w, back.h);
+    beam(win.x, win.y, win.w, win.h, stage.H, -1, ground, true);
     this.window(dt, hit.window);
     for (const g of gears) this.gear(g, dt, hit.gear === g);
     this.pipe(dt, hit.valve);
@@ -474,10 +488,10 @@ export const factory = {
     flying = flying.filter((f) => f.y > -60 * u);
     this.shade();
     for (const b of bots) this.robot(b, dt, hit.bot === b);
-    beam(win.x, win.y, win.w, win.h, stage.H, -1);
+    beam(win.x, win.y, win.w, win.h, stage.H, -1, ground, false);
     x.save();
     x.globalCompositeOperation = 'lighter';
-    for (const l of lamps) halo(l.x, l.y + 24 * u, 330 * u, '255,215,140', 0.26 * l.l);
+    for (const l of lamps) under(x, l, 560 * u, '255,215,140', 0.031 * l.l);
     x.restore();
   },
   shade() {
@@ -500,7 +514,10 @@ export const factory = {
       c.fillStyle = g;
       c.fillRect(a - r, b - r, r * 2, r * 2);
     };
-    for (const l of lamps) hole(l.x, l.y + 40 * u, 460 * u, l.l);
+    for (const l of lamps) {
+      hole(l.x + Math.sin(l.a) * l.y, l.y - 6 * u, 90 * u, 0.55 * l.l);
+      under(c, l, 640 * u, '0,0,0', 0.2 * l.l);
+    }
     hole(this.box.x, belt - 110 * this.box.s, 210 * this.box.s, 0.85);
     hole(this.to, belt - 30 * u, 170 * u, 0.7);
     c.fillStyle = 'rgba(0,0,0,.9)';

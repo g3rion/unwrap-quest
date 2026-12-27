@@ -23,7 +23,7 @@ import {
   COLOURS,
   TOYS,
 } from './paint.js';
-import { beam, dark, halo, lit, pale, time } from './light.js';
+import { beam, cone, dark, halo, lit, pale, time } from './light.js';
 let back, view, parts, falls, train, lamp, fire, glow, notes, u, base, veil, veiled;
 const ROOM = {
   winter: { wall: '#58798f', print: 'snow', rug: ['#3d6c88', '#e6eef6', '#8fb8d2'], hang: 'snow', fire: true },
@@ -300,6 +300,10 @@ export const roomScene = {
     glow = mix(glow, fire, Math.min(1, dt * 3));
     lamp.l = mix(lamp.l, lamp.on ? 1 : 0, Math.min(1, dt * 9));
     x.drawImage(back.c, -30 - v.x * 5, 0, back.w, back.h);
+    const w = parts.find((p) => p.id === 'window'),
+      open = (w.o || 0) < 0.6,
+      shine = (flat) => open && beam(w.x - w.w / 2, w.y, w.w, w.h, stage.H, 1, base, flat);
+    shine(true);
     const front = ['train', 'cat'];
     for (const p of parts) {
       if (front.includes(p.id)) continue;
@@ -317,8 +321,7 @@ export const roomScene = {
     this.cat(c, dt);
     x.restore();
     this.shade();
-    const w = parts.find((p) => p.id === 'window');
-    if ((w.o || 0) < 0.6) beam(w.x - w.w / 2, w.y, w.w, w.h, stage.H, 1);
+    shine(false);
     // The fire warms everything near it.
     const f = parts.find((p) => p.id === 'fire');
     x.save();
@@ -331,7 +334,15 @@ export const roomScene = {
       glow * (0.2 + 0.03 * Math.sin(now * 9) + 0.02 * Math.sin(now * 23)),
     );
     const l = parts.find((p) => p.id === 'lamp');
-    if (l) halo(l.x + lamp.a * 130 * u, 160 * u, 400 * u, '255,205,120', 0.22 * lamp.l);
+    if (l && lamp.l > 0.02) {
+      x.translate(l.x, 0);
+      x.rotate(-lamp.a);
+      x.translate(0, 158 * l.s);
+      cone(x, 42 * l.s, 560 * u, (g) => {
+        g.addColorStop(0, `rgba(255,205,120,${0.031 * lamp.l})`);
+        g.addColorStop(1, 'rgba(255,205,120,0)');
+      });
+    }
     x.restore();
   },
   // Darkness with holes where the light is
@@ -355,7 +366,19 @@ export const roomScene = {
     };
     for (const p of parts) {
       if (p.id === 'fire') hole(p.x, p.y - 60 * p.s, (430 + 12 * Math.sin(now * 11)) * p.s, 0.95 * glow);
-      if (p.id === 'lamp') hole(p.x, 170 * u, 520 * u, lamp.l);
+      if (p.id === 'lamp' && lamp.l > 0.02) {
+        // The shade itself, and the light below it
+        hole(p.x + Math.sin(lamp.a) * 130 * u, 130 * u, 100 * u, 0.55 * lamp.l);
+        c.save();
+        c.translate(p.x, 0);
+        c.rotate(-lamp.a);
+        c.translate(0, 158 * p.s);
+        cone(c, 42 * p.s, 640 * u, (g) => {
+          g.addColorStop(0, `rgba(0,0,0,${0.2 * lamp.l})`);
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+        });
+        c.restore();
+      }
       if (p.id === 'window' && !p.shut) {
         c.fillStyle = 'rgba(0,0,0,.85)';
         c.fillRect(p.x - p.w / 2, p.y, p.w, p.h);
@@ -455,9 +478,9 @@ export const roomScene = {
     x.rotate(-lamp.a);
     x.scale(p.s, p.s);
     box(x, '#2a2230', -1.5, 0, 3, 112);
-    const c = blend(room().rug[2], '#fff0c0', 0.5 * lamp.l + 0.15 * p.hot);
+    const c = blend(room().rug[2], '#ffb060', 0.14 * lamp.l + 0.15 * p.hot);
     shape(x, c, [-17, 108], [17, 108], [44, 156], [-44, 156]);
-    box(x, room().rug[1], -46, 152, 92, 6, 3);
+    box(x, blend(room().rug[1], '#fff0c0', 0.6 * lamp.l), -46, 152, 92, 6, 3);
     x.fillStyle = blend('#8a8494', '#fff6d0', lamp.l);
     x.beginPath();
     x.arc(0, 157, 13, 0, Math.PI);

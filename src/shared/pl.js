@@ -52,7 +52,7 @@ export default {
   'Scratch card': 'Zdrapka',
   'Box to unwrap': 'Pudełko do rozpakowania',
   Remove: 'Usuń',
-  Occasion: 'Okazja',
+  Theme: 'Motyw',
   Look: 'Wygląd',
   Title: 'Tytuł',
   'Opening message': 'Wiadomość na start',
@@ -142,7 +142,7 @@ export default {
     'Odpowiedz na cztery pytania i prezent jest gotowy do wysłania. Potem możesz wszystko zmienić.',
   'What are you giving?': 'Co dajesz?',
   'Who is it for?': 'Dla kogo?',
-  'What’s the occasion?': 'Jaka to okazja?',
+  'What should it look like?': 'Jak ma wyglądać?',
   'Set everything myself': 'Ustawię wszystko po swojemu',
   'My gift is ready': 'Prezent gotowy',
   'Use only my questions here': 'Używaj tu tylko moich pytań',
@@ -783,7 +783,7 @@ export default {
   // Snake
   'Eaten: {0} of {1}. Lives: {2}.': 'Zjedzone: {0} z {1}. Życia: {2}.',
   'You ate {0} of {1}.': 'Zjedzone: {0} z {1}.',
-  'Ouch. One more life.': 'Au. Zostało jedno życie.',
+  'Ouch. {0} {1} left.': (n) => (n === 1 ? 'Au. Zostało jedno życie.' : `Au. Zostały ${n} życia.`),
   'The snake is full.': 'Wąż jest najedzony.',
   Up: 'W górę',
   Left: 'W lewo',
@@ -1005,7 +1005,16 @@ export default {
   'The words under the grid are hidden among the letters.': 'Słowa spod planszy są ukryte wśród liter.',
   'Drag across a word from its first letter to its last, or tap both ends.':
     'Przeciągnij po słowie od pierwszej do ostatniej litery albo stuknij oba końce.',
-  'Copy the sentence exactly as it stands.': 'Przepisz zdanie dokładnie tak, jak jest.',
+  'Type the sentence right where it stands. What is right lights up, and mistakes turn red.':
+    'Pisz prosto w zdaniu, które widzisz. Dobre litery się rozjaśniają, a błędy robią się czerwone.',
+  'Words a minute: {0}. Mistakes: {1}.': 'Słów na minutę: {0}. Błędy: {1}.',
+  'Category: {0}.': 'Kategoria: {0}.',
+  'Continent: {0}.': 'Kontynent: {0}.',
+  'One of the groups: {0}.': 'Jedna z grup: {0}.',
+  Sayings: 'Powiedzenia',
+  'Fun and games': 'Zabawa',
+  'Feelings, ideas and words from every day': 'Uczucia, pomysły i słowa z życia',
+  Art: 'Sztuka',
   'Solve the sum, type the answer and press Enter.': 'Policz, wpisz wynik i naciśnij Enter.',
   'You have one minute. Do as many as you can.': 'Masz minutę. Zrób jak najwięcej działań.',
   'Fill squares to make a picture. The numbers say how many squares in a row belong together.':
@@ -1038,7 +1047,8 @@ export default {
   'Steer the snake with the arrows on the keyboard or on the screen, or by swiping.':
     'Steruj wężem strzałkami na klawiaturze lub na ekranie albo przesuwając palcem.',
   'Eat to grow and collect points.': 'Jedz, żeby rosnąć i zbierać punkty.',
-  'Do not run into yourself. You have two lives.': 'Nie wpadnij na siebie. Masz dwa życia.',
+  'Do not run into the walls or into yourself. You have three lives.':
+    'Nie wpadnij na ścianę ani na siebie. Masz trzy życia.',
   'Swipe or press an arrow, and all tiles slide that way.':
     'Przesuń palcem albo naciśnij strzałkę, a wszystkie liczby pojadą w tę stronę.',
   'Two equal numbers that meet become one, twice as big.':
@@ -1080,8 +1090,8 @@ export default {
   'Add one reward or several and set how many points each one needs. The slider sets how long it should take, and the points follow it. A reward can carry a message, and it can hide under a scratch card or in a box.':
     'Dodaj jedną nagrodę lub kilka i ustaw, ile punktów potrzeba na każdą. Suwakiem wybierasz, ile ma trwać granie, a punkty dopasują się same. Do nagrody możesz dołączyć wiadomość, a samą nagrodę ukryć pod zdrapką albo w pudełku.',
   '2. Look': '2. Wygląd',
-  'Pick the occasion, type their name, and write a message for the start and one for the end. {name} in a text turns into their name.':
-    'Wybierz okazję, wpisz imię tej osoby i napisz wiadomość na start oraz na koniec. Wpisane w tekście {imię} zamieni się w jej imię.',
+  'Pick a theme, type their name, and write a message for the start and one for the end. {name} in a text turns into their name.':
+    'Wybierz motyw, wpisz imię tej osoby i napisz wiadomość na start oraz na koniec. Wpisane w tekście {imię} zamieni się w jej imię.',
   '3. Games': '3. Gry',
   'Take a ready-made set or tick the games yourself. Then choose what they like and how well they know it, so nobody gets questions about things they have never heard of. Some topics can be narrowed down, for example to one mythology or one series. If the gift is for a child, tick that at the top, and the games, the questions and the time follow.':
     'Weź gotowy zestaw albo zaznacz gry samodzielnie. Potem wybierz, co ta osoba lubi i jak dobrze się na tym zna, żeby nie dostała pytań o rzeczy, o których nigdy nie słyszała. Niektóre tematy możesz zawęzić, na przykład do jednej mitologii albo jednego serialu. Jeśli prezent jest dla dziecka, zaznacz to na górze, a gry, pytania i czas się dopasują.',

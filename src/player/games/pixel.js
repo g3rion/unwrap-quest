@@ -2,6 +2,7 @@ import { tr } from '../../shared/i18n.js';
 import { h, btn } from '../../shared/dom.js';
 import { P, sensible, draw } from '../state.js';
 import { read, was, start, names } from '../match.js';
+import { about } from '../category.js';
 import { move } from '../fx.js';
 const STEP = [100, 90, 80, 65, 50, 30];
 
@@ -45,10 +46,12 @@ export default async function pixel(u) {
   const miss = (t) => {
     if (++r > 5) return finish(0);
     paint();
+    u.slip();
     u.set(STEP[r] - cost);
     move(cv, [{ filter: 'blur(9px)' }, { filter: 'none' }], 260);
     u.say(t, 'bad');
   };
+  u.about(about(p, p.n[0]));
   u.set(100);
   u.body.append(
     cv,

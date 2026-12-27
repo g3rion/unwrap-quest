@@ -7,6 +7,7 @@
   --ink: #eaf0e8;
   --mut: #9cb0a7;
   --hot: #ffb950;
+  --soon: #ffcb52;
   --red: #e5566a;
   --ok: #6fcf97;
   --ice: #8fd6de;
@@ -1213,6 +1214,7 @@ details > div {
   --ink: #26231d;
   --mut: #645e51;
   --hot: #e0a526;
+  --soon: #8a5c00;
   --red: #c23b50;
   --ok: #24794a;
   --ice: #17697a;
@@ -1832,7 +1834,8 @@ details > div {
   gap: 14px 12px;
   justify-content: center;
   max-width: 420px;
-  margin: 14px auto 18px;
+  /* A glass that pours leans over the others, so it needs room above it. */
+  margin: 76px auto 18px;
 }
 .glass {
   display: flex;
@@ -1873,7 +1876,7 @@ details > div {
   max-width: 390px;
   margin: 0 auto 12px;
   padding: 3px;
-  border: 2px solid var(--line);
+  border: 3px solid var(--mut);
   border-radius: 10px;
   background: var(--deep);
   touch-action: none;
@@ -3712,7 +3715,7 @@ dialog .question {
 }
 .soon > .flaw,
 .soon > div > .flaw {
-  color: var(--hot);
+  color: var(--soon);
 }
 .fine > .flaw {
   color: var(--ok);
@@ -3732,7 +3735,7 @@ details.bad > div > textarea {
 }
 .soon[data-check] > :is(input, textarea),
 details.soon > div > textarea {
-  border-color: var(--hot);
+  border-color: var(--soon);
 }
 .filed.bad,
 details.bad {
@@ -4341,4 +4344,182 @@ body[data-sky='day'] .ways {
 }
 .kids .card input {
   font-size: 22px;
+}
+
+/* Speed typing: the field lies over the text, and the text shows what was typed. */
+.sheet {
+  position: relative;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--deep);
+  cursor: text;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.sheet:focus-within {
+  border-color: var(--hot);
+  box-shadow: 0 0 0 1px var(--hot);
+}
+.sheet .typing {
+  margin: 0;
+  font-size: 22px;
+}
+.sheet textarea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  font-size: 16px;
+  resize: none;
+  cursor: text;
+}
+.sheet .no {
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--bad) 26%, transparent);
+}
+.sheet:not(:focus-within) .at {
+  animation: none;
+  border-color: var(--mut);
+}
+.tip.topic {
+  border-left: 3px solid var(--soon);
+}
+/* Saves the file of a reward */
+a.save {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 13px 22px;
+  border-radius: 12px;
+  background: var(--hot);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--hot) 55%, #000);
+  color: #17130a;
+  font:
+    700 17px/1.4 'Segoe UI',
+    system-ui,
+    sans-serif;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition:
+    translate 0.12s,
+    box-shadow 0.12s,
+    filter 0.15s;
+}
+.key a.save span {
+  font: inherit;
+}
+.save:hover {
+  filter: brightness(1.08);
+}
+.save:active {
+  translate: 0 3px;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--hot) 55%, #000);
+}
+.save i {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+.save path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.save .arrow {
+  animation: drop 1.5s ease-in-out infinite;
+}
+@keyframes drop {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(4px);
+  }
+}
+.save .check {
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+}
+.save.done .arrow {
+  animation: into 0.35s ease-in forwards;
+}
+@keyframes into {
+  to {
+    transform: translateY(9px);
+    opacity: 0;
+  }
+}
+.save.done .check {
+  animation: ticked 0.35s 0.3s ease-out forwards;
+}
+@keyframes ticked {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.save.done {
+  animation: saved 0.5s 0.3s ease-out;
+}
+@keyframes saved {
+  40% {
+    scale: 1.05;
+    box-shadow: 0 4px 26px color-mix(in srgb, var(--hot) 70%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .save .arrow {
+    animation: none;
+  }
+}
+
+/* The landscape behind the page: its things react to a click, see lively.js. */
+.place svg {
+  overflow: visible;
+}
+.place [data-act] {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.place .near {
+  filter: brightness(1.22);
+}
+html.reach,
+html.reach body {
+  cursor: pointer;
+}
+.place .glow {
+  transition: opacity 0.25s;
+}
+.place .glow.off {
+  opacity: 0.12;
+}
+.place .bit {
+  position: absolute;
+  color: var(--hot);
+  font-style: normal;
+  line-height: 1;
+}
+.place .bit.paper {
+  width: 9px;
+  height: 13px;
+  border-radius: 2px;
+}
+.place .meteor {
+  position: absolute;
+  width: 150px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--ink));
+  transform-origin: 0 50%;
 }

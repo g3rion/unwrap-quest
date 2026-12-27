@@ -1,4 +1,4 @@
-import { tr } from '../../shared/i18n.js';
+import { tr, getLang } from '../../shared/i18n.js';
 import { h, btn } from '../../shared/dom.js';
 import { P, draw } from '../state.js';
 import { was, start } from '../match.js';
@@ -46,11 +46,15 @@ export default function outline(u) {
       }, 1100);
     };
     const wrong = (t) => {
-      if (++miss < V.length) return u.say(t, 'bad');
+      if (++miss < V.length) {
+        u.slip();
+        return u.say(t, 'bad');
+      }
       go(0);
       u.say(tr`That was ${local(n)}.`, 'bad');
     };
     u.turn();
+    u.about(tr`Continent: ${localPart(partOf(n))}.`);
     u.body.replaceChildren(
       h('p', { className: 'mut small', textContent: tr`Country ${i} of ${all.length}` }),
       pic,
@@ -67,7 +71,7 @@ export default function outline(u) {
         wrong(
           was(g, x) +
             (there
-              ? tr`Not ${x.name}. It lies about ${(Math.round(km(there, here) / 100) * 100 || 100).toLocaleString()} km ${WAYS[heading(there, here)]}.`
+              ? tr`Not ${x.name}. It lies about ${(Math.round(km(there, here) / 100) * 100 || 100).toLocaleString(getLang())} km ${WAYS[heading(there, here)]}.`
               : tr`Not ${x.name}.`),
         );
       }),

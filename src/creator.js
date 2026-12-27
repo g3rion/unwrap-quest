@@ -2,6 +2,7 @@
 import { tr } from './shared/i18n.js';
 import './style.css';
 import { setTheme } from './shared/theme.js';
+import './shared/lively.js';
 import { open } from './player/state.js';
 import { board } from './player/board.js';
 import { rehearse } from './player/wait.js';
