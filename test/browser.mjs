@@ -94,7 +94,7 @@ const place = async (el) => {
   }
 };
 const need = () => p.locator('.need').evaluateAll((x) => x.map((i) => +i.value));
-assert.deepEqual(await need(), [1350]);
+assert.deepEqual(await need(), [1400]);
 await at(2);
 for (const g of ['Word guess', 'Deep dive', 'Name that tune', 'Four groups', 'Flag peek', 'Secret writing'])
   await p.getByRole('checkbox', { name: g, exact: true }).uncheck();
@@ -109,7 +109,7 @@ await b('Use the recommended points').click();
 await at(2);
 for (const g of ['Deep dive', 'Name that tune', 'Four groups', 'Flag peek', 'Secret writing'])
   await p.getByRole('checkbox', { name: g, exact: true }).check();
-assert.deepEqual(await need(), [1350]);
+assert.deepEqual(await need(), [1400]);
 step('recommended points follow the games');
 await at(4);
 await p.getByLabel('Password to open it').fill('sesame street');

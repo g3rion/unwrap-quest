@@ -1,4 +1,7 @@
 // node test/unit.mjs
+import { crossing } from '../src/player/crossing.js';
+import { COURSES, mirrored } from '../src/player/golf-rules.js';
+import { golfer } from './golfer.js';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { suggest } from '../src/creator/analyze.js';
@@ -529,7 +532,7 @@ for (let n = 1; n <= ids.length; n++)
   const st = fresh();
   setLang('en');
   tune(st);
-  assert.equal(st.rewards[0].need, 1350);
+  assert.equal(st.rewards[0].need, 1400);
   st.off = ids.slice(20);
   setLang('en');
   tune(st);
@@ -836,7 +839,7 @@ for (const l of ['en', 'pl'])
   delete old.had;
   old.off = ['snake'];
   const now = restored(JSON.parse(JSON.stringify(old)));
-  for (const id of ['place', 'outline', 'year', 'jigsaw', 'tower', 'common', 'know'])
+  for (const id of ['place', 'outline', 'year', 'jigsaw', 'tower', 'common', 'know', 'cross', 'golf'])
     assert.ok(now.off.includes(id), id);
   assert.ok(now.off.includes('snake') && !now.off.includes('pest'));
   now.off = [];
@@ -859,5 +862,35 @@ for (const l of ['en', 'pl'])
   assert.ok(toGift(st).games.includes('know') && toGift(st).photos.length === 1);
   st.off = ['jigsaw'];
   assert.ok(!('photos' in toGift(st)));
+}
+// Mini crossword: every word stands in the grid, touches another one, and nothing else can be read next to it.
+for (const list of [questionsFor(['general'], {}, [], {}, 'en'), questionsFor(['general'], {}, [], {}, 'pl')].map((x) =>
+  x.questions.wordle.map((e) => e.w).filter((w) => w.length < 10),
+))
+  for (let n = 0; n < 60; n++) {
+    const some = [...list].sort(() => Math.random() - 0.5).slice(0, 26),
+      c = crossing(some, 7, 9),
+      grid = Array.from({ length: c.h }, () => Array(c.w).fill(' '));
+    for (const p of c.words)
+      [...some[p.i]].forEach((l, k) => {
+        const [x, y] = p.down ? [p.x, p.y + k] : [p.x + k, p.y];
+        assert.ok([' ', l].includes(grid[y][x]));
+        grid[y][x] = l;
+      });
+    const rows = grid.map((r) => r.join('')),
+      cols = grid[0].map((_, x) => grid.map((r) => r[x]).join('')),
+      seen = [...rows, ...cols].flatMap((r) => r.split(/ +/)).filter((w) => w.length > 1);
+    assert.ok(c.words.length >= 5 && c.w <= 9 && c.h <= 9, `${c.words.length} words`);
+    assert.deepEqual(seen.sort(), c.words.map((p) => some[p.i]).sort());
+  }
+assert.equal(crossing(['kot'], 7, 9).words.length, 1);
+assert.equal(crossing([], 7, 9), null);
+// Mini golf: every hole can be played within its par, also in the mirror.
+for (const [i, c] of COURSES.flatMap((c) => [c, mirrored(c)]).entries()) {
+  const play = golfer(c);
+  let at = c.ball,
+    n = 1;
+  for (let r; (r = play(at)).end !== 'in' && n < 9; n++) at = r.at;
+  assert.ok(n <= c.par, `course ${i >> 1} takes ${n} strokes`);
 }
 console.log('unit tests passed');

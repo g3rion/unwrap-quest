@@ -1435,6 +1435,41 @@ export default {
   '{0} of {1} boxes stand.': 'Stojące pudełka: {0} z {1}.',
   'It fell off.': 'Spadło.',
   'Exactly on top!': 'Idealnie na środku!',
+  'Mini crossword': 'Mini krzyżówka',
+  'Seven words that cross each other.': 'Siedem haseł, które się krzyżują.',
+  'Mini golf': 'Mini golf',
+  'Five holes, as few strokes as you can.': 'Pięć dołków w jak najmniej uderzeń.',
+  'Pick a square or a clue and type the word. Tap a square again to switch between across and down.':
+    'Wybierz pole albo podpowiedź i wpisz hasło. Ponowne dotknięcie pola zmienia kierunek: poziomo albo pionowo.',
+  'A word that fits turns green and stays. Its letters help you with the ones that cross it.':
+    'Dobre hasło robi się zielone i zostaje. Jego litery pomagają w hasłach, które je przecinają.',
+  'Accents and capitals don’t matter. One letter can be revealed for a few points.':
+    'Możesz pisać bez polskich znaków i wielkich liter. Jedną literę odsłonisz za kilka punktów.',
+  'Pull back from the ball like with a slingshot and let go. The longer the arrow, the harder the shot.':
+    'Odciągnij piłkę jak w procy i puść. Im dłuższa strzałka, tym mocniejsze uderzenie.',
+  'Sand slows the ball down, water costs a stroke, and arrows on the grass show where it slopes.':
+    'Piasek hamuje piłkę, woda kosztuje jedno uderzenie, a strzałki na trawie pokazują, w którą stronę teren opada.',
+  'Every hole has a par. Stay within it for full points. Each stroke more costs a little.':
+    'Każdy dołek ma normę uderzeń. Zmieść się w niej, a dostaniesz komplet punktów. Każde uderzenie więcej trochę kosztuje.',
+  Letters: 'Litery',
+  across: 'poziomo',
+  down: 'pionowo',
+  'Words across': 'Poziomo',
+  'Words down': 'Pionowo',
+  'Mixed letters: {0}': 'Pomieszane litery: {0}',
+  '{0} {1} doesn’t fit yet.': '{0} {1}: jeszcze nie pasuje.',
+  'Every word is in its place.': 'Wszystkie hasła na miejscu.',
+  'The letter is {0}.': 'To litera {0}.',
+  'Out of time. {0} of {1} words.': 'Koniec czasu. Hasła: {0} z {1}.',
+  'Hole {0} of {1}. Par {2}, strokes: {3}.': 'Dołek {0} z {1}. Norma: {2}, uderzenia: {3}.',
+  '{0} holes played.': 'Dołki rozegrane: {0}.',
+  'Hole in one!': 'Dołek za pierwszym razem!',
+  'In the hole!': 'W dołku!',
+  'In the hole, {0} over par.': 'W dołku, {0} ponad normę.',
+  'Splash! Back to where it was.': 'Plusk! Piłka wraca na poprzednie miejsce.',
+  '{0} strokes are enough. On to the next one.': '{0} uderzeń wystarczy. Pora na następny dołek.',
+  'Pull back from the ball and let go. Or use the arrow keys and space.':
+    'Odciągnij piłkę i puść. Możesz też użyć strzałek i spacji.',
   'The whole tower stands.': 'Cała wieża stoi.',
   Drop: 'Upuść',
   Year: 'Rok',

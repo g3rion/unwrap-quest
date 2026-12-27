@@ -40,14 +40,16 @@ export const GAMES = {
   jigsaw: ['Jigsaw', 'Put the picture back together.'],
   tower: ['Tower', 'Stack the boxes, one on top of the other.'],
   common: ['Shared picture', 'Two cards, one picture in common. Be quick.'],
+  cross: ['Mini crossword', 'Seven words that cross each other.'],
+  golf: ['Mini golf', 'Five holes, as few strokes as you can.'],
 };
 
 // On a page with many games they stand in groups. Every game is in exactly one.
 export const GROUPS = {
-  words: ['Words', 'wordle groups scramble cipher search emoji typing'.split(' ')],
+  words: ['Words', 'wordle groups scramble cipher search emoji typing cross'.split(' ')],
   facts: ['Knowledge', 'dive tunes flags shell ranks order clues pixel quick odd know place outline year'.split(' ')],
   logic: ['Logic', 'code cable mines picross chess sudoku parking pour merge jigsaw'.split(' ')],
-  quick: ['Quick hands and memory', 'memory crit simon pairs sums snake spot pest tower common'.split(' ')],
+  quick: ['Quick hands and memory', 'memory crit simon pairs sums snake spot pest tower common golf'.split(' ')],
 };
 export const groupOf = (id) => Object.keys(GROUPS).find((g) => GROUPS[g][1].includes(id));
 // The groups that have any of these games: [[group, name, games], ...]. A handful of games needs no headings.
@@ -122,6 +124,8 @@ const MINUTES = {
   jigsaw: 4,
   tower: 1.5,
   common: 1.5,
+  cross: 4,
+  golf: 3,
 };
 const pace = (ids) => ids.reduce((a, id) => a + (MINUTES[id] || 2.5), 0) / (ids.length || 1) / 60;
 export const minutesOf = (ids, points) => points * pace(ids);

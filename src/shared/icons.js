@@ -88,6 +88,9 @@ export const ICON = {
     '<rect x="8" y="48" width="48" height="12" rx="3"/><rect class="soft" x="12" y="34" width="40" height="12" rx="3"/><rect x="17" y="20" width="32" height="12" rx="3"/><rect class="soft" x="30" y="4" width="28" height="12" rx="3"/>',
   common:
     '<circle class="soft" cx="22" cy="32" r="19"/><circle class="soft" cx="42" cy="32" r="19"/><path d="M32 16a19 19 0 0 1 0 32 19 19 0 0 1 0-32z"/><circle class="dots" cx="32" cy="32" r="4.5"/>',
+  cross:
+    '<path d="M6 24h52v16H6z"/><path class="soft" d="M14 6h16v52H14zM42 24h16v34H42z"/><path class="cut" d="M14 24v16M30 24v16M42 24v16M14 24h16M14 40h16M42 40h16"/>',
+  golf: '<path class="soft" d="M4 50c8-10 48-10 56 0-8 12-48 12-56 0z"/><path class="line" d="M34 50V8"/><path d="M34 6l22 9-22 9z"/><circle class="dots" cx="17" cy="48" r="6"/>',
   // The topics.
   't-world':
     '<circle cx="32" cy="32" r="28"/><path class="cut" d="M4 32h56M32 4c-17 16-17 40 0 56M32 4c17 16 17 40 0 56"/>',

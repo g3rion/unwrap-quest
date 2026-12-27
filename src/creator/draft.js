@@ -239,7 +239,7 @@ export const picked = (st) =>
       (g !== 'know' || st.more?.know?.length),
   );
 const USES = {
-  wordle: ['wordle', 'scramble', 'cipher', 'search'],
+  wordle: ['wordle', 'scramble', 'cipher', 'search', 'cross'],
   ranks: ['ranks', 'order'],
   groups: ['groups', 'odd'],
 };

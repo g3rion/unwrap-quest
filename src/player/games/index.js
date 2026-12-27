@@ -38,6 +38,8 @@ import outline from './outline.js';
 import year from './year.js';
 import jigsaw from './jigsaw.js';
 import tower from './tower.js';
+import cross from './cross.js';
+import golf from './golf.js';
 import common from './common.js';
 
 export const RUN = {
@@ -82,5 +84,7 @@ export const RUN = {
   year,
   jigsaw,
   tower,
+  cross,
+  golf,
   common,
 };

@@ -1,12 +1,12 @@
 import { GAMES } from '../shared/games.js';
 // Ready-made choices of games. `plain` ones need no English.
 export const PLAIN =
-  'code memory crit cable simon pairs mines sums picross pest chess sudoku parking pour snake merge spot jigsaw tower common'.split(
+  'code memory crit cable simon pairs mines sums picross pest chess sudoku parking pour snake merge spot jigsaw tower common golf'.split(
     ' ',
   );
 // Games a child of about six to ten can play, without long words and hard facts
 export const KIDS =
-  'memory simon pairs spot common jigsaw tower pest crit snake parking pour cable sums quick odd emoji pixel scramble search know'.split(
+  'memory simon pairs spot common jigsaw tower pest crit snake parking pour cable sums quick odd emoji pixel scramble search know golf'.split(
     ' ',
   );
 export const SETS = {
@@ -17,9 +17,9 @@ export const SETS = {
     ' ',
   ),
   'Words and knowledge':
-    'wordle dive groups flags cipher ranks order emoji clues scramble quick odd search typing place outline year'.split(
+    'wordle dive groups flags cipher ranks order emoji clues scramble quick odd search typing place outline year cross'.split(
       ' ',
     ),
-  'Quick hands': 'crit pest snake merge spot typing sums simon memory tower common'.split(' '),
+  'Quick hands': 'crit pest snake merge spot typing sums simon memory tower common golf'.split(' '),
   None: [],
 };

@@ -9,6 +9,7 @@ import { norm } from '../src/shared/text.js';
 import { solve } from '../src/player/sudoku-grid.js';
 import { solve as pouring } from '../src/player/pour-rules.js';
 import { board } from '../src/player/chess-rules.js';
+import { golfer } from './golfer.js';
 import { shift } from '../src/player/push.js';
 import chess from '../data/chess.txt';
 import { outline } from '../src/player/map.js';
@@ -520,6 +521,24 @@ const ROBOTS = {
       [below, box] = all.slice(-2);
     if (Math.abs(below - box) < 1) $('.tower').dispatchEvent(new PointerEvent('pointerdown', { button: 0 }));
   },
+  cross: () => () => {
+    const clue = $('.clue').textContent,
+      p = state.P.wordle.find((x) => clue.endsWith(` ${x.hint} (${x.w.length})`));
+    const e = $('.cross input');
+    e.value = p.w;
+    e.dispatchEvent(new Event('input'));
+  },
+  golf: () => {
+    let c, play;
+    return () => {
+      const g = $('.golf');
+      if ($('.golf .ball').getAttribute('transform') !== still)
+        return void (still = $('.golf .ball').getAttribute('transform'));
+      if (g.course !== c) play = golfer((c = g.course));
+      const r = play(still.match(/[\d.]+/g).map(Number));
+      g.hit(r.angle, r.power);
+    };
+  },
   common: () => () => {
     const [a, b] = $$('.disc').map((d) => [...d.children]);
     if (!$('.disc .hit')) a.find((x) => b.some((y) => y.textContent === x.textContent)).click();
@@ -530,6 +549,7 @@ const ROBOTS = {
       ?.dispatchEvent(new PointerEvent('pointerdown')),
 };
 let tried,
+  still,
   timer,
   expected,
   back = 0;
