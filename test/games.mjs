@@ -22,7 +22,7 @@ async function page() {
   await p.route('http://test.local/', (r) =>
     r.fulfill({
       contentType: 'text/html; charset=utf-8',
-      body: `<!doctype html><style>${css}</style><body><main id="app"></main><script>${readFileSync('test/clock.js', 'utf8')}</script><script>${js.replace(/<\/script/gi, '<\\/script')}</script>`,
+      body: `<!doctype html><meta charset="utf-8"><style>${css}</style><body><main id="app"></main><script>${readFileSync('test/clock.js', 'utf8')}</script><script>${js.replace(/<\/script/gi, '<\\/script')}</script>`,
     }),
   );
   await p.goto('http://test.local/');

@@ -8,9 +8,8 @@ const idOf = async (pen) => toUrl(new Uint8Array(await crypto.subtle.digest('SHA
 
 // Sends a sealed gift. `on` gets how much has gone, from 0 to 1. Gives its id and the day it will be deleted.
 export async function sendUp(text, pen, opens, on) {
-  const body = new Blob([text]),
-    id = await idOf(pen);
-  if (body.size > FULL) throw Error(tr('This gift is over 25 MB, so it doesn’t fit in the online store.'));
+  const id = await idOf(pen);
+  if (new Blob([text]).size > FULL) throw Error(tr('This gift is over 25 MB, so it doesn’t fit in the online store.'));
   // Not fetch, because only this one tells how far it is.
   const x = new XMLHttpRequest();
   await new Promise((ok, no) => {
@@ -20,7 +19,7 @@ export async function sendUp(text, pen, opens, on) {
     x.upload.onprogress = (e) => e.lengthComputable && on(e.loaded / e.total);
     x.onload = ok;
     x.onerror = () => no(Error(tr('The online store doesn’t answer. Check your connection.')));
-    x.send(body);
+    x.send(text);
   });
   if (x.status !== 200)
     throw Error(

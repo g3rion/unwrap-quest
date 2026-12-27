@@ -58,7 +58,8 @@ export function fx(kind) {
   if (S.mute) return;
   try {
     fxc = fxc || new AudioContext();
-    fxc.resume();
+    // Firefox reports it as an error when somebody leaves before the sound has woken up.
+    if (fxc.state !== 'running') fxc.resume().catch(() => {});
     const T = {
       ok: [
         [660, 0, 0.09],
