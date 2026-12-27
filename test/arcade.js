@@ -134,12 +134,12 @@ const ROBOTS = {
     const s = (w) => [...w].sort().join('');
     type(state.P.wordle.find((x) => s(x.w) === s($('.card .big').textContent.toLowerCase().replaceAll(' ', ''))).w);
   },
-  // Two mysteries can share their first clue. Then the robot asks for another one, which costs points.
+  // Two mysteries can share their first clues. Then the robot asks for another one, which costs points.
   clues: () => () => {
     const two = state.S.used.clues.slice(-2).map((i) => state.P.clues[i]),
       shown = $$('.sort span').map((s) => s.textContent),
       fit = two.filter((c) => shown.every((s, i) => c.c[i] === s));
-    if (fit.length > 1 && shown.length === 1 && fit[0].c[0] === fit[1].c[0]) return button('Next clue').click();
+    if (fit.length > 1) return button('Next clue').click();
     if (shown.length > 1) expected -= Math.round((65 * (shown.length - 1)) / (fit[0].c.length - 1)) / 2;
     type(fit[0].n[0]);
   },
