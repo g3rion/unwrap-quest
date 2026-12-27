@@ -1,4 +1,5 @@
 import { norm } from '../shared/text.js';
+import { inPolish } from './state.js';
 // Other ways to say a country: one telling word of a longer name (Salvador, Emirates), and the Polish name.
 // Words that stand in many names tell nothing.
 const DULL = new Set(
@@ -31,9 +32,9 @@ const MORE = {
 };
 let made;
 // [[our name, another, …], …] for the given countries. Names that would fit two of them are left out.
+const polish = new Map();
 export function others(countries) {
   if (made) return made;
-  const polish = new Map();
   try {
     const en = new Intl.DisplayNames('en', { type: 'region', fallback: 'none' }),
       pl = new Intl.DisplayNames('pl', { type: 'region', fallback: 'none' }),
@@ -57,3 +58,22 @@ export function others(countries) {
   for (const n of all) for (const x of new Set(n.map(norm))) uses.set(x, (uses.get(x) || 0) + 1);
   return (made = all.map((n) => [n[0], ...n.slice(1).filter((x) => uses.get(norm(x)) === 1)]));
 }
+// The name to show for one of our countries
+const FIRST = {
+  Czechia: 'Czechy',
+  Netherlands: 'Holandia',
+  'Federated States of Micronesia': 'Mikronezja',
+  'Hong Kong': 'Hongkong',
+};
+export const local = (n) =>
+  (inPolish() && (FIRST[n] || MORE[n]?.find((x) => x !== 'Dominican' && x !== 'Zealand') || polish.get(norm(n)))) || n;
+const PARTS = {
+  Africa: 'Afryka',
+  Antarctica: 'Antarktyda',
+  Asia: 'Azja',
+  Europe: 'Europa',
+  'North America': 'Ameryka Północna',
+  Oceania: 'Oceania',
+  'South America': 'Ameryka Południowa',
+};
+export const localPart = (n) => (inPolish() && PARTS[n]) || n;

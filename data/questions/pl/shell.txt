@@ -1,0 +1,21 @@
+[tech]
+Pokaż wszystkie pliki w tym folderze, także ukryte = ls -a | ls -A | ls -la | ls -lA | ls -lah | ls --all ?? dwie litery i opcja od „all”
+Pokaż, w którym folderze jesteś = pwd ?? skrót od „print working directory”
+Przejdź o jeden folder wyżej = cd .. | cd ../ ?? dwie kropki
+Wróć do swojego folderu domowego = cd | cd ~ | cd $HOME ?? „change directory” i prawie nic więcej
+Utwórz folder o nazwie prezenty = mkdir prezenty | mkdir ./prezenty ?? „make directory”
+Utwórz pusty plik mikolaj.txt = touch mikolaj.txt | > mikolaj.txt ?? tylko go dotykasz
+Wypisz treść pliku mikolaj.txt = cat mikolaj.txt | less mikolaj.txt | more mikolaj.txt ?? po angielsku to kot
+Zmień nazwę stary.txt na nowy.txt = mv stary.txt nowy.txt ?? Linux zmienia nazwę, przenosząc plik
+Skopiuj lista.txt do kopia.txt = cp lista.txt kopia.txt ?? dwie litery, najpierw źródło
+Usuń folder smieci ze wszystkim, co w nim jest = rm -r smieci | rm -rf smieci | rm -R smieci | rm -r smieci/ | rm -rf smieci/ ?? ostrożnie, musi działać w głąb
+Znajdź linie ze słowem elf w pliku log.txt = grep elf log.txt | grep "elf" log.txt | grep 'elf' log.txt ?? g, re, p
+Zrób z run.sh plik do uruchamiania = chmod +x run.sh | chmod a+x run.sh | chmod u+x run.sh | chmod 755 run.sh | chmod 777 run.sh | chmod 700 run.sh ?? „change mode”, dodaj x
+Pokaż, jako kto jesteś zalogowany = whoami | id | id -un ?? zapytaj „kim jestem”, jednym słowem po angielsku
+Policz linie w pliku lista.txt = wc -l lista.txt | wc --lines lista.txt ?? skrót od „word count”
+Pokaż dziesięć pierwszych linii pliku log.txt = head log.txt | head -n 10 log.txt | head -10 log.txt | head -n10 log.txt ?? po angielsku głowa
+Pokaż ostatnie linie pliku log.txt = tail log.txt | tail -n 10 log.txt | tail -10 log.txt ?? po angielsku ogon
+Pokaż, ile wolnego miejsca jest na dyskach = df | df -h ?? „disk free”
+Otwórz instrukcję polecenia ls = man ls | ls --help | info ls ?? skrót od „manual”
+Wyczyść ekran terminala = clear | reset | cls ?? po angielsku „wyczyść”
+Sprawdź, czy odpowiada example.com = ping example.com | ping -c 4 example.com ?? jak w tenisie stołowym

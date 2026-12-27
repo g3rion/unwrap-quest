@@ -1,0 +1,383 @@
+[general]
+kubek ?? pijesz z niego rano
+karta ?? bywa bankowa i do gry
+radio ?? gra w samochodzie
+klucz ?? otwiera drzwi, a tutaj prezenty
+kapelusz ?? nosi go czarodziej i kowboj
+parasol ?? przydaje się w deszczu
+lampa ?? świeci na biurku
+okulary ?? ciągle ktoś ich szuka, a ma je na nosie
+zegar ?? ma wskazówki, ale nie podpowiada
+balon ?? unosi się na urodzinach
+wiosna ?? po zimie, przed latem
+książka ?? ma kartki, ale nie jest kalendarzem
+prezent ?? po to tu grasz
+chmura ?? wisi na niebie albo trzyma pliki
+poduszka ?? pod głową w nocy
+rower ?? dwa koła i pedały
+obraz ?? wisi na ścianie w ramie
+drabina ?? prowadzi w górę, szczebel po szczeblu
+telefon ?? dzwoni w najgorszym momencie
+kieszeń ?? miejsce na drobne i chusteczki
+sekret ?? nikomu go nie mów
+wyspa ?? woda ze wszystkich stron
+burza ?? grzmi i błyska
+torba ?? idzie z tobą na zakupy
+piłka ?? okrągła i odbija się od ziemi
+[world]
+ocean ?? większy niż morze
+równik ?? pas w połowie globusa
+mapa ?? leży na niej cały świat
+flaga ?? powiewa na maszcie
+granica ?? linia między krajami
+stolica ?? najważniejsze miasto
+kontynent ?? jest ich siedem
+polska ?? biało-czerwona
+francja ?? wieża Eiffla i bagietki
+japonia ?? kraj kwitnącej wiśni
+egipt ?? piramidy i Nil
+turcja ?? jej stolicą jest Ankara
+kanada ?? liść klonu
+grecja ?? tu mieszkał Zeus
+chiny ?? wielki mur
+norwegia ?? kraj fiordów
+paszport ?? pokazujesz go na lotnisku
+[gaming]
+konto ?? zakładasz je przed pierwszą grą
+arena ?? miejsce pojedynku
+konsola ?? stoi pod telewizorem
+gracz ?? to ty
+poziom ?? kończysz jeden i zaczyna się następny
+zamek ?? księżniczka jest zawsze w innym
+moneta ?? wrzucało się ją do automatu
+misja ?? główna albo poboczna
+wiedźmin ?? ma dwa miecze i siwe włosy
+magia ?? działa, dopóki masz manę
+skarb ?? czeka w skrzyni
+boss ?? czeka na końcu poziomu
+mikstura ?? czerwona leczy
+kontroler ?? trzymasz go w dłoniach
+drużyna ?? razem łatwiej wygrać
+[tech]
+
+ekran ?? właśnie na niego patrzysz
+klawiatura ?? stukasz w nią palcami
+serwer ?? odpowiada na zapytania
+hasło ?? nie używaj wszędzie tego samego
+program ?? ktoś go napisał, a ktoś poprawia
+pamięć ?? komputer też ją ma
+kabel ?? zawsze za krótki
+plik ?? leży w folderze
+robot ?? maszyna do zadań
+wirus ?? nie tylko w przedszkolu
+folder ?? w nim są pliki
+drukarka ?? wyczuwa pośpiech
+[gym]
+ławka ?? leżysz na niej i wyciskasz
+masaż ?? ulga dla obolałych mięśni
+pompa ?? uczucie napiętych mięśni po serii
+sauna ?? gorąco po treningu
+serie ?? trzy po dziesięć
+talia ?? tu mierzysz centymetrem
+barki ?? szerokie u pływaka
+plecy ?? ćwiczysz je wiosłowaniem
+sztanga ?? leży na stojakach
+hantle ?? małe ciężarki do rąk
+trener ?? mówi „jeszcze jedno”
+bieżnia ?? biegniesz i stoisz w miejscu
+mięsień ?? rośnie po treningu
+przysiad ?? w dół i w górę, dla ud
+rozgrzewka ?? przed treningiem
+siła ?? masz jej coraz więcej
+białko ?? jest w jajkach i twarogu
+oddech ?? wdech i wydech
+trening ?? dziś nogi
+[films]
+akcja ?? woła reżyser
+aktor ?? gra kogoś innego
+kamera ?? kręci się, gdy pada „akcja”
+reżyser ?? krzyczy „cięcie”
+bilet ?? pokazujesz go przy wejściu
+popcorn ?? kończy się na reklamach
+scena ?? kawałek filmu
+oscar ?? złoty i ma imię
+horror ?? oglądasz przez palce
+komedia ?? ma śmieszyć
+rejs ?? polska komedia na statku
+seans ?? zaczyna się po reklamach
+seksmisja ?? dwóch panów budzi się w świecie kobiet
+[series]
+wątek ?? jedna z historii w fabule
+fabuła ?? o czym to jest
+odcinek ?? jeszcze jeden i idę spać
+sezon ?? składa się z odcinków
+ranczo ?? serial z Wilkowyj
+finał ?? po nim nie ma już nic
+pilot ?? leży obok kanapy, bywa też pierwszym odcinkiem
+detektyw ?? rozwiązuje zagadkę
+szpital ?? tu dzieje się połowa seriali
+przyjaciel ?? siedzi z tobą w kawiarni
+lektor ?? czyta wszystkie role
+napisy ?? kto woli je od lektora?
+[music]
+tekst ?? słowa piosenki
+skala ?? od do do do
+nutka ?? mała kropka z ogonkiem
+tempo ?? szybko albo wolno
+opera ?? śpiewają całą historię
+album ?? kilkanaście utworów na jednej płycie
+bemol ?? obniża dźwięk o pół tonu
+struna ?? pęka w najgorszym momencie
+gitara ?? ma sześć strun
+perkusja ?? sąsiedzi ją znają
+piosenka ?? trwa około trzech minut
+refren ?? ten kawałek śpiewają wszyscy
+koncert ?? tłum, światła i bis
+skrzypce ?? mają cztery struny i smyczek
+nuta ?? stoi na pięciolinii
+chopin ?? pisał mazurki
+płyta ?? kręci się pod igłą
+trąbka ?? hejnał z wieży mariackiej
+fortepian ?? czarne i białe klawisze
+rytm ?? wystukujesz go nogą
+[food]
+masło ?? smarujesz nim chleb
+sałata ?? zielona w kanapce
+cukier ?? słodzi herbatę
+omlet ?? jajka na patelni
+pieróg ?? może być z mięsem albo z serem
+żurek ?? kwaśna zupa z jajkiem
+bigos ?? najlepszy trzeciego dnia
+pączek ?? król tłustego czwartku
+chleb ?? codziennie świeży
+makaron ?? al dente
+pomidor ?? w niedzielę rosół, w poniedziałek zupa z niego
+czekolada ?? topi się w dłoni
+sernik ?? z rodzynkami czy bez?
+kawa ?? bez niej rano ani rusz
+ogórek ?? kiszony albo małosolny
+zupa ?? jemy ją przed drugim daniem
+rosół ?? niedzielny obiad
+naleśnik ?? cienki, zwinięty, z serem
+[nature]
+borsuk ?? biało-czarny pysk
+orzeł ?? ptak z godła
+bagno ?? łatwo w nim ugrzęznąć
+wydra ?? świetnie pływa i łapie ryby
+bocian ?? wraca na wiosnę i klekocze
+żubr ?? mieszka w Białowieży
+wiewiórka ?? chowa orzechy i o nich zapomina
+grzyb ?? szukasz go w lesie jesienią
+motyl ?? był gąsienicą
+sosna ?? zawsze zielona i pachnie żywicą
+niedźwiedź ?? zimą śpi
+jeleń ?? ma poroże
+rzeka ?? płynie do morza
+mrówka ?? mała, ale nosi więcej, niż waży
+żaba ?? kumka nad stawem
+sowa ?? nie śpi w nocy
+kwiat ?? pachnie i kwitnie
+jaskółka ?? jedna wiosny nie czyni
+[sport]
+tenis ?? rakieta i żółta piłka
+medal ?? złoty, srebrny albo brązowy
+bramka ?? cel napastnika
+sędzia ?? ma gwizdek
+siatka ?? dzieli boisko na dwie części
+rekord ?? można go pobić
+kibic ?? śpiewa na trybunach
+skoczek ?? leci na nartach
+puchar ?? podnosi go zwycięzca
+maraton ?? 42 kilometry
+boisko ?? tu się gra
+narty ?? zakładasz je na śnieg
+rakieta ?? w tenisie albo w kosmosie
+[books]
+tytuł ?? stoi na okładce
+proza ?? przeciwieństwo poezji
+powieść ?? dłuższa od opowiadania
+strona ?? przewracasz ją
+wiersz ?? często się rymuje
+lalka ?? napisał ją Prus
+autor ?? jego nazwisko jest na okładce
+bajka ?? zwierzęta mówią i jest morał
+okładka ?? nie oceniaj po niej
+czytelnik ?? ma nos w książce
+biblioteka ?? cisza i półki
+rozdział ?? jeszcze jeden przed snem
+poeta ?? Mickiewicz nim był
+potop ?? druga część trylogii Sienkiewicza
+[science]
+teoria ?? tłumaczy fakty
+orbita ?? droga satelity
+kwarc ?? minerał w zegarkach
+prawo ?? grawitacji albo ciążenia
+laser ?? cienki promień światła
+energia ?? nie ginie, tylko zmienia postać
+próba ?? po niej błąd
+tlenek ?? związek z tlenem, na przykład rdza
+foton ?? cząstka światła
+kwasy ?? barwią lakmus na czerwono
+węgiel ?? jest w diamencie i w ołówku
+atom ?? bardzo mały, z jądrem
+planeta ?? krąży wokół gwiazdy
+kopernik ?? ruszył Ziemię
+kometa ?? ma warkocz
+tlen ?? oddychasz nim
+wulkan ?? śpi, aż wybuchnie
+magnes ?? przyciąga żelazo
+galaktyka ?? nasza to Droga Mleczna
+teleskop ?? patrzysz przez niego w gwiazdy
+komórka ?? żywa ma jądro, a druga dzwoni
+grawitacja ?? przez nią jabłko spada
+[history]
+wojna ?? przeciwieństwo pokoju
+traktat ?? podpisują go po wojnie
+korona ?? na głowie króla
+tarcza ?? chroni przed ciosem
+miecz ?? broń rycerza
+król ?? nosi koronę
+rycerz ?? ma zbroję i konia
+bitwa ?? pod Grunwaldem była jedna z największych
+mumia ?? owinięta, leży w piramidzie
+tron ?? siedzi na nim władca
+powstanie ?? listopadowe albo styczniowe
+cesarz ?? Napoleon nim był
+husarz ?? miał skrzydła u zbroi
+szlachta ?? miała herby i szable
+zabytek ?? stary i pod ochroną
+piast ?? pierwsza polska dynastia
+szabla ?? broń Wołodyjowskiego
+[travel]
+bagaż ?? oddajesz go na lotnisku
+walizka ?? zawsze o kilo za ciężka
+samolot ?? lata, a w środku dają wodę
+plaża ?? piasek jest potem wszędzie
+hotel ?? śniadanie do dziesiątej
+góry ?? morze albo one
+namiot ?? śpisz w nim pod gwiazdami
+pociąg ?? spóźni się o pięć minut
+pamiątka ?? magnes na lodówkę
+szlak ?? w górach jest oznaczony kolorem
+plecak ?? nosisz go na szlaku
+wakacje ?? zawsze za krótkie
+kompas ?? pokazuje północ
+[cars]
+zakręt ?? zwolnij przed nim
+silnik ?? pracuje pod maską
+opona ?? zimowa albo letnia
+maluch ?? polski Fiat z silnikiem z tyłu
+hamulec ?? środkowy pedał
+kierowca ?? trzyma kierownicę
+garaż ?? tu śpi samochód
+motocykl ?? dwa koła i silnik
+rondo ?? jedziesz w kółko
+mandat ?? pamiątka po fotoradarze
+bagażnik ?? wejdzie do niego jeszcze jedna walizka
+korek ?? stoisz w nim rano
+paliwo ?? tankujesz je na stacji
+[home]
+łóżko ?? śpisz w nim
+szafa ?? wiszą w niej ubrania
+klamka ?? otwierasz nią drzwi
+miotła ?? zamiata
+świeca ?? topi się i pachnie
+półka ?? stoją na niej książki
+wanna ?? do długiej kąpieli
+kanapa ?? pod nią giną piloty
+ogród ?? rosną w nim kwiaty i chwasty
+młotek ?? wbija gwoździe i czasem palce
+lodówka ?? światło gaśnie, gdy ją zamkniesz
+okno ?? myjesz je i zaraz pada
+łopata ?? do kopania
+doniczka ?? mieszka w niej kwiat
+sąsiad ?? pożycza wiertarkę
+kuchnia ?? tu kończy się każda impreza
+trawnik ?? trzeba go kosić
+dywan ?? leży na podłodze
+wazon ?? stoją w nim kwiaty
+[fashion]
+suwak ?? zacina się w kurtce
+spodnie ?? mają dwie nogawki
+szycie ?? igła i nitka
+pasek ?? trzyma spodnie
+sweter ?? babcia robi go na drutach
+kurtka ?? wisi w przedpokoju od jesieni
+obcas ?? stuka na chodniku
+beret ?? z antenką albo francuski
+dresy ?? najwygodniejsze na kanapę
+sukienka ?? na wesele i na lato
+buty ?? zawsze w parze
+szalik ?? grzeje szyję
+perfumy ?? pachną z flakonika
+kolczyk ?? łatwo zgubić jeden z dwóch
+guzik ?? zawsze odpada w podróży
+krawat ?? wiązany pod szyją
+lustro ?? mówi, kto jest najpiękniejszy
+torebka ?? nic w niej nie widać, a jest wszystko
+szminka ?? barwi usta
+moda ?? wraca co dwadzieścia lat
+fryzura ?? jeden deszcz i po niej
+[cartoons]
+zając ?? ucieka przed wilkiem
+kotek ?? goni myszkę i nigdy nie łapie
+humor ?? bez niego bajka jest nudna
+misie ?? kochają miód
+myszka ?? ta najsłynniejsza ma okrągłe uszy
+smoki ?? latają i zieją ogniem
+krecik ?? wychodzi z kopca z łopatką
+reksio ?? łaciaty pies z podwórka
+smerf ?? mały i niebieski
+shrek ?? zielony i mieszka na bagnie
+czarownica ?? ma miotłę
+wróżka ?? spełnia życzenia różdżką
+smok ?? pilnuje księżniczki
+pinokio ?? rośnie mu nos
+bałwan ?? marchewka zamiast nosa
+kopciuszek ?? musi wrócić przed północą
+krasnal ?? stoi w ogrodzie albo we Wrocławiu
+kreskówka ?? film z rysunków
+królewna ?? śpi albo czeka w wieży
+[myths]
+ofiara ?? składano ją bogom
+heros ?? pół bóg, pół człowiek
+wyrocznia ?? mówi zagadkami
+nimfa ?? mieszka w źródle
+tytan ?? starszy od bogów Olimpu
+topór ?? broń wikinga
+olimp ?? góra greckich bogów
+syrena ?? śpiewa i ma ogon
+potwór ?? mieszka pod łóżkiem
+legenda ?? o Lechu, Czechu i Rusie
+perun ?? słowiański pan piorunów
+feniks ?? powstaje z popiołów
+hydra ?? utniesz głowę, wyrosną dwie
+centaur ?? pół człowiek, pół koń
+rusałka ?? tańczy nad wodą
+ikar ?? poleciał za wysoko
+duch ?? przechodzi przez ściany
+olbrzym ?? bardzo wysoki
+[christmas]
+sanki ?? zjeżdżasz na nich z górki
+groch ?? na wigilijnym stole razem z kapustą
+anioł ?? śpiewał pasterzom
+uszka ?? pływają w barszczu
+śledź ?? ryba w oleju albo w śmietanie
+karpie ?? pływają przed Wigilią w sklepach
+sianko ?? leży pod obrusem
+komin ?? tędy podobno wchodzi Mikołaj
+szopka ?? stoi w kościele od Wigilii
+choinka ?? stoi w pokoju i gubi igły
+bombka ?? wisi na gałązce
+kolęda ?? śpiewasz ją w grudniu
+opłatek ?? łamiesz się nim z rodziną
+karp ?? pływał w wannie
+mikołaj ?? ma worek i brodę
+pierogi ?? z kapustą i grzybami
+renifer ?? ciągnie sanie
+gwiazda ?? na czubku drzewka
+barszcz ?? z uszkami
+śnieg ?? wszyscy na niego czekają w święta
+piernik ?? pachnie cynamonem i miodem
+wigilia ?? dwanaście potraw
+sanie ?? jadą po śniegu

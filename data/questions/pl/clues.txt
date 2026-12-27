@@ -1,0 +1,149 @@
+[general]
+Fortepian | Pianino = Wymyślono mnie we Włoszech około 1700 roku | W środku pracują małe młoteczki | Grał na mnie Chopin | Mam 88 klawiszy
+Kawa = Podobno odkryły mnie kozy | Rosnę jako czerwony owoc | Handlują mną na całym świecie | Bez mnie wielu nie zaczyna dnia
+Pingwin = Jestem ptakiem, ale nietypowym | Niektórzy z nas dają ukochanej kamyk | Pływam lepiej, niż chodzę | Wyglądam jak w smokingu
+Księżyc = Odwiedziło mnie dwanaście osób | Co roku oddalam się o kilka centymetrów | Przeze mnie są przypływy | Świecę w nocy, choć nie własnym światłem
+Czekolada = Kiedyś byłam walutą | Zaczynałam jako gorzki napój | Szkodzę psom | Bywam mleczna, gorzka i biała
+Parasol | Parasolka = Najpierw chroniłem przed słońcem | Lepiej nie otwierać mnie w domu | Wiatr potrafi wywinąć mnie na drugą stronę | Zostawiasz mnie w autobusie, gdy przestaje padać
+Mona Lisa | Gioconda = Ukradziono mnie w 1911 roku | Namalowano mnie na desce, nie na płótnie | Jestem mniejsza, niż ludzie się spodziewają | Wiszę w Luwrze i lekko się uśmiecham
+Rower = Mój przodek miał jedno ogromne koło | W Holandii jest mnie więcej niż ludzi | Uczysz się mnie raz na całe życie | Mam dwa koła i pedały
+Lustro | Lusterko = Kiedyś robiono mnie z polerowanego metalu | Rozbić mnie to siedem lat nieszczęścia | Wampir mnie nie lubi | Pokazuję ci ciebie
+Sen = Większość z nas przepada zaraz po przebudzeniu | Nikt do końca nie wie, po co jestem | Zajmuję jedną trzecią życia | Liczysz owce, gdy nie przychodzę
+Zapałka | Zapałki = Mieszkam w pudełku z rodzeństwem | Mam głowę, ale nie myślę | W bajce sprzedawała mnie dziewczynka | Pocierasz mnie i mam ogień
+Złotówka | Złoty = Mój nominał był kiedyś z kruszcu | Przeszłam wielką zmianę w 1995 roku | Na monecie noszę orła | Płacisz mną w Polsce
+[world]
+Islandia = Prawie nie mam komarów | Leżę tam, gdzie rozchodzą się dwie płyty | Mam gejzery i wulkany | Moja stolica to Reykjavik
+Egipt = Większość mojego obszaru to pustynia | Prawie wszyscy mieszkają nad jedną rzeką | Mam własny kanał między morzami | Stoją u mnie piramidy
+Japonia = Mam tysiące wysp | Moje pociągi przepraszają za minutę spóźnienia | Co wiosnę wszyscy patrzą na wiśnie | Moja stolica to Tokio
+Brazylia = Graniczę prawie z każdym krajem na kontynencie | Moja stolica powstała w kilka lat | Mówi się u mnie po portugalsku | Mam karnawał i pięć tytułów mistrza świata
+Szwajcaria = Mam cztery języki urzędowe | Moja flaga jest kwadratowa | Nie należę do Unii, choć leżę w środku Europy | Słynę z zegarków, banków i sera z dziurami
+Wisła = Płynę na północ | Zaczynam się na Baraniej Górze | Mam ponad tysiąc kilometrów | Przepływam przez Kraków i Warszawę
+[gaming]
+Tetris = Wymyślił mnie programista w Moskwie | Gram melodię, którą każdy zanuci | Nie da się mnie wygrać na zawsze | Spadają u mnie klocki
+Pikachu = Moje imię po japońsku łączy iskrę i pisk | Nie lubię siedzieć w kulce | Mam czerwone policzki | Jestem najsłynniejszym żółtym pokemonem
+Geralt | Geralt z Rivii | Wiedźmin = Wychowałem się w Kaer Morhen | Każda moja klacz ma na imię Płotka | Gram w karty, gdy świat się wali | Mam dwa miecze i białe włosy
+Pac-Man | Pacman = Podobno mój kształt to pizza bez kawałka | Mam za sobą cztery duchy | Pochodzę z automatów z 1980 roku | Jestem żółty i zjadam kropki
+Minecraft = Zrobił mnie na początku jeden Szwed | Mam własny film z 2025 roku | Coś zielonego lubi u mnie wybuchać za plecami | Wszystko jest u mnie z sześcianów
+Kangurek Kao | Kao = Pojawiłem się w 2000 roku | Wróciłem po latach w nowej grze | Noszę rękawice bokserskie | Jestem polskim kangurem
+[tech]
+Wi-Fi | Wifi = Moja nazwa niczego nie skraca | Gruba ściana mi szkodzi | Goście pytają o moje hasło | Dzięki mnie masz internet bez kabla
+Klawiatura = Mój układ pochodzi z maszyn do pisania | Mam wypukłości pod F i J | Zbieram okruszki | Piszesz na mnie
+Bluetooth = Nazwano mnie po wikińskim królu | Moje logo to dwie runy | Działam na kilka metrów | Łączę telefon ze słuchawkami
+Pendrive = Zastąpiłem dyskietkę | Trzeba mnie bezpiecznie usunąć | Zawsze wkładasz mnie najpierw złą stroną | Noszę pliki w kieszeni
+Drukarka = Czuję, kiedy ci się spieszy | Atrament jest u mnie droższy niż szampan | Wciągam po dwie kartki naraz | Przenoszę ekran na papier
+Gadu-Gadu | GG = Powstałem w 2000 roku w Polsce | Miałem opisy, które coś mówiły między wierszami | Moim znakiem było słoneczko | Dawałem ci numer i pisałeś przeze mnie ze znajomymi
+[gym]
+Hantle | Hantel | Hantla = Moja angielska nazwa znaczy głuchy dzwon | Bywam z żeliwa albo w gumie | Zwykle jestem w parze | Podnosisz mnie jedną ręką
+Bieżnia = W XIX wieku byłam karą w więzieniu | Lubisz mnie w deszczowy dzień | Idę do tyłu, żebyś szedł do przodu | Biegniesz na mnie i zostajesz w miejscu
+Zakwasy = Moja nazwa to błąd, bo kwas znika po godzinie | Przychodzę na drugi dzień | Znasz mnie po pierwszym treningu | Przeze mnie schodzisz tyłem po schodach
+Drążek = Wieszam się w futrynie albo w parku | Chwytasz mnie nachwytem albo podchwytem | Wiele osób tylko na mnie wisi | Podciągasz się na mnie
+Pompki | Pompka = Można mnie robić na jednej ręce | Bywam karą w wojsku | Nie potrzebuję sprzętu | Leżysz na brzuchu i prostujesz ręce
+[films]
+Kiler = Wszystko dzieje się przez pomyłkę | Muzykę zrobił Elektryczny Kawaler, czyli Kuba Sienkiewicz | Jestem polską komedią z 1997 roku | Gra mnie Cezary Pazura, taksówkarz
+Titanic = Dostałem jedenaście Oscarów | Rysunek w szkicowniku zrobił sam reżyser | Pewna para stoi u mnie na dziobie | Wszyscy wiedzą, że statek zatonie
+Shrek = Dostałem pierwszego Oscara za długą animację | Mam własny pogląd na cebulę | Chcę świętego spokoju na bagnie | Jestem zielonym ogrem
+Seksmisja = Nakręcono mnie w 1983 roku | Przez hibernację wszystko poszło nie tak | Ciemność widzę, ciemność | Dwóch mężczyzn trafia do świata kobiet
+Forrest Gump = Uciekłem przed kulą i przed oprawcami | Uścisnąłem ręce kilku prezydentom | Założyłem firmę od krewetek | Moja mama mówiła o pudełku czekoladek
+James Bond | Bond = Imię mam po znawcy ptaków | Piję koktajl na swój sposób | Każdy aktor chce mnie zagrać | Mam numer 007
+[films/starwars]
+Darth Vader | Vader = Kiedyś budowałem roboty | Słychać mnie, zanim się pojawię | Noszę czarny hełm | Jestem twoim ojcem
+[series]
+Przyjaciele = Najpierw miałem się nazywać Insomnia Cafe | Mam dziesięć sezonów | Moja kanapa stoi w Central Perk | Szóstka znajomych z Nowego Jorku
+Ranczo = Kręcono mnie w Jeruzalu | Brat bliźniak jest u mnie proboszczem | Mam ławeczkę i Mamrota | Amerykanka przyjeżdża do Wilkowyj
+Breaking Bad = Mój tytuł to zwrot z południa Stanów | Tytuły odcinków kryją symbole pierwiastków | Mój bohater ma pseudonim Heisenberg | Nauczyciel chemii gotuje w kamperze
+Simpsonowie = Zaczynałem jako wstawki w innym programie | Podobno przewiduję przyszłość | Mieszkam w Springfield | Cała moja rodzina jest żółta
+Gra o tron = Żelazne krzesło jest u mnie bardzo niewygodne | Nikt nie jest bezpieczny, nawet główni bohaterowie | Ostatni sezon rozzłościł widzów | Mam smoki, mur i Johna Snowa
+Świat według Kiepskich | Kiepscy = Leciałem ponad dwadzieścia lat | Toaleta jest u mnie na korytarzu | Dzieję się we Wrocławiu | Ferdek nie pracuje, bo nie ma pracy dla ludzi z jego wykształceniem
+[music]
+Fryderyk Chopin | Chopin = Moje serce leży osobno | Prawie wszystko napisałem na jeden instrument | Co pięć lat grają mnie na konkursie | Urodziłem się w Żelazowej Woli
+Queen = Mój gitarzysta jest doktorem astrofizyki | Mój logotyp narysował wokalista | Każdy stadion umie moje klaśnięcia | Śpiewał u mnie Freddie Mercury
+Gitara = Moi krewni to lutnia i ukulele | Bywam akustyczna albo elektryczna | Zabierają mnie na ognisko | Mam zwykle sześć strun
+Michael Jackson | Jackson = Miałem szympansa Bubblesa | Zaczynałem jako dziecko z braćmi | Nosiłem jedną rękawiczkę | Nagrałem Thriller
+ABBA = Moja nazwa czyta się tak samo wspak | Wygrałam Eurowizję w 1974 roku | Mam własne muzeum w Sztokholmie | Dwie pary śpiewają o Mamma Mia
+[food]
+Pierogi | Pieróg = Moja patronka to podobno święty Jacek | Mam brzeg zlepiony palcami | Wrzucasz mnie do wrzątku i czekasz, aż wypłynę | Jestem z kapustą, z mięsem albo ruski
+Miód = Mogę leżeć tysiące lat | Zimą się krystalizuję | Dodajesz mnie do letniej herbaty | Robią mnie pszczoły
+Ziemniak | Kartofel | Pyra | Ziemniaki = Przyjechałem z Ameryki Południowej | W Poznaniu mówią na mnie inaczej | Mam oczka, ale nie widzę | Robi się ze mnie frytki
+Oscypek = Mam unijną ochronę nazwy | Moje wzory robi drewniana forma | Kupujesz mnie na Krupówkach | Jestem wędzonym serem z gór
+Bigos = Najlepszy jestem na trzeci dzień | Opisał mnie Mickiewicz | Potrzebuję kapusty i cierpliwości | Moje imię znaczy też niezły bałagan
+Sushi = Zaczynałem jako sposób na przechowanie ryby | Zimny ryż jest u mnie ważniejszy, niż myślisz | Podają mnie z imbirem i wasabi | Jesz mnie pałeczkami
+[nature]
+Żubr = Uratowano mnie z garstki osobników | Mam garb i brodę | Jestem najcięższym ssakiem lądowym Europy | Mieszkam w Białowieży
+Bocian = Zimę spędzam w Afryce | Nie śpiewam, tylko klekoczę | Mieszkam na słupie albo na dachu | Podobno przynoszę dzieci
+Ośmiornica = Mam trzy serca | Moja krew jest niebieska | Wypuszczam atrament | Mam osiem ramion
+Bóbr = Moje zęby rosną całe życie | Mam płaski ogon | Buduję tamy | Ścinam drzewa bez siekiery
+Jeż = Nie noszę jabłek na grzbiecie, to bajka | Mleko mi szkodzi | Śpię w kupie liści | Zwijam się w kolczastą kulkę
+Dąb = Mam swojego Bartka | Mogę żyć ponad tysiąc lat | Moje drewno trafia do beczek | Spadają ze mnie żołędzie
+[sport]
+Szachy = Pochodzę z Indii | Możliwych partii mam więcej niż jest atomów | Najważniejszy u mnie prawie się nie rusza | Kończę się matem
+Robert Lewandowski | Lewandowski = Mój tata był judoką | Raz strzeliłem pięć goli w dziewięć minut | Grałem w Lechu i Bayernie | Najskuteczniejszy w historii polskiej kadry
+Adam Małysz | Małysz = Zdobyłem Rajd Dakar w roli kierowcy, choć go nie wygrałem | Z zawodu jestem dekarzem | Bułka i banan to mój przepis | Skakałem na nartach i miałem wąsy
+Maraton = Mój dystans ustalono pod rodzinę królewską | Koło trzydziestego kilometra czeka ściana | Podobno pierwszy skończył się śmiercią posłańca | Mam 42 kilometry i 195 metrów
+Curling = Moje kamienie są z jednej szkockiej wyspy | Krzyki to u mnie część taktyki | Nazywają mnie szachami na lodzie | Szoruje się u mnie lód szczotkami
+Tenis = Moja punktacja nie ma sensu: 15, 30, 40 | Jeden z moich turniejów wymaga bieli | Zero nazywa się po angielsku miłością | Gra we mnie Iga Świątek
+[books]
+Pan Tadeusz = Zaczynam się od obcego dziś kraju | Mam dwanaście ksiąg | Uczysz się mnie na pamięć | Litwo, ojczyzno moja
+Mały Książę = Napisał mnie pilot | Mam własne rysunki autora | Oswoiłem lisa | Mieszkam na planecie z różą
+Harry Potter = Najpierw odrzuciło mnie wielu wydawców | Mam urodziny 31 lipca | Moja sowa nazywa się Hedwiga | Mam bliznę w kształcie błyskawicy
+Kubuś Puchatek = Nazwano mnie po niedźwiedziu z zoo w Londynie | Po polsku dostałem inne imię niż po angielsku | Mam przyjaciela, który gubi ogon | Kocham miód
+Lalka = Ukazywałam się w odcinkach w gazecie | Kocha się u mnie bez wzajemności | Mój bohater ma sklep w Warszawie | Napisał mnie Bolesław Prus
+Sherlock Holmes | Holmes | Sherlock = Autor mnie uśmiercił i musiał ożywić | Na emeryturze hoduję pszczoły | Gram na skrzypcach | Mieszkam przy Baker Street
+[science]
+Mikołaj Kopernik | Kopernik = Byłem też lekarzem i prawnikiem | Zajmowałem się także psuciem pieniądza | Główne dzieło wydano mi, gdy umierałem | Wstrzymałem Słońce, ruszyłem Ziemię
+Woda = Mam największą gęstość w czterech stopniach | Jako ciało stałe pływam po sobie samej | Ty składasz się głównie ze mnie | Mój wzór to H2O
+Maria Skłodowska-Curie | Skłodowska | Maria Skłodowska | Maria Curie-Skłodowska = Moje notatki do dziś promieniują | Uczyłam się na tajnym uniwersytecie | Nazwałam pierwiastek na cześć ojczyzny | Mam dwa Noble z dwóch dziedzin
+Saturn = Pływałbym w wodzie, gdyby była tak wielka wanna | Mam ponad sto księżyców | Nazwano po mnie sobotę w wielu językach | Mam najsłynniejsze pierścienie
+Penicylina = Odkryto mnie przez bałagan w laboratorium | Pochodzę z pleśni | Uratowałam miliony ludzi | Jestem pierwszym antybiotykiem
+Serce = Mam cztery komory, jeśli liczyć przedsionki | Biję około sto tysięcy razy dziennie | Lekarz słucha mnie stetoskopem | Rysuje się mnie na walentynkach
+[history]
+Kazimierz Wielki = Założyłem uniwersytet | Byłem ostatni ze swojego rodu | Uczta u Wierzynka była za moich czasów | Zastałem Polskę drewnianą, a zostawiłem murowaną
+Napoleon | Napoleon Bonaparte = Jestem w polskim hymnie | Urodziłem się na Korsyce | Zatrzymała mnie rosyjska zima | Przegrałem pod Waterloo
+Bitwa pod Grunwaldem | Grunwald = Obraz ze mną ma prawie dziesięć metrów | Odbyłam się 15 lipca | Przed walką przysłano dwa miecze | W 1410 roku pokonano u mnie Krzyżaków
+Kleopatra = Żyłam bliżej lądowania na Księżycu niż budowy piramid | Pochodziłam z greckiego rodu | Kochałam Cezara i Antoniusza | Byłam ostatnią królową Egiptu
+Mur berliński = Zbudowano mnie w jedną noc, na początku z drutu | Kawałki mnie leżą dziś na półkach turystów | Dzieliłem jedno miasto na pół | Upadłem w 1989 roku
+Józef Piłsudski | Piłsudski = Uciekłem ze szpitala, udając chorobę psychiczną | Moja klacz nazywała się Kasztanka | Miałem sumiaste wąsy | Byłem marszałkiem
+[travel]
+Giewont = Mam krzyż na szczycie | W czasie burzy lepiej na mnie nie wchodzić | Na szczycie czekają łańcuchy i kolejka | Jestem śpiącym rycerzem nad Zakopanem
+Wieża Eiffla = Miałam stać tylko dwadzieścia lat | Latem jestem wyższa o kilkanaście centymetrów | Maluje się mnie co kilka lat | Stoję w Paryżu
+Wielki Kanion | Kanion Kolorado = Jestem starszy niż dinozaury na moich brzegach | Zrobiła mnie rzeka | Można do mnie zejść na mule | Leżę w Arizonie i jestem bardzo głęboki
+Kopalnia soli w Wieliczce | Wieliczka = Podobno zaczęło się od pierścienia świętej Kingi | Mam pod ziemią kaplicę z żyrandolami | Zwiedza się mnie w dół po schodach | Mam ściany, które można lizać
+Koloseum = Bywało, że zalewano mnie wodą na bitwy | Miałem płócienny dach | Brakuje mi połowy ściany | Walczyli u mnie gladiatorzy
+Paszport = Wymagam zdjęcia bez uśmiechu | Zbieram pieczątki | Tracę ważność akurat przed wyjazdem | Bez mnie nie polecisz do Ameryki
+[cars]
+Fiat 126p | Maluch | Mały Fiat = Mój silnik jest z tyłu | Tom Hanks dostał jeden egzemplarz | Produkowano mnie w Bielsku-Białej i Tychach | Jestem bardzo mały i znała mnie cała Polska
+Pasy bezpieczeństwa | Pasy | Pas bezpieczeństwa = Volvo oddało mój patent za darmo | Marudzą na mnie ci, co jadą tylko kawałek | Auto piszczy, gdy o mnie zapomnisz | Zapinasz mnie przed jazdą
+Tesla = Noszę nazwisko wynalazcy | Jeden mój egzemplarz lata w kosmosie | Klamki chowają mi się w drzwiach | Nie tankujesz mnie, tylko ładujesz
+Rondo = Najwięcej mam nas we Francji | Zmniejszam liczbę wypadków | Kursanci boją się kierunkowskazu na zjeździe | Jeździ się po mnie w kółko
+Klakson = W filmach oparcie się o mnie znaczy kłopoty | W mieście nie wolno mnie nadużywać | Mam znaczek z trąbką | Naciskasz mnie i trąbisz
+[home]
+Odkurzacz = Pierwszy przyjeżdżał pod dom wozem konnym | Pies mnie nienawidzi | Bywam dziś małym okrągłym robotem | Wciągam kurz
+Lodówka = Mam światełko, które gaśnie, gdy nie widzisz | Szukasz we mnie czegoś nowego co dziesięć minut | Zbieram magnesy z wakacji | Trzymam w sobie zimno
+Budzik = Pierwszy dzwonił tylko o czwartej rano | Mam funkcję, która kłamie, że pięć minut wystarczy | Nikt mnie nie lubi w poniedziałek | Budzę cię
+Kot = Śpię szesnaście godzin na dobę | Egipcjanie mnie czcili | Zrzucam rzeczy ze stołu, patrząc ci w oczy | Mruczę
+Pilot | Pilot do telewizora = Pierwszy nazywał się Lazy Bones | Mieszkam między poduszkami | Kto mnie trzyma, ten rządzi | Zmieniam kanały
+[fashion]
+Dżinsy | Jeansy = Moje nity opatentowano w 1873 roku | Mam kieszonkę na zegarek | Dziury we mnie kosztują więcej | Jestem niebieskimi spodniami
+Krawat = Moja nazwa pochodzi od Chorwatów | Mam węzeł nazwany po księciu | Tata dostaje mnie na święta | Wiążesz mnie pod szyją
+Bikini = Nazwano mnie po atolu | Pokazała mnie światu tancerka, bo modelki odmówiły | Składam się z dwóch części | Nosisz mnie na plaży
+Szpilki = Pierwsi nosili moich przodków mężczyźni na koniach | Kobieta zdejmuje mnie na weselu około północy | Kostka brukowa to mój wróg | Mam bardzo cienki obcas
+Szminka | Pomadka = W czasie wojny byłam ważna dla morale | Zostaję na filiżance i na kołnierzyku | Wykręcasz mnie z tubki | Maluje się mną usta
+[cartoons]
+Reksio = Narodziłem się w Bielsku-Białej | Prawie nic nie mówię | Mieszkam w budzie na podwórku | Jestem łaciatym psem z polskiej kreskówki
+Muminek | Muminki = Wymyśliła mnie Finka pisząca po szwedzku | Zimę zwykle przesypiam | Boję się Buki | Mieszkam w dolinie i jestem biały i okrągły
+Smerfy | Smerf = Pochodzę z Belgii | Jedno słowo zastępuje u mnie wszystkie inne | Mieszkam w grzybie | Jestem niebieski i ucieka przed Gargamelem
+Krecik | Kret = Narysował mnie Czech Zdeněk Miler | Mój śmiech nagrały córki autora | Poleciałem w kosmos z astronautą | Mam łopatkę i wychodzę z ziemi
+Elsa = Miałam być czarnym charakterem | Mój warkocz miał własny program do animacji | Mam siostrę Annę | Mam tę moc i zamrażam wszystko
+Kubuś Puchatek = Noszę czerwoną koszulkę, ale nie spodnie | Mieszkam w Stumilowym Lesie | Mam małego różowego przyjaciela | Utknąłem u Królika po zjedzeniu miodu
+[myths]
+Syzyf = Raz uwięziłem samą śmierć | Plotkowałem o bogach | Od mojego imienia nazwano daremną pracę | W kółko wtaczam głaz pod górę
+Zeus = Ojciec chciał mnie zjeść | Wychowała mnie koza | Rzucam piorunami | Rządzę na Olimpie
+Achilles = Matka kąpała mnie w Styksie | Ukrywałem się w przebraniu dziewczyny | Walczyłem pod Troją | Moja pięta to słaby punkt
+Loki = Zmieniam się w klacz i w rybę | Moje dzieci to wilk i wąż | Zostanę przykuty do skał | Jestem bogiem podstępu z północy
+Smok Wawelski = Mój pomnik zieje ogniem na SMS | Podobno pokonał mnie szewc | Zjadłem barana z siarką | Mieszkałem pod krakowskim zamkiem
+Baba Jaga = Mój dom stoi na kurzej nóżce | Latam w moździerzu | Mam kościaną nogę | Straszą mną niegrzeczne dzieci w Polsce i w Rosji
+[christmas]
+Choinka = W Polsce zastąpiłam wiszącą podłaźniczkę | Kot traktuje mnie jak wyzwanie | Gubię igły do Wielkanocy | Ubierasz mnie w bombki
+Opłatek = Robią mnie z mąki i wody | Jestem kolorowy, gdy idę do zwierząt | Łamiesz się mną i składasz życzenia | Leżę na sianku na wigilijnym stole
+Karp = Przywieźli mnie do Polski cystersi | Moją łuskę nosi się w portfelu na szczęście | Dawniej mieszkałem kilka dni w wannie | Jestem rybą na Wigilię
+Kevin sam w domu | Kevin = Film w filmie, który oglądam, nigdy nie istniał | Moi rodzice lecą do Paryża | Mam pułapki na dwóch włamywaczy | Polska ogląda mnie co roku w święta
+Renifer | Rudolf = Oczy zmieniają mi kolor na zimę | U nas samice też mają poroże | Mieszkam w Laponii | Ciągnę sanie Mikołaja

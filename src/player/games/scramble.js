@@ -1,5 +1,6 @@
 import { h, shuffle } from '../../shared/dom.js';
 import { P, W, draw } from '../state.js';
+import { norm } from '../../shared/text.js';
 import typed from './typed.js';
 
 export default function scramble(u) {
@@ -13,6 +14,9 @@ export default function scramble(u) {
     ws,
     90,
     (e) => h('div', { className: 'big', textContent: e.q.toUpperCase().split('').join(' ') }),
-    (g, w) => g === w || (W && W.has(g) && [...g].sort().join('') === [...w].sort().join('')),
+    (g, word) => {
+      const w = norm(word);
+      return g === w || (W && W.has(g) && [...g].sort().join('') === [...w].sort().join(''));
+    },
   );
 }

@@ -10,12 +10,30 @@ import pixel from '../../data/questions/pixel.txt';
 // Melodies for gifts from before 0.4.1, which could have Name that tune without any songs. New gifts never use them.
 import tunes from '../../data/questions/tunes.txt';
 import { FMT, parse } from './questions.js';
+import { tr } from './i18n.js';
 export const DEFAULTS = Object.fromEntries(
   Object.entries({ wordle, dive, groups, ranks, emoji, clues, quick, shell, pixel, tunes }).map(([k, v]) => [
     k,
     v.trim(),
   ]),
 );
+// The questions in another language than English. ready() has to be waited for before a gift with them is opened.
+const MORE = {};
+export async function ready(ask) {
+  if (ask !== 'pl' || MORE.pl) return;
+  const { questions, typing, words } = (
+    await import('./polish.js').catch(() => {
+      throw Error(tr('The Polish questions didn’t load. Check your connection and try again.'));
+    })
+  ).default;
+  MORE.pl = {
+    ...DEFAULTS,
+    ...Object.fromEntries(Object.entries(questions).map(([k, v]) => [k, v.trim()])),
+    typing,
+    words,
+  };
+}
+export const listsIn = (ask) => MORE[ask] || DEFAULTS;
 export const TOPICS = {
   general: 'A bit of everything',
   world: 'Countries and flags',
@@ -108,11 +126,11 @@ const spread = (list, n) =>
 // `easy` are the topics they know a little about: entries under a heading like [gaming+] are left out there.
 // `subs` narrows a topic down, such as { myths: ['norse'] }. When the picked parts run short, their harder entries come
 // first, then the rest of the topic, then a bit of everything.
-export function questionsFor(topics, packs = {}, easy = [], subs = {}) {
+export function questionsFor(topics, packs = {}, easy = [], subs = {}, ask) {
   const questions = {},
     errors = {};
   for (const id of Object.keys(FMT)) {
-    const r = parse(id, packs[id] ?? DEFAULTS[id]),
+    const r = parse(id, packs[id] ?? listsIn(ask)[id]),
       mine = r.entries.filter((e) => topics.includes(e.topic)),
       known = (e) => !(e.hard && easy.includes(e.topic)),
       picked = (e) => !subs[e.topic]?.length || subs[e.topic].includes(e.sub),
@@ -143,7 +161,7 @@ export const withOwn = (id, ready, { more, only }) => {
 };
 // Everything the games need. Only the giver's changes, songs and pictures travel with a gift, which keeps links short.
 export function questionsOf(gift) {
-  const { questions: q } = questionsFor(gift.topics, gift.packs, gift.easy, gift.subs);
+  const { questions: q } = questionsFor(gift.topics, gift.packs, gift.easy, gift.subs, gift.ask);
   for (const id in gift.more) if (q[id]) q[id] = withOwn(id, q[id], gift);
   // Before 0.4.1 the giver could mix the melodies in.
   if (gift.songs?.length) q.tunes = gift.ownSongs ? gift.songs : [...gift.songs, ...q.tunes];

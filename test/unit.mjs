@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { suggest } from '../src/creator/analyze.js';
 import { toHash, toFile, openHash, openFile, lockCopy, safeUrl, newKey } from '../src/shared/gift.js';
-import { questionsFor, DEFAULTS, SUBS } from '../src/shared/content.js';
+import { questionsFor, DEFAULTS, ready, listsIn, SUBS } from '../src/shared/content.js';
 import { puzzle, solutions } from '../src/player/picross-puzzle.js';
 import {
   fresh,
@@ -349,6 +349,49 @@ for (const topic of Object.keys(TOPICS)) {
     topic,
   );
 }
+// The Polish questions: every topic has enough of its own, and nothing is left in English by mistake.
+await ready('pl');
+{
+  const lists = listsIn('pl');
+  for (const id of Object.keys(FMT)) assert.deepEqual(parse(id, lists[id]).errors, [], 'pl/' + id);
+  for (const id of ['wordle', 'dive', 'groups', 'ranks', 'emoji', 'clues', 'quick', 'pixel'])
+    assert.notEqual(lists[id], DEFAULTS[id], id);
+  for (const topic of Object.keys(TOPICS)) {
+    const { questions: q, errors } = questionsFor([topic], {}, [], {}, 'pl'),
+      own = (id) => q[id].filter((e) => e.topic === topic).length;
+    assert.ok(
+      Object.values(errors).every((e) => !e.length),
+      topic,
+    );
+    assert.ok(own('dive') >= 3 && own('emoji') >= 5 && own('clues') >= 4 && own('groups') >= 4, 'pl/' + topic);
+    assert.ok(own('quick') >= 9 && q.wordle.filter((w) => w.w.length === 5).length >= 5, 'pl/' + topic);
+  }
+  // No answer in two tiers of the same prompt
+  for (const d of parse('dive', lists.dive).entries) {
+    const seen = new Map();
+    d.t.forEach((tier, i) =>
+      tier.flat().forEach((x) => {
+        assert.ok((seen.get(norm(x)) ?? i) === i, `${d.q}: ${x}`);
+        seen.set(norm(x), i);
+      }),
+    );
+  }
+}
+// Polish answers: no Polish letters needed, any ending, and the plain word for a longer one
+state.open({ id: 'p', topics: ['general'], games: [], rewards: [], ask: 'pl' }, { preview: true });
+{
+  const l = [['kot'], ['pies'], ['żółw'], ['ser', 'mozzarella'], ['sowa']];
+  for (const [g, n] of [
+    ['koty', 'kot'],
+    ['Kotów', 'kot'],
+    ['zolw', 'żółw'],
+    ['ser żółty', 'ser'],
+    ['żółty ser', 'ser'],
+    ['sowy', 'sowa'],
+  ])
+    assert.equal((fix(g, l) || simpler(g, l))?.e[0], n, g);
+  assert.ok(!fix('krokodyl', l) && !simpler('krokodyl', l));
+}
 // Every part of a topic has questions of its own for the big games, and a gift narrowed to it starts with those.
 for (const [topic, parts] of Object.entries(SUBS))
   for (const sub of Object.keys(parts)) {
@@ -395,6 +438,12 @@ for (const f of readdirSync('test').filter((f) => f.startsWith('sent-'))) {
     state.open(g, { preview: true });
     assert.ok(state.P.quick.length >= 10 && state.rest() === 60 && g.topics.every((t) => t in TOPICS), f);
     assert.ok(g.games.length > 30, 'a game was renamed or removed');
+    // Gifts from before 0.6 keep their English questions.
+    assert.equal(
+      state.P.dive.some((d) => d.q.startsWith('Wymień')),
+      g.ask === 'pl',
+      f,
+    );
   }
   for (const c of [x.copy, x.lockedCopy].filter(Boolean)) {
     const { st } = await readDraft(c, fresh(), undefined, word);

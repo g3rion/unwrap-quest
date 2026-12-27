@@ -1,4 +1,4 @@
-import { tr } from '../shared/i18n.js';
+import { tr, getLang } from '../shared/i18n.js';
 import { h, btn } from '../shared/dom.js';
 import { screen } from '../shared/screen.js';
 import { watch } from '../shared/unfold.js';
@@ -434,9 +434,15 @@ export function board(goBack = back, preview = trying) {
       h('h2', { textContent: now ? tr('Pick a game') : tr('Play on, just for fun'), style: 'margin:26px 0 6px' }),
       h('p', {
         className: 'mut',
-        textContent: tr(
-          'Each game gives up to 100 points, and only your best score counts. Points carry over to the next reward.',
-        ),
+        textContent: [
+          tr(
+            'Each game gives up to 100 points, and only your best score counts. Points carry over to the next reward.',
+          ),
+          (D.ask || 'en') !== getLang() &&
+            (D.ask ? tr('The questions and answers are in Polish.') : tr('The questions and answers are in English.')),
+        ]
+          .filter(Boolean)
+          .join(' '),
       }),
       g,
     );

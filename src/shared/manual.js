@@ -48,7 +48,7 @@ export const GIVER = [
   ],
   [
     'Good to know',
-    'Everything stays in this browser until you make the link. What goes online is sealed, and only the link opens it. Whoever has the link or the file and the password can open the gift. The questions and answers in the games are in English.',
+    'Everything stays in this browser until you make the link. What goes online is sealed, and only the link opens it. Whoever has the link or the file and the password can open the gift. The questions and answers in the games follow the language of the gift, and you can pick another one in the step Questions and music.',
     'key',
   ],
 ];

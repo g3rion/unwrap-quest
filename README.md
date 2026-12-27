@@ -34,7 +34,7 @@ If something is wrong, like a password that's too short, the creator tells you a
 
 - **Nothing to install** and no accounts, for you or for them.
 - **Works on phones** and computers. It's tested in the engines of Chrome, Firefox and Safari. If something breaks for you, please open an issue.
-- **English and Polish:** the flags at the top switch the language. Questions and answers in the games are in English.
+- **English and Polish:** the flags at the top switch the language. The questions, words and answers in the games follow it, or you pick their language yourself.
 - **Breaks are fine:** points are kept in the player's browser, so they can come back later on the same device.
 
 ## Your gift and your data

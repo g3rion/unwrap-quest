@@ -5,7 +5,7 @@ import { rnd } from '../shared/dom.js';
 import { GAMES, pointsIn } from '../shared/games.js';
 import { FMT, tipOff } from '../shared/questions.js';
 import { norm, list } from '../shared/text.js';
-import { questionsFor, withOwn, DEFAULTS } from '../shared/content.js';
+import { questionsFor, withOwn, listsIn } from '../shared/content.js';
 import { fromOldWav } from './audio.js';
 const WORDS =
   'jolly candle ribbon turnip walrus pickle badger lantern goblin kettle marble otter velvet falcon hammer jacket magnet noodle oyster pepper rocket teapot violin yogurt anchor bucket cactus donkey engine feather garlic helmet island ladder napkin orange puddle rabbit walnut wizard acorn blanket copper dragon fiddle glacier harbor jungle lemon meadow nutmeg pebble'.split(
@@ -86,11 +86,15 @@ export const fresh = () => ({
   packs: {},
   more: {}, // own questions, see own.js
   only: [],
+  ask: '', // the language of the questions, or none for the same as the page
   songs: [],
   pics: [],
   ownPics: false,
 });
 
+// A gift from the shelf or from a copy. Before 0.6 the questions were English in every gift, and one that somebody plays
+// already has to keep them.
+export const restored = (d) => ({ ...fresh(), lang: 'en', ask: d.lang === 'pl' ? 'en' : '', ...d });
 // What stops the gift from being sent. `at` names the field (see checks.js) and `text` says it in plain words. `note` is
 // shorter, for the field itself. `soon` is a hint for whoever is typing there right now, and `now` marks what is
 // wrong at once, not only when somebody has left the field empty.
@@ -156,11 +160,12 @@ export function basics(st) {
     add('word', tr('The way-out word needs at least four letters.'), { soon: short(word, WAY_OUT) });
   return e;
 }
+export const askOf = (st) => st.ask || st.lang;
 // What is wrong with the questions, songs and pictures
 export function extras(st) {
   const e = [],
     add = (at, text) => e.push({ at, text, soon: text, now: true }),
-    { errors: bad, questions } = questionsFor(st.topics, st.packs, st.easy, st.subs),
+    { errors: bad, questions } = questionsFor(st.topics, st.packs, st.easy, st.subs, askOf(st)),
     games = picked(st);
   for (const id of Object.keys(FMT))
     if ((USES[id] || [id]).some((g) => games.includes(g))) bad[id].forEach((text) => add('pack-' + id, text));
@@ -240,6 +245,7 @@ export function toGift(st) {
   const gift = {
     id: st.id,
     ...(st.lang !== 'en' && { lang: st.lang }),
+    ...(askOf(st) !== 'en' && { ask: askOf(st) }),
     title: name(st.title) || 'Unwrap Quest',
     intro: name(st.intro),
     ...(st.who.trim() && { who: st.who.trim() }),
@@ -260,7 +266,7 @@ export function toGift(st) {
   };
   if (st.openAt) Object.assign(gift, early(st));
   const packs = Object.fromEntries(
-    Object.entries(st.packs).filter(([k, v]) => k !== 'tunes' && v.trim() !== DEFAULTS[k]),
+    Object.entries(st.packs).filter(([k, v]) => k !== 'tunes' && v.trim() !== listsIn(askOf(st))[k]),
   );
   if (Object.keys(packs).length) gift.packs = packs;
   const more = Object.fromEntries(Object.entries(st.more).filter(([, v]) => v.length));
@@ -318,8 +324,7 @@ export async function readDraft(text, st, status = () => {}, ask) {
   }
   if (d?.app === 'keyhunt-draft' && d.locked) d = await openCopy(d, ask);
   if (d?.app === 'keyhunt') throw Error(tr('That’s a finished gift. To change it, load your own copy instead.'));
-  if (d?.app === 'keyhunt-draft' && d.v === 3)
-    return { st: { ...fresh(), lang: 'en', ...d }, text: tr('Your copy is loaded.') };
+  if (d?.app === 'keyhunt-draft' && d.v === 3) return { st: restored(d), text: tr('Your copy is loaded.') };
   if (d?.v !== 2 || (!Array.isArray(d.keys) && !Array.isArray(d.songs)))
     throw Error(tr('That isn’t a copy from this app.'));
   const songs = [];

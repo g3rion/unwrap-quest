@@ -1,0 +1,118 @@
+[general]
+🎁 = Prezent | Podarunek | Upominek | Paczka | Pudełko ?? chcesz wiedzieć, co jest w środku
+🔑 = Klucz | Kluczyk ?? po to tu grasz
+🚀 = Rakieta | Statek kosmiczny ?? leci w górę
+🍀 = Koniczyna | Czterolistna koniczyna ?? szczęście, jeśli ją znajdziesz
+👑 = Korona ?? ciężka dla króla
+💣 = Bomba | Granat ?? trzymaj z dala od ognia
+🧸 = Miś | Pluszak | Misiek | Pluszowy miś | Maskotka ?? śpi w łóżku dziecka
+☂️ = Parasol | Parasolka ?? na deszcz
+⏰ = Budzik | Zegar | Zegarek ?? nikt go nie lubi rano
+🎈 = Balon | Balonik ?? ucieka, gdy puścisz sznurek
+[world]
+🗽 = Statua Wolności | Posąg | Pomnik ?? trzyma pochodnię
+🌍 = Ziemia | Glob | Globus | Świat | Kula ziemska ?? mieszkasz na niej
+🗼 = Wieża | Wieża Eiffla | Wieża w Tokio ?? wysoka i czerwona
+🐫 = Wielbłąd | Dromader ?? statek pustyni
+[gaming]
+🎮 = Pad | Kontroler | Gamepad | Konsola | Joypad ?? należy do konsoli
+👾 = Kosmita | Potwór | Obcy | Ufoludek ?? nie stąd
+🍄 = Grzyb | Muchomor | Grzybek ?? hydraulik po nim rośnie
+🕹️ = Joystick | Dżojstik | Drążek | Kontroler ?? stał przy starym komputerze
+🎲 = Kostka | Kość | Kostka do gry | Kości ?? ma sześć ścian
+[tech]
+💾 = Dyskietka ?? ikona zapisywania
+🤖 = Robot | Android ?? maszyna z twarzą
+🔋 = Bateria | Akumulator ?? zawsze się kończy
+🖨️ = Drukarka ?? wyczuwa pośpiech
+💡 = Żarówka | Lampa | Pomysł ?? świeci, gdy masz pomysł
+[gym]
+🏋️ = Ciężarowiec | Sztanga | Podnoszenie ciężarów | Sztangista | Ciężary ?? dźwiga nad głowę
+💪 = Biceps | Mięsień | Ramię | Ręka | Siła ?? pokazujesz go po treningu
+🚴 = Kolarz | Rowerzysta | Rower | Kolarstwo ?? pedałuje
+🥊 = Rękawica | Rękawica bokserska | Boks ?? w ringu
+[films]
+🎬 = Klaps | Klaps filmowy | Film ?? „akcja!”
+🍿 = Popcorn ?? kończy się na reklamach
+🦖 = Dinozaur | Tyranozaur | T rex ?? park nie był dobrym pomysłem
+🎥 = Kamera | Kamera filmowa ?? kręci film
+[series]
+📺 = Telewizor | Telewizja ?? leci w nim serial
+🕵️ = Detektyw | Szpieg | Agent ?? szuka śladów
+🧟 = Zombie | Żywy trup ?? wolno idzie i jęczy
+🛋️ = Kanapa | Sofa | Tapczan | Wersalka ?? najlepsze miejsce na serial
+[music]
+🎸 = Gitara | Gitara elektryczna ?? sześć strun
+🎻 = Skrzypce | Altówka ?? gra się smyczkiem
+🎺 = Trąbka ?? hejnał z Krakowa
+🥁 = Bęben | Werbel | Bębenek | Perkusja ?? uderzasz pałeczkami
+🎹 = Pianino | Fortepian | Klawisze | Keyboard ?? czarne i białe
+[food]
+🥐 = Rogalik | Croissant | Rogal ?? z Francji na śniadanie
+🍕 = Pizza ?? okrągła, krojona w trójkąty
+🥨 = Precel | Obwarzanek ?? zakręcony i słony
+🍓 = Truskawka ?? owoc czerwca
+🍩 = Pączek | Donut | Oponka ?? z dziurką
+[nature]
+🐙 = Ośmiornica | Kałamarnica ?? osiem ramion
+🐞 = Biedronka | Żuczek | Chrząszcz ?? ma kropki
+🦔 = Jeż | Jeżyk ?? kolczasty
+🌻 = Słonecznik | Kwiat ?? odwraca się do słońca
+🦉 = Sowa | Puchacz ?? nie śpi w nocy
+[sport]
+⚽ = Piłka | Piłka nożna | Futbolówka ?? jedenastu przeciw jedenastu
+🏆 = Puchar | Trofeum ?? podnosi go zwycięzca
+⛸️ = Łyżwa | Łyżwy ?? ślizga się po lodzie
+🏹 = Łuk | Łuk i strzała | Łucznictwo ?? strzela, ale nie głośno
+[books]
+📚 = Książki | Książka | Podręczniki ?? stoją na półce
+🧙 = Czarodziej | Czarnoksiężnik | Mag | Czarownik | Gandalf ?? ma laskę i brodę
+🐉 = Smok ?? leży na złocie
+🪶 = Pióro | Piórko ?? kiedyś się nim pisało
+[science]
+🔭 = Teleskop | Luneta ?? do patrzenia w gwiazdy
+🧲 = Magnes ?? przyciąga żelazo
+🔬 = Mikroskop ?? powiększa to, co małe
+🪐 = Saturn | Planeta ?? ma pierścienie
+🌋 = Wulkan ?? śpi, aż wybuchnie
+[history]
+🏰 = Zamek | Pałac ?? mieszkał w nim król
+⚔️ = Miecze | Miecz | Szable | Walka ?? dwa takie dostał Jagiełło
+🏺 = Amfora | Waza | Wazon | Dzban ?? starożytne naczynie
+🛡️ = Tarcza ?? osłania rycerza
+[travel]
+✈️ = Samolot ?? leci do ciepłych krajów
+🧳 = Walizka | Bagaż | Kufer ?? zawsze za ciężka
+⛺ = Namiot ?? śpisz w nim pod gwiazdami
+🧭 = Kompas | Busola ?? pokazuje północ
+[cars]
+🏎️ = Bolid | Wyścigówka | Samochód wyścigowy | Formuła 1 | Samochód ?? jeździ w kółko, bardzo szybko
+🏍️ = Motocykl | Motor ?? dwa koła i silnik
+🚜 = Traktor | Ciągnik ?? pracuje w polu
+🚦 = Sygnalizator | Światła | Sygnalizacja świetlna | Światła drogowe ?? czerwone znaczy stój
+[home]
+🔨 = Młotek | Młot ?? wbija gwoździe
+🪴 = Kwiat | Doniczka | Kwiatek | Roślina | Roślina doniczkowa ?? trzeba ją podlewać
+🛁 = Wanna | Kąpiel ?? leżysz w niej w pianie
+🪑 = Krzesło ?? stoi przy stole
+[fashion]
+👠 = Szpilka | But na obcasie | Obcas | But | Szpilki ?? wysoka i niewygodna
+👗 = Sukienka | Suknia ?? na wesele
+💄 = Szminka | Pomadka ?? do ust
+🕶️ = Okulary przeciwsłoneczne | Okulary | Okulary słoneczne ?? na słońce
+[cartoons]
+🧜‍♀️ = Syrena | Syrenka | Arielka ?? chciała mieć nogi
+🦄 = Jednorożec ?? koń z rogiem
+🧚 = Wróżka | Elf | Dzwoneczek ?? spełnia życzenia
+🏴‍☠️ = Flaga piracka | Pirat | Piracka flaga | Piraci ?? powiewa na statku kapitana Haka
+[myths]
+🔱 = Trójząb | Widły ?? nosi go Posejdon
+👻 = Duch | Zjawa | Upiór ?? przechodzi przez ściany
+🧛 = Wampir | Drakula | Upiór ?? boi się czosnku
+🌙 = Księżyc | Półksiężyc ?? mieszka na nim pan Twardowski
+[christmas]
+🎄 = Choinka | Drzewko | Drzewko świąteczne ?? gubi igły w pokoju
+⛄ = Bałwan | Bałwanek ?? marchewka zamiast nosa
+🎅 = Święty Mikołaj | Mikołaj | Gwiazdor | Dziadek Mróz ?? ma worek i brodę
+🦌 = Renifer | Jeleń | Rudolf ?? ciągnie sanie
+❄️ = Śnieżynka | Płatek śniegu | Śnieg | Gwiazdka ?? każda jest inna

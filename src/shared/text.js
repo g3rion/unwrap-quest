@@ -7,6 +7,10 @@ export const norm = (s) =>
     .toLowerCase()
     .replace(/ł/g, 'l')
     .replace(/[^\p{L}\p{N}]/gu, '');
+// Polish letters without their tails and dots, one for one
+const TAILS = { ą: 'a', ć: 'c', ę: 'e', ł: 'l', ń: 'n', ó: 'o', ś: 's', ź: 'z', ż: 'z' };
+export const POLISH = Object.keys(TAILS).join('');
+export const plain = (s) => s.replace(/[ąćęłńóśźż]/gi, (c) => TAILS[c] ?? TAILS[c.toLowerCase()].toUpperCase());
 export const list = (s, sep) =>
   s
     .split(sep)

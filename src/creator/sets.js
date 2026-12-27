@@ -5,7 +5,7 @@ export const PLAIN =
 export const SETS = {
   All: Object.keys(GAMES),
   'Short, six games': 'wordle flags pairs crit quick code'.split(' '),
-  'No English needed': PLAIN,
+  'Without words': PLAIN,
   'Logic and memory': 'code memory cable simon pairs mines sums picross order chess sudoku parking pour'.split(' '),
   'Words and knowledge':
     'wordle dive groups flags cipher ranks order emoji clues scramble quick odd search typing'.split(' '),

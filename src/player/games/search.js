@@ -1,6 +1,6 @@
 import { tr } from '../../shared/i18n.js';
 import { h, rnd } from '../../shared/dom.js';
-import { P, D, draw } from '../state.js';
+import { P, D, draw, inPolish } from '../state.js';
 import { fx, move } from '../fx.js';
 const N = 10;
 
@@ -30,6 +30,7 @@ export default function search(u) {
             [0, 1],
             [1, 1],
           ];
+  const LETTERS = inPolish() ? 'AAABCDEEFGHIIJKLŁMNOOPRSTUWYZĄĘÓŚŻ' : 'ABCDEFGHIKLMNOPRSTUWY';
   let grid;
   // Longest words first. In the rare case one doesn't fit, start again.
   const lay = () => {
@@ -53,7 +54,7 @@ export default function search(u) {
       });
   };
   while (!lay());
-  grid = grid.map((c) => c || 'ABCDEFGHIKLMNOPRSTUWY'[rnd(21)]);
+  grid = grid.map((c) => c || LETTERS[rnd(LETTERS.length)]);
   const found = new Set();
   let from = null,
     down = null;

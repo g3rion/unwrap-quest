@@ -1,0 +1,169 @@
+[general]
+Figury szachowe: Goniec, Skoczek, Wieża, Hetman
+Gry karciane: Makao, Remik, Brydż, Wojna
+Dni wolne od pracy: Boże Ciało, Nowy Rok, Trzech Króli, Wszystkich Świętych
+Odcienie niebieskiego: Granat, Turkus, Błękit, Szafir
+Części ciała na literę K: Kolano, Kostka, Kark, Kciuk
+Tańce: Walc, Tango, Polonez, Krakowiak
+Kamienie szlachetne: Rubin, Diament, Szmaragd, Topaz
+Pieniądze w potocznej mowie: Dycha, Stówa, Piątka, Tysiak
+Znaki zodiaku: Baran, Waga, Strzelec, Panna
+Rodzaje zup: Żurek, Rosół, Pomidorowa, Krupnik
+Zawody: Piekarz, Murarz, Fryzjer, Listonosz
+Domowe obowiązki: Pranie, Zmywanie, Odkurzanie, Prasowanie
+[world]
+Stolice w Europie: Praga, Wiedeń, Oslo, Ateny
+Kraje w Afryce: Kenia, Ghana, Maroko, Senegal
+Kraje w Ameryce Południowej: Peru, Chile, Kolumbia, Urugwaj
+Polskie rzeki: Wisła, Odra, Warta, Bug
+Waluty: Euro, Funt, Jen, Forint
+Wyspy: Malta, Cypr, Sycylia, Kreta
+Sąsiedzi Polski: Czechy, Litwa, Ukraina, Słowacja
+[gaming]
+Polskie gry: Wiedźmin, Frostpunk, Dying Light, Cyberpunk 2077
+Konsole: PlayStation, Xbox, Switch, Pegasus
+Klasy w grach RPG: Wojownik, Mag, Łotrzyk, Kapłan
+Znaki Geralta: Igni, Aard, Quen, Yrden
+Gry z klockami i blokami: Tetris, Minecraft, Lego Worlds, Puyo Puyo
+Przeciwnicy Maria: Bowser, Goomba, Koopa, Boo
+[tech]
+Języki programowania: Python, Java, Rust, Kotlin
+Przeglądarki: Firefox, Chrome, Safari, Opera
+Części komputera: Procesor, Płyta główna, Dysk, Zasilacz
+Klawisze: Enter, Shift, Escape, Tabulator
+Wersje Linuksa: Ubuntu, Debian, Fedora, Mint
+Firmy z laptopami: Dell, Lenovo, Asus, Acer
+[gym]
+Ćwiczenia na nogi: Przysiad, Wykrok, Wspięcia na palce, Suwnica
+Mięśnie: Biceps, Triceps, Łydka, Czworoboczny
+Sprzęt na siłowni: Sztanga, Hantle, Atlas, Bieżnia
+Źródła białka: Twaróg, Jajka, Kurczak, Tuńczyk
+Zajęcia w klubie: Joga, Pilates, Zumba, Spinning
+[films]
+Polscy reżyserzy: Wajda, Polański, Pawlikowski, Holland
+Polskie komedie: Seksmisja, Kiler, Rejs, Miś
+Polscy aktorzy: Linda, Pazura, Stuhr, Kondrat
+Gatunki filmowe: Horror, Western, Thriller, Musical
+Filmy Spielberga: Szczęki, E.T., Park Jurajski, Terminal
+Pracownicy planu: Operator, Scenograf, Dźwiękowiec, Kaskader
+Filmy Pixara: Auta, Odlot, Coco, Ratatuj
+[series]
+Polskie seriale: Ranczo, Klan, Czterej pancerni, Alternatywy 4
+Bohaterowie „Świata według Kiepskich”: Ferdek, Halinka, Boczek, Paździoch
+Seriale o lekarzach: Dr House, Ostry dyżur, Chirurdzy, Hoży doktorzy
+Przyjaciele z „Przyjaciół”: Ross, Rachel, Joey, Monica
+Rody z „Gry o tron”: Stark, Lannister, Targaryen, Baratheon
+Seriale o przestępcach: Dom z papieru, Breaking Bad, Narcos, Ozark
+[music]
+Instrumenty smyczkowe: Skrzypce, Altówka, Wiolonczela, Kontrabas
+Instrumenty dęte: Trąbka, Puzon, Klarnet, Obój
+Polskie zespoły rockowe: Perfect, Lady Pank, Dżem, Maanam
+Polskie wokalistki: Kora, Rodowicz, Górniak, sanah
+Gatunki muzyki: Jazz, Blues, Reggae, Techno
+Kompozytorzy: Bach, Mozart, Vivaldi, Verdi
+Raperzy: Taco Hemingway, Mata, Quebonafide, Sokół
+Tempo w nutach: Allegro, Adagio, Andante, Presto
+[food]
+Rodzaje pierogów: Ruskie, Z mięsem, Z jagodami, Z kapustą i grzybami
+Polskie ciasta: Sernik, Makowiec, Szarlotka, Piernik
+Warzywa: Burak, Seler, Por, Marchew
+Zioła i przyprawy: Bazylia, Majeranek, Tymianek, Oregano
+Sery: Gouda, Oscypek, Feta, Camembert
+Makarony: Penne, Świderki, Spaghetti, Kokardki
+Owoce leśne: Jagoda, Malina, Jeżyna, Poziomka
+Dodatki do mięsa: Ćwikła, Chrzan, Musztarda, Żurawina
+[nature]
+Drzewa iglaste: Sosna, Świerk, Jodła, Modrzew
+Drzewa liściaste: Dąb, Brzoza, Lipa, Klon
+Ptaki: Wróbel, Sikorka, Bocian, Kos
+Grzyby jadalne: Kurka, Borowik, Maślak, Podgrzybek
+Ssaki polskich lasów: Dzik, Sarna, Borsuk, Lis
+Owady: Pszczoła, Mrówka, Ważka, Komar
+Ryby słodkowodne: Szczupak, Sandacz, Okoń, Karp
+Kwiaty wiosny: Krokus, Przebiśnieg, Tulipan, Żonkil
+[sport]
+Polscy skoczkowie: Małysz, Stoch, Kubacki, Żyła
+Sporty zimowe: Biathlon, Curling, Hokej, Saneczkarstwo
+Konkurencje lekkoatletyczne: Rzut młotem, Skok o tyczce, Bieg na 100 m, Pchnięcie kulą
+Polskie kluby piłkarskie: Legia, Lech, Wisła, Górnik
+Style pływackie: Kraul, Żabka, Motylkowy, Grzbietowy
+Sporty walki: Boks, Judo, Karate, Zapasy
+Polscy tenisiści: Świątek, Hurkacz, Radwańska, Linette
+[books]
+Polscy nobliści: Sienkiewicz, Reymont, Miłosz, Szymborska
+Książki Sienkiewicza: Potop, Krzyżacy, Quo vadis, Rodzina Połanieckich
+Bohaterowie „Lalki”: Wokulski, Rzecki, Łęcka, Ochocki
+Książki Lema: Solaris, Cyberiada, Bajki robotów, Eden
+Domy w Hogwarcie: Gryffindor, Slytherin, Hufflepuff, Ravenclaw
+Gatunki literackie: Powieść, Nowela, Dramat, Ballada
+Autorzy wierszy dla dzieci: Brzechwa, Tuwim, Konopnicka, Chotomska
+[science]
+Planety: Mars, Wenus, Saturn, Neptun
+Metale: Miedź, Żelazo, Cynk, Złoto
+Polscy uczeni: Kopernik, Skłodowska-Curie, Heweliusz, Banach
+Jednostki: Wolt, Amper, Wat, Om
+Gazy: Tlen, Azot, Hel, Argon
+Narządy: Serce, Wątroba, Nerka, Płuco
+Nauki: Fizyka, Chemia, Biologia, Geologia
+[history]
+Polscy królowie: Mieszko II, Jagiełło, Sobieski, Batory
+Bitwy: Grunwald, Waterloo, Cedynia, Wiedeń
+Powstania: Styczniowe, Listopadowe, Kościuszkowskie, Wielkopolskie
+Ludzie średniowiecza: Rycerz, Chłop, Mieszczanin, Duchowny
+Starożytne cywilizacje: Egipt, Rzym, Babilon, Kartagina
+Broń: Szabla, Kusza, Kopia, Topór
+Dynastie: Piastowie, Jagiellonowie, Habsburgowie, Tudorowie
+[travel]
+Polskie pasma gór: Tatry, Bieszczady, Sudety, Pieniny
+Miejsca nad Bałtykiem: Sopot, Łeba, Kołobrzeg, Ustka
+Zabytki: Koloseum, Big Ben, Akropol, Alhambra
+Noclegi: Hotel, Hostel, Kemping, Schronisko
+Mazurskie jeziora: Śniardwy, Mamry, Niegocin, Bełdany
+Polskie zamki: Malbork, Wawel, Ogrodzieniec, Książ
+Środki transportu: Pociąg, Prom, Samolot, Autokar
+[cars]
+Auta z PRL: Syrena, Polonez, Maluch, Warszawa
+Niemieckie marki: Audi, BMW, Opel, Porsche
+Japońskie marki: Toyota, Honda, Mazda, Suzuki
+Części samochodu: Sprzęgło, Gaźnik, Zderzak, Chłodnica
+Nadwozia: Kombi, Sedan, Kabriolet, Hatchback
+Włoskie marki: Ferrari, Fiat, Lancia, Maserati
+[home]
+Narzędzia: Młotek, Piła, Wiertarka, Śrubokręt
+Meble: Szafa, Komoda, Stół, Fotel
+Kwiaty ogrodowe: Róża, Piwonia, Dalia, Lawenda
+Sprzęty w kuchni: Lodówka, Zmywarka, Piekarnik, Czajnik
+Narzędzia do ogrodu: Grabie, Sekator, Konewka, Taczka
+Rośliny w doniczce: Fikus, Monstera, Storczyk, Kaktus
+Pomieszczenia: Kuchnia, Łazienka, Salon, Sypialnia
+[fashion]
+Buty: Szpilki, Trampki, Kozaki, Sandały
+Nakrycia głowy: Beret, Czapka, Kapelusz, Kaszkiet
+Kosmetyki do makijażu: Szminka, Puder, Tusz, Róż
+Tkaniny: Len, Jedwab, Bawełna, Wełna
+Biżuteria: Pierścionek, Kolczyki, Naszyjnik, Bransoletka
+Projektanci: Dior, Chanel, Versace, Armani
+Fryzury: Kok, Warkocz, Irokez, Grzywka
+[cartoons]
+Polskie kreskówki: Reksio, Bolek i Lolek, Miś Uszatek, Koziołek Matołek
+Smerfy: Papa, Ważniak, Maruda, Ciamajda
+Księżniczki Disneya: Arielka, Bella, Jasmina, Mulan
+Przyjaciele Kubusia Puchatka: Prosiaczek, Tygrysek, Kłapouchy, Królik
+Bajki o królewnach: Śnieżka, Kopciuszek, Śpiąca Królewna, Roszpunka
+Bohaterowie „Shreka”: Osioł, Fiona, Kot w butach, Lord Farquaad
+[myths]
+Greccy bogowie: Zeus, Hades, Apollo, Hermes
+Słowiańskie stwory: Leszy, Południca, Strzyga, Wodnik
+Słowiańscy bogowie: Perun, Weles, Swaróg, Mokosz
+Nordyccy bogowie: Odyn, Thor, Loki, Freja
+Egipscy bogowie: Ra, Izyda, Anubis, Horus
+Polskie legendy: Bazyliszek, Warszawska Syrenka, Złota kaczka, Pan Twardowski
+Rycerze Okrągłego Stołu: Lancelot, Galahad, Parsifal, Gawain
+Potwory z greckich mitów: Hydra, Meduza, Minotaur, Cerber
+[christmas]
+Potrawy na Wigilię: Karp, Kutia, Kompot z suszu, Pierogi
+Kolędy: Cicha noc, Bóg się rodzi, Lulajże Jezuniu, Wśród nocnej ciszy
+Ozdoby na choinkę: Bombka, Łańcuch, Światełka, Czubek
+Świąteczne słodycze: Piernik, Makowiec, Marcepan, Keks
+Filmy na święta: Kevin sam w domu, Grinch, Szklana pułapka, Ekspres polarny
+Szopka: Pasterz, Żłóbek, Osiołek, Trzej Królowie

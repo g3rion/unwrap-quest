@@ -1,0 +1,433 @@
+[general]
+Ile pól ma szachownica? = 64 | 48 | 81 | 100
+Która planeta jest najbliżej Słońca? = Merkury | Wenus | Mars | Ziemia
+Ile serc ma ośmiornica? = Trzy | Jedno | Dwa | Osiem
+Kto namalował „Gwiaździstą noc”? = Vincent van Gogh | Claude Monet | Pablo Picasso | Salvador Dalí
+Które zwierzę jest najwyższe? = Żyrafa | Słoń | Struś | Wielbłąd
+Ile strun ma zwykła gitara? = Sześć | Cztery | Pięć | Osiem
+Kto napisał „Romea i Julię”? = William Shakespeare | Charles Dickens | Adam Mickiewicz | Molier
+Ile minut ma doba? = 1440 | 1240 | 2400 | 3600
+Jaki kolor wyjdzie z żółtej i niebieskiej farby? = Zielony | Pomarańczowy | Fioletowy | Brązowy
+Ile kości ma dorosły człowiek? = 206 | 186 | 256 | 306
+Które miasto było stolicą Polski przed Warszawą? = Kraków | Poznań | Gdańsk | Lublin
+Jak nazywa się lęk przed zamkniętymi pomieszczeniami? = Klaustrofobia | Arachnofobia | Agorafobia | Akrofobia
+Ile liter ma polski alfabet? = 32 | 26 | 30 | 35
+Która rzeka jest najdłuższa w Polsce? = Wisła | Odra | Warta | Bug
+Kto wynalazł alfabet dla niewidomych? = Louis Braille | Samuel Morse | Thomas Edison | Nikola Tesla
+Ile boków ma sześciokąt? = Sześć | Pięć | Siedem | Osiem
+Co mierzy barometr? = Ciśnienie | Temperaturę | Wilgotność | Siłę wiatru
+Jaki metal jest ciekły w temperaturze pokojowej? = Rtęć | Ołów | Cynk | Srebro
+Ile graczy jest na boisku w jednej drużynie piłkarskiej? = 11 | 9 | 10 | 12
+Który miesiąc ma najmniej dni? = Luty | Kwiecień | Czerwiec | Listopad
+Z czego robi się papier? = Z drewna | Z piasku | Z ropy | Z gliny
+[world]
+Jaka jest stolica Australii? = Canberra | Sydney | Melbourne | Perth
+Jaka jest stolica Kanady? = Ottawa | Toronto | Montreal | Vancouver
+W którym kraju leży Machu Picchu? = Peru | Chile | Boliwia | Meksyk
+Które państwo ma kształt buta? = Włochy | Grecja | Chorwacja | Portugalia
+Z iloma państwami graniczy Polska? = 7 | 5 | 6 | 8
+Jaka jest stolica Słowenii? = Lublana | Bratysława | Zagrzeb | Sarajewo
+Jaki liść jest na fladze Kanady? = Klonu | Dębu | Brzozy | Lipy
+Na którym kontynencie leży Egipt? = Afryka | Azja | Europa | Ameryka Południowa
+Który kraj ma najwięcej wysp w Europie? = Szwecja | Grecja | Włochy | Chorwacja
+Jaka jest stolica Turcji? = Ankara | Stambuł | Izmir | Antalya
+Które państwo jest najmniejsze na świecie? = Watykan | Monako | San Marino | Malta
+Jaką walutą zapłacisz w Czechach? = Koroną | Euro | Forintem | Złotym
+Jaka jest stolica Wietnamu? = Hanoi | Bangkok | Manila | Pjongjang
+Która flaga ma smoka? = Walii | Szkocji | Irlandii | Albanii
+Jakie drzewo widnieje na fladze Libanu? = Cedr | Oliwka | Palma | Dąb
+[gaming]
+Jak nazywa się hydraulik w czerwonej czapce? = Mario | Luigi | Wario | Toad
+Kto stworzył Wiedźmina jako grę? = CD Projekt Red | Techland | 11 bit studios | Ubisoft
+Jak ma na imię koń Geralta? = Płotka | Karo | Iskra | Rebel
+Jakiego koloru jest Pac-Man? = Żółty | Czerwony | Niebieski | Zielony
+W jakim mieście dzieje się Cyberpunk 2077? = Night City | Los Santos | Raccoon City | Rapture
+Która polska gra opowiada o przetrwaniu cywilów w oblężonym mieście? = This War of Mine | Frostpunk | Dying Light | Layers of Fear
+Jak nazywa się księżniczka z serii The Legend of Zelda? = Zelda | Peach | Daisy | Samus
+Z czego układa się linie w Tetrisie? = Z klocków | Z kart | Z monet | Z liter
+Jakie zwierzę to Sonic? = Jeż | Lis | Królik | Kret
+Kto tworzy serię Grand Theft Auto? = Rockstar | Valve | Bethesda | EA
+Jak nazywa się miasto w GTA V? = Los Santos | Vice City | Liberty City | San Fierro
+Która firma zrobiła konsolę PlayStation? = Sony | Microsoft | Nintendo | Sega
+Jak nazywa się bohater Gothica? = Nie ma imienia | Diego | Xardas | Gorn
+[gaming/nintendo]
+Jak ma na imię brat Maria? = Luigi | Wario | Yoshi | Toad
+Jakim typem jest Pikachu? = Elektrycznym | Ognistym | Wodnym | Trawiastym
+Kto najczęściej porywa księżniczkę Peach? = Bowser | Wario | Ganon | Donkey Kong
+Jak nazywa się bohater, który ratuje Zeldę? = Link | Zelda | Ganon | Epona
+Co zmienia Pikachu w Raichu? = Kamień gromu | Kamień ognia | Wysoki poziom | Rzadki cukierek
+[gaming/minecraft]
+Co wybucha, gdy podejdzie za blisko? = Creeper | Zombie | Szkielet | Enderman
+Czego potrzeba do portalu do Netheru? = Obsydianu | Diamentu | Żelaza | Złota
+Czym oswoisz wilka? = Kością | Rybą | Marchewką | Chlebem
+Jaki kilof jest potrzebny do wydobycia obsydianu? = Diamentowy | Żelazny | Kamienny | Złoty
+Kto jest bossem Kresu? = Smok Kresu | Wither | Strażnik | Ghast
+[gaming/lol]
+Ilu graczy jest w drużynie w League of Legends? = Pięciu | Czterech | Sześciu | Trzech
+Co trzeba zniszczyć, żeby wygrać? = Nexus | Barona | Wszystkie wieże | Smoka
+Jak nazywa się główna mapa? = Summoner’s Rift | Dust II | King’s Row | Erangel
+Która postać rzuca grzybami? = Teemo | Ashe | Garen | Lux
+[gaming/skyrim]
+Jak nazywają bohatera Skyrim? = Smocze Dziecię | Wybraniec | Wiedźmin | Strażnik
+Jaki krzyk odrzuca wrogów? = Fus Ro Dah | Expelliarmus | Hadouken | Igni
+Jak nazywa się główny smok, wróg w Skyrim? = Alduin | Smaug | Paarthurnax | Drogon
+Gdzie strażnik dostał strzałę? = W kolano | W ramię | W plecy | W hełm
+[gaming/hollow]
+Jak nazywa się królestwo w Hollow Knight? = Hallownest | Hyrule | Lordran | Ferelden
+Czym walczy bohater Hollow Knight? = Gwoździem | Mieczem | Łukiem | Młotem
+Kto jest bohaterką Silksong? = Hornet | Quirrel | Zote | Iselda
+[gaming/ror]
+Co rośnie z upływem czasu w Risk of Rain 2? = Trudność | Liczba żyć | Prędkość świata | Grawitacja
+Co trzeba uruchomić, żeby przejść dalej? = Teleporter | Windę | Statek | Most
+[tech]
+Co oznacza skrót CPU? = Procesor | Pamięć | Dysk | Karta graficzna
+Jakie zwierzę jest maskotką Linuksa? = Pingwin | Kot | Słoń | Wieloryb
+Kto stworzył jądro Linuksa? = Linus Torvalds | Bill Gates | Steve Jobs | Alan Turing
+Ile bitów ma bajt? = 8 | 4 | 10 | 16
+Który skrót cofa ostatnią zmianę? = Ctrl+Z | Ctrl+C | Ctrl+V | Ctrl+S
+Do czego służy Git? = Do śledzenia zmian w kodzie | Do obróbki zdjęć | Do rozmów wideo | Do grania
+Który z nich to przeglądarka? = Firefox | Photoshop | Excel | Spotify
+Który port ma zwykle HTTPS? = 443 | 80 | 22 | 25
+Co znaczy „phishing”? = Wyłudzanie danych | Szybkie ładowanie | Kopia zapasowa | Chłodzenie wodą
+Jak nazywał się zespół Polaków, który złamał Enigmę? = Rejewski, Różycki, Zygalski | Skłodowska, Kopernik, Banach | Lem, Mrożek, Miłosz | Tesla, Edison, Bell
+Co przechowuje DNS? = Adresy stron | Hasła | Zdjęcia | Kopie dysku
+Od czego nazwę wziął język Python? = Od Monty Pythona | Od węża | Od greckiego boga | Od miasta
+Ile to jest w systemie dwójkowym 101? = 5 | 3 | 6 | 101
+Która pamięć znika po wyłączeniu prądu? = RAM | SSD | HDD | Pendrive
+[gym]
+Które ćwiczenie głównie pracuje na klatkę piersiową? = Wyciskanie na ławce | Przysiad | Martwy ciąg | Podciąganie
+Ile waży zwykła sztanga olimpijska dla mężczyzn? = 20 kg | 10 kg | 15 kg | 25 kg
+Co robi mięsień dwugłowy ramienia? = Zgina łokieć | Prostuje kolano | Unosi piętę | Obraca głowę
+Który mięsień jest największy? = Pośladkowy wielki | Dwugłowy | Łydka | Naramienny
+Co to jest plank? = Podpór na przedramionach | Skok na skrzynię | Rzut piłką | Bieg w miejscu
+Z czego mięśnie odbudowują się najbardziej? = Z białka | Z witaminy C | Z cukru | Z wody
+Ile kilometrów ma maraton? = 42,195 | 40 | 21,097 | 45,5
+Co mierzy BMI? = Stosunek wagi do wzrostu | Tętno | Siłę chwytu | Ilość snu
+Który mięsień pracuje przy wspięciach na palce? = Łydka | Biceps | Czworoboczny | Zębaty
+Co to jest kettlebell? = Odważnik kulowy | Guma oporowa | Mata | Rower
+Jak nazywa się przerwa między seriami? = Odpoczynek | Sprint | Rozgrzewka | Powtórzenie
+[films]
+Kto wyreżyserował „Listę Schindlera”? = Steven Spielberg | Roman Polański | Martin Scorsese | Ridley Scott
+Który polski film dostał Oscara w 2015 roku? = Ida | Zimna wojna | Katyń | Człowiek z żelaza
+Kto zagrał Jurka Kilera w „Kilerze”? = Cezary Pazura | Jerzy Stuhr | Bogusław Linda | Marek Kondrat
+Gdzie budzą się bohaterowie „Seksmisji”? = W świecie kobiet | Na Marsie | W średniowieczu | W Ameryce
+Kto zagrał Jacka w „Titanicu”? = Leonardo DiCaprio | Brad Pitt | Matt Damon | Johnny Depp
+Jak nazywa się statek w „Obcym”? = Nostromo | Enterprise | Sokół Millennium | Discovery
+Co bierze Neo w „Matriksie”? = Czerwoną pigułkę | Niebieską pigułkę | Zielony napój | Klucz
+Kto nakręcił „Pianistę”? = Roman Polański | Andrzej Wajda | Steven Spielberg | Krzysztof Kieślowski
+Jaki kolor NIE należy do trylogii Kieślowskiego? = Zielony | Niebieski | Biały | Czerwony
+Kto gra Kevina w „Kevin sam w domu”? = Macaulay Culkin | Elijah Wood | Haley Joel Osment | Daniel Stern
+Jak nazywa się zielony ogr z bagna? = Shrek | Hulk | Grinch | Yoda
+Jaki zawód ma Indiana Jones? = Archeolog | Lekarz | Pilot | Detektyw
+Ile Oscarów dostał „Titanic”? = 11 | 7 | 9 | 14
+[films/starwars]
+Jaki kolor ma miecz Dartha Vadera? = Czerwony | Niebieski | Zielony | Fioletowy
+Kto jest ojcem Luke’a? = Anakin Skywalker | Obi-Wan Kenobi | Han Solo | Imperator Palpatine
+Jak nazywa się statek Hana Solo? = Sokół Millennium | Gwiazda Śmierci | Nostromo | Enterprise
+Jakiej rasy jest Chewbacca? = Wookiee | Ewok | Gungan | Hutt
+[films/marvel]
+Z czego jest tarcza Kapitana Ameryki? = Z vibranium | Z adamantium | Ze stali | Z tytanu
+Jak naprawdę nazywa się Iron Man? = Tony Stark | Bruce Banner | Peter Parker | Steve Rogers
+Ile jest Kamieni Nieskończoności? = 6 | 5 | 7 | 9
+Z jakiej planety pochodzi Thanos? = Z Tytana | Z Asgardu | Z Kryptona | Z Marsa
+[films/bond]
+Jaki numer ma James Bond? = 007 | 006 | 008 | 001
+Jaki kot siedzi na kolanach Blofelda? = Biały perski | Czarny | Rudy | Syjamski
+Kto zagrał Bonda w „Casino Royale” z 2006 roku? = Daniel Craig | Pierce Brosnan | Sean Connery | Roger Moore
+[films/eighties]
+Jakim autem podróżują w „Powrocie do przyszłości”? = DeLorean | Mustang | Ferrari | Trabant
+Kogo szuka T-800 w pierwszym „Terminatorze”? = Sarah Connor | Johna McClane’a | Ellen Ripley | Neo
+W jakim budynku broni się John McClane? = Nakatomi Plaza | Empire State Building | Białym Domu | Big Benie
+[series]
+Jak nazywa się czołg z „Czterech pancernych”? = Rudy 102 | Czarny 101 | Szarik | Tygrys
+Pod jakim numerem działał Hans Kloss? = J-23 | 007 | K-2 | B-52
+Gdzie dzieje się serial „Ranczo”? = W Wilkowyjach | W Sandomierzu | W Grabinie | W Leśnej Górze
+Jaki zawód ma ojciec Mateusz? = Ksiądz | Policjant | Lekarz | Nauczyciel
+Jak nazywa się główny bohater „Czterdziestolatka”? = Stefan Karwowski | Hans Kloss | Ferdynand Kiepski | Janusz Tracz
+W jakim mieście mieszka rodzina Kiepskich? = We Wrocławiu | W Radomiu | W Łodzi | W Krakowie
+Który serial opowiada o nauczycielu chemii, który gotuje narkotyki? = Breaking Bad | Dexter | Dr House | Ozark
+Kto gra doktora House’a? = Hugh Laurie | Bryan Cranston | George Clooney | Patrick Dempsey
+Co nosi na twarzy ekipa z „Domu z papieru”? = Maski Dalego | Maski Guya Fawkesa | Maski klaunów | Kominiarki
+Jak nazywa się szpital w „Na dobre i na złe”? = Leśna Góra | Zielone Wzgórze | Święta Anna | Dębowy Las
+Gdzie rywalizują gracze w „Squid Game”? = Na wyspie | W wieżowcu | W pociągu | Na statku
+[series/friends]
+Jak nazywa się kawiarnia z „Przyjaciół”? = Central Perk | Starbucks | Café Nervosa | Monk’s
+Czym zajmuje się Ross? = Paleontologią | Gotowaniem | Aktorstwem | Modą
+Jaką piosenkę o kocie śpiewa Phoebe? = Smelly Cat | Lazy Cat | Black Cat | Stray Cat
+[series/breaking]
+Jaki pseudonim ma Walter White? = Heisenberg | Einstein | Bohr | Scarface
+Jaki kolor ma jego towar? = Niebieski | Zielony | Czerwony | Żółty
+Jak nazywa się prawnik Waltera? = Saul Goodman | Gus Fring | Mike Ehrmantraut | Hank Schrader
+[series/thrones]
+Jakie zwierzę jest w herbie Starków? = Wilkor | Lew | Smok | Jeleń
+Ile smoków ma Daenerys? = Trzy | Dwa | Jednego | Cztery
+Z czego zrobiono Żelazny Tron? = Z mieczy | Z kotwic | Z tarcz | Z łańcuchów
+[series/stranger]
+Jakie liczebnikowe imię ma dziewczynka z mocami? = Jedenastka | Siódemka | Dziewiątka | Trzynastka
+Jak nazywa się miasteczko w „Stranger Things”? = Hawkins | Derry | Riverdale | Twin Peaks
+Jakie jedzenie uwielbia Jedenastka? = Gofry | Pizzę | Lody | Pączki
+[series/office]
+Czym handluje firma z „The Office”? = Papierem | Meblami | Komputerami | Ubezpieczeniami
+Kto jest szefem w amerykańskim „The Office”? = Michael Scott | Dwight Schrute | Jim Halpert | Creed Bratton
+[music]
+Ile linii ma pięciolinia? = Pięć | Cztery | Sześć | Siedem
+Kto skomponował „Etiudę rewolucyjną”? = Fryderyk Chopin | Ludwig van Beethoven | Stanisław Moniuszko | Franz Liszt
+Kogo nazywano królem popu? = Michaela Jacksona | Elvisa Presleya | Prince’a | Davida Bowiego
+Który zespół śpiewał „Autobiografię”? = Perfect | Lady Pank | Maanam | Budka Suflera
+Kto śpiewa „Małgośkę”? = Maryla Rodowicz | Kora | Edyta Górniak | Beata Kozidrak
+Które miejsce zajęła Edyta Górniak na Eurowizji w 1994 roku? = Drugie | Pierwsze | Trzecie | Piąte
+Ile klawiszy ma fortepian? = 88 | 76 | 92 | 100
+Kto śpiewał „Kryzysową narzeczoną”? = Lady Pank | Perfect | Republika | Oddział Zamknięty
+Na czym grał Czesław Niemen w „Bema pamięci żałobny rapsod”? = Na organach Hammonda | Na skrzypcach | Na harfie | Na trąbce
+Z jakiego kraju pochodzi ABBA? = Ze Szwecji | Z Norwegii | Z Danii | Z Holandii
+Co ile lat odbywa się Konkurs Chopinowski? = Co pięć | Co dwa | Co cztery | Co dziesięć
+[music/rock]
+Kto śpiewał w zespole Queen? = Freddie Mercury | Brian May | Mick Jagger | Bono
+Z jakiego miasta pochodzili Beatlesi? = Z Liverpoolu | Z Londynu | Z Manchesteru | Z Leeds
+Kto śpiewał w zespole Maanam? = Kora | Kayah | Maryla Rodowicz | Anja Orthodox
+Kto śpiewał „Whisky” w zespole Dżem? = Ryszard Riedel | Grzegorz Ciechowski | Bogusław Kaczyński | Muniek Staszczyk
+[music/pop]
+Kto śpiewa „Shape of You”? = Ed Sheeran | Justin Bieber | Harry Styles | Bruno Mars
+Kto śpiewa „Bad Guy”? = Billie Eilish | Dua Lipa | Ariana Grande | Lady Gaga
+[music/hiphop]
+Kto nagrał „Lose Yourself”? = Eminem | 50 Cent | Jay-Z | Drake
+Który skład nagrał „Jestem Bogiem”? = Paktofonika | Kaliber 44 | Molesta | O.S.T.R.
+Jak ma na imię Quebonafide? = Kuba | Filip | Adam | Tomek
+[music/classical]
+Kto skomponował „Cztery pory roku”? = Antonio Vivaldi | Johann Sebastian Bach | Wolfgang Amadeus Mozart | Giuseppe Verdi
+Która symfonia Beethovena ma „Odę do radości”? = Dziewiąta | Piąta | Trzecia | Szósta
+Kto napisał operę „Halka”? = Stanisław Moniuszko | Karol Szymanowski | Fryderyk Chopin | Ignacy Paderewski
+[food]
+Z czego robi się żurek? = Z zakwasu z mąki żytniej | Z kapusty | Z buraków | Z ogórków
+Co jest w pierogach ruskich? = Ser i ziemniaki | Mięso | Kapusta i grzyby | Jagody
+Skąd pochodzi oscypek? = Z Podhala | Z Kaszub | Z Mazur | Ze Śląska
+Z jakiego miasta pochodzą rogale świętomarcińskie? = Z Poznania | Z Krakowa | Z Torunia | Z Lublina
+Z czego słynie Toruń? = Z pierników | Z obwarzanków | Z oscypków | Z cebularzy
+Z czego robi się hummus? = Z ciecierzycy | Z soczewicy | Z fasoli | Z bakłażana
+Z czego jest tofu? = Z soi | Z mleka | Z ryżu | Z kukurydzy
+Jaki owad robi miód? = Pszczoła | Osa | Mrówka | Szerszeń
+Co jemy w tłusty czwartek? = Pączki | Śledzie | Makowiec | Pierniki
+Jaki ser daje się do tiramisu? = Mascarpone | Mozzarella | Feta | Gouda
+Jaka przyprawa jest najdroższa na świecie? = Szafran | Wanilia | Cynamon | Kardamon
+Z czego robi się barszcz czerwony? = Z buraków | Z pomidorów | Z papryki | Z marchwi
+[nature]
+Jakie zwierzę jest największe w polskich lasach? = Żubr | Łoś | Jeleń | Dzik
+Ile nóg ma pająk? = Osiem | Sześć | Dziesięć | Dwanaście
+Który ptak przynosi według opowieści dzieci? = Bocian | Żuraw | Łabędź | Gęś
+Które zwierzę buduje tamy? = Bóbr | Wydra | Borsuk | Norka
+Jak nazywa się młode konia? = Źrebię | Cielę | Jagnię | Koźlę
+Jaki ptak potrafi latać do tyłu? = Koliber | Sokół | Jaskółka | Wróbel
+Które drzewo gubi igły na zimę? = Modrzew | Sosna | Świerk | Jodła
+Jaki jest jedyny jadowity wąż w Polsce? = Żmija zygzakowata | Zaskroniec | Gniewosz | Padalec
+Co je panda? = Bambus | Eukaliptus | Mięso | Korzenie
+Które zwierzę lądowe jest najszybsze? = Gepard | Lew | Koń | Antylopa
+Jak nazywa się samica dzika? = Locha | Łania | Klępa | Klacz
+Ile żołądków, a właściwie komór żołądka, ma krowa? = Cztery | Jedną | Dwie | Sześć
+Który grzyb jest śmiertelnie trujący? = Muchomor sromotnikowy | Borowik | Kania | Kurka
+[sport]
+Ile złotych medali olimpijskich zdobył Kamil Stoch? = Trzy | Jeden | Dwa | Cztery
+Jak długo trwa mecz piłki ręcznej? = 60 minut | 90 minut | 40 minut | 80 minut
+Ile punktów daje rzut z daleka w koszykówce? = Trzy | Dwa | Jeden | Cztery
+W czym mistrzynią jest Anita Włodarczyk? = W rzucie młotem | W skoku wzwyż | W pływaniu | W biegu na 100 m
+Do ilu punktów gra się zwykły set siatkówki? = Do 25 | Do 21 | Do 15 | Do 30
+Ile kół ma symbol olimpijski? = Pięć | Cztery | Sześć | Siedem
+W jakim sporcie walczy się o żółtą koszulkę? = W kolarstwie | W żeglarstwie | W pływaniu | W szermierce
+Ilu zawodników jest w drużynie siatkarskiej na boisku? = Sześciu | Pięciu | Siedmiu | Ośmiu
+Kto był mistrzem świata wagi ciężkiej w boksie i pochodził z Kentucky? = Muhammad Ali | Mike Tyson | Andrzej Gołota | Rocky Marciano
+W jakiej dyscyplinie startowała Irena Szewińska? = W lekkiej atletyce | W pływaniu | W narciarstwie | W tenisie
+Co ile lat są letnie igrzyska? = Co cztery | Co dwa | Co trzy | Co pięć
+[sport/football]
+Ile goli strzelił Robert Lewandowski w 9 minut w 2015 roku? = Pięć | Trzy | Cztery | Sześć
+Który kraj ma najwięcej tytułów mistrza świata? = Brazylia | Niemcy | Włochy | Argentyna
+Które miejsce zajęła Polska na mundialu w 1974 roku? = Trzecie | Drugie | Czwarte | Ósme
+Jaki klub gra na Camp Nou? = FC Barcelona | Real Madryt | Atlético Madryt | Sevilla
+[sport/basketball]
+W którym klubie zdobywał tytuły Michael Jordan? = Chicago Bulls | Los Angeles Lakers | Boston Celtics | Miami Heat
+Który Polak grał w Phoenix Suns i Orlando Magic? = Marcin Gortat | Maciej Lampe | Mateusz Ponitka | Adam Wójcik
+[sport/tennis]
+Który turniej Iga Świątek wygrała jako pierwszy z Wielkiego Szlema? = Roland Garros | Wimbledon | US Open | Australian Open
+Na czym gra się na Wimbledonie? = Na trawie | Na mączce | Na betonie | Na dywanie
+Jak nazywa się wynik 40:40? = Równowaga | Remis | Tie-break | Przewaga
+[sport/winter]
+Ile Kryształowych Kul za skoki zdobył Adam Małysz? = Cztery | Dwie | Trzy | Pięć
+W czym zdobywała medale Justyna Kowalczyk? = W biegach narciarskich | W biathlonie | W łyżwiarstwie | W saneczkach
+Gdzie stoi Wielka Krokiew? = W Zakopanem | W Wiśle | W Szczyrku | W Karpaczu
+[sport/racing]
+Gdzie Robert Kubica wygrał wyścig Formuły 1? = W Kanadzie | W Monako | We Włoszech | W Brazylii
+Jaka flaga kończy wyścig? = W szachownicę | Czerwona | Żółta | Niebieska
+Ile tytułów mistrza świata F1 ma Michael Schumacher? = Siedem | Pięć | Osiem | Cztery
+[books]
+Kto napisał „Pana Tadeusza”? = Adam Mickiewicz | Juliusz Słowacki | Henryk Sienkiewicz | Bolesław Prus
+Jak ma na imię bohater „Lalki”, Wokulski? = Stanisław | Ignacy | Adam | Tomasz
+Kto napisał „Solaris”? = Stanisław Lem | Andrzej Sapkowski | Janusz Zajdel | Jacek Dukaj
+Kto dostał Nobla za rok 2018? = Olga Tokarczuk | Wisława Szymborska | Czesław Miłosz | Władysław Reymont
+Z jakiej planety przybył Mały Książę? = Z asteroidy B-612 | Z Marsa | Z Księżyca | Z Wenus
+Kto napisał „Wiedźmina”? = Andrzej Sapkowski | Stanisław Lem | Jacek Dukaj | Jarosław Grzędowicz
+Jak nazywa się pies z „W pustyni i w puszczy”? = Saba | Szarik | Reksio | Lampo
+Kto napisał „Akademię pana Kleksa”? = Jan Brzechwa | Julian Tuwim | Kornel Makuszyński | Henryk Sienkiewicz
+Jaki kolor włosów ma Ania z Zielonego Wzgórza? = Rudy | Czarny | Blond | Brązowy
+Kto napisał „Lokomotywę”? = Julian Tuwim | Jan Brzechwa | Maria Konopnicka | Ignacy Krasicki
+Na jakiej ulicy mieszkają chłopcy broniący swojego placu w Budapeszcie? = Placu Broni | Baker Street | Sezamkowej | Pokątnej
+[books/potter]
+Do którego domu trafił Harry Potter? = Do Gryffindoru | Do Slytherinu | Do Hufflepuffu | Do Ravenclawu
+Jak nazywa się sowa Harry’ego? = Hedwiga | Errol | Świstoświnka | Hermes
+Z którego peronu odjeżdża pociąg do Hogwartu? = 9 i ¾ | 7 i ½ | 10 | 13
+[books/tolkien]
+Kto niesie Pierścień do Mordoru? = Frodo | Bilbo | Gandalf | Aragorn
+Ilu było członków Drużyny Pierścienia? = Dziewięciu | Siedmiu | Dwunastu | Pięciu
+Co mówi Gollum o Pierścieniu? = Mój skarb | Mój dom | Mój brat | Mój sen
+[books/crime]
+Gdzie mieszka Sherlock Holmes? = Baker Street 221B | Abbey Road 3 | Downing Street 10 | Elm Street 13
+Jakiej narodowości jest Herkules Poirot? = Belg | Francuz | Szwajcar | Anglik
+[books/classics]
+Kto napisał „Quo vadis”? = Henryk Sienkiewicz | Bolesław Prus | Stefan Żeromski | Władysław Reymont
+Z czym walczył Don Kichot? = Z wiatrakami | Ze smokami | Z wielorybem | Z cyklopem
+Kogo zabił Raskolnikow? = Lichwiarkę | Cara | Brata | Sędziego
+[science]
+Kto odkrył polon i rad? = Maria Skłodowska-Curie | Albert Einstein | Mikołaj Kopernik | Isaac Newton
+Która planeta jest największa w Układzie Słonecznym? = Jowisz | Saturn | Neptun | Ziemia
+Jaki jest wzór chemiczny wody? = H2O | CO2 | O2 | NaCl
+Kto był pierwszym Polakiem w kosmosie? = Mirosław Hermaszewski | Sławosz Uznański-Wiśniewski | Jan Heweliusz | Zenon Jankowski
+Jakiego gazu jest najwięcej w powietrzu? = Azotu | Tlenu | Dwutlenku węgla | Argonu
+Ile chromosomów ma zwykle komórka człowieka? = 46 | 23 | 48 | 64
+Co „wstrzymał” i „ruszył” Kopernik? = Słońce i Ziemię | Księżyc i Marsa | Wodę i ogień | Czas i przestrzeń
+Która część komórki daje jej energię? = Mitochondrium | Jądro | Błona | Rybosom
+W jakiej jednostce mierzy się napięcie? = W woltach | W amperach | W watach | W omach
+Ile trwa podróż światła ze Słońca na Ziemię? = Około 8 minut | Około 8 sekund | Około godziny | Około doby
+Kto pierwszy stanął na Księżycu? = Neil Armstrong | Buzz Aldrin | Jurij Gagarin | Michael Collins
+Jaki symbol ma złoto? = Au | Ag | Zl | Go
+[history]
+W którym roku odbył się chrzest Polski? = 966 | 1025 | 1138 | 1410
+Kto był pierwszym prezydentem USA? = George Washington | Abraham Lincoln | Thomas Jefferson | John Adams
+W którym roku zburzono mur berliński? = 1989 | 1979 | 1991 | 1985
+Kto dotarł do Ameryki w 1492 roku? = Krzysztof Kolumb | Vasco da Gama | Ferdynand Magellan | James Cook
+W którym roku zatonął Titanic? = 1912 | 1905 | 1918 | 1923
+Które miasto zasypał popiół z Wezuwiusza? = Pompeje | Rzym | Ateny | Kartagina
+Która żona Henryka VIII była matką Elżbiety I? = Anna Boleyn | Katarzyna Aragońska | Jane Seymour | Maria Stuart
+Jak długo trwała wojna stuletnia? = 116 lat | 100 lat | 99 lat | 130 lat
+Kto prowadził Francję pod Austerlitz? = Napoleon | Ludwik XIV | Karol Wielki | Robespierre
+Od czego zaczęła się rewolucja francuska 14 lipca? = Od zdobycia Bastylii | Od pożaru Paryża | Od koronacji | Od bitwy morskiej
+[history/ancient]
+Kto rządził Egiptem i kochał Marka Antoniusza? = Kleopatra | Nefertiti | Hatszepsut | Izyda
+Jak nazywa się arena walk gladiatorów w Rzymie? = Koloseum | Panteon | Forum | Akropol
+Kto zginął w idy marcowe? = Juliusz Cezar | Neron | August | Kaligula
+[history/medieval]
+Która choroba zabiła w XIV wieku miliony Europejczyków? = Dżuma | Ospa | Cholera | Grypa
+Kto jako dziewczyna poprowadziła Francuzów pod Orleanem? = Joanna d’Arc | Eleonora Akwitańska | Święta Jadwiga | Maria Antonina
+Kiedy upadł Konstantynopol? = 1453 | 1204 | 1410 | 1492
+[history/wars]
+Kiedy zaczęła się druga wojna światowa? = 1 września 1939 | 17 września 1939 | 22 czerwca 1941 | 1 sierpnia 1944
+W jakim mieście zabito arcyksięcia Ferdynanda? = W Sarajewie | W Wiedniu | W Belgradzie | W Pradze
+Ile dni trwało powstanie warszawskie? = 63 | 27 | 45 | 90
+[history/poland]
+Kto wygrał bitwę pod Grunwaldem? = Władysław Jagiełło | Kazimierz Wielki | Jan III Sobieski | Stefan Batory
+Kto „zastał Polskę drewnianą, a zostawił murowaną”? = Kazimierz Wielki | Bolesław Chrobry | Mieszko I | Zygmunt August
+Kiedy uchwalono Konstytucję 3 maja? = 1791 | 1772 | 1795 | 1830
+Kto pokonał Turków pod Wiedniem? = Jan III Sobieski | Stefan Batory | Władysław IV | August Mocny
+Po ilu latach Polska wróciła na mapę w 1918 roku? = Po 123 | Po 100 | Po 146 | Po 98
+[travel]
+Które miasto leży na dwóch kontynentach? = Stambuł | Kair | Moskwa | Ateny
+W którym mieście stoi Sagrada Família? = W Barcelonie | W Madrycie | W Lizbonie | W Rzymie
+Jaki jest najwyższy szczyt Polski? = Rysy | Śnieżka | Giewont | Babia Góra
+W którym mieście jest Statua Wolności? = W Nowym Jorku | W Waszyngtonie | W Bostonie | W Chicago
+Co zwiedza się pod ziemią w Wieliczce? = Kopalnię soli | Metro | Katakumby | Bunkry
+Na jakiej rzece leży Paryż? = Na Sekwanie | Na Tamizie | Na Renie | Na Loarze
+Jaki zamek w Polsce jest największym ceglanym na świecie? = Malbork | Wawel | Książ | Moszna
+Gdzie stoi Tadż Mahal? = W Agrze | W Delhi | W Mumbaju | W Katmandu
+Które jezioro jest największe w Polsce? = Śniardwy | Mamry | Hańcza | Wigry
+Na której wyspie leży Reykjavík? = Na Islandii | Na Grenlandii | Na Malcie | Na Korsyce
+Jaki środek transportu słynie w Wenecji? = Gondola | Tramwaj | Ryksza | Kolejka
+Gdzie zobaczysz ruchome wydmy w Polsce? = W Łebie | W Sopocie | Na Helu | W Ustce
+[cars]
+Gdzie produkowano poloneza? = W Warszawie | W Tychach | W Gliwicach | W Poznaniu
+Jak nazywano Fiata 126p? = Maluch | Garbus | Kaczka | Syrena
+Jaki znak ma na masce Ferrari? = Konia | Byka | Lwa | Orła
+Z jakiego kraju jest Volvo? = Ze Szwecji | Z Niemiec | Z Danii | Z Norwegii
+Ile kółek ma logo Audi? = Cztery | Trzy | Pięć | Sześć
+Z ilu suwów składa się praca typowego silnika samochodu? = Z czterech | Z dwóch | Z trzech | Z sześciu
+Co oznacza znak w kształcie ośmiokąta? = Stop | Ustąp pierwszeństwa | Zakaz wjazdu | Droga z pierwszeństwem
+Jakie ograniczenie obowiązuje w Polsce w terenie zabudowanym? = 50 km/h | 40 km/h | 60 km/h | 70 km/h
+Kto produkuje model Golf? = Volkswagen | Opel | Ford | Škoda
+Który motocykl kojarzy się z Milwaukee? = Harley-Davidson | Honda | Ducati | Junak
+Do czego służy sprzęgło? = Do rozłączania napędu | Do hamowania | Do chłodzenia | Do świecenia
+[home]
+Czym wbija się gwoździe? = Młotkiem | Śrubokrętem | Piłą | Kluczem
+Który kwiat sadzi się jesienią, żeby kwitł wiosną? = Tulipan | Pelargonia | Słonecznik | Dalia
+W jakim kolorze jest zwykle przewód ochronny? = Żółto-zielony | Niebieski | Brązowy | Czarny
+Do jakiego pojemnika trafia szkło? = Zielonego | Niebieskiego | Żółtego | Brązowego
+Do jakiego pojemnika trafia papier? = Niebieskiego | Zielonego | Żółtego | Czarnego
+Jaka roślina gromadzi wodę w liściach i łagodzi oparzenia? = Aloes | Paproć | Storczyk | Bluszcz
+Czym mierzy się, czy półka wisi prosto? = Poziomicą | Suwmiarką | Termometrem | Kątownikiem
+Jakim narzędziem przycina się żywopłot? = Nożycami | Grabiami | Łopatą | Motyką
+Co robi kompostownik? = Zmienia odpadki w ziemię | Grzeje wodę | Kosi trawę | Zbiera deszcz
+Co najlepiej usuwa kamień z czajnika? = Ocet | Olej | Mleko | Cukier
+Z jakiego kraju pochodzi IKEA? = Ze Szwecji | Z Danii | Z Finlandii | Z Niemiec
+[fashion]
+Kto zaprojektował małą czarną? = Coco Chanel | Christian Dior | Giorgio Armani | Gianni Versace
+Z jakiego zwierzęcia jest kaszmir? = Z kozy | Z owcy | Z królika | Z lamy
+Z czego powstaje jedwab? = Z kokonów | Z bawełny | Z lnu | Z drewna
+Co nakłada się na rzęsy? = Tusz | Róż | Podkład | Puder
+W którym mieście odbywa się słynny tydzień mody, obok Paryża, Londynu i Nowego Jorku? = W Mediolanie | W Berlinie | W Madrycie | W Wiedniu
+Jak nazywa się spódnica szkockich mężczyzn? = Kilt | Sari | Kimono | Toga
+Jaki materiał ma większość dżinsów? = Bawełnę | Wełnę | Jedwab | Len
+Co chroni skórę przed słońcem? = Filtr SPF | Peeling | Tonik | Lakier
+Który but ma wysoki cienki obcas? = Szpilka | Balerina | Trampek | Mokasyn
+Jaki strój kojarzy się z Japonią? = Kimono | Sari | Poncho | Kilt
+[cartoons]
+Kto mieszka w ananasie na dnie morza? = SpongeBob | Patryk | Nemo | Arielka
+Jak nazywa się pies z polskiej kreskówki, w brązowo-białe łatki? = Reksio | Szarik | Pluto | Scooby
+Jak mają na imię dwaj bracia z polskiej bajki? = Bolek i Lolek | Jacek i Agatka | Tytus i Romek | Flip i Flap
+Kto zgubił szklany pantofelek? = Kopciuszek | Śnieżka | Królewna Śmieszka | Calineczka
+Ilu krasnoludków mieszkało ze Śnieżką? = Siedmiu | Pięciu | Sześciu | Dziewięciu
+Kto powiedział „Hakuna matata”? = Timon i Pumba | Simba i Nala | Shrek i Osioł | Elsa i Anna
+Jak ma na imię bałwanek z „Krainy lodu”? = Olaf | Sven | Kristoff | Hans
+Z czego był zrobiony trzeci domek świnek? = Z cegieł | Ze słomy | Z patyków | Z piernika
+Komu rósł nos od kłamstwa? = Pinokiowi | Piotrusiowi Panowi | Aladynowi | Szewczykowi Dratewce
+Kto pokonał smoka wawelskiego w legendzie? = Szewczyk Dratewka | Król Artur | Pan Twardowski | Janosik
+Czym napędza się samochód Freda Flintstone’a? = Nogami | Benzyną | Parą | Prądem
+[myths]
+Kogo zamieniała w kamień Meduza? = Każdego, kto na nią spojrzał | Tylko bogów | Tylko zwierzęta | Swoje siostry
+Na czym mieszka według legendy Pan Twardowski? = Na Księżycu | Na Wawelu | Na Giewoncie | Na dnie Wisły
+Co jest pod Giewontem według legendy? = Śpiący rycerze | Smok | Skarb Janosika | Jezioro łez
+Kto według legendy broni Warszawy? = Syrenka | Bazyliszek | Złota kaczka | Smok
+Czym zabijał bazyliszek? = Wzrokiem | Ogniem | Śpiewem | Ogonem
+Kto miał koński tułów i ludzki tors? = Centaur | Minotaur | Satyr | Gryf
+Jaki ptak odradza się z popiołów? = Feniks | Gryf | Kruk | Żar-ptak
+Kto zjadł Popiela według legendy? = Myszy | Wilki | Kruki | Smok
+Kto założył Gniezno, gdy zobaczył białego orła? = Lech | Czech | Rus | Krak
+[myths/greek]
+Kto był najważniejszym z bogów greckich? = Zeus | Posejdon | Hades | Apollo
+Kto poleciał za blisko słońca? = Ikar | Dedal | Orfeusz | Tezeusz
+Co dał ludziom Prometeusz? = Ogień | Koło | Wino | Pismo
+Ile prac wykonał Herakles? = Dwanaście | Siedem | Dziesięć | Dziewięć
+[myths/norse]
+Jak nazywa się młot Thora? = Mjölnir | Gungnir | Excalibur | Gram
+Ile oczu ma Odyn? = Jedno | Dwa | Trzy | Sto
+Jak nazywa się koniec świata w mitach nordyckich? = Ragnarök | Walhalla | Midgard | Jotunheim
+[myths/slavic]
+Kto jest słowiańskim bogiem piorunów? = Perun | Weles | Swaróg | Marzanna
+Kogo topi się na początku wiosny? = Marzannę | Babę Jagę | Rusałkę | Południcę
+Na czym stoi chatka Baby Jagi? = Na kurzej stopce | Na palach | Na chmurze | Na kole
+Kto straszył żniwiarzy w samo południe? = Południca | Strzyga | Wodnik | Leszy
+[myths/chinese]
+Kim jest Sun Wukong? = Małpim Królem | Smokiem | Cesarzem | Tygrysem
+Co przynosi w Chinach smok? = Deszcz i szczęście | Suszę | Choroby | Śnieg
+[myths/egypt]
+Jaką głowę ma Anubis? = Szakala | Sokoła | Kota | Krokodyla
+Kto jest bogiem słońca w Egipcie? = Ra | Ozyrys | Set | Thot
+[myths/arthur]
+Jak nazywa się miecz króla Artura? = Excalibur | Szczerbiec | Mjölnir | Durendal
+Kto był czarodziejem króla Artura? = Merlin | Gandalf | Dumbledore | Twardowski
+[christmas]
+Ile potraw stawia się tradycyjnie na Wigilię? = Dwanaście | Siedem | Dziesięć | Trzynaście
+Co kładzie się pod obrus? = Siano | Monety | Piernik | Igły
+Czym dzielimy się przed kolacją wigilijną? = Opłatkiem | Barszczem | Karpiem | Jabłkiem
+Kiedy zaczyna się kolację wigilijną? = Z pierwszą gwiazdką | W południe | O północy | O świcie
+Jaka ryba kojarzy się z polską Wigilią? = Karp | Łosoś | Tuńczyk | Pstrąg
+Co pływa w barszczu wigilijnym? = Uszka | Kluski | Ryż | Groszek
+Jak nazywa się msza o północy? = Pasterka | Roraty | Nieszpory | Gorzkie żale
+Jaki renifer ma czerwony nos? = Rudolf | Kometek | Amorek | Błyskawiczny
+Dla kogo zostawia się puste miejsce przy stole? = Dla niespodziewanego gościa | Dla kota | Dla Mikołaja | Dla sąsiada
+Kto według tradycji mówi ludzkim głosem w Wigilię? = Zwierzęta | Choinki | Bombki | Bałwany
+Która kolęda zaczyna się od „moc truchleje”? = Bóg się rodzi | Cicha noc | Lulajże Jezuniu | Przybieżeli do Betlejem
+Który film Polsat pokazuje co roku w święta? = Kevin sam w domu | Titanic | Shrek | Seksmisja

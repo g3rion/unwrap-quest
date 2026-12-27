@@ -2,7 +2,7 @@ import { tr } from '../../shared/i18n.js';
 import { h, btn, shuffle } from '../../shared/dom.js';
 import { P, draw } from '../state.js';
 import { fix, read, was, start } from '../match.js';
-import { others } from '../countries.js';
+import { others, local, localPart } from '../countries.js';
 import { later } from '../loop.js';
 
 const TWINS = [
@@ -11,6 +11,7 @@ const TWINS = [
 ];
 
 export default function flags(u) {
+  others(P.flags.map((o) => o.n));
   const fs = draw('flags', 5, P.flags, 0);
   let i = 0,
     sum = 0;
@@ -29,7 +30,7 @@ export default function flags(u) {
       v = Math.max(0, v - cost);
       sum += v;
       u.add((v * 5) / fs.length, 20);
-      log.push(tr`${f.n[0]}: ${v} points`);
+      log.push(tr`${local(f.n[0])}: ${v} points`);
       [...cover.children].forEach((c) => (c.className = 'off'));
       u.body.inert = true;
       later(() => {
@@ -40,7 +41,7 @@ export default function flags(u) {
     const miss = (t) => {
       if (++r > 5) {
         go(0);
-        return u.say(tr`That was ${f.n[0]}.`, 'bad');
+        return u.say(tr`That was ${local(f.n[0])}.`, 'bad');
       }
       cover.children[order[r]].className = 'off';
       u.say(t, 'bad');
@@ -72,6 +73,7 @@ export default function flags(u) {
             ? { ok: true }
             : read(other || g, f.n, all, false);
         if (other) x.typo = other;
+        for (const k of ['typo', 'name']) if (x[k]) x[k] = local(x[k]);
         if (x.ok) {
           go(V[r]);
           u.say(was(g, x) + tr('Correct.'), 'ok');
@@ -95,7 +97,7 @@ export default function flags(u) {
                   ),
                 )
                 .some((x) => x && P.places[x.e[0]] === c);
-            return c && !seen ? tr`Think ${c}.` : start(f.n[0], u.tried());
+            return c && !seen ? tr`Think ${localPart(c)}.` : start(local(f.n[0]), u.tried());
           },
           () => (cost = 3),
         ),

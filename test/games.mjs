@@ -48,7 +48,7 @@ const fair = (id, r) => (LUCK[id] ? r.best[id] >= LUCK[id] : r.best[id] === r.ex
 // 1. Perfect play, three times over, on every level
 async function perfect(level, lang = 'en') {
   const { T, until, ids } = await page();
-  await T((gift) => T.open(gift), { level, lang });
+  await T((gift) => T.open(gift), { level, lang, ask: lang });
   const score = {};
   for (const id of ids) {
     const before = (await T(() => T.result())).best;
@@ -113,9 +113,9 @@ async function quiet() {
   console.log('left games stay quiet');
 }
 // 4. Every topic on its own, and every game on its own
-async function topics(topic) {
+async function topics(topic, ask) {
   const { T, until, ids } = await page();
-  await T((t) => T.open({ topics: [t] }), topic);
+  await T((gift) => T.open(gift), { topics: [topic], ask });
   for (const id of ids) {
     if (id === 'shell' && topic !== 'tech') continue;
     await T((id) => T.robot(id), id);
@@ -162,14 +162,14 @@ const TOPICS = readFileSync('src/shared/content.js', 'utf8')
 const parts = {
   guide,
   polish: () => perfect('normal', 'pl'),
-  perfect: () => Promise.all(['normal', 'easy', 'hard'].map(perfect)),
+  perfect: () => Promise.all(['normal', 'easy', 'hard'].map((l) => perfect(l))),
   idle,
   quiet,
   // Four at a time, or the pages slow each other down
   topics: () =>
     Promise.all(
       [0, 1, 2, 3].map(async (k) => {
-        for (const t of TOPICS.filter((_, i) => i % 4 === k)) await topics(t);
+        for (const t of TOPICS.filter((_, i) => i % 4 === k)) (await topics(t), await topics(t, 'pl'));
       }),
     ),
 };

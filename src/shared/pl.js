@@ -136,7 +136,7 @@ export default {
   More: 'Więcej',
   'How long should they play?': 'Ile ma trwać granie?',
   'Everything is filled in already. Open a block to add questions of your own.':
-    'Wszystko jest już wypełnione, na razie po angielsku. Otwórz blok, żeby dodać własne pytania.',
+    'Wszystko jest już wypełnione. Otwórz blok, żeby dodać własne pytania.',
   'A gift in a minute': 'Prezent w minutę',
   'Answer four questions, and the gift is ready to send. You can change everything afterwards.':
     'Odpowiedz na cztery pytania i prezent jest gotowy do wysłania. Potem możesz wszystko zmienić.',
@@ -166,8 +166,8 @@ export default {
   'About 2 hours': 'Około 2 godzin',
   'About 3 hours': 'Około 3 godzin',
   Word: 'Słowo',
-  '4 to 10 letters, a to z': 'od 4 do 10 liter, od a do z',
-  'One word with 4 to 10 letters, only a to z.': 'Jedno słowo, od 4 do 10 liter, tylko od a do z.',
+  '4 to 10 letters': 'od 4 do 10 liter',
+  'One word with 4 to 10 letters.': 'Jedno słowo, od 4 do 10 liter.',
   'other spellings after a |': 'inne wersje po znaku |',
   Question: 'Pytanie',
   'Right answer': 'Dobra odpowiedź',
@@ -261,7 +261,7 @@ export default {
   'This is how it will look:': 'Tak to będzie wyglądać:',
   All: 'Wszystkie',
   'Short, six games': 'Krótki, sześć gier',
-  'No English needed': 'Bez angielskiego',
+  'Without words': 'Bez słów',
   'Logic and memory': 'Logika i pamięć',
   'Words and knowledge': 'Słowa i wiedza',
   'Quick hands': 'Zręczność i refleks',
@@ -277,8 +277,8 @@ export default {
   'Restore the original': 'Przywróć oryginał',
   'Restore the original “{0}”?': 'Przywrócić oryginalną treść bloku „{0}”?',
   'Words for Word guess, Unscramble and Decrypt': 'Słowa do gier słownych, szyfrów i wykreślanki',
-  'One word per line, 4 to 10 letters, plain a to z. Word guess only uses the 5-letter ones.':
-    'Jedno słowo w wierszu, od 4 do 10 liter, tylko a–z bez polskich znaków. „Zgadnij słowo” używa tylko słów z 5 liter.',
+  'One word per line, 4 to 10 letters. Word guess only uses the 5-letter ones.':
+    'Jedno słowo w wierszu, od 4 do 10 liter. „Zgadnij słowo” używa tylko słów z 5 liter.',
   'Deep dive prompts': 'Pytania do nurkowania',
   'Prompt: 10-point answers / 30 / 60 / 85 / the one 100-point answer. Commas between answers, | between spellings.':
     'Pytanie: odpowiedzi za 10 punktów / 30 / 60 / 85 / jedna odpowiedź za 100. Przecinek między odpowiedziami, | między wersjami zapisu.',
@@ -437,7 +437,15 @@ export default {
   'Pick a game': 'Wybierz grę',
   'Play on, just for fun': 'Graj dalej dla zabawy',
   'Each game gives up to 100 points, and only your best score counts. Points carry over to the next reward.':
-    'Każda gra daje do 100 punktów i liczy się tylko najlepszy wynik. Punkty przechodzą na kolejną nagrodę. Pytania i odpowiedzi są po angielsku.',
+    'Każda gra daje do 100 punktów i liczy się tylko najlepszy wynik. Punkty przechodzą na kolejną nagrodę.',
+  'The questions and answers are in English.': 'Pytania i odpowiedzi są po angielsku.',
+  'The questions and answers are in Polish.': 'Pytania i odpowiedzi są po polsku.',
+  'Language of the questions': 'Język pytań',
+  'the page itself follows the flags at the top': 'sama strona idzie za flagami u góry',
+  'Like the rest of the gift': 'Taki jak reszta prezentu',
+  Polish: 'Polski',
+  English: 'Angielski',
+  'Polish signs are left out here: ł is l, ż is z.': 'Tu słowo jest bez polskich znaków: ł to l, ż to z.',
   'Start over': 'Zacznij od nowa',
   'Erase your points and start over?': 'Skasować punkty i zacząć od nowa?',
   'Turn sounds on': 'Włącz dźwięki',
@@ -631,9 +639,8 @@ export default {
   'That was {0}.': 'To była flaga: {0}.',
   'Flag {0} of {1}': 'Flaga {0} z {1}',
   'Part of a flag': 'Kawałek flagi',
-  Country: 'Kraj po angielsku',
-  '“{0}” isn’t a country I know. That was free.':
-    'Nie znam kraju „{0}”. Wpisz angielską nazwę. Ta próba nic nie kosztuje.',
+  Country: 'Kraj',
+  '“{0}” isn’t a country I know. That was free.': 'Nie znam kraju „{0}”. Ta próba nic nie kosztuje.',
   'Show more': 'Pokaż więcej',
   'Here’s another piece.': 'Oto kolejny kawałek.',
   'Think {0}.': 'Szukaj tu: {0}.',
@@ -923,8 +930,7 @@ export default {
   'Tap four tiles you think are a group, then check them.': 'Wybierz cztery kafelki, które tworzą grupę, i je sprawdź.',
   'Some tiles seem to fit in two groups. You have a few mistakes to spare.':
     'Niektóre kafelki pozornie pasują do dwóch grup. Możesz się kilka razy pomylić.',
-  'You see a small piece of a flag. Type the name of the country.':
-    'Widzisz mały kawałek flagi. Wpisz nazwę kraju po angielsku.',
+  'You see a small piece of a flag. Type the name of the country.': 'Widzisz mały kawałek flagi. Wpisz nazwę kraju.',
   'Show more pieces if you need them. Each one makes the answer worth less.':
     'Możesz odsłonić więcej kawałków, ale każdy zmniejsza liczbę punktów.',
   'You get a task for a Linux computer. Type the command that does it.':
@@ -1215,6 +1221,8 @@ export default {
   'You get a sealed file and a link. The link works only after you upload the file to the folder docs/gifts in your repository.':
     'Dostaniesz zapieczętowany plik i link. Link zadziała dopiero, gdy wgrasz ten plik do folderu docs/gifts w swoim repozytorium.',
   'Make a link and a file to upload': 'Zrób link i plik do wgrania',
+  'The Polish questions didn’t load. Check your connection and try again.':
+    'Polskie pytania się nie wczytały. Sprawdź połączenie i spróbuj jeszcze raz.',
   'The site doesn’t answer. Check your connection and open the link again.':
     'Strona nie odpowiada. Sprawdź połączenie i otwórz link jeszcze raz.',
   'This gift isn’t online yet': 'Tego prezentu nie ma jeszcze w sieci',
@@ -1259,8 +1267,8 @@ export default {
     'Wyślij link, a ta osoba od razu zacznie grać, albo plik, który otworzy na stronie startowej. Mały prezent mieści się w samym linku. Prezent z piosenkami, obrazkami lub plikami zostaje najpierw zapieczętowany i leży w sieci do 90 dni po tym, jak można go otworzyć. Po zmianie zrób link jeszcze raz. Zdobyte punkty zostają.',
   'Press Try it and play a round yourself. Then make a link, or a file they open on the start page, under Open a gift. Files, pictures and songs don’t fit into a link, so such a gift is sealed and kept online until 90 days after it can be opened. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well.':
     'Naciśnij „Wypróbuj” i zagraj rundę na próbę. Potem zrób link albo plik, który otwiera się na stronie startowej pod „Otwórz prezent”. Pliki, obrazki i piosenki nie mieszczą się w linku, więc taki prezent zostaje zapieczętowany i leży w sieci do 90 dni po tym, jak można go otworzyć. Hasło wyślij osobno. Zapisz też swoją kopię, bo tylko dzięki niej zmienisz prezent na innym komputerze. Kopia też może mieć hasło.',
-  'Everything stays in this browser until you make the link. What goes online is sealed, and only the link opens it. Whoever has the link or the file and the password can open the gift. The questions and answers in the games are in English.':
-    'Wszystko zostaje w tej przeglądarce, dopóki nie zrobisz linku. Do sieci trafia tylko zapieczętowany prezent, a otwiera go sam link. Prezent otworzy każdy, kto ma link lub plik, a jeśli ustawisz hasło, musi znać także hasło. Pytania i odpowiedzi w grach są po angielsku.',
+  'Everything stays in this browser until you make the link. What goes online is sealed, and only the link opens it. Whoever has the link or the file and the password can open the gift. The questions and answers in the games follow the language of the gift, and you can pick another one in the step Questions and music.':
+    'Wszystko zostaje w tej przeglądarce, dopóki nie zrobisz linku. Do sieci trafia tylko zapieczętowany prezent, a otwiera go sam link. Prezent otworzy każdy, kto ma link lub plik, a jeśli ustawisz hasło, musi znać także hasło. Pytania i odpowiedzi w grach są w języku prezentu, a inny wybierzesz w kroku „Pytania i muzyka”.',
   // Version 0.5
   Close: 'Zamknij',
   'Title | other title = speed | notes': 'Tytuł | inny tytuł = tempo | nuty',
