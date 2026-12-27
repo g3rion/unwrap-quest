@@ -101,7 +101,8 @@ export function countdown(app, left, done, extra) {
     if (ms <= 0) return burst();
     const g = gone(sec),
       d = Math.floor(sec / DAY);
-    wall.style.setProperty('--g', g.toFixed(3));
+    // Setting it colours every splinter again, so only when it has changed.
+    if (g.toFixed(3) !== wall.style.getPropertyValue('--g')) wall.style.setProperty('--g', g.toFixed(3));
     wall.dataset.gone = g.toFixed(2);
     // As long as the glass is whole, nobody could see it.
     if (g > 0 && !awake) {

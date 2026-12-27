@@ -18,6 +18,10 @@ The games ask their questions in Polish, too, with words and answers a Polish pl
 - **Flag peek** shows the names of countries in Polish when the questions are in Polish. English names still count.
 - **Gifts you made before** keep their English questions, also when you correct them. You can switch them to Polish in the creator.
 
+### Fixed
+
+- **The countdown to an opening date** could freeze for seconds on a slow computer, most of all in Safari's engine. The glass and the picture behind it are drawn apart now, and the picture stands still if that's still too much.
+
 ## 0.5.1
 
 The start page has a living picture behind it, and it follows the calendar and the clock of your computer.
