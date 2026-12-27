@@ -27,7 +27,7 @@ export const GIVER = [
   ],
   [
     '4. Questions and music',
-    'You can skip this step, everything is filled in. Add songs, your own pictures or your own questions if you want it personal.',
+    'You can skip this step. Name that tune needs your songs: record them from another tab or add files. Your own pictures and questions make it personal, but the rest is filled in.',
     'note',
   ],
   ['5. Safety: a password', 'A password locks the gift for real, in the link and in the file.', 'lock'],

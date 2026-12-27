@@ -96,7 +96,7 @@ const place = async (el) => {
   }
 };
 const need = () => p.locator('.need').evaluateAll((x) => x.map((i) => +i.value));
-assert.deepEqual(await need(), [1150]);
+assert.deepEqual(await need(), [1100]);
 await at(2);
 for (const g of ['Word guess', 'Deep dive', 'Name that tune', 'Four groups', 'Flag peek', 'Secret writing'])
   await p.getByRole('checkbox', { name: g, exact: true }).uncheck();
@@ -111,7 +111,7 @@ await b('Use the recommended points').click();
 await at(2);
 for (const g of ['Deep dive', 'Name that tune', 'Four groups', 'Flag peek', 'Secret writing'])
   await p.getByRole('checkbox', { name: g, exact: true }).check();
-assert.deepEqual(await need(), [1150]);
+assert.deepEqual(await need(), [1100]);
 step('recommended points follow the games');
 await at(4);
 await p.getByLabel('Password to open it').fill('sesame street');
@@ -183,6 +183,35 @@ assert.deepEqual(await p.getByLabel('Song title').evaluateAll((x) => x.map((i) =
 ]);
 await p.getByLabel('Move the clip').first().fill('12.5');
 await p.getByText('My choice, 0:12').waitFor();
+// Recording a tab. This browser has no window to share, so a short tune stands in for the tab.
+await p.evaluate(() => {
+  navigator.mediaDevices.getDisplayMedia = async () => {
+    const c = new AudioContext(),
+      d = c.createMediaStreamDestination();
+    for (let i = 0; i < 60; i++) {
+      const o = c.createOscillator();
+      o.frequency.value = 220 * 2 ** ([0, 4, 7, 12][i % 4] / 12);
+      o.connect(d);
+      o.start(c.currentTime + 1 + i * 0.4);
+      o.stop(c.currentTime + 1.35 + i * 0.4);
+    }
+    return d.stream;
+  };
+});
+await b('Record a song').click();
+await p.locator('.studio').getByLabel('Song title').fill('Third Song');
+await b('Start').click();
+await p.getByText(/Recording, 1[0-6]s left/).waitFor();
+await b('Stop').click();
+await p.getByText('Recorded “Third Song”').waitFor();
+assert.equal(await p.getByLabel('Song title').count(), 3);
+step('recording a song');
+await p
+  .getByLabel('Song title')
+  .last()
+  .locator('xpath=ancestor::div[contains(@class,"item")]')
+  .getByRole('button', { name: 'Remove' })
+  .click();
 if (process.env.OLD_SONGS) {
   await at(5);
   await choose(process.env.OLD_SONGS, () => b('Load a copy or old songs').click());

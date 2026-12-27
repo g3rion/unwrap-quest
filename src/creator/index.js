@@ -17,7 +17,7 @@ import * as gifts from './gifts.js';
 import { SETS } from './sets.js';
 import { drop, forget } from './undo.js';
 import { field, bind, check, tile, save, chooser } from './form.js';
-import { fresh, newReward, newWord, picked, recommended, tune, toGift, waitOnly, readDraft } from './draft.js';
+import { fresh, newReward, newWord, picked, ready, recommended, tune, toGift, waitOnly, readDraft } from './draft.js';
 import { watch, held, unfold } from './unfold.js';
 import { songs, hush } from './songs.js';
 const app = document.getElementById('app');
@@ -56,6 +56,8 @@ const tally = () => {
     text = tr`${n} ${n === 1 ? 'game gives' : 'games give'} up to ${n * 100} points. Recommended: ${best.join(', ')}.`;
   app.querySelectorAll('.tally').forEach((e) => (e.textContent = text));
   app.querySelectorAll('.need').forEach((e, i) => e !== document.activeElement && (e.value = st.rewards[i].need));
+  const songless = app.querySelector('.songless');
+  if (songless) songless.hidden = st.off.includes('tunes') || ready(st).length > 0;
   const auto = app.querySelector('select.rest option');
   if (auto) auto.textContent = automatic();
   document.getElementById('retune').hidden = !st.rewards.some((r) => r.own);
@@ -929,6 +931,12 @@ function render() {
         ),
       ),
       h('p', { className: 'tip tally' }),
+      h(
+        'p',
+        { className: 'tip songless' },
+        tr('Name that tune joins in once you add songs.') + ' ',
+        btn(tr('Add songs'), () => go(3)),
+      ),
       ...Object.values(GROUPS).map(([name, ids]) =>
         h(
           'div',
@@ -997,9 +1005,12 @@ function render() {
       3,
       tr('Songs for Name that tune'),
       tr(
-        'Add music files and the app suggests clips: the start, the chorus and the biggest moment. The chorus is a guess, so give it a listen.',
+        'Record a song from another tab or add music files. The app suggests clips: the start, the chorus and the biggest moment. The chorus is a guess, so give it a listen.',
       ),
-      songs(st, touch),
+      songs(st, () => {
+        tally();
+        touch();
+      }),
     ),
     section(
       3,
@@ -1007,7 +1018,9 @@ function render() {
       tr(
         'Everything is filled in already. Open a block to change it, one entry per line. A line like [gaming] starts a topic.',
       ),
-      ...Object.keys(FMT).map(questions),
+      ...Object.keys(FMT)
+        .filter((id) => id !== 'tunes')
+        .map(questions),
     ),
     section(
       5,

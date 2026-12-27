@@ -408,7 +408,7 @@ for (let n = 1; n <= ids.length; n++)
 {
   const st = fresh();
   tune(st);
-  assert.equal(st.rewards[0].need, 1150);
+  assert.equal(st.rewards[0].need, 1100);
   st.off = ids.slice(20);
   tune(st);
   assert.equal(st.rewards[0].need, 650);

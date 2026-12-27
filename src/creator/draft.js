@@ -79,7 +79,6 @@ export const fresh = () => ({
   off: [],
   packs: {},
   songs: [],
-  ownSongs: true,
   pics: [],
   ownPics: false,
 });
@@ -115,9 +114,14 @@ export function problems(st) {
   if (st.word.trim() && norm(st.word).length < 4) e.push(tr('The way-out word needs at least four letters.'));
   return e;
 }
+// Songs with a clip. Name that tune is only in the gift when there are some.
+export const ready = (st) => st.songs.filter((s) => s.clips?.[s.pick]);
 export const picked = (st) =>
   Object.keys(GAMES).filter(
-    (g) => !st.off.includes(g) && (g !== 'shell' || st.topics.includes('tech') || st.packs.shell !== undefined),
+    (g) =>
+      !st.off.includes(g) &&
+      (g !== 'shell' || st.topics.includes('tech') || st.packs.shell !== undefined) &&
+      (g !== 'tunes' || ready(st).length),
   );
 const USES = {
   wordle: ['wordle', 'scramble', 'cipher', 'search'],
@@ -150,7 +154,7 @@ export function toGift(st) {
   // Shell shock only has Linux questions, so it needs that topic.
   const games = picked(st);
   for (const id of Object.keys(FMT)) if ((USES[id] || [id]).some((g) => games.includes(g))) errors.push(...bad[id]);
-  const songs = st.songs.filter((s) => s.clips?.[s.pick]);
+  const songs = ready(st);
   songs.forEach((s) => bar(s.n).length || errors.push(tr('One of your songs has no title.')));
   st.pics.forEach((p) => bar(p.n).length || errors.push(tr('One of your pictures has no answer.')));
   // Word search needs six words that fit its grid.
@@ -197,12 +201,14 @@ export function toGift(st) {
     rewards,
   };
   if (st.openAt) Object.assign(gift, early(st));
-  const packs = Object.fromEntries(Object.entries(st.packs).filter(([k, v]) => v.trim() !== DEFAULTS[k]));
+  const packs = Object.fromEntries(
+    Object.entries(st.packs).filter(([k, v]) => k !== 'tunes' && v.trim() !== DEFAULTS[k]),
+  );
   if (Object.keys(packs).length) gift.packs = packs;
   if (songs.length && games.includes('tunes'))
     Object.assign(gift, {
-      ownSongs: st.ownSongs,
-      songs: songs.map((s) => ({ n: bar(s.n), hint: s.hint.trim(), wav: s.clips[s.pick], crunch: !!s.bit })),
+      ownSongs: true,
+      songs: songs.map((s) => ({ n: bar(s.n), hint: s.hint.trim(), wav: s.clips[s.pick] })),
     });
   if (st.pics.length && games.includes('pixel'))
     Object.assign(gift, { ownPics: st.ownPics, pics: st.pics.map((p) => ({ n: bar(p.n), img: p.img })) });
@@ -259,7 +265,7 @@ export async function readDraft(text, st, status = () => {}, ask) {
   for (const [i, s] of (d.songs || []).entries()) {
     status(tr`Reading songs, ${i + 1} of ${d.songs.length}…`);
     const [n, hint] = tipOff(s.n),
-      out = { n, hint, bit: !!(s.bit ?? d.crunch), find: s.find };
+      out = { n, hint, find: s.find };
     if (s.wav)
       Object.assign(out, { clips: [await fromOldWav(s.wav)], picks: [{ name: 'Saved clip', at: 0 }], pick: 0 });
     songs.push(out);
@@ -281,7 +287,6 @@ export async function readDraft(text, st, status = () => {}, ask) {
       off: d.off || [],
       pics: d.pics || [],
       ownPics: !!d.ownPics,
-      ownSongs: d.ownSongs ?? true,
       songs,
       packs: Object.fromEntries(Object.entries(old).map(([k, v]) => [k, k === 'dive' ? fiveLevels(v) : v])),
       rewards: d.keys.map((k) => ({ ...newReward(k.need), name: k.name, text: k.key })),

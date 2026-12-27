@@ -27,6 +27,15 @@ Po poprawce zrób link lub plik jeszcze raz. Zdobyte punkty zostają.
 
 Przy każdym temacie zaznaczasz, czy ktoś zna go trochę, czy bardzo dobrze. Gry, filmy, seriale, muzykę, sport, książki, historię i mity możesz zawęzić, na przykład do mitologii słowiańskiej albo jednego serialu. Gdy wybranych pytań jest za mało, dochodzi reszta tematu, a potem „Po trochu wszystkiego”.
 
+## Piosenki
+
+Gra „Co to za piosenka” pojawia się w prezencie, gdy dodasz piosenki. W kroku „Pytania i muzyka” masz dwa sposoby:
+
+- **Nagraj piosenkę.** Otwórz ją w innej karcie, kliknij **Start**, wskaż tę kartę i puść piosenkę. Kreator nagra 20 sekund. Działa w Chrome i Edge na komputerze.
+- **Dodaj pliki z muzyką.** Możesz dodać kilka naraz.
+
+Kreator sam zaproponuje fragment, a Ty możesz go przesunąć. Nagrywaj i dodawaj tylko to, czego wolno Ci używać, bo niektóre serwisy zabraniają nagrywania.
+
 ## Data otwarcia
 
 Jest opcjonalna. Przydaje się, gdy wysyłasz prezent wcześniej, na przykład na urodziny za dwa tygodnie. Do wybranej chwili ta osoba nie może grać i widzi odliczanie oraz szybę, która pęka tym bardziej, im bliżej otwarcia. Za szybą jest scena z motywu i Twoja zapowiedź, jeśli ją wpiszesz. Nagród tam nie widać. Każdy etap obejrzysz w kreatorze pod **Zobacz odliczanie**.

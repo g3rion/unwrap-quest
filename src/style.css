@@ -3522,3 +3522,91 @@ dialog[open]::backdrop {
     animation: none;
   }
 }
+
+/* Recording a song: the steps, then a live dot and a level that moves with the sound. */
+.studio {
+  margin-top: 14px;
+  padding: 18px;
+  border: 1px solid var(--hot);
+  border-radius: 14px;
+  background: var(--deep);
+}
+.studio h3 {
+  margin: 0 0 14px;
+}
+/* The play button and the name of a clip stay side by side. */
+.picks .pick {
+  display: inline-flex;
+  gap: 0;
+}
+.songless {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.songless[hidden] {
+  display: none;
+}
+.studio ol {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.studio li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  column-gap: 12px;
+  counter-increment: step;
+}
+.studio li::before {
+  content: counter(step);
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--hot);
+  color: var(--deep);
+  font-weight: 700;
+}
+.live {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.15em;
+}
+.live .dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--mut);
+}
+.studio.on .dot {
+  background: var(--bad);
+  animation: looking 0.7s ease-in-out infinite alternate;
+}
+.level {
+  height: 10px;
+  margin: 14px 0;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--line);
+}
+.level i {
+  display: block;
+  height: 100%;
+  background: var(--ok);
+  transform-origin: left;
+  scale: 0 1;
+  transition: scale 0.08s linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio.on .dot {
+    animation: none;
+  }
+}

@@ -2,6 +2,12 @@
 
 The number is in `package.json`, and the start page shows it.
 
+## 0.5
+
+- Songs without hunting for music files: "Record a song" takes you step by step through recording a piece from another browser tab, with a live level and a countdown. It works in Chrome and Edge on a computer.
+- The computer-made 8-bit melodies and the 8-bit sound are gone. Name that tune now plays only the songs you add, and joins the gift once there are some.
+- Gifts sent earlier keep their melodies, so nobody loses points.
+
 ## 0.4
 
 - Big gifts get a link too. The creator seals a gift with files, pictures or songs in your browser, puts it online by itself and gives you the link. Nobody needs an account.
