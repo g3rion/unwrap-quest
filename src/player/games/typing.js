@@ -2,7 +2,9 @@ import { tr } from '../../shared/i18n.js';
 import { h } from '../../shared/dom.js';
 import { D, draw } from '../state.js';
 import { later, now } from '../loop.js';
-import { lev } from '../match.js';
+import { follow } from '../match.js';
+// What every mistake left in the text costs.
+const SLIP = 5;
 const TEXTS = [
   'The cat sat on the keyboard and sent a message nobody could read, but everyone agreed that it was important.',
   'Somewhere in the house there is a sock without a partner, and it has started to write sad poetry about it.',
@@ -38,13 +40,14 @@ export default function typing(u) {
     done = true;
     const v = inp.value.trim(),
       min = Math.max(1, now() - t0) / 60000,
-      wrong = lev(v, text.slice(0, Math.max(v.length, 1))),
-      right = Math.max(0, v.length - wrong),
+      { at, wrong } = follow(v, text),
+      right = Math.max(0, at - wrong),
       wpm = right / 5 / min;
-    // Speed counts for the part that was typed; stopping early costs the missing share.
+    // Speed counts for the part that was typed, and stopping early costs the missing share. Being faster than needed
+    // doesn't make up for mistakes.
     u.end(
-      (wpm / goal) * 100 * (right / text.length),
-      tr`${Math.round(wpm)} words a minute, ${wrong} ${wrong === 1 ? 'mistake' : 'mistakes'}. Full points from ${goal}.`,
+      Math.min(1, wpm / goal) * 100 * (at / text.length) - wrong * SLIP,
+      tr`${Math.round(wpm)} words a minute, ${wrong} ${wrong === 1 ? 'mistake' : 'mistakes'}. Full points from ${goal} without mistakes, and each one costs ${SLIP}.`,
       200,
     );
   };
@@ -55,7 +58,7 @@ export default function typing(u) {
   inp.onkeydown = (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
-      if (inp.value.length > text.length * 0.9) finish();
+      if (follow(inp.value, text).at > text.length * 0.9) finish();
     }
   };
   inp.oninput = () => {
@@ -63,12 +66,14 @@ export default function typing(u) {
       t0 = now();
       u.timer(90, finish);
     }
-    chars.forEach(
-      (c, i) =>
-        (c.className =
-          i >= inp.value.length ? (i === inp.value.length ? 'at' : '') : inp.value[i] === text[i] ? 'yes' : 'no'),
-    );
-    if (inp.value.length >= text.length) finish();
+    const v = inp.value,
+      { at, marks, extra } = follow(v, text);
+    chars.forEach((c, i) => {
+      c.className = i >= at ? (i === at ? 'at' : '') : marks[i] ? 'yes' : 'no';
+      if (extra.has(i + 1)) c.classList.add('extra');
+    });
+    // The end is the last letter of the text, not the number of letters typed.
+    if (at === text.length && (v.length >= text.length || v.at(-1) === text.at(-1))) finish();
   };
   u.body.append(show, inp);
   later(() => inp.focus(), 50);

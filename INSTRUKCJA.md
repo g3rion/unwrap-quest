@@ -16,7 +16,7 @@ Nic nie jest wysyłane na żaden serwer. Aplikacja startuje po angielsku, a flag
 
 1. Uzupełnij pola w kreatorze i sprawdź całość przyciskiem **Wypróbuj**.
 2. Wybierz sposób wysłania:
-   - **Zrób link.** Mały prezent mieści się cały w linku. Prezent z muzyką, obrazkami lub plikami zapisze też plik `.keyhunt`, który wgrywasz do folderu `docs/gifts`. Link zadziała po minucie lub dwóch.
+   - **Zrób link.** Mały prezent mieści się cały w linku. Prezent z muzyką, obrazkami lub plikami jest na to za duży, więc kreator zaproponuje plik. Jeśli masz własną kopię strony, możesz też wgrać plik `.keyhunt` do folderu `docs/gifts` w swoim repozytorium i wysłać link. Zadziała po minucie lub dwóch.
    - **Zrób plik.** Dostajesz plik `.gift`, który wysyłasz tej osobie. Otwiera go na stronie startowej pod **Graj**. Niczego nie wgrywasz.
 3. Ustaw hasło, jeśli chcesz, i wyślij je osobno. Bez hasła prezent otworzy każdy, kto ma link lub plik.
 4. Kliknij **Zapisz moją kopię**. Dzięki niej poprawisz prezent na innym komputerze. Kopia też może mieć hasło.

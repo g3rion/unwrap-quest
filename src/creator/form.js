@@ -1,4 +1,4 @@
-import { h } from '../shared/dom.js';
+import { h, btn } from '../shared/dom.js';
 export const field = (label, small, el) =>
   h('label', {}, label, small ? h('small', { textContent: ' ' + small }) : null, el);
 export const bind = (o, k, touch, p = {}, tag = 'input') =>
@@ -33,6 +33,22 @@ export const tile = (key, label, picture, on, f, group) => {
   );
   e.dataset.key = key;
   return e;
+};
+// A button that opens the file dialog. The browser's own field speaks its own language, and after the page is drawn again
+// it says that no file is chosen.
+export const chooser = (text, label, take, more = {}) => {
+  const inp = h('input', {
+    type: 'file',
+    hidden: true,
+    onchange: () => inp.files.length && take([...inp.files]),
+    ...more,
+  });
+  return h(
+    'span',
+    { className: 'chooser' },
+    btn(text, () => inp.click(), { ariaLabel: label || text }),
+    inp,
+  );
 };
 export const save = (name, text, type) => {
   const a = h('a', {

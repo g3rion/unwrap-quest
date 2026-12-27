@@ -102,9 +102,10 @@ await p.getByLabel('Wrapping').nth(1).selectOption('scratch');
 await b('Add a reward').click();
 await p.getByLabel('Kind of reward').nth(2).selectOption('file');
 await choose({ name: 'letter.txt', mimeType: 'text/plain', buffer: Buffer.from('hello') }, () =>
-  p.locator('.item input[type=file]').first().click(),
+  b('Choose a file').click(),
 );
-await p.getByText('letter.txt').waitFor();
+await p.locator('.filed.ready').getByText('letter.txt').waitFor();
+await b('Choose another file').waitFor();
 await p.getByLabel('Wrapping').nth(2).selectOption('box');
 await at(2);
 for (const t of ['Video games', 'Computers and Linux']) {
@@ -166,7 +167,10 @@ await p.reload();
 assert.equal(await p.getByLabel('Way-out word').inputValue(), 'dość tego');
 step('the draft survives a reload');
 await at(5);
-const name = await save('Make the link'),
+await b('Make the link').click();
+await b('Make the file to send').waitFor();
+await p.getByText('I run my own copy').click();
+const name = await save('Make a link and a file to upload'),
   link = await linkOf(),
   sealed = readFileSync(`${tmp}/${name}`, 'utf8');
 step(await p.locator('#out').innerText());
@@ -413,7 +417,9 @@ await p.getByText('Have fun!').waitFor();
 await p.goto(url + 'create.html');
 await p.getByLabel('What’s inside').first().fill('AAAA-BBBB-DDDD');
 await at(5);
-await save('Make the link');
+await b('Make the link').click();
+await p.getByText('I run my own copy').click();
+await save('Make a link and a file to upload');
 assert.equal(await linkOf(), link);
 await visit(link);
 await p.getByText('AAAA-BBBB-DDDD').waitFor();

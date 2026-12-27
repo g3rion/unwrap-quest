@@ -121,7 +121,9 @@ export async function openHash(hash, load, ask) {
   try {
     text = await load(`gifts/${big[1]}.keyhunt`);
   } catch (e) {
-    throw Error(tr('This gift isn’t here yet. If it was made just now, try again in a few minutes.'));
+    // 404 means that the file isn't there. Anything else is the connection.
+    if (e.message !== '404') throw Error(tr('The site doesn’t answer. Check your connection and open the link again.'));
+    throw Object.assign(Error(tr('This gift isn’t online yet')), { missing: big[1] });
   }
   try {
     f = JSON.parse(text);

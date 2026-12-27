@@ -1,16 +1,24 @@
 import { tr } from '../../shared/i18n.js';
 import { h, rnd } from '../../shared/dom.js';
+import { D } from '../state.js';
 import { move, fx } from '../fx.js';
 import { later, now } from '../loop.js';
 
 export default function pest(u) {
   const cells = Array.from({ length: 12 }, () => h('button', { type: 'button' })),
     BAD = ['🦎', '🪲', '👾', '🦀'],
-    SEC = 28;
+    SEC = 28,
+    // How long a monster stays and how soon the next one comes, in ms, at the start and by how much less at the end;
+    // how many of ten are presents, and what hitting one costs.
+    [stay, less, gap, sooner, gifts, cost] = {
+      easy: [1250, 400, 780, 380, 3, 0.05],
+      hard: [820, 300, 540, 270, 4, 0.1],
+    }[D.level] || [980, 360, 640, 320, 3, 0.08];
   let shown = 0,
     hitn = 0,
     slip = 0;
-  const up = () => u.set(Math.min(100, ((hitn / Math.max(12, shown)) * 1.12 - slip * 0.05) * 100), 'Score ');
+  const worth = (of) => Math.min(100, ((hitn / of) * 1.06 - slip * cost) * 100),
+    up = () => u.set(worth(Math.max(12, shown)), 'Score ');
   cells.forEach((c, i) => {
     c.setAttribute('aria-label', tr('Hole ') + (i + 1));
     c.onpointerdown = c.onclick = () => {
@@ -46,7 +54,7 @@ export default function pest(u) {
       free = cells.filter((c) => !c.k);
     if (free.length) {
       const c = free[rnd(free.length)],
-        good = rnd(4) > 0;
+        good = rnd(10) >= gifts;
       c.k = good ? 1 : 2;
       if (good) shown++;
       c.textContent = good ? BAD[rnd(4)] : '🎁';
@@ -59,15 +67,16 @@ export default function pest(u) {
             if (!c.k) c.textContent = '';
           }, 120);
         },
-        1350 - 450 * k,
+        stay - less * k,
       );
     }
-    later(spawn, 820 - 400 * k);
+    // Now and then two come at once.
+    later(spawn, rnd(6) ? gap - sooner * k : 90);
   };
   later(spawn, 700);
   u.timer(SEC, () =>
     u.end(
-      ((hitn / Math.max(1, shown)) * 1.12 - slip * 0.05) * 100,
+      worth(Math.max(1, shown)),
       tr`You hit ${hitn} of ${shown} monsters${slip ? tr` and ${slip} ${slip === 1 ? 'present' : 'presents'}` : ''}.`,
     ),
   );

@@ -41,7 +41,6 @@ export default {
   'an e-ticket, album, video, gift page…': 'e-bilet, album, film, strona z prezentem…',
   '{0} is {1}. Files can be up to 15 MB, so put it online and use a link instead.':
     '{0} ma {1}. Plik może mieć najwyżej 15 MB, więc wrzuć go do sieci i użyj linku.',
-  'a picture, PDF, recording… up to 15 MB': 'obrazek, PDF, nagranie… do 15 MB',
   Name: 'Nazwa',
   'they see this': 'widoczna w grze',
   Kind: 'Rodzaj',
@@ -302,8 +301,6 @@ export default {
 
   'This link isn’t complete. Copy the whole link and open it again.':
     'Ten link jest niepełny. Skopiuj go w całości i otwórz jeszcze raz.',
-  'This gift isn’t here yet. If it was made just now, try again in a few minutes.':
-    'Tego prezentu jeszcze tu nie ma. Jeśli powstał przed chwilą, spróbuj za kilka minut.',
   'This link and its gift don’t fit together. Ask for the link again.':
     'Ten link nie pasuje do prezentu. Poproś o link jeszcze raz.',
 
@@ -650,7 +647,6 @@ export default {
   'Car {0}': 'Auto {0}',
   'Your car': 'Twoje auto',
   ', row {0}, column {1}. Move it with the arrow keys.': ', wiersz {0}, kolumna {1}. Przesuwaj strzałkami.',
-  'Moves: {0}': 'Ruchy: {0}',
   'Start again': 'Od początku',
   // Pour the colours
   Orange: 'Pomarańczowy',
@@ -694,8 +690,14 @@ export default {
   // Speed typing
   'Type the text here': 'Przepisz tekst tutaj',
   'The clock starts with your first letter.': 'Czas rusza od pierwszej litery.',
-  '{0} words a minute, {1} {2}. Full points from {3}.': (wpm, wrong, _, goal) =>
-    `Słowa na minutę: ${wpm}, błędy: ${wrong}. Komplet punktów od ${goal} słów.`,
+  '{0} words a minute, {1} {2}. Full points from {3} without mistakes, and each one costs {4}.': (
+    wpm,
+    wrong,
+    _,
+    goal,
+    cost,
+  ) =>
+    `Słowa na minutę: ${wpm}, błędy: ${wrong}. Komplet punktów od ${goal} słów bez błędów, każdy błąd kosztuje ${cost}.`,
   'No pasting. Nice try, though.': 'Bez wklejania. Ale próba niezła.',
   // Word guess
   '“{0}” is {1} too long. The word has {2} letters.': (w, _, n) => `„${w}” jest za długie. Słowo ma ${letters(n)}.`,
@@ -747,8 +749,6 @@ export default {
   'Only behind the question mark': 'Tylko pod znakiem zapytania',
   'Pick what they like and how well they know it. Questions, words and the look of some games follow. If a topic runs short for a game, a bit of everything fills in. Shell shock needs computers.':
     'Wybierz, co ta osoba lubi i jak dobrze się na tym zna. Dopasują się pytania, słowa i wygląd niektórych gier. Gdy temat ma czegoś za mało, dochodzi „Po trochu wszystkiego”. Komendy Linuksa wymagają tematu o komputerach.',
-  'Send a link, and they start playing right away, or send a file they open on the start page. A small gift fits into the link. With songs, pictures or files you also get one sealed file to upload next to this page. After a change, make the link again: the points they already have stay.':
-    'Wyślij link, z którego od razu się gra, albo plik do otwarcia na stronie startowej. Mały prezent mieści się w linku. Przy piosenkach, obrazkach lub plikach do linku dochodzi jeden zaszyfrowany plik do wgrania obok tej strony. Po zmianie zrób link lub plik jeszcze raz, zdobyte punkty zostaną.',
   'Make a file': 'Zrób plik',
   // The end
   'That’s everything, {0}!': 'To już wszystko, {0}!',
@@ -887,8 +887,6 @@ export default {
   'Drag across a word from its first letter to its last, or tap both ends.':
     'Przeciągnij po słowie od pierwszej do ostatniej litery albo stuknij oba końce.',
   'Copy the sentence exactly as it stands.': 'Przepisz zdanie dokładnie tak, jak jest.',
-  'The clock starts with your first letter. Speed and accuracy both count.':
-    'Czas rusza z pierwszą literą. Liczy się i szybkość, i dokładność.',
   'Solve the sum, type the answer and press Enter.': 'Policz, wpisz wynik i naciśnij Enter.',
   'You have one minute. Do as many as you can.': 'Masz minutę. Zrób jak najwięcej działań.',
   'Fill squares to make a picture. The numbers say how many squares in a row belong together.':
@@ -912,8 +910,6 @@ export default {
     'Auto z prezentem ma wyjechać przez bramę po prawej.',
   'Cars only move forwards and backwards. Drag the ones in the way.':
     'Auta jeżdżą tylko do przodu i do tyłu. Przesuń te, które stoją na drodze.',
-  'A few spare moves are free, after that each costs a little.':
-    'Kilka dodatkowych ruchów jest za darmo, każdy kolejny trochę kosztuje.',
   'Tap a glass to lift it, then tap another to pour.':
     'Stuknij szklankę, żeby ją podnieść, a potem drugą, żeby przelać.',
   'You can pour onto the same colour or into an empty glass, as long as there is room.':
@@ -983,8 +979,6 @@ export default {
   'There is also a hidden way out in case they have had enough: they double-click or double-tap an empty spot on the page with the games, type your secret word and press Enter, and everything opens. The game never mentions it, so only you can tell them.':
     'Jest też ukryte wyjście, gdyby ta osoba miała już dość: klika lub stuka dwa razy w puste miejsce na stronie z grami, wpisuje Twoje tajne słowo, naciska Enter i wszystko się otwiera. Gra nigdzie o tym nie wspomina, więc powiedzieć o tym możesz tylko Ty.',
   '6. Send': '6. Wysyłka',
-  'Press Try it and play a round yourself. Then make a link, or a file they open on the start page under Play. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well.':
-    'Naciśnij „Wypróbuj” i zagraj rundę na próbę. Potem zrób link albo plik, który otwiera się na stronie startowej pod „Graj”. Hasło wyślij osobno. Zapisz też swoją kopię, bo tylko dzięki niej zmienisz prezent na innym komputerze. Kopia też może mieć hasło.',
   'Good to know': 'Warto wiedzieć',
   'Everything stays in this browser until you send it. Whoever has the link or the file and the password can open the gift. The questions and answers in the games are in English.':
     'Wszystko zostaje w tej przeglądarce, dopóki tego nie wyślesz. Prezent otworzy każdy, kto ma link lub plik, a jeśli ustawisz hasło, musi znać także hasło. Pytania i odpowiedzi w grach są po angielsku.',
@@ -1104,4 +1098,36 @@ export default {
   'Quick hands and memory': 'Zręczność i pamięć',
   '{0} of 3 stars': '{0} z 3 gwiazdek',
   'They know it': 'Znajomość:',
+  // Version 0.3.1
+  'A picture, PDF, recording… up to 15 MB': 'Obrazek, PDF, nagranie… do 15 MB',
+  'Choose another file': 'Wybierz inny plik',
+  'Choose a file': 'Wybierz plik',
+  'This gift has files, pictures or songs in it, so it is too big for a link. Send it as one file: they open it on the start page under Play.':
+    'W tym prezencie są pliki, obrazki lub piosenki, więc nie zmieści się w linku. Wyślij go jako jeden plik. Ta osoba otworzy go na stronie startowej pod Graj.',
+  'Make the file to send': 'Zrób plik do wysłania',
+  'I run my own copy of this site': 'Mam własną kopię tej strony',
+  'You get a sealed file and a link. The link works only after you upload the file to the folder docs/gifts in your repository.':
+    'Dostaniesz zapieczętowany plik i link. Link zadziała dopiero, gdy wgrasz ten plik do folderu docs/gifts w swoim repozytorium.',
+  'Make a link and a file to upload': 'Zrób link i plik do wgrania',
+  'Send a link, and they start playing right away, or send a file they open on the start page. A link is enough for a small gift. A gift with songs, pictures or files goes as a file. After a change, make the link again: the points they already have stay.':
+    'Wyślij link, a ta osoba od razu zacznie grać, albo plik, który otworzy na stronie startowej. Mały prezent mieści się w linku. Prezent z piosenkami, obrazkami lub plikami wysyła się jako plik. Po zmianie zrób link jeszcze raz. Zdobyte punkty zostają.',
+  'The site doesn’t answer. Check your connection and open the link again.':
+    'Strona nie odpowiada. Sprawdź połączenie i otwórz link jeszcze raz.',
+  'This gift isn’t online yet': 'Tego prezentu nie ma jeszcze w sieci',
+  'You made it in this browser, but its file {0} hasn’t been uploaded to the site. Until it is there, nobody else can open the link.':
+    'Ten prezent powstał w tej przeglądarce, ale jego plik {0} nie został jeszcze wgrany na stronę. Dopóki go tam nie ma, nikt inny nie otworzy linku.',
+  'The link is fine, but the person who sent it hasn’t put the gift on the site yet. Let them know.':
+    'Link jest dobry, ale prezentu nie ma jeszcze na stronie. Daj znać osobie, od której masz link.',
+  'This page looks for it every 20 seconds and opens it by itself.': 'Strona szuka go co 20 sekund i otworzy go sama.',
+  'Open it here now': 'Otwórz tutaj teraz',
+  'To the start page': 'Na stronę startową',
+  'Moves: {0} of {1} free': 'Ruchy: {0} z {1} darmowych',
+  'Moves: {0}, {1} too many': 'Ruchy: {0}, w tym nadmiarowe: {1}',
+  'Correct, it’s {0}.': 'Dobrze, to {0}.',
+  'The clock starts with your first letter. Speed counts, and every mistake you leave in costs points.':
+    'Czas rusza od pierwszej litery. Liczy się szybkość, a każdy niepoprawiony błąd kosztuje punkty.',
+  'The number of free moves stands under the car park. After that each one costs a little, and undoing gives it back.':
+    'Pod parkingiem widać, ile ruchów jest za darmo. Każdy kolejny trochę kosztuje, a cofnięcie go zwraca.',
+  'Press Try it and play a round yourself. Then make a link, or a file they open on the start page under Play. A gift with files, pictures or songs is too big for a link, so it goes as a file. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well.':
+    'Naciśnij „Wypróbuj” i zagraj rundę na próbę. Potem zrób link albo plik, który otwiera się na stronie startowej pod „Graj”. Prezent z plikami, obrazkami lub piosenkami jest za duży na link, więc idzie jako plik. Hasło wyślij osobno. Zapisz też swoją kopię, bo tylko dzięki niej zmienisz prezent na innym komputerze. Kopia też może mieć hasło.',
 };

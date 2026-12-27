@@ -38,6 +38,7 @@ export default function parking(u) {
     first = cars.map((c) => ({ ...c }));
   let count = 0,
     was = -1;
+  const past = [];
   const pos = (c) => (c.dir ? c.y : c.x);
   // How far a car can go each way: [back, forward]
   const room = (c) => {
@@ -54,8 +55,10 @@ export default function parking(u) {
     return [a, b];
   };
   // Every spare move costs a little. A few are free, nobody has to find the shortest way.
-  const worth = () => Math.max(50, 100 - Math.max(0, count - Math.ceil(least * 1.7)) * 3);
-  const slide = (i, by) => {
+  const free = Math.max(+least + 4, Math.ceil(least * 1.7)),
+    worth = () => Math.max(50, 100 - Math.max(0, count - free) * 3);
+  // `shift` is how far the finger has already dragged the car, in pixels.
+  const slide = (i, by, shift = 0) => {
     const c = cars[i],
       [a, b] = room(c);
     const want = Math.sign(by);
@@ -63,14 +66,24 @@ export default function parking(u) {
     if (!by || u.over()) {
       // Something is in the way: a small knock.
       const at = c.dir ? `0 ${want * 5}px` : `${want * 5}px 0`;
-      if (want && !u.over()) move(els[i], [{ translate: '0 0' }, { translate: at }, { translate: '0 0' }], 150);
-      return place(i);
+      if (shift) place(i, shift);
+      else if (want && !u.over()) move(els[i], [{ translate: '0 0' }, { translate: at }, { translate: '0 0' }], 150);
+      return;
     }
-    c[c.dir ? 'y' : 'x'] += by;
-    if (was !== i) count++;
+    // Pushing the same car on is still the same move, and pushing it back to where it was takes the move back.
+    if (was !== i) {
+      past.push([i, pos(c)]);
+      count++;
+    }
     was = i;
+    c[c.dir ? 'y' : 'x'] += by;
+    if (pos(c) === past.at(-1)[1]) {
+      past.pop();
+      count--;
+      was = past.length ? past.at(-1)[0] : -1;
+    }
     fx('tick');
-    place(i);
+    place(i, shift - by * size());
     info();
     u.set(worth());
     if (!i && cars[0].x === N - cars[0].len) {
@@ -78,7 +91,8 @@ export default function parking(u) {
       u.end(worth(), tr`Out in ${count} moves. The shortest way takes ${least}.`, 900);
     }
   };
-  const lot = h('div', { className: 'lot' });
+  const lot = h('div', { className: 'lot' }),
+    size = () => lot.clientWidth / N;
   const els = cars.map((c, i) => {
     const e = h('button', {
       type: 'button',
@@ -86,25 +100,31 @@ export default function parking(u) {
       textContent: i ? '' : '🎁',
     });
     if (i) e.style.background = COLOURS[(i - 1) % COLOURS.length];
-    let start = null;
-    const size = () => lot.clientWidth / N;
+    let start = null,
+      reach,
+      one;
+    const dragged = (ev) =>
+      Math.max(-reach[0] * one, Math.min(reach[1] * one, (c.dir ? ev.clientY : ev.clientX) - start));
     e.onpointerdown = (ev) => {
       if (u.over()) return;
       start = c.dir ? ev.clientY : ev.clientX;
+      // Measured once. Asking the page on every move makes the car stutter.
+      reach = room(c);
+      one = size();
+      e.getAnimations().forEach((a) => a.cancel());
       e.setPointerCapture(ev.pointerId);
     };
     e.onpointermove = (ev) => {
       if (start === null) return;
-      const [a, b] = room(c),
-        d = Math.max(-a, Math.min(b, ((c.dir ? ev.clientY : ev.clientX) - start) / size()));
-      e.style.transition = 'none';
-      e.style.transform = c.dir ? `translateY(${d * size()}px)` : `translateX(${d * size()}px)`;
+      const d = dragged(ev);
+      e.style.translate = c.dir ? `0 ${d}px` : `${d}px 0`;
     };
     e.onpointerup = (ev) => {
       if (start === null) return;
-      const d = ((c.dir ? ev.clientY : ev.clientX) - start) / size();
+      const d = dragged(ev),
+        pull = (c.dir ? ev.clientY : ev.clientX) - start;
       start = null;
-      slide(i, Math.round(d));
+      slide(i, Math.round(d / one) || (Math.abs(d) < 1 && Math.abs(pull) > one / 3 ? Math.sign(pull) : 0), d);
     };
     e.onpointercancel = () => {
       start = null;
@@ -118,21 +138,43 @@ export default function parking(u) {
     };
     return e;
   });
-  const place = (i) => {
+  // Puts a car on its square. `from` is how many pixels away it is seen now, and it glides in from there.
+  const place = (i, from = 0) => {
     const c = cars[i],
       s = els[i].style;
-    s.transition = s.transform = '';
+    s.translate = '';
     s.left = (c.x * 100) / N + '%';
     s.top = (c.y * 100) / N + '%';
     s.width = ((c.dir ? 1 : c.len) * 100) / N + '%';
     s.height = ((c.dir ? c.len : 1) * 100) / N + '%';
+    if (from)
+      move(els[i], [{ translate: c.dir ? `0 ${from}px` : `${from}px 0` }, { translate: '0 0' }], {
+        duration: Math.min(220, 90 + Math.abs(from)),
+        easing: 'cubic-bezier(.2,.8,.3,1)',
+      });
     els[i].setAttribute(
       'aria-label',
       (i ? tr`Car ${i}` : tr('Your car')) + tr`, row ${c.y + 1}, column ${c.x + 1}. Move it with the arrow keys.`,
     );
   };
   const text = h('span', { className: 'mut' }),
-    info = () => (text.textContent = tr`Moves: ${count}`);
+    info = () => {
+      text.textContent =
+        count <= free ? tr`Moves: ${count} of ${free} free` : tr`Moves: ${count}, ${count - free} too many`;
+      undo.disabled = !past.length;
+    },
+    undo = btn(tr('Undo'), () => {
+      if (u.over() || !past.length) return;
+      const [i, at] = past.pop(),
+        c = cars[i],
+        by = pos(c) - at;
+      c[c.dir ? 'y' : 'x'] = at;
+      count--;
+      was = past.length ? past.at(-1)[0] : -1;
+      place(i, by * size());
+      info();
+      u.set(worth());
+    });
   lot.append(h('i', { className: 'gate', textContent: '➜' }), ...els);
   u.body.append(
     h('p', {
@@ -143,13 +185,15 @@ export default function parking(u) {
     h(
       'div',
       { className: 'row' },
+      undo,
       btn(tr('Start again'), () => {
         if (u.over()) return;
         first.forEach((c, i) => {
+          const by = pos(cars[i]) - pos(c);
           Object.assign(cars[i], c);
-          place(i);
+          place(i, by * size());
         });
-        count = 0;
+        count = past.length = 0;
         was = -1;
         info();
         u.set(100);

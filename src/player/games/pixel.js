@@ -37,7 +37,10 @@ export default async function pixel(u) {
       ],
       { duration: 450, easing: 'ease-out' },
     );
-    u.end(v, tr`It was: ${p.n[0]}.`, 500);
+    // Says it at once and in green, or an earlier wrong guess would still stand there in red.
+    if (v) u.say(tr`Correct, it’s ${p.n[0]}.`, 'ok');
+    else u.say('');
+    u.end(v, v ? tr`Correct, it’s ${p.n[0]}.` : tr`It was: ${p.n[0]}.`, 500);
   };
   const miss = (t) => {
     if (++r > 5) return finish(0);

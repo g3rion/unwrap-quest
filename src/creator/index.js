@@ -10,12 +10,12 @@ import { FMT, HINTED } from '../shared/questions.js';
 import { THEMES, setTheme } from '../shared/theme.js';
 import { DEFAULTS, TOPICS, SUBS } from '../shared/content.js';
 import { manual, GIVER } from '../shared/manual.js';
-import { get, put } from '../shared/store.js';
+import { get, put, del, keys } from '../shared/store.js';
 import { toHash, toFile, newKey, lockCopy } from '../shared/gift.js';
 import * as gifts from './gifts.js';
 import { SETS } from './sets.js';
 import { drop, forget } from './undo.js';
-import { field, bind, check, tile, save } from './form.js';
+import { field, bind, check, tile, save, chooser } from './form.js';
 import { fresh, newReward, newWord, picked, recommended, tune, toGift, waitOnly, readDraft } from './draft.js';
 import { watch, held, unfold } from './unfold.js';
 import { songs, hush } from './songs.js';
@@ -209,29 +209,31 @@ function reward(r, i) {
       bind(r, 'url', touch, { type: 'url', placeholder: 'https://' }),
     );
   else {
-    const f = h('input', {
-      type: 'file',
-      onchange: async () => {
-        const x = f.files[0];
-        if (!x) return;
-        if (x.size > BIG)
-          return say(
-            tr`${x.name} is ${size(x.size)}. Files can be up to 15 MB, so put it online and use a link instead.`,
-            'bad',
-          );
-        Object.assign(r, {
-          file: x.name,
-          mime: x.type || 'application/octet-stream',
-          data: b64(await x.arrayBuffer()),
-        });
-        touch();
-        render();
-      },
-    });
-    what = field(
-      tr('File'),
-      r.data ? `${r.file}, ${size(r.data.length * 0.75)}` : tr('a picture, PDF, recording… up to 15 MB'),
-      f,
+    const take = async ([x]) => {
+      if (x.size > BIG)
+        return say(
+          tr`${x.name} is ${size(x.size)}. Files can be up to 15 MB, so put it online and use a link instead.`,
+          'bad',
+        );
+      Object.assign(r, { file: x.name, mime: x.type || 'application/octet-stream', data: b64(await x.arrayBuffer()) });
+      touch();
+      render();
+    };
+    what = h(
+      'div',
+      { className: 'filed' + (r.data ? ' ready' : '') },
+      r.data
+        ? h(
+            'p',
+            {},
+            /^image\/(png|jpe?g|gif|webp)$/.test(r.mime)
+              ? h('img', { src: `data:${r.mime};base64,${r.data}`, alt: '' })
+              : h('i', { textContent: '✓', ariaHidden: 'true' }),
+            h('b', { textContent: r.file }),
+            h('small', { textContent: size(r.data.length * 0.75) }),
+          )
+        : h('p', { className: 'mut', textContent: tr('A picture, PDF, recording… up to 15 MB') }),
+      chooser(r.data ? tr('Choose another file') : tr('Choose a file'), '', take),
     );
   }
   what.dataset.key = `what-${r.id}-${r.type}`;
@@ -447,25 +449,21 @@ function pictures() {
             }),
           ),
         ),
-        h('input', {
-          type: 'file',
-          accept: 'image/*',
-          multiple: true,
-          ariaLabel: tr('Add pictures'),
-          onchange: async (e) => {
-            for (const f of e.target.files)
+        chooser(
+          tr('Add pictures'),
+          '',
+          async (files) => {
+            for (const f of files)
               try {
-                st.pics.push({
-                  n: f.name.replace(/\.[^.]+$/, ''),
-                  img: await picture(f),
-                });
+                st.pics.push({ n: f.name.replace(/\.[^.]+$/, ''), img: await picture(f) });
               } catch (x) {
                 say(tr`Can’t read ${f.name}.`, 'bad');
               }
             touch();
             draw();
           },
-        }),
+          { accept: 'image/*', multiple: true },
+        ),
         check(tr('Use only my pictures'), st.ownPics, (v) => {
           st.ownPics = v;
           touch();
@@ -546,7 +544,37 @@ async function asFile() {
     'ok',
   );
 }
-async function deliver() {
+// A gift with files is too big for a link. Most people send it as a file; somebody with their own copy of the site can put
+// it there and get a link.
+function tooBig(box) {
+  say('');
+  box.replaceChildren(
+    h(
+      'div',
+      { className: 'ways' },
+      h('p', {
+        textContent: tr(
+          'This gift has files, pictures or songs in it, so it is too big for a link. Send it as one file: they open it on the start page under Play.',
+        ),
+      }),
+      btn(tr('Make the file to send'), (e) => run(e.target, asFile), { className: 'main' }),
+      h(
+        'details',
+        {},
+        h('summary', { textContent: tr('I run my own copy of this site') }),
+        h('p', {
+          className: 'mut small',
+          textContent: tr(
+            'You get a sealed file and a link. The link works only after you upload the file to the folder docs/gifts in your repository.',
+          ),
+        }),
+        btn(tr('Make a link and a file to upload'), (e) => run(e.target, () => deliver(true))),
+      ),
+    ),
+  );
+  unfold(box);
+}
+async function deliver(own) {
   const gift = toGift(st),
     box = document.getElementById('link'),
     web = /^https?:$/.test(location.protocol);
@@ -556,12 +584,16 @@ async function deliver() {
         ? ''
         : await toHash(gift, st.password.trim()),
     file = '';
+  if ((!hash || hash.length > LONGEST) && !own) return tooBig(box);
   if (!hash || hash.length > LONGEST) {
     const name = `${fileName(st.title)}-${st.id.replace(/\W/g, '').slice(0, 5)}`,
       text = await toFile(gift, st.key, st.password.trim());
     file = name + '.keyhunt';
     hash = `#f=${name}.${st.key}`;
     save(file, text, 'application/octet-stream');
+    // Kept here too, so that the giver can open the link before the file is online.
+    for (const k of (await keys()).filter((k) => String(k).startsWith('made:'))) await del(k);
+    await put('made:' + name, text);
     say(
       tr`Saved ${file}, ${size(text.length)}. Upload it to the folder docs/gifts in your repository. The link works a minute or two later.`,
       'ok',
@@ -948,12 +980,12 @@ function render() {
       5,
       tr('Finish'),
       tr(
-        'Send a link, and they start playing right away, or send a file they open on the start page. A small gift fits into the link. With songs, pictures or files you also get one sealed file to upload next to this page. After a change, make the link again: the points they already have stay.',
+        'Send a link, and they start playing right away, or send a file they open on the start page. A link is enough for a small gift. A gift with songs, pictures or files goes as a file. After a change, make the link again: the points they already have stay.',
       ),
       h(
         'div',
         { className: 'row' },
-        btn(tr('Make the link'), (e) => run(e.target, deliver), { className: 'main' }),
+        btn(tr('Make the link'), (e) => run(e.target, () => deliver()), { className: 'main' }),
         btn(tr('Make a file'), (e) => run(e.target, asFile), { className: 'main' }),
         btn(tr('Try it'), (e) =>
           run(e.target, async () => {
