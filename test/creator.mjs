@@ -67,6 +67,8 @@ async function creator() {
     assert.ok(Math.abs((await gone()) - share) < 0.03, stage);
   }
   assert.equal(await p.locator('.tease').innerText(), 'Soon');
+  // One of the living pictures is behind the glass.
+  await p.locator('.wall > #live').waitFor({ state: 'attached' });
   await b('The last 5 seconds').click();
   await p.waitForTimeout(1500);
   assert.match(await p.locator('.huge').innerText(), /^[1-5]$/);
@@ -75,6 +77,7 @@ async function creator() {
   await b('Back to the creator').click();
   assert.equal(await p.getByLabel(/^Teaser/).inputValue(), 'Soon');
   assert.equal(await p.locator('body.waiting').count(), 0);
+  assert.equal(await p.locator('#live').count(), 0);
   await p.getByLabel(/^Teaser/).fill('');
   step('every stage of the countdown');
 

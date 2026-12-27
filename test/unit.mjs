@@ -20,7 +20,7 @@ import { tr, setLang } from '../src/shared/i18n.js';
 import { formTexts } from '../src/creator/forms.js';
 import { allTexts } from '../src/creator/wishes.js';
 import { questionsOf } from '../src/shared/content.js';
-import { easter, seasonOf, timeOf, southern, LOOKS as YEAR, TIMES } from '../src/start/season.js';
+import { easter, seasonOf, quarterOf, timeOf, southern, LOOKS as YEAR, TIMES } from '../src/start/season.js';
 import { picturesOf, linesOf } from '../src/start/shapes.js';
 import { deal as dealt } from '../src/start/stage.js';
 import { STOPS, lasts } from '../src/creator/time.js';
@@ -625,6 +625,8 @@ assert.equal(state.resting('wordle'), 0);
   assert.equal(on(10, 31), 'halloween');
   assert.equal(on(12, 24), 'christmas');
   assert.equal(on(12, 31), 'newyear');
+  assert.equal(quarterOf(new Date(2027, 11, 24), false), 'winter');
+  assert.equal(quarterOf(new Date(2027, 11, 24), true), 'summer');
   assert.ok(southern('Australia/Sydney') && !southern('Europe/Warsaw'));
   for (let i = 0; i < 366; i++) {
     const season = on(1, 1 + i, i % 2 > 0);

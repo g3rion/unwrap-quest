@@ -78,7 +78,7 @@ for (const open of [true, false]) {
     'halloween',
   ].entries()) {
     const time = ['night', 'dawn', 'day', 'dusk'][i % 4];
-    for (const scene of ['valley', 'heap', 'stars']) {
+    for (const scene of ['valley', 'heap', 'stars', 'city', 'sea', 'room', 'factory', 'pond']) {
       await q.goto(`${base}?look=${season},${time},${scene}`);
       await q.locator('#live').waitFor({ state: 'attached' });
       for (const [x, y] of [

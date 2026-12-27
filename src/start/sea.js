@@ -1,5 +1,5 @@
 // The bottom of the sea. Daylight falls in from above, and at night everything down here glows by itself.
-import { stage, burst, prize, ring, layer, near } from './stage.js';
+import { stage, burst, prize, ring, layer, near, faint } from './stage.js';
 import {
   TAU,
   rnd,
@@ -556,6 +556,7 @@ export const sea = {
       wide = 1 - 0.12 * beat;
     halo(j.x, j.y, s * 3, blend(j.c, '#ffffff', 0.1).slice(4, -1), 0.4 * o);
     x.save();
+    x.globalAlpha = faint(j.x, j.y);
     x.translate(j.x, j.y);
     x.strokeStyle = alpha(j.c, 0.55);
     x.lineCap = 'round';
@@ -646,11 +647,8 @@ export const sea = {
     const c = blend(deep(f.c), f.c, 0.35 + f.hot * 0.4),
       c2 = deep(f.c2),
       wag = Math.sin(now * 8 * (1 + Math.abs(f.vx) / 200) + f.p);
-    // Nobody swims in front of the title at full strength.
-    const [t] = stage.blocks,
-      far = t ? Math.max(t.l - f.x, f.x - t.r, t.t - f.y, f.y - t.b) / 60 : 1;
     x.save();
-    x.globalAlpha = clamp(0.3 + far, 0.3, 1); // behind the title
+    x.globalAlpha = faint(f.x, f.y);
     x.translate(f.x, f.y);
     x.scale(f.turn * k, k);
     if (f.kind === 'angler') {

@@ -23,7 +23,7 @@ import {
   COLOURS,
   TOYS,
 } from './paint.js';
-import { dark, halo, lit, pale, time } from './light.js';
+import { beam, dark, halo, lit, pale, time } from './light.js';
 let back, view, parts, falls, train, lamp, fire, glow, notes, u, base, veil, veiled;
 const ROOM = {
   winter: { wall: '#58798f', print: 'snow', rug: ['#3d6c88', '#e6eef6', '#8fb8d2'], hang: 'snow', fire: true },
@@ -317,6 +317,8 @@ export const roomScene = {
     this.cat(c, dt);
     x.restore();
     this.shade();
+    const w = parts.find((p) => p.id === 'window');
+    if ((w.o || 0) < 0.6) beam(w.x - w.w / 2, w.y, w.w, w.h, stage.H, 1);
     // The fire warms everything near it.
     const f = parts.find((p) => p.id === 'fire');
     x.save();

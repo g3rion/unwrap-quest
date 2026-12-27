@@ -1,7 +1,7 @@
-// The living picture behind the start page. There are three scenes, one for each visit in turn, and each of them looks
-// different through the year and the day.
+// The living picture behind the start page, and behind the glass of a gift that isn't open yet. The scenes take turns, and
+// each of them looks different through the year and the day.
 import { stage, drawBits, clearBits, spark, deal } from './stage.js';
-import { LOOKS, TIMES, seasonOf, timeOf } from './season.js';
+import { LOOKS, TIMES, seasonOf, quarterOf, timeOf } from './season.js';
 import { mix, clamp } from './paint.js';
 import { valley } from './valley.js';
 import { heap } from './heap.js';
@@ -10,28 +10,32 @@ import { city } from './city.js';
 import { sea } from './sea.js';
 import { roomScene as room } from './room.js';
 import { factory } from './factory.js';
-const SCENES = { valley, heap, stars, city, sea, room, factory },
+import { water } from './pond.js';
+const SCENES = { valley, heap, stars, city, sea, room, factory, pond: water },
   still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-let canvas, scene, wanted, last, slow, frames, tick, before, enough, old;
+let canvas, home, scene, wanted, last, slow, frames, tick, before, enough, old;
 
 // For trying things out: ?look=halloween,night,valley
 const asked = () => (new URLSearchParams(location.search).get('look') || '').split(',');
 const pick = (options) => asked().find((k) => options[k]);
 
+export const NAMES = Object.keys(SCENES);
+// Without `home` it's the picture of the start page. With it, it lives in that element for as long as the element does.
 export function show(only = {}) {
-  if (canvas && !only.fresh) return measure();
+  if (canvas?.isConnected && !only.fresh && home === only.home) return measure();
   hide();
+  home = only.home;
   const date = new Date(),
-    season = only.season || pick(LOOKS) || seasonOf(date);
+    season = only.season || pick(LOOKS) || (only.plain ? quarterOf : seasonOf)(date);
   stage.season = season;
   stage.look = LOOKS[season];
   stage.time = only.time || pick(TIMES) || timeOf(date, season);
-  scene = SCENES[only.scene || pick(SCENES) || deal('scene', Object.keys(SCENES))];
+  scene = SCENES[only.scene || pick(SCENES) || deal('scene', NAMES)];
   canvas = document.createElement('canvas');
   canvas.id = 'live';
   canvas.setAttribute('aria-hidden', 'true');
-  document.body.append(canvas);
-  document.body.dataset.sky = light();
+  home ? home.prepend(canvas) : document.body.append(canvas);
+  light();
   stage.x = canvas.getContext('2d');
   stage.now = 0;
   clearBits();
@@ -43,8 +47,8 @@ export function show(only = {}) {
   scene.start();
   listen(addEventListener);
   // The picture belongs to the start page. When another screen takes its place, it goes.
-  wanted = new MutationObserver(() => document.querySelector('#app .doors') || hide());
-  wanted.observe(document.getElementById('app'), { childList: true });
+  wanted = new MutationObserver(() => (home ? home.isConnected : document.querySelector('#app .doors')) || hide());
+  wanted.observe(document.getElementById('app'), { childList: true, subtree: !!home });
   if (!still) canvas.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, easing: 'ease-out' });
   last = performance.now();
   frame(last);
@@ -58,7 +62,7 @@ export function hide() {
   listen(removeEventListener);
   document.body.style.cursor = '';
   delete document.body.dataset.sky;
-  if (still) return old.remove();
+  if (still || home) return old.remove();
   old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' }).onfinish = () => old.remove();
 }
 function size(first) {
@@ -78,8 +82,16 @@ function measure() {
       return { l: r.left, t: r.top, r: r.right, b: r.bottom };
     },
     doors = document.querySelector('#app .doors'),
+    until = home && document.querySelector('#app .until'),
     intro = document.querySelector('#app .intro');
   stage.blocks = [];
+  stage.words = null;
+  if (intro) {
+    const b = box(intro),
+      top = document.querySelector('#app .welcome .brand, #app .welcome h1');
+    stage.words = { ...b, t: top ? box(top).t : b.t };
+  }
+  if (until && !stage.phone) return stage.blocks.push(box(until));
   if (!doors || stage.phone) return;
   const edges = [...doors.querySelectorAll('.door')].map(box);
   if (!edges.length) return;
@@ -126,11 +138,13 @@ stage.turn = () => {
   c.getContext('2d').drawImage(canvas, 0, 0);
   old = { c, t: 1 };
   stage.time = order[(order.indexOf(stage.time) + 1) % order.length];
-  document.body.dataset.sky = light();
+  light();
   scene.turned();
 };
 // Dark words don't exist here, but over a bright sky the light ones get a stronger shadow.
-const light = () => (stage.time === 'day' && scene.bright ? 'day' : 'dark');
+const light = () => {
+  if (!home) document.body.dataset.sky = stage.time !== 'night' && scene.bright ? 'day' : 'dark';
+};
 let since = 0;
 function draw(dt) {
   const { mouse, view, W, H, density: d, x } = stage;
@@ -155,7 +169,8 @@ function draw(dt) {
   } else old = null;
   drawBits(dt);
 }
-const onPage = (e) => e.target.closest?.('a, button, input, select, textarea, summary, label, dialog, .ways'),
+const onPage = (e) =>
+    e.target.closest?.('a, button, input, select, textarea, summary, label, dialog, .ways, .until, polygon'),
   at = (e) => {
     stage.mouse.x = e.clientX;
     stage.mouse.y = e.clientY;

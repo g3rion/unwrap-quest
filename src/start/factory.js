@@ -23,7 +23,7 @@ import {
   CARRIERS,
   COLOURS,
 } from './paint.js';
-import { dark, halo, lit, pale, time } from './light.js';
+import { beam, dark, halo, lit, pale, time } from './light.js';
 let back, view, win, falls, things, gears, bots, u, belt, ground, speed, lever, run, next, wrap, lamps, steam, flying;
 let veil, veiled, press;
 const HALL = {
@@ -474,6 +474,7 @@ export const factory = {
     flying = flying.filter((f) => f.y > -60 * u);
     this.shade();
     for (const b of bots) this.robot(b, dt, hit.bot === b);
+    beam(win.x, win.y, win.w, win.h, stage.H, -1);
     x.save();
     x.globalCompositeOperation = 'lighter';
     for (const l of lamps) halo(l.x, l.y + 24 * u, 330 * u, '255,215,140', 0.26 * l.l);
@@ -483,7 +484,7 @@ export const factory = {
     const { x, W, H } = stage,
       day = 1 - time().dark / 0.74,
       on = lamps.reduce((s, l) => s + l.l, 0) / lamps.length,
-      deep = clamp((1 - day) * 0.62 - 0.22 * on, 0, 1),
+      deep = clamp((1 - day) * 0.78 - 0.18 * on, 0, 1),
       c = veiled;
     if (deep < 0.02) return;
     c.setTransform(0.2, 0, 0, 0.2, 0, 0);

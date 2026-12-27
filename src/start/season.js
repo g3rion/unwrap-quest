@@ -25,7 +25,11 @@ export function seasonOf(date, south = southern()) {
   if (at >= 1024 && at <= 1031) return 'halloween';
   if (at >= 210 && at <= 214) return 'valentine';
   if (toEaster <= 7 && toEaster >= -1) return 'easter';
-  const k = Math.floor((m % 12) / 3);
+  return quarterOf(date, south);
+}
+// The season alone, without the holidays in it
+export function quarterOf(date, south = southern()) {
+  const k = Math.floor(((date.getMonth() + 1) % 12) / 3);
   return ['winter', 'spring', 'summer', 'autumn'][south ? (k + 2) % 4 : k];
 }
 // The sun keeps longer hours in summer.

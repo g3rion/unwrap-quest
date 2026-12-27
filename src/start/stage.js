@@ -11,6 +11,7 @@ export const stage = {
   time: 'night',
   mouse: { x: -999, y: -999, vx: 0, vy: 0, down: false },
   view: { x: 0, y: 0 }, // where the pointer is, from -1 to 1, a little late
+  words: null, // the title and the line under it
   blocks: [], // the parts of the page that presents can lie on
 };
 let bits = [];
@@ -182,6 +183,11 @@ export function layer(w, h, draw) {
   x.scale(d, d);
   draw(x);
   return { c, w, h };
+}
+// What swims or floats behind the words gives way to them.
+export function faint(px, py) {
+  const w = stage.words;
+  return w ? clamp(0.3 + Math.max(w.l - px, px - w.r, w.t - py, py - w.b) / 60, 0.3, 1) : 1;
 }
 export const near = (px, py, r) => Math.hypot(px - stage.mouse.x, py - stage.mouse.y) < r;
 
