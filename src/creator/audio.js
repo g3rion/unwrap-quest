@@ -16,9 +16,10 @@ export async function mono(data) {
   return (await o.startRendering()).getChannelData(0);
 }
 
-// One clip as MP3, 64 kbit/s mono, about 130 KB. Every browser can play it.
-export function clip(d, from) {
-  const x = d.subarray(Math.floor(from * RATE), Math.floor((from + CLIP) * RATE));
+// One clip of a song, about 130 KB
+export const clip = (d, from) => mp3(d.subarray(Math.floor(from * RATE), Math.floor((from + CLIP) * RATE)));
+// As MP3, 64 kbit/s mono. Every browser can play it.
+export function mp3(x) {
   let pk = 0.01;
   for (const v of x) pk = Math.max(pk, Math.abs(v));
   const s = Int16Array.from(x, (v) => (v / pk) * 0.9 * 32767),

@@ -13,6 +13,7 @@ import { leave, every, later } from './loop.js';
 import { fx, move, calm, confetti, soundBtn } from './fx.js';
 import { manual, PLAYER } from '../shared/manual.js';
 import { steam } from '../shared/steam.js';
+import { voice } from '../shared/voice.js';
 import { coupon } from './coupon.js';
 import { opening } from './opening.js';
 import { play } from './play.js';
@@ -27,6 +28,7 @@ const saveIcon = () => {
 };
 // A reward is { id, name, need, type, ... }: text (a key, code or message), link (url) or file (file, mime, data).
 function contents(r) {
+  if (r.type === 'voice') return voice(r.voice, r.secs);
   if (r.type === 'coupon') return coupon(r);
   if (r.type === 'link') {
     const url = safeUrl(r.url);

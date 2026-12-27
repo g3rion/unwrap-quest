@@ -54,6 +54,8 @@ export const newReward = (need = 0) => ({
   data: '',
   note: '',
   wrap: '',
+  voice: '', // a recording, as MP3
+  secs: 0,
   until: '', // the last day of a coupon
 });
 export const fresh = () => ({
@@ -163,6 +165,8 @@ export function basics(st) {
         soon: 'https://'.startsWith(url) || /^https?:/.test(url) ? undefined : note,
       });
     }
+    if (r.type === 'voice' && !r.voice)
+      add(what, tr`${n}: nothing was recorded.`, { note: tr('There is no recording yet.') });
     if (r.type === 'file' && !r.data) add(what, tr`${n}: no file was added.`, { note: tr('There is no file yet.') });
     if (!(r.need > 0)) add(points, tr`${n}: set the points.`, { note: tr('Set the points.'), now: true });
     else if (i && r.need < st.rewards[i - 1].need) {
@@ -277,9 +281,11 @@ export function toGift(st) {
     };
     return r.type === 'link'
       ? { ...b, url: r.url.trim() }
-      : r.type === 'file'
-        ? { ...b, file: r.file, mime: r.mime, data: r.data }
-        : { ...b, text: r.text.trim(), ...(r.type === 'coupon' && r.until && { until: r.until }) };
+      : r.type === 'voice'
+        ? { ...b, voice: r.voice, secs: r.secs }
+        : r.type === 'file'
+          ? { ...b, file: r.file, mime: r.mime, data: r.data }
+          : { ...b, text: r.text.trim(), ...(r.type === 'coupon' && r.until && { until: r.until }) };
   });
   const gift = {
     id: st.id,

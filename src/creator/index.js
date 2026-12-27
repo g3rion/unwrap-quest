@@ -45,6 +45,7 @@ import { timer as playtime, inWords } from './time.js';
 import { ownQuestions, hasForm } from './own.js';
 import { share, FITS } from './card.js';
 import { minute } from './minute.js';
+import { speak, letGo } from './voice.js';
 import { songs, hush } from './songs.js';
 const app = document.getElementById('app');
 const BIG = 15e6;
@@ -265,6 +266,7 @@ function inside(r) {
     text: tr('Code or message'),
     link: tr('Link'),
     file: tr('File'),
+    voice: tr('Voice message'),
     coupon: tr('Coupon from you'),
   };
   const kind = h(
@@ -286,6 +288,7 @@ function inside(r) {
     ),
     // Only this field changes, and everything around it stays where it is.
     show = () => {
+      letGo();
       trade(slot, content(r, show));
       touch();
     };
@@ -299,6 +302,7 @@ function content(r, show) {
       tr('a game key, voucher code, password, letter…'),
       bind(r, 'text', touch, { autocomplete: 'off', spellcheck: false, className: 'short' }, 'textarea'),
     );
+  else if (r.type === 'voice') what = speak(r, show);
   else if (r.type === 'coupon')
     what = h(
       'div',
@@ -845,7 +849,7 @@ async function deliver(own, tiny) {
     web = /^https?:$/.test(location.protocol);
   box.replaceChildren();
   let hash =
-      gift.songs || gift.pics || gift.photos || gift.rewards.some((r) => r.type === 'file')
+      gift.songs || gift.pics || gift.photos || gift.rewards.some((r) => r.type === 'file' || r.type === 'voice')
         ? ''
         : await toHash(gift, st.password.trim()),
     file = '';
@@ -977,6 +981,7 @@ function quick() {
     focus = held(app),
     y = scrollY;
   hush();
+  letGo();
   setLang(st.lang);
   setTheme(st.theme);
   tune(st);

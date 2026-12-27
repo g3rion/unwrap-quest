@@ -4655,3 +4655,36 @@ html.reach body {
     height: 12mm;
   }
 }
+
+/* Voice messages */
+.voice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 440px;
+  margin: 14px auto 6px;
+}
+.voice .bar {
+  flex: 1;
+  margin: 0;
+}
+.voice button {
+  flex: none;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border-radius: 50%;
+}
+.voice small {
+  min-width: 34px;
+  font-variant-numeric: tabular-nums;
+}
+.speak .voice {
+  margin: 0 0 12px;
+}
+.speak .row {
+  align-items: center;
+}
+.speak .meter {
+  flex: 1 1 120px;
+}
