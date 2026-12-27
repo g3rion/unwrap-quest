@@ -476,7 +476,7 @@ const ROBOTS = {
   },
   pest: () => () =>
     $$('.pest button')
-      .find((b) => ['🦎', '🪲', '👾', '🦀'].includes(b.textContent))
+      .find((b) => b.k === 1)
       ?.dispatchEvent(new PointerEvent('pointerdown')),
 };
 let tried,
@@ -522,7 +522,7 @@ window.T = {
         if (go) go.click();
         else if (!$('.card > div[inert]')) move();
       },
-      id === 'crit' ? 16 : id === 'snake' ? 60 : id === 'simon' ? 50 : 250,
+      { crit: 16, snake: 60, simon: 50, pest: 120 }[id] || 250,
     );
   },
   result: () => ({

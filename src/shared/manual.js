@@ -7,12 +7,12 @@ import { icon } from './icons.js';
 export const GIVER = [
   [
     'What this is',
-    'You hide something digital, such as a game key, a voucher, a letter, a link or a file, behind small games. The other person plays, collects points and opens your rewards.',
+    'You hide something digital, such as a game key, a voucher, a letter, a link or a file, behind small games. The other person plays, collects points and opens your rewards. Four questions are enough for a gift, and you can change everything afterwards.',
     'info',
   ],
   [
     '1. Rewards',
-    'Add one reward or several and set how many points each one needs. The app suggests numbers that fit the games you pick. A reward can carry a message, and it can hide under a scratch card or in a box.',
+    'Add one reward or several and set how many points each one needs. The slider sets how long it should take, and the points follow it. A reward can carry a message, and it can hide under a scratch card or in a box.',
     'gift',
   ],
   [
@@ -27,7 +27,7 @@ export const GIVER = [
   ],
   [
     '4. Questions and music',
-    'You can skip this step. Name that tune needs your songs: record them from another tab or add files. Your own pictures and questions make it personal, but the rest is filled in.',
+    'You can skip this step. Name that tune needs your songs: record them from another tab or add files. Your own questions make it personal: type them into the fields, and they come up first.',
     'note',
   ],
   ['5. Safety: a password', 'A password locks the gift for real, in the link and in the file.', 'lock'],

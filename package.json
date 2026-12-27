@@ -1,6 +1,6 @@
 {
   "name": "unwrap-quest",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "scripts": {
     "build": "node build.mjs",
     "test": "npm run test:unit && npm run test:games && npm run build && npm run test:browser",

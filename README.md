@@ -10,8 +10,8 @@
 
 ## How it works
 
-1. Open **Creator** and add your rewards.
-2. Pick a look, the games and the topics they like. All of it is filled in already, so you can skip what you don't care about.
+1. Open **Creator** and answer four questions: what you're giving, who it's for, the occasion and how long they should play. Press **My gift is ready**.
+2. Want more say? Go through the steps and pick the games, the topics they like and your own questions. All of it is filled in already, so you can skip what you don't care about.
 3. Press **Try it** and play a round yourself.
 4. Press **Make the link** and send it. If you'd rather send a file, press **Make a file**. They open it on the start page under **Play**.
 5. Press **Save my copy** and keep that file. With it you can change the gift later or on another computer.
@@ -25,14 +25,15 @@ If something is wrong, like a password that's too short, the creator tells you a
 - **21 topics:** films, food, sport, science, myths and others. You set how well they know each one, and some can be narrowed down, for example to one series or one mythology.
 - **Ten looks:** birthday, thank you, Christmas, Halloween, love and more, each with its own landscape and opening animation.
 - **Songs:** record a piece from another browser tab (Chrome and Edge on a computer) or add music files, and they have to name that tune.
-- **Your own pictures and questions,** if you want it personal.
+- **Your own questions,** typed into simple fields. They come up first, mixed with the ready ones or alone.
+- **Playing time:** a slider from 10 minutes to 3 hours sets the points for you.
 - **Opening date:** send the gift early. Until that day they see a countdown behind a wall of glass that slowly falls apart.
 - **Password,** if the link alone isn't enough.
 
 ## The app
 
 - **Nothing to install** and no accounts, for you or for them.
-- **Works on phones** and computers. It's tested in Chromium only, so if something breaks in another browser, please open an issue.
+- **Works on phones** and computers. It's tested in the engines of Chrome, Firefox and Safari. If something breaks for you, please open an issue.
 - **English and Polish:** the flags at the top switch the language. Questions and answers in the games are in English.
 - **Breaks are fine:** points are kept in the player's browser, so they can come back later on the same device.
 

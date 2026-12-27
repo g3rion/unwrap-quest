@@ -135,9 +135,16 @@ export function questionsFor(topics, packs = {}, easy = [], subs = {}) {
   return { questions, errors };
 }
 
+// The giver's own questions go behind the others, because the player's browser remembers the used ones by their place.
+// draw() in state.js still takes them first.
+export const withOwn = (id, ready, { more, only }) => {
+  const mine = (more?.[id] || []).map((e) => ({ ...e, topic: 'general', mine: true }));
+  return mine.length && only?.includes(id) ? mine : [...ready, ...mine];
+};
 // Everything the games need. Only the giver's changes, songs and pictures travel with a gift, which keeps links short.
 export function questionsOf(gift) {
   const { questions: q } = questionsFor(gift.topics, gift.packs, gift.easy, gift.subs);
+  for (const id in gift.more) if (q[id]) q[id] = withOwn(id, q[id], gift);
   // Before 0.4.1 the giver could mix the melodies in.
   if (gift.songs?.length) q.tunes = gift.ownSongs ? gift.songs : [...gift.songs, ...q.tunes];
   if (gift.pics?.length) q.pixel = gift.ownPics ? gift.pics : [...gift.pics, ...q.pixel];

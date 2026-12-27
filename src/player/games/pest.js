@@ -74,10 +74,12 @@ export default function pest(u) {
     later(spawn, rnd(6) ? gap - sooner * k : 90);
   };
   later(spawn, 700);
-  u.timer(SEC, () =>
+  u.timer(SEC, () => {
+    // Nobody could reach the ones that are still up when the time ends.
+    shown -= cells.filter((c) => c.k === 1).length;
     u.end(
       worth(Math.max(1, shown)),
       tr`You hit ${hitn} of ${shown} monsters${slip ? tr` and ${slip} ${slip === 1 ? 'present' : 'presents'}` : ''}.`,
-    ),
-  );
+    );
+  });
 }

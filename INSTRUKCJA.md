@@ -14,7 +14,7 @@ Prezent powstaje w Twojej przeglądarce. Mały nie trafia na żaden serwer, a du
 
 ## Robienie prezentu
 
-1. Uzupełnij pola w kreatorze i sprawdź całość przyciskiem **Wypróbuj**.
+1. Odpowiedz na cztery pytania: co dajesz, komu, z jakiej okazji i ile ma trwać granie. Kliknij **Prezent gotowy**. Jeśli wolisz przejść przez wszystkie kroki, wybierz **Ustawię wszystko po swojemu**. Całość sprawdzisz przyciskiem **Wypróbuj**.
 2. Wybierz sposób wysłania:
    - **Zrób link.** Mały prezent mieści się cały w linku. Prezent z muzyką, obrazkami lub plikami, do 25 MB, zostaje zapieczętowany w Twojej przeglądarce i sam trafia do sieci. Leży tam do 90 dni po tym, jak można go otworzyć. Wcześniej możesz go wycofać.
    - **Zrób plik.** Dostajesz plik `.gift`, który wysyłasz tej osobie. Otwiera go na stronie startowej pod **Graj**. Niczego nie wgrywasz.
@@ -26,6 +26,10 @@ Po poprawce zrób link lub plik jeszcze raz. Zdobyte punkty zostają.
 ## Tematy
 
 Przy każdym temacie zaznaczasz, czy ktoś zna go trochę, czy bardzo dobrze. Gry, filmy, seriale, muzykę, sport, książki, historię i mity możesz zawęzić, na przykład do mitologii słowiańskiej albo jednego serialu. Gdy wybranych pytań jest za mało, dochodzi reszta tematu, a potem „Po trochu wszystkiego”.
+
+## Własne pytania
+
+W kroku „Pytania i muzyka” otwórz blok wybranej gry i wpisz pytanie w pola. Twoje pytania pojawiają się w grze jako pierwsze, a resztę uzupełniają gotowe. Możesz też zaznaczyć **Używaj tu tylko moich pytań**, gdy masz ich dość na całą grę.
 
 ## Piosenki
 
@@ -42,7 +46,7 @@ Jest opcjonalna. Przydaje się, gdy wysyłasz prezent wcześniej, na przykład n
 
 ## Punkty i przerwy
 
-Każda gra daje do 100 punktów i liczy się najlepszy wynik. Kreator sam proponuje progi: przy jednej nagrodzie około 35% wszystkich punktów, przy kilku trochę więcej, najwyżej 50%. Każdy próg można wpisać ręcznie.
+Każda gra daje do 100 punktów i liczy się najlepszy wynik. Suwakiem **Ile ma trwać granie?** wybierasz czas, a kreator dopasuje punkty. To przybliżenie, bo każdy gra w swoim tempie. Jeśli nie ruszysz suwaka, kreator sam zaproponuje progi: przy jednej nagrodzie około 35% wszystkich punktów, przy kilku trochę więcej, najwyżej 50%. Każdy próg można wpisać ręcznie.
 
 Po próbie gra odpoczywa 10 sekund za każdą grę w prezencie, czyli przy 34 grach niecałe 6 minut. Czas można zmienić w kreatorze. Kilka gier jest zawsze otwartych, a po otwarciu wszystkich nagród przerw już nie ma.
 

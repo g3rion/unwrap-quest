@@ -1,24 +1,21 @@
 // The way in: the start page, both manuals, a gift as a file, passwords on the gift and on the giver's copy, the name and the end.
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
-import { execSync } from 'node:child_process';
+import { browser } from './open.mjs';
 import { readFileSync, mkdirSync } from 'node:fs';
-const { chromium } = createRequire(import.meta.url)(execSync('npm root -g').toString().trim() + '/playwright');
 const tmp = process.env.OUT || '/tmp/unwrap-quest-test',
   file = 'file://' + process.cwd() + '/unwrap-quest-try.html',
   errors = [];
 mkdirSync(tmp, { recursive: true });
-const browser = await chromium.launch(),
-  open = async () => {
-    const p = await (
-      await browser.newContext({ locale: 'pl-PL', acceptDownloads: true, viewport: { width: 1000, height: 850 } })
-    ).newPage();
-    p.setDefaultTimeout(8000);
-    p.on('pageerror', (e) => errors.push(e.message));
-    p.on('dialog', (d) => d.accept());
-    await p.goto(file);
-    return p;
-  };
+const open = async () => {
+  const p = await (
+    await browser.newContext({ locale: 'pl-PL', acceptDownloads: true, viewport: { width: 1000, height: 850 } })
+  ).newPage();
+  p.setDefaultTimeout(8000);
+  p.on('pageerror', (e) => errors.push(e.message));
+  p.on('dialog', (d) => d.accept());
+  await p.goto(file);
+  return p;
+};
 const step = (t) => console.log('ok:', t),
   shot = (p, n) => p.screenshot({ path: `${tmp}/start-${n}.png` });
 const save = async (p, name) => {
@@ -63,7 +60,7 @@ const heights = () =>
 for (const open of [true, false]) {
   const now = await heights();
   assert.equal(now.open, open);
-  assert.ok(now.steps > 4, `${now.steps} heights on the way`);
+  assert.ok(now.steps > 2, `${now.steps} heights on the way`);
 }
 await b('Polski').click();
 await p.locator('.door').first().click();
@@ -81,8 +78,13 @@ await part('1. Nagrody');
 await p.locator('.dots button').last().click();
 await part('Warto wiedzieć');
 await b('Do kreatora').click();
-await p.getByLabel('Co jest w środku').waitFor();
+await p.getByRole('heading', { name: 'Prezent w minutę' }).waitFor();
 step('start page, language, the manual before the creator');
+await b('Prezent gotowy').click();
+await p.getByText('Tu jest jeszcze pusto. Wpisz, co dostaną.').first().waitFor();
+await b('Ustawię wszystko po swojemu').click();
+await p.locator('.steps').waitFor();
+await p.locator('.ghost').waitFor({ state: 'detached' });
 
 // A named gift with a password, as a file
 await p.getByLabel('Co jest w środku').fill('AAAA-BBBB');

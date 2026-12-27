@@ -1,12 +1,9 @@
 // The creator's own tools, and what can go wrong around a game: two tabs, the Back button, a hidden page.
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
-import { execSync } from 'node:child_process';
-import { skip } from './skip.js';
-const { chromium } = createRequire(import.meta.url)(execSync('npm root -g').toString().trim() + '/playwright');
+import { browser } from './open.mjs';
+import { skip, maker } from './skip.js';
 const file = 'file://' + process.cwd() + '/unwrap-quest-try.html',
   errors = [];
-const browser = await chromium.launch();
 const start = async () => {
   const ctx = await browser.newContext({
       locale: 'en-US',
@@ -18,7 +15,7 @@ const start = async () => {
   p.on('pageerror', (e) => errors.push(e.message));
   p.on('dialog', (d) => (p.asked.push(d.message()), d.accept()));
   await p.goto(file + '#create');
-  await p.locator('.steps').waitFor();
+  await maker(p);
   return {
     p,
     ctx,
@@ -136,13 +133,14 @@ async function creator() {
   await p.getByLabel('Who is it for').fill('Ann');
   await kept();
   await b('New').click();
+  await maker(p);
   await at(0);
   assert.deepEqual(await inside(), ['']);
   await p.getByLabel('What’s inside').fill('FOR BEN');
   await p.getByLabel('Who is it for').fill('Ben');
   await kept();
   await p.reload();
-  await p.locator('.steps').waitFor();
+  await maker(p);
   assert.deepEqual(await inside(), ['FOR BEN']);
   const list = p.getByLabel('Your gifts');
   await p.waitForFunction(() => document.querySelector('.shelf select').options.length === 2);
@@ -243,7 +241,8 @@ async function mistakes() {
   await p.waitForFunction(() => document.activeElement.matches('[data-check^=what] textarea'));
   assert.equal(await p.locator('.steps .on').innerText(), '1. Rewards');
   await p.keyboard.type('KEY');
-  await b('The password needs at least six characters.').click();
+  // Pressed slowly, as people do: the list must not change under the finger.
+  await b('The password needs at least six characters.').click({ delay: 150 });
   await p.waitForFunction(() => document.activeElement.closest('[data-check=password]'));
   await p.keyboard.press('End');
   await p.keyboard.type('ef');
@@ -260,7 +259,55 @@ async function mistakes() {
   );
   step('a try to send leads to what is wrong');
 }
-await Promise.all([creator(), player(), mistakes()]);
+// The short way, on a phone and with nothing skipped: four questions, a slider, own questions in fields
+async function minute() {
+  const ctx = await browser.newContext({ locale: 'en-US', viewport: { width: 390, height: 800 } }),
+    p = await ctx.newPage(),
+    b = (name) => p.getByRole('button', { name, exact: true }),
+    at = (i) => p.locator('.steps button').nth(i).click(),
+    gone = () => p.locator('.ghost').waitFor({ state: 'detached' });
+  p.setDefaultTimeout(8000);
+  p.on('pageerror', (e) => errors.push(e.message));
+  await p.goto(file + '#create');
+  await b('Skip').click();
+  await p.getByRole('heading', { name: 'A gift in a minute' }).waitFor();
+  await gone();
+  await b('My gift is ready').click();
+  await p.locator('.flaw', { hasText: 'It’s still empty.' }).waitFor();
+  await p.getByLabel('What’s inside').fill('KEY');
+  await p.getByLabel('Who is it for').fill('Ann');
+  await p.getByRole('radio', { name: 'Birthday' }).click();
+  await p.getByLabel('How long it should take').fill('3');
+  await p.getByText('About half an hour').waitFor();
+  assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= 390));
+  await b('My gift is ready').click();
+  await p.locator('.steps').waitFor();
+  await gone();
+  assert.match(await p.locator('.sum').innerText(), /1 reward\. About half an hour of play\./);
+  step('a gift from four questions');
+  await at(3);
+  const box = p.locator('details', { has: p.locator('summary', { hasText: 'Quickfire' }) }).first(),
+    add = box.getByRole('button', { name: 'Add this question' });
+  await box.locator('summary').first().click();
+  await box.getByLabel('Question', { exact: true }).fill('Where did we meet?');
+  await add.click();
+  await box.getByText('Fill in the fields that aren’t optional.').waitFor();
+  await box.getByLabel('Right answer').fill('Paris');
+  await box.getByLabel('Wrong answer').first().fill('Rome');
+  await add.click();
+  await box.locator('.mine', { hasText: 'Where did we meet?' }).waitFor();
+  await p.waitForTimeout(900);
+  await p.reload();
+  await p.locator('.steps').waitFor();
+  await at(3);
+  await box.locator('summary').first().click();
+  await box.locator('.mine', { hasText: 'Paris' }).waitFor();
+  step('own questions in fields');
+}
+// Firefox gives the keyboard to one page at a time, so there they take turns.
+const parts = [creator, player, mistakes, minute];
+if (process.env.BROWSER === 'firefox') for (const f of parts) await f();
+else await Promise.all(parts.map((f) => f()));
 assert.deepEqual(errors, []);
 await browser.close();
 console.log('creator tests passed');

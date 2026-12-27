@@ -73,8 +73,11 @@ export function nameOf(name, buf) {
   };
 }
 
+// Only Chrome and its relatives share the sound of a tab. Safari and Firefox share just the picture.
 export const canRecord = () =>
-  !!navigator.mediaDevices?.getDisplayMedia && !/Android|iPhone|iPad|Firefox/.test(navigator.userAgent);
+  !!navigator.mediaDevices?.getDisplayMedia &&
+  /Chrome\//.test(navigator.userAgent) &&
+  !/Android/.test(navigator.userAgent);
 // Records what a browser tab is playing. Waits for sound, then keeps 20 seconds. The picture is thrown away.
 // `status` gets the seconds left, or null while it's still quiet, and how loud it is now, from 0 to 1.
 export async function record(status, stopped) {

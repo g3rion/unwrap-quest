@@ -1,28 +1,25 @@
 // The Polish side in a real browser, on a phone-sized page: the switch, the gift in Polish, and no English left in between.
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
-import { execSync } from 'node:child_process';
+import { browser } from './open.mjs';
 import { mkdirSync } from 'node:fs';
 import { skip } from './skip.js';
-const { chromium } = createRequire(import.meta.url)(execSync('npm root -g').toString().trim() + '/playwright');
 const tmp = process.env.OUT || '/tmp/unwrap-quest-test',
   file = 'file://' + process.cwd() + '/unwrap-quest-try.html',
   errors = [];
 mkdirSync(tmp, { recursive: true });
-const browser = await chromium.launch(),
-  open = async (locale) => {
-    const ctx = await browser.newContext({
-      locale,
-      viewport: { width: 380, height: 800 },
-    });
-    await skip(ctx);
-    const p = await ctx.newPage();
-    p.setDefaultTimeout(8000);
-    p.on('pageerror', (e) => errors.push(e.message));
-    p.on('dialog', (d) => d.accept());
-    await p.goto(file + '#create');
-    return p;
-  };
+const open = async (locale) => {
+  const ctx = await browser.newContext({
+    locale,
+    viewport: { width: 380, height: 800 },
+  });
+  await skip(ctx);
+  const p = await ctx.newPage();
+  p.setDefaultTimeout(8000);
+  p.on('pageerror', (e) => errors.push(e.message));
+  p.on('dialog', (d) => d.accept());
+  await p.goto(file + '#create');
+  return p;
+};
 // Common English words in anything a person or a screen reader gets. Questions, answers and formats stay English for now.
 const english = (p) =>
   p.evaluate(() => {
@@ -61,7 +58,7 @@ assert.equal(await e.locator('html').getAttribute('lang'), 'pl');
 await at(e, 0);
 await e.getByLabel('Co jest w środku').fill('AAAA-BBBB');
 await e.getByLabel('Opakowanie').selectOption('scratch');
-await e.getByText('Zapisane w tej przeglądarce').waitFor();
+await e.getByText('Zapisane w tej przeglądarce').waitFor({ state: 'attached' });
 await e.reload();
 await e.getByRole('heading', { name: 'Zrób prezent' }).waitFor();
 await at(e, 5);

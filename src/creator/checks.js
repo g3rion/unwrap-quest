@@ -9,7 +9,7 @@ export const spot = (key, e) => {
   e.dataset.check = key;
   return e;
 };
-const stepOf = (e) => +/\bstep(\d)/.exec(e.closest('[class*=step]').className)[1];
+const stepOf = (e) => +/\bstep(\d)/.exec(e.closest('section[class*=step]').className)[1];
 const wait = (ms) => new Promise((f) => setTimeout(f, ms));
 
 // `find` returns the mistakes, `praise` a good word for a field that is fine, `go` opens a step, and `news` is the line at
@@ -19,13 +19,15 @@ export function checks(app, { find, praise, go, news }) {
     typed = new Set(),
     strict = false,
     shown = new Map(),
+    down = false,
+    waits = false,
     timer;
   const spots = () => [...app.querySelectorAll('[data-check]')];
   const reach = async (key) => {
     const e = spots().find((x) => x.dataset.check === key);
     if (!e) return;
     go(stepOf(e));
-    if (e.localName === 'details') e.open = true;
+    for (let d = e.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
     e.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
     e.querySelector('input:not([hidden]), textarea, button')?.focus({ preventScroll: true });
     if (still) return;
@@ -35,6 +37,7 @@ export function checks(app, { find, praise, go, news }) {
   };
   const paint = (quick) => {
     clearTimeout(timer);
+    waits = false;
     const all = find(quick),
       at = document.activeElement?.closest?.('[data-check]')?.dataset.check,
       now = new Map(),
@@ -48,7 +51,7 @@ export function checks(app, { find, praise, go, news }) {
       else if (m && at === key && m.soon) state = 'soon';
       else if (good) state = 'fine';
       const host = e.localName === 'details' ? e.lastElementChild : e;
-      let note = host.querySelector(':scope > .flaw');
+      let note = host.querySelector(':scope > [id^=flaw-]');
       if (!note && !state) continue;
       if (!note) {
         note = h('span', { className: 'flaw', id: 'flaw-' + key, hidden: true });
@@ -91,9 +94,23 @@ export function checks(app, { find, praise, go, news }) {
       news([tr('All fixed. You can send it now.')], 'ok');
     }
   };
+  // Nothing may move or be drawn anew between pressing the mouse and letting go, or a click on it would be lost.
+  const calm = () => (down ? (waits = true) : paint());
+  addEventListener('pointerdown', () => (down = true), true);
+  for (const up of ['pointerup', 'pointercancel', 'dragend'])
+    addEventListener(
+      up,
+      () => {
+        down = false;
+        setTimeout(() => {
+          if (waits && !down) paint();
+        });
+      },
+      true,
+    );
   const later = () => {
     clearTimeout(timer);
-    timer = setTimeout(() => paint(), 400);
+    timer = setTimeout(calm, 400);
   };
   const place = (e) => e.target.closest?.('[data-check]')?.dataset.check;
   app.addEventListener('input', (e) => {
@@ -105,7 +122,7 @@ export function checks(app, { find, praise, go, news }) {
   app.addEventListener('focusout', (e) => {
     const key = place(e);
     if (typed.has(key)) left.add(key);
-    if (key) setTimeout(() => paint());
+    if (key) setTimeout(calm);
   });
   return {
     paint,

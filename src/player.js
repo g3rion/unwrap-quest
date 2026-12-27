@@ -223,7 +223,7 @@ async function home(problem) {
           { className: 'door', href: document.body.dataset.create },
           h('b', { textContent: tr('Creator') }),
           icon('plus'),
-          h('span', { textContent: tr('make a file') }),
+          h('span', { textContent: tr('make a gift') }),
         ),
         h(
           'button',

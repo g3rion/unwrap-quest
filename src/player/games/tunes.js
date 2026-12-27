@@ -31,7 +31,11 @@ export default function tunes(u) {
     void eq.offsetWidth;
     eq.classList.add('go');
     ctx = ctx || new (window.AudioContext || webkitAudioContext)();
-    await ctx.resume();
+    try {
+      await ctx.resume();
+    } catch (e) {
+      return; // the game was left in the meantime
+    }
     stop();
     const t0 = ctx.currentTime + 0.08,
       end = t0 + LEN[r];

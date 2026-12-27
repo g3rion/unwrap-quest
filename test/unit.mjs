@@ -17,6 +17,10 @@ import {
   toGift,
 } from '../src/creator/draft.js';
 import { tr, setLang } from '../src/shared/i18n.js';
+import { formTexts } from '../src/creator/forms.js';
+import { allTexts } from '../src/creator/wishes.js';
+import { questionsOf } from '../src/shared/content.js';
+import { STOPS, lasts } from '../src/creator/time.js';
 import pl from '../src/shared/pl.js';
 import { THEMES } from '../src/shared/theme.js';
 import { TOPICS } from '../src/shared/content.js';
@@ -487,6 +491,9 @@ for (const x of [
   ...STAGES.map((x) => x[2]).filter(Boolean),
   ...Object.values(FMT).flatMap((f) => f.slice(0, 2)),
   ...Object.keys(SETS),
+  ...formTexts.filter(Boolean),
+  ...allTexts,
+  ...STOPS.map((x) => x[1]),
   ...[
     'Start',
     'Chorus',
@@ -568,5 +575,27 @@ assert.equal(state.resting('wordle'), 0);
     () => toGift(st),
     (e) => e.flaws.every((m) => m.at === 'pack-emoji'),
   );
+}
+// The giver's own questions join the others, or stand alone, and come first
+{
+  const st = fresh();
+  st.rewards[0].text = 'KEY';
+  st.minutes = 30;
+  tune(st);
+  assert.ok(Math.abs(lasts(st) - 30) < 4, `${lasts(st)} minutes`);
+  st.more = { quick: [{ q: 'Where did we meet?', a: ['Paris', 'Rome'] }] };
+  let g = JSON.parse(JSON.stringify(toGift(st)));
+  const all = questionsOf(g).quick;
+  assert.equal(all.at(-1).q, 'Where did we meet?');
+  state.open(g, { preview: true });
+  assert.ok(state.draw('quick', 10, state.P.quick).some((q) => q.mine));
+  st.only = ['quick'];
+  assert.throws(
+    () => toGift(st),
+    (e) => e.flaws[0].at === 'more-quick',
+  );
+  st.more.quick = Array.from({ length: 10 }, (_, i) => ({ q: 'Q' + i, a: ['a', 'b'] }));
+  g = toGift(st);
+  assert.equal(questionsOf(g).quick.length, 10);
 }
 console.log('unit tests passed');
