@@ -1,3 +1,4 @@
+import { art } from '../shared/art.js';
 import { tr, getLang } from '../shared/i18n.js';
 import { h, btn, rnd, shuffle } from '../shared/dom.js';
 import { screen } from '../shared/screen.js';
@@ -19,6 +20,10 @@ import { notice, hello, thanks } from './answer.js';
 import { report } from '../shared/report.js';
 import { opening } from './opening.js';
 import { play } from './play.js';
+import { trail } from './trail.js';
+import { challenge } from './final.js';
+import { slow, peek } from './peek.js';
+import { wrapped } from './wraps.js';
 const app = document.getElementById('app');
 
 // An arrow that drops into a tray, and a tick once it was pressed
@@ -94,106 +99,44 @@ function contents(r) {
   );
 }
 
-// Scratch it off, or knock on the box. Either way there is a plain button too, for keyboards and shaky hands.
-function wrapped(r) {
-  const done = () => {
+const wrapping = (r) =>
+  wrapped(r, contents, () => {
     S.seen = { ...S.seen, [r.id]: true };
     save();
     fx('win');
     board();
     confetti(90, app.querySelector(`[data-id="${CSS.escape(r.id)}"]`));
-  };
-  if (r.wrap === 'box') {
-    let knocks = 0;
-    const b = h('button', {
-      type: 'button',
-      className: 'box',
-      textContent: '🎁',
-      ariaLabel: tr('Unwrap ') + r.name,
-      onclick: () => {
-        fx('tick');
-        if (++knocks >= 4) return done();
-        b.style.fontSize = 74 + knocks * 14 + 'px';
-        move(
-          b,
-          [0, -9, 8, -6, 4, 0].map((d) => ({ transform: `rotate(${d}deg)` })),
-          300,
-        );
-      },
-    });
-    return h(
-      'div',
-      { className: 'center' },
-      b,
-      h('p', { className: 'mut small', textContent: tr('Knock on it a few times.') }),
-    );
-  }
-  const under = h('div', { inert: true }, contents(r)),
-    c = h('canvas', { ariaHidden: 'true' }),
-    x = c.getContext('2d', { willReadFrequently: true });
-  let begun = false,
-    last = null;
-  const cover = new ResizeObserver(() => {
-    if (begun || !under.offsetWidth) return;
-    c.width = under.offsetWidth;
-    c.height = under.offsetHeight;
-    x.fillStyle = '#9aa3b2';
-    x.fillRect(0, 0, c.width, c.height);
-    x.fillStyle = '#c3cad6';
-    x.font = '600 18px sans-serif';
-    for (let y = 22; y < c.height + 20; y += 34)
-      for (let k = (y % 68) - 60; k < c.width; k += 130) x.fillText(tr('scratch me'), k, y);
   });
-  cover.observe(under);
-  c.onpointerdown = (e) => {
-    c.setPointerCapture(e.pointerId);
-    begun = true;
-    last = null;
-    c.onpointermove(e);
-  };
-  c.onpointermove = (e) => {
-    if (!e.buttons) return;
-    const at = [e.offsetX, e.offsetY];
-    x.globalCompositeOperation = 'destination-out';
-    x.lineWidth = 38;
-    x.lineCap = 'round';
-    x.beginPath();
-    x.moveTo(...(last || at));
-    x.lineTo(at[0] + 0.1, at[1]);
-    x.stroke();
-    last = at;
-  };
-  c.onpointerup = () => {
-    const d = x.getImageData(0, 0, c.width, c.height).data;
-    let clear = 0,
-      n = 0;
-    for (let i = 3; i < d.length; i += 40) {
-      n++;
-      if (!d[i]) clear++;
-    }
-    if (clear > n * 0.5) {
-      cover.disconnect();
-      done();
-    }
-  };
-  return h(
-    'div',
-    {},
-    h('div', { className: 'scratch' }, under, c),
-    h(
-      'p',
-      {},
-      btn(
-        tr('Just show me'),
-        () => {
-          cover.disconnect();
-          done();
-        },
-        { className: 'quiet' },
-      ),
-    ),
-  );
+
+// A code that shows itself while the points come in. `was` are the points from before, so that new signs can turn over.
+function showing(r, was, pts) {
+  if (!r.slow || r.type !== 'text' || !slow(r.text)) return null;
+  const [old, now] = [was, pts].map((p) => peek(r.text, r.id, p / needs(r))),
+    e = h('p', { className: 'peek', role: 'img' }, h('u'));
+  // The line breaks after a dash, not inside a group.
+  now.forEach((c, i) => {
+    const gap = c && !/[\p{L}\p{N}]/u.test(c);
+    e.lastChild.append(
+      h('span', {
+        textContent: c ?? '',
+        className: c === null ? 'hid' : gap ? 'sep' : old[i] === null ? 'new' : '',
+      }),
+    );
+    if (gap) e.append(h('u'));
+  });
+  e.setAttribute('aria-label', now.map((c) => c ?? '_').join(' '));
+  return e;
 }
+
+// The last reward can have three locks of its own, see final.js.
+const opens = (r) =>
+  D.final && r === D.rewards.at(-1)
+    ? challenge(
+        r.name,
+        () => unlock([r]),
+        () => board(),
+      )
+    : unlock([r]);
 
 function unlock(rewards) {
   const from = rewards[0],
@@ -271,7 +214,8 @@ let box = null,
   tap = { t: 0 };
 addEventListener('pointerup', (e) => {
   const blank =
-    [document.documentElement, document.body, app].includes(e.target) || e.target.matches?.('.games, .band, .gamegrid');
+    [document.documentElement, document.body, app].includes(e.target) ||
+    e.target.matches?.('.games, .band, .gamegrid, .trail');
   if (box || !blank || !D?.word || !next() || !app.querySelector('.games')) return;
   const twice = e.timeStamp - tap.t < 450 && Math.hypot(e.pageX - tap.x, e.pageY - tap.y) < 30;
   tap = { t: twice ? 0 : e.timeStamp, x: e.pageX, y: e.pageY };
@@ -364,10 +308,7 @@ export function board(goBack = back, preview = trying) {
       { className: 'road' },
       bar,
       ...D.rewards.map((r) => {
-        const m = h('i', {
-          textContent: S.found[r.id] ? '✓' : '🎁',
-          title: `${r.name}: ${needs(r)}`,
-        });
+        const m = h('i', { title: `${r.name}: ${needs(r)}` }, S.found[r.id] ? '✓' : art('Present'));
         m.className = S.found[r.id] ? 'got' : pts >= needs(r) ? 'ready' : '';
         m.style.left = (needs(r) / most) * 100 + '%';
         return m;
@@ -420,15 +361,16 @@ export function board(goBack = back, preview = trying) {
       const inside = h(
         'div',
         {},
+        got ? null : showing(r, pts - gain, pts),
         got
           ? closed
-            ? wrapped(r)
+            ? wrapping(r)
             : h('div', {}, contents(r), r.note ? h('p', { className: 'note', textContent: r.note }) : null)
           : ready
             ? h(
                 'p',
                 { style: 'margin:10px 0 0' },
-                btn(tr('Open ') + r.name, () => unlock([r]), { className: 'main' }),
+                btn(tr('Open ') + r.name, () => opens(r), { className: 'main' }),
               )
             : null,
       );
@@ -462,6 +404,7 @@ export function board(goBack = back, preview = trying) {
         }),
       ),
     );
+  let map;
   {
     const g = h('div', { className: 'games' + (fresh ? '' : ' calm') });
     let i = 0;
@@ -487,6 +430,7 @@ export function board(goBack = back, preview = trying) {
         h('span', { className: 'd', textContent: tr(d) }),
       );
       e.style.setProperty('--b', (best || 0) / 100);
+      e.style.setProperty('--p', (best || 0) / 100);
       e.dataset.game = id;
       const tick = () => {
         const w = resting(id);
@@ -500,22 +444,41 @@ export function board(goBack = back, preview = trying) {
       every(tick, 500);
       return e;
     };
-    for (const [, name, ids] of grouped(D.games))
-      g.append(
-        h(
-          'section',
-          { className: 'band' },
-          name
-            ? h(
-                'h3',
-                {},
-                tr(name),
-                h('small', { textContent: `${ids.filter((id) => S.plays[id]).length}/${ids.length}` }),
-              )
-            : '',
-          h('div', { className: 'gamegrid' }, ...ids.map(tile)),
-        ),
+    const mapped = (S.view || (D.map ? 'map' : '')) === 'map';
+    if (mapped) {
+      const all = grouped(D.games).flatMap((x) => x[2]);
+      map = trail(
+        all.map(tile),
+        D.rewards.map((r, i) => ({
+          name: r.name,
+          need: needs(r),
+          got: S.found[r.id],
+          ready: pts >= needs(r),
+          go: () =>
+            app.querySelectorAll('.key')[i].scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }),
+        })),
+        D.who,
+        pts - gain,
+        pts,
       );
+      g.append(map);
+    } else
+      for (const [, name, ids] of grouped(D.games))
+        g.append(
+          h(
+            'section',
+            { className: 'band' },
+            name
+              ? h(
+                  'h3',
+                  {},
+                  tr(name),
+                  h('small', { textContent: `${ids.filter((id) => S.plays[id]).length}/${ids.length}` }),
+                )
+              : '',
+            h('div', { className: 'gamegrid' }, ...ids.map(tile)),
+          ),
+        );
     app.append(
       h('h2', { textContent: now ? tr('Pick a game') : tr('Play on, just for fun'), style: 'margin:26px 0 6px' }),
       h('p', {
@@ -530,18 +493,47 @@ export function board(goBack = back, preview = trying) {
           .filter(Boolean)
           .join(' '),
       }),
-      D.games.length > 2
-        ? h(
-            'p',
-            { className: 'center any' },
-            btn(tr('🎲 Pick one for me'), () => anyGame(g)),
-          )
-        : '',
+      h(
+        'p',
+        { className: 'center any' },
+        D.games.length > 2
+          ? h('button', { type: 'button', onclick: () => anyGame(g) }, art('Dice'), ' ' + tr('Pick one for me'))
+          : '',
+        btn(
+          mapped ? tr('Show tiles') : tr('Show the map'),
+          (e) => {
+            S.view = mapped ? 'tiles' : 'map';
+            save();
+            const y = e.target.getBoundingClientRect().top;
+            board();
+            // The button stays under the finger.
+            const b = app.querySelector('.any .view');
+            scrollBy(0, b.getBoundingClientRect().top - y);
+            b.focus({ preventScroll: true });
+            move(app.querySelector('.games'), [{ opacity: 0 }, { opacity: 1 }], 260);
+          },
+          { className: 'view' },
+        ),
+      ),
       g,
     );
   }
   app.querySelectorAll('.key').forEach((e, i) => (e.dataset.id = D.rewards[i].id));
-  if (gain > 0) {
+  if (gain > 0 && map && !D.rewards.some((r) => !S.found[r.id] && pts >= needs(r))) {
+    // On the map the points move the pin, so it has to be in sight. With enough for a reward, the page goes up to it below.
+    setTimeout(
+      () => {
+        if (!map.isConnected) return;
+        map.pin.scrollIntoView({ block: 'center' });
+        const tile = app.querySelector(`[data-game="${game}"]`);
+        if (tile) fly(tile, map.pin, gain);
+        setTimeout(map.walk, calm ? 0 : 700);
+      },
+      calm ? 0 : 340,
+    );
+    setTimeout(() => fill(pts), 340);
+  } else if (gain > 0) {
+    setTimeout(() => map?.walk(), 1090);
     // Up to the bar, to see the points arrive.
     scrollTo(0, 0);
     const tile = app.querySelector(`[data-game="${game}"]`);

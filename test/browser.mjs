@@ -98,7 +98,7 @@ assert.deepEqual(await need(), [1400]);
 await at(2);
 for (const g of ['Word guess', 'Deep dive', 'Name that tune', 'Four groups', 'Flag peek', 'Secret writing'])
   await p.getByRole('checkbox', { name: g, exact: true }).uncheck();
-assert.deepEqual(await need(), [1150]);
+assert.deepEqual(await need(), [1250]);
 await at(0);
 await p.locator('.need').fill('500');
 await at(2);
@@ -542,12 +542,11 @@ step('a corrected gift keeps its link and the progress');
 
 // The landscape reacts to a click on empty space, and a button over it keeps its own click.
 const reacts = await p.evaluate(async () => {
-  const away = document.querySelector('.games');
   for (const e of document.querySelectorAll('#scene [data-act]')) {
     const r = e.getBoundingClientRect(),
       [x, y] = [r.x + r.width / 2, r.y + r.height / 2];
     const at = { bubbles: true, clientX: x, clientY: y };
-    away.querySelector('h3').dispatchEvent(new MouseEvent('click', at));
+    document.querySelector('.any button').dispatchEvent(new MouseEvent('click', at));
     if (e.getAnimations({ subtree: true }).some((a) => !a.animationName)) return 'reacts under a text';
     document.body.dispatchEvent(new MouseEvent('click', at));
     if (e.getAnimations({ subtree: true }).some((a) => !a.animationName)) return 'yes';

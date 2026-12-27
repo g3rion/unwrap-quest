@@ -1,3 +1,7 @@
+import { SAMPLES, like } from '../src/creator/samples.js';
+import { ART } from '../src/shared/art.js';
+import { stops, winding, along, reached } from '../src/player/way.js';
+import { peek, slow } from '../src/player/peek.js';
 // node test/unit.mjs
 import { crossing } from '../src/player/crossing.js';
 import { COURSES, mirrored } from '../src/player/golf-rules.js';
@@ -617,6 +621,17 @@ for (const x of [
   ],
 ])
   all.add(x);
+for (const s of Object.values(SAMPLES))
+  for (const x of [
+    s.name,
+    s.about,
+    s.title,
+    s.intro,
+    s.finale,
+    ...s.rewards.map((r) => r.name),
+    ...s.inside.map((r) => r.text).filter((t) => t && !t.startsWith('DEMO')),
+  ])
+    all.add(x);
 // The same in both languages
 for (const x of ['ROT13', 'Base64']) all.delete(x);
 assert.deepEqual(
@@ -625,7 +640,7 @@ assert.deepEqual(
   'not translated',
 );
 assert.deepEqual(
-  Object.keys(pl).filter((k) => !all.has(k)),
+  Object.keys(pl).filter((k) => !all.has(k) && !(k in ART)),
   [],
   'no longer used',
 );
@@ -892,5 +907,94 @@ for (const [i, c] of COURSES.flatMap((c) => [c, mirrored(c)]).entries()) {
     n = 1;
   for (let r; (r = play(at)).end !== 'in' && n < 9; n++) at = r.at;
   assert.ok(n <= c.par, `course ${i >> 1} takes ${n} strokes`);
+}
+// The map: every game and reward has a place, and the pin gets to a reward exactly with its points.
+for (const [games, needs] of [
+  [1, [10]],
+  [5, [100, 200]],
+  [43, [500, 900, 1300]],
+  [8, [300, 300, 100]],
+]) {
+  const order = stops(games, needs),
+    n = 6,
+    way = winding(order.length, n, 1000, 160, 90),
+    marks = order.flatMap((i, k) => (i < 0 ? [[needs[~i], way.until[k]]] : []));
+  assert.deepEqual([...order.filter((i) => i >= 0)], [...Array(games).keys()]);
+  assert.equal(order.filter((i) => i < 0).length, needs.length);
+  assert.ok(order.at(-1) < 0);
+  assert.equal(reached(marks, 0), 0);
+  for (const [p, l] of marks) assert.ok(reached(marks, p) >= l);
+  way.at.forEach(([x, y], i) => {
+    const [a, b] = along(way, way.until[i]);
+    assert.ok(Math.hypot(a - x, b - y) < 0.01);
+  });
+  for (const [x] of way.steps) assert.ok(x >= 0 && x <= 1000);
+}
+// A code that shows itself: dashes from the start, more with every point, the last sign never before the reward opens.
+{
+  const code = 'AB12-CD34-EF56',
+    at = (x) => peek(code, 'id', x);
+  assert.equal(at(0).filter(Boolean).join(''), '--');
+  let was = at(0);
+  for (let x = 0; x <= 1.2; x += 0.05) {
+    const now = at(x);
+    assert.ok(was.every((c, i) => c === null || now[i] === c));
+    assert.equal(now.at(-1), null);
+    was = now;
+  }
+  assert.equal(was.filter((c) => c === null).length, 1);
+  assert.ok(slow(code) && !slow('a\nb') && !slow('x'.repeat(80)));
+  const st = fresh();
+  Object.assign(st.rewards[0], { text: code, slow: true });
+  tune(st);
+  const g = toGift(st);
+  assert.ok(g.rewards[0].slow && g.map && g.final);
+  // Gifts from before stay in tiles and without the final challenge.
+  const old = JSON.parse(JSON.stringify(st));
+  delete old.view;
+  delete old.final;
+  assert.ok(!toGift(restored(old)).map && !toGift(restored(old)).final);
+}
+// Every picture named in the code is in art.js. (The dictionary itself is checked with the other texts.)
+for (const [f, re] of [
+  ['src/player/games/common.js', /const PICS =\s*'([^']+)'/],
+  ['src/player/games/pairs.js', /const PICS =\s*'([^']+)'/],
+  ['src/player/games/spot.js', /const TWINS =\s*'([^']+)'/],
+]) {
+  const names = re.exec(readFileSync(f, 'utf8'))[1].split(/[,/]/);
+  assert.deepEqual(
+    names.filter((n) => !(n in ART)),
+    [],
+    f,
+  );
+  assert.deepEqual(
+    names.filter((n) => !(n in pl)),
+    [],
+    f + ' in Polish',
+  );
+  if (f.includes('common')) assert.ok(new Set(names).size === names.length && names.length >= 57);
+}
+for (const f of readdirSync('src/player', { recursive: true }).filter((f) => f.endsWith('.js')))
+  for (const [, n] of readFileSync('src/player/' + f, 'utf8').matchAll(/\bart\('([^']+)'\)/g))
+    assert.ok(n in ART, f + ' ' + n);
+for (const [, list] of readFileSync('src/player/opening.js', 'utf8').matchAll(/out: \[([^\]]+)\]/g))
+  for (const [, n] of list.matchAll(/'([^']+)'/g)) assert.ok(n in ART, n);
+// Starting from a sample keeps what the giver has typed, and only the shape comes over.
+for (const id of Object.keys(SAMPLES)) {
+  const st = fresh();
+  st.rewards[0].text = 'MY-OWN-CODE';
+  st.who = 'Ola';
+  like(st, id);
+  assert.equal(st.rewards[0].text, 'MY-OWN-CODE');
+  assert.equal(st.who, 'Ola');
+  assert.equal(picked(st).length, 6, id);
+  assert.ok(!JSON.stringify(st.rewards).includes('DEMO') && !JSON.stringify(st.rewards).includes('example.com'));
+  const bare = fresh();
+  like(bare, id);
+  assert.deepEqual(
+    bare.rewards.map((r) => r.type),
+    SAMPLES[id].rewards.map((r) => r.type),
+  );
+  assert.ok(basics(bare).length, 'an empty one still has to be filled in');
 }
 console.log('unit tests passed');

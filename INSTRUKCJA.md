@@ -33,6 +33,20 @@ Po poprawce zrób link lub plik jeszcze raz. Zdobyte punkty zostają.
 - **Wiadomość głosowa** do dwóch minut, nagrana mikrofonem.
 - **Kupon od Ciebie** na coś, co zrobisz dla tej osoby. Może mieć datę ważności, a po wykorzystaniu dostaje pieczątkę. Pieczątka zostaje w przeglądarce tej osoby, więc traktuj ją jako zabawę, a nie zabezpieczenie.
 
+## Opakowania
+
+Nagrodę możesz zapakować. Do wyboru są: zdrapka, pudełko, koperta z pieczęcią, balon do przebicia, skrzynia z zamkiem i bryła lodu. Każde opakowanie otwiera się kilkoma kliknięciami.
+
+Przy nagrodzie z kodem możesz zaznaczyć **Odsłaniaj kod znak po znaku**. Kod pojawia się wtedy po trochu w miarę zbierania punktów, a ostatni znak dopiero po otwarciu nagrody. Działa to dla kodów w jednej linii, do 60 znaków.
+
+## Mapa i finał
+
+W nowym prezencie gry leżą na mapie, przy ścieżce, a nagrody stoją tam, gdzie wystarczy na nie punktów. Pinezka pokazuje, jak daleko już się zaszło. W każdą grę można zagrać od razu, w dowolnej kolejności. W kroku „Gry” możesz wybrać zwykłe kafelki, a osoba, która gra, może w każdej chwili przełączyć widok.
+
+Przed ostatnią nagrodą czeka **wielki finał**: trzy zamki, czyli trzy bardzo krótkie gry. Nie da się tam przegrać i można go pominąć, bo nagrodę otwierają same punkty. Finał wyłączysz w kroku „Gry”.
+
+Prezenty zrobione przed wersją 0.9 zostają bez zmian: z kafelkami i bez finału.
+
 ## Tematy
 
 Przy każdym temacie zaznaczasz, czy ktoś zna go trochę, czy bardzo dobrze. Gry, filmy, seriale, muzykę, sport, książki, historię i mity możesz zawęzić, na przykład do mitologii słowiańskiej albo jednego serialu. Gdy wybranych pytań jest za mało, dochodzi reszta tematu, a potem „Po trochu wszystkiego”.
@@ -70,7 +84,7 @@ Jest opcjonalna. Przydaje się, gdy wysyłasz prezent wcześniej, na przykład n
 
 Każda gra daje do 100 punktów i liczy się najlepszy wynik. Suwakiem **Ile ma trwać granie?** wybierasz czas, a kreator dopasuje punkty. To przybliżenie, bo każdy gra w swoim tempie. Jeśli nie ruszysz suwaka, kreator sam zaproponuje progi: przy jednej nagrodzie około 35% wszystkich punktów, przy kilku trochę więcej, najwyżej 50%. Każdy próg można wpisać ręcznie.
 
-Po próbie gra odpoczywa 10 sekund za każdą grę w prezencie, czyli przy 41 grach niecałe 7 minut. Czas można zmienić w kreatorze. Kilka gier jest zawsze otwartych, a po otwarciu wszystkich nagród przerw już nie ma.
+Po próbie gra odpoczywa 10 sekund za każdą grę w prezencie, czyli przy 43 grach około 7 minut. Czas można zmienić w kreatorze. Kilka gier jest zawsze otwartych, a po otwarciu wszystkich nagród przerw już nie ma.
 
 ## Czego nie wgrywać do repozytorium
 

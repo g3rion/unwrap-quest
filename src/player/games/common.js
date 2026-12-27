@@ -1,14 +1,14 @@
+import { art } from '../../shared/art.js';
 import { tr } from '../../shared/i18n.js';
 import { h, rnd, shuffle } from '../../shared/dom.js';
 import { D } from '../state.js';
 import { fx, move } from '../fx.js';
 import { later } from '../loop.js';
 import { deck } from '../deck.js';
-const PICS = [
-  ...new Intl.Segmenter().segment(
-    '🍎🍌🍇🍓🍉🍍🥕🌽🍄🧀🥐🍔🍩🍭🎂☕🐶🐱🐸🐼🦁🐙🐝🦋🐢🦉🐘🐧🌵🌻🌈⛄🔥⭐🌙⚡🚗🚀⛵🚲🎈🎁🎸🎧📷💡🔑🔔✂️⚽🎲👑👓☂️👻🤖🎃🍒🥑🥨🐞🦀🐬🦒🌴🍀🌊🚁🚜🎻🥁🏆🎯🧲🧦🧸',
-  ),
-].map((s) => s.segment);
+const PICS =
+  'Apple,Banana,Grapes,Strawberry,Watermelon,Pineapple,Carrot,Corn,Mushroom,Avocado,Cheese,Pretzel,Burger,Doughnut,Lollipop,Candy,Cake,Coffee,Dog,Cat,Panda,Lion,Pig,Frog,Tortoise,Penguin,Owl,Elephant,Giraffe,Octopus,Fish,Dolphin,Crab,Butterfly,Bee,Cactus,Sunflower,Tulip,Clover,Palm tree,Rainbow,Snowman,Flame,Star,Moon,Lightning,Wave,Car,Tractor,Rocket,Helicopter,Boat,Bicycle,Football,Dice,Balloon,Present,Teddy,Guitar,Drum,Headphones,Camera,Light bulb,Key,Bell,Scissors,Crown,Glasses,Umbrella,Ghost,Robot,Pumpkin,Trophy,Target,Magnet,Sock'.split(
+    ',',
+  );
 // Where the pictures lie on a round card: one in the middle, when there are many, and the others around it.
 const seats = (k) => {
   const core = k > 6 ? 1 : 0,
@@ -43,9 +43,11 @@ export default function common(u) {
       ...shuffle(all).map((k, j) => {
         const b = h('button', {
           type: 'button',
-          textContent: pics[k],
+          ariaLabel: tr(pics[k]),
           onclick: () => pick(b, k === both),
         });
+        b.append(art(pics[k]));
+        b.dataset.pic = pics[k];
         b.style.cssText = `left:${at[j][0]}%;top:${at[j][1]}%;rotate:${rnd(360)}deg;font-size:${size * (0.85 + rnd(40) / 100)}cqw`;
         return b;
       }),
@@ -65,7 +67,7 @@ export default function common(u) {
     }
     done = true;
     good++;
-    u.body.querySelectorAll('.disc button').forEach((e) => e.classList.toggle('hit', e.textContent === b.textContent));
+    u.body.querySelectorAll('.disc button').forEach((e) => e.classList.toggle('hit', e.dataset.pic === b.dataset.pic));
     fx('ok');
     u.say('');
     u.pip('full');

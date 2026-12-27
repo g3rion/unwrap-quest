@@ -1,3 +1,4 @@
+import { art } from '../shared/art.js';
 import { h } from '../shared/dom.js';
 import { D } from './state.js';
 import { fx, move, calm, confetti } from './fx.js';
@@ -26,16 +27,16 @@ const SCENES = {
     lid: '<path d="M76 104V80a24 24 0 0 1 48 0v24" fill="none" stroke="#aab4c6" stroke-width="12" stroke-linecap="round"/>',
     body: rect(58, 98, 84, 74, '#f2c14e', 12) + dot(100, 128, 9, '#3a2c08') + path('M96 130h8l4 22H92z', '#3a2c08'),
     lift: 16,
-    out: ['✨', '🗝️', '⭐'],
+    out: ['Sparkle', 'Key', 'Star'],
   },
-  paper: { ...envelope('#fffaf0', '#e6d6b8', dot(100, 134, 12, '#b5433f')), out: ['✨', '✉️', '⭐'] },
+  paper: { ...envelope('#fffaf0', '#e6d6b8', dot(100, 134, 12, '#b5433f')), out: ['Sparkle', 'Letter', 'Star'] },
   love: {
     ...envelope(
       '#ffe3ea',
       '#f7a9bd',
       path('M100 146c-20-13-16-26-7-26 4 0 7 4 7 6 0-2 3-6 7-6 9 0 13 13-7 26z', '#d62f55'),
     ),
-    out: ['❤️', '💖', '💕', '🌹'],
+    out: ['Heart', 'Rose'],
   },
   arcade: {
     // A treasure chest made of squares.
@@ -46,9 +47,9 @@ const SCENES = {
       rect(96, 124, 8, 8, '#5b3210', 0),
     lid: rect(60, 80, 80, 12, '#a8642e', 0) + rect(52, 88, 96, 28, '#a8642e', 0) + rect(52, 108, 96, 8, '#38f5d0', 0),
     hinge: true,
-    out: ['🪙', '💎', '⭐', '👾'],
+    out: ['Coin', 'Gem', 'Star', 'Alien'],
   },
-  birthday: { ...present('#ff8fab', '#ffd166'), out: ['🎈', '🎂', '🎉', '⭐'] },
+  birthday: { ...present('#ff8fab', '#ffd166'), out: ['Balloon', 'Cake', 'Sparkle', 'Star'] },
   christmas: {
     // The present slides out from under the tree first.
     ...present('#c8374a', '#f3e2b0'),
@@ -61,7 +62,7 @@ const SCENES = {
       dot(124, 132, 5, '#ffcf5c') +
       path('M100-6l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z', '#ffd94a'),
     under: true,
-    out: ['❄️', '⭐', '🎄', '✨'],
+    out: ['Snowflake', 'Star', 'Fir tree', 'Sparkle'],
   },
   halloween: {
     // A cauldron with a lid.
@@ -71,7 +72,7 @@ const SCENES = {
       dot(76, 176, 7, '#2b2338') +
       dot(124, 176, 7, '#2b2338'),
     lid: path('M56 106c4-22 84-22 88 0z', '#5a4874') + dot(100, 86, 7, '#ff9a3c'),
-    out: ['🦇', '🎃', '👻', '🍬'],
+    out: ['Bat', 'Pumpkin', 'Ghost', 'Candy'],
   },
   spring: {
     // An egg that cracks.
@@ -84,7 +85,7 @@ const SCENES = {
       dot(100, 88, 6, '#f79ab5') +
       dot(80, 106, 5, '#8fd6de') +
       dot(121, 106, 5, '#8fd6de'),
-    out: ['🐣', '🌸', '🌼', '🦋'],
+    out: ['Chick', 'Blossom', 'Flower', 'Butterfly'],
   },
   thanks: {
     // A jar full of hearts.
@@ -105,9 +106,9 @@ const SCENES = {
       '<rect x="60" y="96" width="80" height="80" rx="16" fill="#cdeef2" fill-opacity=".14" stroke="#cdeef2" stroke-width="4"/>' +
       '<path d="M70 112v42" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>',
     lid: rect(58, 78, 84, 20, '#ffb48a', 6) + rect(58, 88, 84, 4, '#d9824f', 0),
-    out: ['💛', '💐', '🧡', '✨'],
+    out: ['Heart', 'Bouquet', 'Sparkle'],
   },
-  graduation: { ...present('#27407f', '#f7d774'), out: ['🎓', '⭐', '🏅', '✨'] },
+  graduation: { ...present('#27407f', '#f7d774'), out: ['Graduation cap', 'Star', 'Medal', 'Sparkle'] },
 };
 Object.assign(SCENES, {
   wedding: {
@@ -118,7 +119,7 @@ Object.assign(SCENES, {
     body: rect(52, 112, 96, 58, '#f3e4d8', 12) + rect(52, 112, 96, 10, '#d9b98a', 0) + dot(100, 146, 7, '#d9b98a'),
     lid: path('M52 114V96a30 30 0 0 1 30-26h36a30 30 0 0 1 30 26v18z', '#fbf1e8') + rect(52, 108, 96, 6, '#d9b98a', 0),
     hinge: true,
-    out: ['💍', '🕊️', '💐', '✨'],
+    out: ['Ring', 'Dove', 'Bouquet', 'Sparkle'],
   },
   anniversary: {
     // A bottle, and the cork flies off.
@@ -128,7 +129,7 @@ Object.assign(SCENES, {
       rect(74, 128, 52, 32, '#f7e6cf', 3) +
       path('M100 153c-15-10-12-19-5-19 3 0 5 3 5 4 0-1 2-4 5-4 7 0 10 9-5 19z', '#b03a52'),
     lid: path('M88 62V46a12 9 0 0 1 24 0v16z', '#d8b48a') + rect(86, 56, 28, 6, '#e8b070', 2),
-    out: ['🥂', '❤️', '✨', '🌹'],
+    out: ['Toast', 'Heart', 'Sparkle', 'Rose'],
   },
   baby: {
     // A toy box with a duck looking out.
@@ -143,7 +144,7 @@ Object.assign(SCENES, {
       rect(90, 138, 22, 22, '#ffe08a', 4) +
       rect(116, 124, 20, 20, '#ffb3c4', 4),
     lid: rect(50, 98, 100, 18, '#a8dcf4', 8) + dot(100, 96, 7, '#ffe08a'),
-    out: ['🍼', '🧸', '⭐', '👶'],
+    out: ['Bottle', 'Teddy', 'Star', 'Baby'],
   },
   parents: {
     // A teapot.
@@ -153,7 +154,7 @@ Object.assign(SCENES, {
       '<path d="M140 126c30-6 30 34 0 32" fill="none" stroke="#e58a5a" stroke-width="9"/>' +
       path('M100 162c-22-14-17-28-8-28 5 0 8 4 8 6 0-2 3-6 8-6 9 0 14 14-8 28z', '#fff1df'),
     lid: path('M66 116c4-22 64-22 68 0z', '#c96f42') + dot(100, 92, 8, '#fff1df'),
-    out: ['☕', '❤️', '🌷', '✨'],
+    out: ['Coffee', 'Heart', 'Tulip', 'Sparkle'],
   },
   home: {
     // A small house. The roof comes off.
@@ -164,7 +165,7 @@ Object.assign(SCENES, {
       rect(66, 124, 18, 18, '#ffd46a', 2) +
       rect(118, 124, 18, 18, '#ffd46a', 2),
     lid: path('M46 114l54-50 54 50z', '#c8553d') + rect(120, 70, 13, 26, '#8d3b2a', 1),
-    out: ['🔑', '🪴', '🏡', '✨'],
+    out: ['Key', 'Plant', 'House', 'Sparkle'],
   },
 });
 const g = (inner) => {
@@ -183,7 +184,7 @@ export function opening(names, done) {
     lid = g(s.lid),
     body = g(s.body),
     glow = h('div', { className: 'glow' }),
-    bits = Array.from({ length: 14 }, (_, i) => h('i', { textContent: s.out[i % s.out.length] })),
+    bits = Array.from({ length: 14 }, (_, i) => h('i', {}, art(s.out[i % s.out.length]))),
     name = h('b', { textContent: names.join(', ') }),
     thing = h('div', { className: 'thing' }, s.back && !s.under ? g(s.back) : null, glow, ...bits, body, lid),
     stage = h('div', { className: 'stage' }, s.under ? g(s.back) : null, thing),

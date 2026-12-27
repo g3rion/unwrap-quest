@@ -1,3 +1,4 @@
+import { art } from '../shared/art.js';
 import { tr } from '../shared/i18n.js';
 import { h, btn } from '../shared/dom.js';
 import { screen, ghostOf } from '../shared/screen.js';
@@ -306,7 +307,7 @@ export function play(id, board) {
     about(text, after = 2) {
       if (!topic.hidden) ghostOf(topic);
       topic.hidden = true;
-      topic.textContent = '🏷️ ' + text;
+      topic.replaceChildren(gameIcon('clues'), ' ' + text);
       misses = D.hints === 'off' || !text ? NaN : after;
     },
     slip() {
@@ -326,11 +327,11 @@ export function play(id, board) {
         fx('hint');
         tip.hidden = false;
         rise(tip);
-        if (t.free) tip.textContent = tr`💡 ${t.free} No charge.`;
+        if (t.free) tip.replaceChildren(art('Light bulb'), ' ' + tr`${t.free} No charge.`);
         else {
           b.disabled = true;
           if (!free && pay) pay();
-          tip.textContent = '💡 ' + t;
+          tip.replaceChildren(art('Light bulb'), ' ' + t);
         }
         const i = body.querySelector('input');
         i ? i.focus() : b.blur();

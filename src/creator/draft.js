@@ -54,6 +54,7 @@ export const newReward = (need = 0) => ({
   data: '',
   note: '',
   wrap: '',
+  slow: false, // a code shows itself sign by sign
   voice: '', // a recording, as MP3
   secs: 0,
   until: '', // the last day of a coupon
@@ -97,6 +98,8 @@ export const fresh = () => ({
   pics: [],
   ownPics: false,
   photos: [], // for the jigsaw
+  view: 'map', // the games lie on a map, or in tiles
+  final: true, // three locks before the last reward
   kids: false, // for a child, see forChild()
 });
 // Fewer games, easy questions and more time. What was picked before comes back when the giver changes their mind.
@@ -123,9 +126,10 @@ export function forChild(st, on) {
 
 // A gift from the shelf or from a copy. Before 0.6 the questions were English in every gift, and one that somebody plays
 // already has to keep them.
+// The map and the final challenge came with 0.9, and older gifts stay as they were.
 // Games that came with a newer version are there to pick, but they don't join a gift by themselves. Until 0.6 there were 34.
 export function restored(d) {
-  const st = { ...fresh(), lang: 'en', ask: d.lang === 'pl' ? 'en' : '', ...d },
+  const st = { ...fresh(), lang: 'en', ask: d.lang === 'pl' ? 'en' : '', view: '', final: false, ...d },
     all = Object.keys(GAMES),
     had = d.had || all.slice(0, 34);
   st.off = [...st.off, ...all.filter((id) => !had.includes(id) && !st.off.includes(id))];
@@ -279,6 +283,7 @@ export function toGift(st) {
       type: r.type,
       ...(r.note?.trim() && { note: name(r.note) }),
       ...(r.wrap && { wrap: r.wrap }),
+      ...(r.type === 'text' && r.slow && { slow: true }),
     };
     return r.type === 'link'
       ? { ...b, url: r.url.trim() }
@@ -304,6 +309,8 @@ export function toGift(st) {
     ...(st.tell && { tell: true }),
     level: st.level,
     hints: st.hints,
+    ...(st.view === 'map' && { map: true }),
+    ...(st.final && { final: true }),
     ...(st.kids && { kids: true }),
     ...(st.rest && { rest: +st.rest }),
     topics: st.topics,

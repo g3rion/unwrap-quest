@@ -1,3 +1,4 @@
+import { ART, artUrl } from './art.js';
 import { h } from './dom.js';
 import { scene } from './scene.js';
 // An occasion sets the colours (see style.css), the place behind the page (see scene.js), what drifts down it, and the texts a new gift starts with.
@@ -44,14 +45,14 @@ export const THEMES = {
     name: 'Halloween',
     title: 'Trick or treat?',
     intro: 'The treats are locked away. Win the games to get them out.',
-    fall: ['🦇', '🕸'],
+    fall: ['Bat', 'Cobweb'],
     tint: '#ff9a3c',
   },
   spring: {
     name: 'Easter and spring',
     title: 'The hunt is on',
     intro: 'Something is hidden in the grass. Collect points to find it.',
-    fall: ['🌸', '🌼'],
+    fall: ['Blossom', 'Flower'],
     tint: '#ffffff',
   },
   thanks: {
@@ -132,8 +133,10 @@ export function setTheme(id, kids = false) {
   c.setAttribute('aria-hidden', 'true');
   document.getElementById('scene').after(c);
   const size = () => {
-    c.width = innerWidth;
-    c.height = innerHeight;
+    // Setting the size wipes the canvas, so only when it has really changed.
+    if (c.width === c.offsetWidth && c.height === c.offsetHeight) return;
+    c.width = c.offsetWidth;
+    c.height = c.offsetHeight;
   };
   size();
   addEventListener('resize', size);
@@ -152,6 +155,9 @@ export function setTheme(id, kids = false) {
     p: Math.random() * 6,
     c: kinds[i % kinds.length],
   }));
+  const pics = Object.fromEntries(
+    kinds.filter((k) => Object.hasOwn(ART, k)).map((k) => [k, h('img', { src: artUrl(k) })]),
+  );
   (function draw() {
     if (!live) return;
     if (!document.hidden) {
@@ -166,6 +172,11 @@ export function setTheme(id, kids = false) {
         const px = (k.x + Math.sin(k.y * 9 + k.p) * 0.012) * c.width,
           py = k.y * c.height;
         if (t.fall) {
+          if (pics[k.c]) {
+            const q = 12 + k.r * 7;
+            if (pics[k.c].complete) x.drawImage(pics[k.c], px, py - q, q, q);
+            continue;
+          }
           x.fillStyle = t.tint;
           x.font = `${10 + k.r * 5}px sans-serif`;
           x.fillText(k.c, px, py);

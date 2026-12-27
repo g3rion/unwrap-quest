@@ -1,5 +1,6 @@
 import { THEMES } from './theme.js';
 import { h } from './dom.js';
+import { sign } from './art.js';
 // The things in the landscape behind the page react when somebody clicks them, like on the start page. scene.js marks
 // them with data-act. The page itself gets every click first: only one on empty space goes through to the landscape.
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches,
@@ -8,13 +9,21 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches,
 const rnd = (a, b) => a + Math.random() * (b - a),
   one = (l) => l[Math.floor(Math.random() * l.length)];
 const box = () => document.getElementById('scene');
+// What flies off a thing on the map lies in front of the page, not behind it.
+let front = false;
+const air = () => {
+  if (!front) return box();
+  let e = document.querySelector('.place.front');
+  if (!e) document.body.append((e = h('div', { className: 'place front', ariaHidden: 'true' })));
+  return e;
+};
 const COLOURS = ['#ffd27f', '#8ee0ae', '#8fd6de', '#f0a0ac', '#c3a6f0'];
 // Small pieces of what drifts down in this theme. They fly up and fall, or with `down` they just come off.
 function shed(x, y, n, { down = false, wide = 20, what } = {}) {
   const t = THEMES[document.body.dataset.theme] || {},
     signs = what || t.fall || (t.snow ? ['❄', '•', '•'] : null);
   for (let i = 0; i < n; i++) {
-    const e = h('i', { className: 'bit', textContent: signs ? one(signs) : '' }),
+    const e = h('i', { className: 'bit' }, signs ? sign(one(signs)) : ''),
       far = down ? rnd(-30, 30) : rnd(-110, 110),
       up = down ? 0 : rnd(40, 120),
       turn = rnd(-260, 260);
@@ -24,7 +33,7 @@ function shed(x, y, n, { down = false, wide = 20, what } = {}) {
     else e.style.background = one(COLOURS);
     e.style.fontSize = rnd(13, 24) + 'px';
     if (!signs) e.classList.add('paper');
-    box().append(e);
+    air().append(e);
     e.animate(
       [
         { transform: 'none', opacity: 1, easing: 'cubic-bezier(.2,.7,.5,1)' },
@@ -162,7 +171,7 @@ function fall(x, y) {
     { duration: 850, easing: 'ease-out' },
   ).onfinish = () => e.remove();
 }
-const things = () => [...(box()?.querySelectorAll('[data-act]') || [])];
+const things = () => [...document.querySelectorAll('#scene [data-act], .trail [data-act]')];
 // What lies under the pointer. The one in front wins, and a small one beats what is around it.
 const at = (x, y) => {
   let best, size;
@@ -179,6 +188,7 @@ function act(e, x, y) {
   const name = e.dataset.act;
   if (busy.has(e) || (calm && name !== 'light')) return;
   busy.add(e);
+  front = !!e.closest('.trail');
   setTimeout(() => busy.delete(e), { fly: 5200, pop: 3200, light: 300 }[name] || 800);
   ACTS[name](e, e.getBoundingClientRect(), x, y);
 }
@@ -188,13 +198,14 @@ const empty = (e) =>
   (e === document.documentElement ||
     e === document.body ||
     e.id === 'app' ||
-    e.matches?.('.games, .band, .gamegrid, .hud, #app > :is(p, h1, h2)'));
+    e.matches?.('.games, .band, .gamegrid, .trail, .hud, #app > :is(p, h1, h2)'));
 document.addEventListener('click', (x) => {
   if (!box() || !empty(x.target)) return;
   const e = at(x.clientX, x.clientY);
   if (e) return act(e, x.clientX, x.clientY);
+  front = !!x.target.closest('.trail');
   if (calm) return;
-  if (box().querySelector('.stars') && x.clientY < innerHeight * 0.55) fall(x.clientX, x.clientY);
+  if (!front && box().querySelector('.stars') && x.clientY < innerHeight * 0.55) fall(x.clientX, x.clientY);
   else shed(x.clientX, x.clientY, 6, { wide: 8 });
 });
 if (mouse) {

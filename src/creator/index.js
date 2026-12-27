@@ -48,6 +48,7 @@ import { report } from '../shared/report.js';
 import { minute } from './minute.js';
 import { speak, letGo } from './voice.js';
 import { songs, hush } from './songs.js';
+import { samples, like } from './samples.js';
 const app = document.getElementById('app');
 const BIG = 15e6;
 let st,
@@ -170,6 +171,32 @@ export async function creator(play) {
   if (kept || (await get('manual'))) render();
   else read();
 }
+// Finished gifts to play first. The draft waits, and afterwards it can get the same shape.
+const trying = () =>
+  h(
+    'section',
+    { className: 'step0 try' },
+    h('h2', { textContent: tr('See what a gift can be') }),
+    h('p', { className: 'mut', textContent: tr('Play a finished one first. You don’t have to fill in anything.') }),
+    samples(
+      async (s) => {
+        await leave();
+        await loaded(askOf(s));
+        tune(s);
+        preview(toGift(s));
+      },
+      (id) => {
+        like(st, id);
+        put('manual', 1);
+        brief = true;
+        touch();
+        render();
+        scrollTo(0, 0);
+        say(tr('Your gift has the same shape now. Put your own things inside.'), 'ok');
+        app.querySelector('.minute .ask:not(.try)')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      },
+    ),
+  );
 function read() {
   setLang(st.lang);
   setTheme(st.theme);
@@ -178,11 +205,17 @@ function read() {
     app,
     'manual',
     0,
-    manual(tr('Before you start'), GIVER, tr('To the creator'), () => {
-      put('manual', 1);
-      render();
-      scrollTo(0, 0);
-    }),
+    manual(
+      tr('Before you start'),
+      GIVER,
+      tr('To the creator'),
+      () => {
+        put('manual', 1);
+        render();
+        scrollTo(0, 0);
+      },
+      trying(),
+    ),
   );
   scrollTo(0, 0);
 }
@@ -298,10 +331,18 @@ function inside(r) {
 function content(r, show) {
   let what;
   if (r.type === 'text')
-    what = field(
-      tr('What’s inside'),
-      tr('a game key, voucher code, password, letter…'),
-      bind(r, 'text', touch, { autocomplete: 'off', spellcheck: false, className: 'short' }, 'textarea'),
+    what = h(
+      'div',
+      {},
+      field(
+        tr('What’s inside'),
+        tr('a game key, voucher code, password, letter…'),
+        bind(r, 'text', touch, { autocomplete: 'off', spellcheck: false, className: 'short' }, 'textarea'),
+      ),
+      check(tr('Show a code sign by sign while they collect points, the last one at the end'), r.slow, (v) => {
+        r.slow = v;
+        touch();
+      }),
     );
   else if (r.type === 'voice') what = speak(r, show);
   else if (r.type === 'coupon')
@@ -406,7 +447,15 @@ function reward(r, i) {
       field(
         tr('Wrapping'),
         '',
-        choose(r, 'wrap', { '': tr('None'), scratch: tr('Scratch card'), box: tr('Box to unwrap') }),
+        choose(r, 'wrap', {
+          '': tr('None'),
+          scratch: tr('Scratch card'),
+          box: tr('Box to unwrap'),
+          envelope: tr('Sealed envelope'),
+          balloon: tr('Balloon to burst'),
+          chest: tr('Chest with a lock'),
+          ice: tr('Block of ice'),
+        }),
       ),
     ),
     st.rewards.length > 1
@@ -1030,7 +1079,10 @@ function quick() {
     'minute',
     0.5,
     minute({
-      inside: inside(st.rewards[0]),
+      samples: trying(),
+      inside: st.rewards.flatMap((r, i) =>
+        st.rewards.length > 1 ? [h('h3', { textContent: r.name || tr`Reward ${i + 1}` }), ...inside(r)] : inside(r),
+      ),
       name: bind(st, 'who', touch, {
         ariaLabel: tr('Who is it for'),
         placeholder: tr('Their name, shown in the gift'),
@@ -1406,6 +1458,19 @@ function render() {
           tr('a few short steps for each game'),
           choose(st, 'guide', { '': tr('Before the first try'), ask: tr('Only behind the question mark') }),
         ),
+        field(
+          tr('The games lie'),
+          tr('they can switch it'),
+          choose(st, 'view', { map: tr('On a map'), '': tr('In tiles') }),
+        ),
+      ),
+      check(
+        tr('A final challenge before the last reward: three locks, about a minute, can be skipped'),
+        st.final,
+        (v) => {
+          st.final = v;
+          touch();
+        },
       ),
     ),
     section(

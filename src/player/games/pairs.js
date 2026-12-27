@@ -1,14 +1,18 @@
+import { art } from '../../shared/art.js';
 import { tr } from '../../shared/i18n.js';
 import { h, shuffle } from '../../shared/dom.js';
 import { fx, move } from '../fx.js';
 const turn = (e) =>
   move(e, [{ transform: 'rotateY(90deg)' }, { transform: 'none' }], { duration: 200, easing: 'ease-out' });
 import { later } from '../loop.js';
-const ART = '🍓 🐙 🚲 🎈 🦊 🌵 🎧 🍩 🦉 ⛵ 🧦 🍋 🐢 🪁 🎲 🌻 🦆 🔭'.split(' ');
+const PICS =
+  'Strawberry,Octopus,Bicycle,Balloon,Fox,Cactus,Headphones,Doughnut,Owl,Boat,Sock,Lemon,Tortoise,Kite,Dice,Sunflower,Duck,Rocket'.split(
+    ',',
+  );
 
 export default function pairs(u) {
   const deck = shuffle(
-      shuffle(ART)
+      shuffle(PICS)
         .slice(0, 8)
         .flatMap((a) => [a, a]),
     ),
@@ -25,10 +29,11 @@ export default function pairs(u) {
       onclick: () => {
         const c = cards[i];
         if (u.over() || up.length === 2 || up.includes(i) || c.classList.contains('hit')) return;
-        c.textContent = a;
+        c.replaceChildren(art(a));
+        c.dataset.pic = a;
         c.classList.add('up');
         turn(c);
-        c.setAttribute('aria-label', tr`Card ${i + 1}, ${a}`);
+        c.setAttribute('aria-label', tr`Card ${i + 1}, ${tr(a)}`);
         fx('tick');
         up.push(i);
         if (up.length < 2) return;
@@ -49,7 +54,8 @@ export default function pairs(u) {
         u.set(worth());
         later(() => {
           for (const k of up) {
-            cards[k].textContent = '';
+            cards[k].replaceChildren();
+            delete cards[k].dataset.pic;
             cards[k].classList.remove('up');
             turn(cards[k]);
             cards[k].setAttribute('aria-label', tr`Card ${k + 1}, face down`);

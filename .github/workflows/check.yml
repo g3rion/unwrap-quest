@@ -54,3 +54,5 @@ jobs:
         if: always()
       - run: node test/sending.mjs
         if: always()
+      - run: node test/journey.mjs
+        if: always()
