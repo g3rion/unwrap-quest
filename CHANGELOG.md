@@ -22,6 +22,7 @@ The games ask their questions in Polish, too, with words and answers a Polish pl
 ### Fixed
 
 - **Deep dive** could ask about Shakespeare's plays or Formula 1 champions twice in one gift and pay differently for the same answer.
+- **Word search** could take the letter next to the one you pressed, right after you had found a word.
 
 ## 0.5.1
 

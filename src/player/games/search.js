@@ -97,7 +97,13 @@ export default function search(u) {
       mark([]);
     } else pick(from, i);
   };
-  const over = (e) => cells.indexOf(document.elementFromPoint(e.clientX, e.clientY));
+  // Goes by the place in the grid: a letter that has just been found grows for a moment and lies over the ones beside it.
+  const over = (e) => {
+    const r = box.getBoundingClientRect(),
+      x = Math.floor(((e.clientX - r.left) / r.width) * N),
+      y = Math.floor(((e.clientY - r.top) / r.height) * N);
+    return x < 0 || y < 0 || x >= N || y >= N ? -1 : y * N + x;
+  };
   const cells = grid.map((c, i) =>
     h('button', {
       type: 'button',
