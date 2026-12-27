@@ -58,6 +58,8 @@ export const fresh = () => ({
   v: 3,
   id: newId(),
   key: newKey(),
+  pen: newKey(), // the secret that lets only the giver change the gift in the online store
+  online: 0, // until when it is there
   mercy: true,
   password: '',
   openAt: '',

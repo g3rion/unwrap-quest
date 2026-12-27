@@ -28,7 +28,7 @@ It works for game keys, vouchers, tickets, letters, pictures and any other file 
 2. Go through the six steps. Only the reward itself is required, the rest is filled in.
 3. Press **Try it** and play a round yourself.
 4. Send it in one of two ways:
-   - **Make a link.** A small gift fits into the link itself. A gift with songs, pictures or files is too big for that, so the creator offers a file instead. With [your own copy](#run-your-own-copy) of the site you can also upload such a gift and send a link.
+   - **Make a link.** A small gift fits into the link itself. One with songs, pictures or files, up to 25 MB, is encrypted in your browser and put online by itself until 90 days after it can be opened. You can take it back earlier.
    - **Make a file.** You get a `.gift` file to send like any other. They open it on the start page under **Play**. This works for gifts of any kind.
 5. Press **Save my copy** and keep that file. It lets you change the gift later or on another computer.
 
@@ -36,7 +36,7 @@ Points are kept in the player's browser, so they can take a break and come back 
 
 ## Is it safe?
 
-Nothing you type is sent to a server. The gift is made in your browser and leaves it only when you send the link or the file. Still, know the limits:
+The gift is made in your browser. A small one never reaches a server. A big one is encrypted first and then kept in an online store at Cloudflare, without the key: that is only in the link. The store sees the size of a gift, when it came and, like any website, the address of the connection. Still, know the limits:
 
 - **Without a password, anyone who has the link or the file can open the gift.** The part of a link after `#` isn't sent to the site, but the chat or mail app you send it with can see it.
 - **The games are not a lock.** Somebody technical who has the gift can read the rewards without playing. The same goes for the opening date, which follows the clock on their device.
@@ -52,12 +52,17 @@ Nothing you type is sent to a server. The gift is made in your browser and leave
 
 ## Run your own copy
 
-You need this only for links to gifts with songs, pictures or files, or if you want to change the app.
+You need this only if you want to change the app or keep big gifts in a store of your own.
 
 1. Fork this repository.
 2. Go to **Settings → Pages**, choose **Deploy from a branch**, then `main` and `/docs`. GitHub Pages is free for public repositories.
 3. After a minute or two the app is at `https://YOUR-NAME.github.io/unwrap-quest/`.
-4. Upload `.keyhunt` files to `docs/gifts`. They are encrypted and the key is only in the link, so they can sit in a public repository.
+4. Big gifts need a store, because the one of this site doesn't take gifts from other sites. The folder `store` has one for [Cloudflare Workers](https://developers.cloudflare.com/workers/), and the free plan is enough:
+   - In `store/wrangler.jsonc` put the address of your site into `SITES` and remove the `id` of the place for gifts.
+   - In the Cloudflare dashboard, create a Worker from your repository with `store` as the root directory.
+   - Put the address of the Worker into `src/shared/online.js`, run `npm run build` and commit `docs/`.
+
+Without a store, leave the address in `src/shared/online.js` empty. The creator then makes `.gift` files, or `.keyhunt` files that you upload to `docs/gifts` yourself. Those are encrypted and the key is only in the link, so they can sit in a public repository.
 
 Never upload `.gift` files, your own copies or links to gifts.
 

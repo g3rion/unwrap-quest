@@ -27,7 +27,8 @@ const hash = (...files) => {
   for (const f of files) h.update(readFileSync('docs/' + f));
   return h.digest('hex').slice(0, 10);
 };
-const page = readFileSync('src/page.html', 'utf8'),
+const { STORE } = await import('./src/shared/online.js');
+const page = readFileSync('src/page.html', 'utf8').replace('{{store}}', STORE),
   stamp = hash('player.js', 'player.css', 'creator.js', 'creator.css');
 writeFileSync('docs/version.json', JSON.stringify({ build: stamp }) + '\n');
 writeFileSync(

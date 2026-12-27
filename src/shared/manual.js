@@ -43,12 +43,12 @@ export const GIVER = [
   ],
   [
     '6. Send',
-    'Press Try it and play a round yourself. Then make a link, or a file they open on the start page under Play. A gift with files, pictures or songs is too big for a link, so it goes as a file. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well.',
+    'Press Try it and play a round yourself. Then make a link, or a file they open on the start page under Play. Files, pictures and songs don’t fit into a link, so such a gift is sealed and kept online until 90 days after it can be opened. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well.',
     'send',
   ],
   [
     'Good to know',
-    'Everything stays in this browser until you send it. Whoever has the link or the file and the password can open the gift. The questions and answers in the games are in English.',
+    'Everything stays in this browser until you make the link. What goes online is sealed, and only the link opens it. Whoever has the link or the file and the password can open the gift. The questions and answers in the games are in English.',
     'key',
   ],
 ];

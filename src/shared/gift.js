@@ -1,11 +1,13 @@
 import { tr } from './i18n.js';
 import { b64, un, enc, dec, toUrl, fromUrl, squeeze, unsqueeze } from './bytes.js';
+import { STORE } from './online.js';
 import { GAMES } from './games.js';
 // A gift travels in one of two ways, and the player only ever clicks a link:
 //   #g=<data>        a small gift is the link itself, compressed.
 //   #p=<data>        the same, locked with a password.
 //   #f=<name>.<key>  a big one (songs, pictures, files) is gifts/<name>.keyhunt on the site, sealed with AES-GCM.
 //                    The key is only in the link, so the file is safe to keep in a public repository.
+//   #c=<id>.<key>    the same, but in the online store (see online.js).
 // The part after # never reaches a server. Whoever has the link has the rewards, though: someone technical can skip the games.
 const aes = (k, use) => crypto.subtle.importKey('raw', fromUrl(k), 'AES-GCM', false, [use]);
 const rand = (n) => crypto.getRandomValues(new Uint8Array(n));
@@ -103,7 +105,8 @@ export async function openFile(text, ask) {
 // Opens a link. `load` fetches a file from the site and gives its text, `ask` gets a password from the player.
 export async function openHash(hash, load, ask) {
   const small = /^#([gp])=([\w-]+)$/.exec(hash),
-    big = /^#f=([\w-]+)\.([\w-]+)$/.exec(hash),
+    big = /^#[fc]=([\w-]+)\.([\w-]+)$/.exec(hash),
+    stored = hash.startsWith('#c'),
     broken = tr('This link isn’t complete. Copy the whole link and open it again.');
   if (!small && !big) throw Error(broken);
   if (small) {
@@ -119,11 +122,11 @@ export async function openHash(hash, load, ask) {
   }
   let text, bytes, f;
   try {
-    text = await load(`gifts/${big[1]}.keyhunt`);
+    text = await load(stored ? `${STORE}/${big[1]}` : `gifts/${big[1]}.keyhunt`);
   } catch (e) {
     // 404 means that the file isn't there. Anything else is the connection.
     if (e.message !== '404') throw Error(tr('The site doesn’t answer. Check your connection and open the link again.'));
-    throw Object.assign(Error(tr('This gift isn’t online yet')), { missing: big[1] });
+    throw Object.assign(Error(tr('This gift isn’t online yet')), { missing: big[1], stored });
   }
   try {
     f = JSON.parse(text);

@@ -8,6 +8,7 @@ import { icon } from './shared/icons.js';
 import { flags } from './shared/flags.js';
 import { every, leave } from './player/loop.js';
 import { openHash, openFile } from './shared/gift.js';
+import { STORE } from './shared/online.js';
 import { setTheme } from './shared/theme.js';
 import { get, put, del, keys } from './shared/store.js';
 import { enter } from './shared/nav.js';
@@ -83,7 +84,7 @@ function begin(gift, found) {
 }
 let looking;
 async function start(from = load) {
-  if (!/^#[gpf]=/.test(location.hash)) return home();
+  if (!/^#[gpfc]=/.test(location.hash)) return home();
   clearInterval(looking);
   app.replaceChildren(h('p', { className: 'mut', textContent: tr('Opening…') }));
   try {
@@ -92,15 +93,15 @@ async function start(from = load) {
     pass.done();
     begin(gift, { hash: location.hash });
   } catch (e) {
-    e.missing ? notYet(e.missing) : home(e.message);
+    e.missing ? notYet(e.missing, e.stored) : home(e.message);
   }
 }
 // The link is right, but its file isn't on the site. The page keeps looking for it, so there is nothing to press.
-async function notYet(name) {
+async function notYet(name, stored) {
   setLang(keptLang());
   setTheme('neutral');
   const made = await get('made:' + name),
-    path = `gifts/${name}.keyhunt`,
+    path = stored ? `${STORE}/${name}` : `gifts/${name}.keyhunt`,
     look = async () => {
       if (document.hidden) return;
       try {
@@ -116,12 +117,16 @@ async function notYet(name) {
     h(
       'div',
       { className: 'welcome' },
-      h('h1', { textContent: tr('This gift isn’t online yet') }),
+      h('h1', { textContent: stored ? tr('This gift isn’t here') : tr('This gift isn’t online yet') }),
       h('p', {
         className: 'intro',
-        textContent: made
-          ? tr`You made it in this browser, but its file ${name + '.keyhunt'} hasn’t been uploaded to the site. Until it is there, nobody else can open the link.`
-          : tr('The link is fine, but the person who sent it hasn’t put the gift on the site yet. Let them know.'),
+        textContent: stored
+          ? tr(
+              'If it was sent just now, give it a minute. Otherwise it was taken back, or its time online is over. Ask the person who sent it for a new link.',
+            )
+          : made
+            ? tr`You made it in this browser, but its file ${name + '.keyhunt'} hasn’t been uploaded to the site. Until it is there, nobody else can open the link.`
+            : tr('The link is fine, but the person who sent it hasn’t put the gift on the site yet. Let them know.'),
       }),
       h(
         'p',
@@ -177,7 +182,7 @@ async function home(problem) {
       onkeydown: (e) => e.key === 'Enter' && go(),
     }),
     go = () => {
-      const m = /#[gpf]=[\w.-]+/.exec(link.value);
+      const m = /#[gpfc]=[\w.-]+/.exec(link.value);
       if (m) location.hash = m[0];
       else msg.textContent = tr('That isn’t a link to a gift.');
     };

@@ -18,6 +18,7 @@ import { deal, solve as solvePour } from '../src/player/pour-rules.js';
 import { push } from '../src/player/push.js';
 import { STAGES, gone } from '../src/player/glass.js';
 import { read, simpler, fix, follow } from '../src/player/match.js';
+import store, { idOf } from '../store/worker.js';
 import { others } from '../src/player/countries.js';
 import { GIVER, PLAYER } from '../src/shared/manual.js';
 import { HOW } from '../src/shared/how.js';
@@ -208,6 +209,67 @@ assert.ok(read('golden key', ['Key'], []).ok && read('some keys', ['Key'], []).o
 assert.ok(read('Harry Potter and the Goblet of Fire', ['Harry Potter'], []).ok);
 assert.ok(!read('monkey', ['Key'], []).ok && !read('hot dog', ['Dog'], []).ok);
 assert.ok(!read('northern Ireland', ['Ireland'], [], false).ok);
+// The online store: only the giver can change a gift, only sealed gifts get in, and it can't be filled up
+{
+  const kept = new Map(),
+    env = {
+      SITES: 'https://here.example',
+      GIFTS: {
+        get: async (k) => kept.get(k)?.value ?? null,
+        put: async (k, value, o) => void kept.set(k, { value, ...o }),
+        delete: async (k) => void kept.delete(k),
+        list: async () => ({
+          keys: [...kept].map(([name, x]) => ({ name, metadata: x.metadata })),
+          list_complete: true,
+        }),
+      },
+    },
+    pen = newKey(),
+    id = await idOf(pen),
+    key = newKey(),
+    gift = { id: 'a', games: ['quick'], topics: [], rewards: [{ text: 'SECRET-KEY' }] },
+    text = await toFile(gift, key),
+    ask = (method, body, headers = {}, path = '/' + id) =>
+      store.fetch(
+        new Request('https://store.example' + path, {
+          method,
+          body,
+          headers: {
+            origin: env.SITES,
+            'x-pen': pen,
+            ...(body && { 'content-length': String(body.length) }),
+            ...headers,
+          },
+        }),
+        env,
+      ),
+    now = Date.now() / 1000,
+    days = async (r) => Math.round(((await r.json()).until - now) / 86400);
+  assert.equal((await ask('GET')).status, 404);
+  assert.equal(await days(await ask('PUT', text)), 90);
+  assert.equal(await days(await ask('PUT', text, { 'x-opens': String(now + 30 * 86400) })), 120, 'opening date');
+  assert.equal(await days(await ask('PUT', text, { 'x-opens': '99999999999' })), 500);
+  assert.equal((await ask('PUT', text, { 'x-pen': newKey() })).status, 403, 'somebody else');
+  assert.equal((await ask('DELETE', null, { 'x-pen': newKey() })).status, 403, 'somebody else');
+  assert.equal((await ask('PUT', text, { origin: 'https://other.example' })).status, 403);
+  assert.equal((await ask('PUT', '<html>')).status, 415);
+  assert.equal((await ask('PUT', await toFile(gift, key, '', true))).status, 415, 'a file with its key inside');
+  assert.equal((await ask('PUT', text, { 'content-length': String(26 * 1024 * 1024) })).status, 413);
+  assert.equal((await ask('PUT', text, {}, '/../x')).status, 404);
+  const load = async (url) => {
+    const r = await store.fetch(new Request(url), env);
+    if (!r.ok) throw Error(String(r.status));
+    return r.text();
+  };
+  assert.equal((await openHash(`#c=${id}.${key}`, load)).rewards[0].text, 'SECRET-KEY');
+  kept.set('other', { metadata: { size: 260 * 1024 * 1024, at: now } });
+  assert.equal((await ask('PUT', text)).status, 507, 'too much in one day');
+  kept.set('other', { metadata: { size: 260 * 1024 * 1024, at: now - 2 * 86400 } });
+  assert.equal((await ask('PUT', text)).status, 200);
+  assert.equal((await ask('DELETE')).status, 200);
+  await assert.rejects(openHash(`#c=${id}.${key}`, load), (e) => e.stored && e.missing === id);
+  assert.equal((await ask('OPTIONS')).headers.get('access-control-allow-origin'), env.SITES);
+}
 // Typing: one letter too many is one mistake, and the rest still counts as right
 {
   const text = 'the cat sat on the mat.',
@@ -300,12 +362,13 @@ for (const f of readdirSync('test').filter((f) => f.startsWith('sent-'))) {
     word = async () => x.password,
     never = () => assert.fail('no password here');
   for (const g of [
-    await openHash(x.link, never, never),
-    await openHash(x.locked, never, word),
-    await openFile(x.file, never),
-    await openFile(x.lockedFile, word),
-    await openHash(x.site.hash, async () => x.site.text, never),
-  ]) {
+    x.link && (await openHash(x.link, never, never)),
+    x.locked && (await openHash(x.locked, never, word)),
+    x.file && (await openFile(x.file, never)),
+    x.lockedFile && (await openFile(x.lockedFile, word)),
+    x.site && (await openHash(x.site.hash, async () => x.site.text, never)),
+    x.store && (await openHash(x.store.hash, async () => x.store.text, never)),
+  ].filter(Boolean)) {
     assert.deepEqual(
       [g.title, g.rewards[0].text, g.rewards[1].url],
       ['From 0.1', 'AAAA-BBBB', 'https://example.com/'],
@@ -315,7 +378,7 @@ for (const f of readdirSync('test').filter((f) => f.startsWith('sent-'))) {
     assert.ok(state.P.quick.length >= 10 && state.rest() === 60 && g.topics.every((t) => t in TOPICS), f);
     assert.ok(g.games.length > 30, 'a game was renamed or removed');
   }
-  for (const c of [x.copy, x.lockedCopy]) {
+  for (const c of [x.copy, x.lockedCopy].filter(Boolean)) {
     const { st } = await readDraft(c, fresh(), undefined, word);
     assert.equal(toGift(st).rewards[0].text, 'AAAA-BBBB', f);
   }
