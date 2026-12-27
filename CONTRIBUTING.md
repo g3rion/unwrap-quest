@@ -38,5 +38,7 @@ The last two need Playwright installed globally. They run in Chromium, or in the
 - **The start page** has its picture in `src/start/`: `season.js` says what the date and the hour look like, `valley.js`, `heap.js`, `stars.js`, `city.js`, `sea.js`, `room.js`, `factory.js` and `pond.js` are the scenes, and `shapes.js` holds the star pictures. The glass in front of a gift with an opening date shows the same scenes. Add `?look=halloween,night,valley` to the address to see a certain one.
 - **Mistakes in the creator:** `basics()` and `extras()` in `src/creator/draft.js` list them, and `src/creator/checks.js` shows them at the fields marked with `spot()`.
 - **The short way** in the creator is `src/creator/minute.js`, on top of the same draft. `src/creator/time.js` turns minutes into points, with the length of each game in `MINUTES` in `src/shared/games.js`.
+- **The map** is in `src/player/map.js`, with borders in `data/geo.json` and cities in `data/cities.txt`.
+- **Gifts for children:** `KIDS` in `src/creator/sets.js` lists their games, `forChild()` in `src/creator/draft.js` sets the rest, and the questions are in the `[kids]` parts of `data/questions`.
 - **Fields for own questions** are described in `src/creator/forms.js`, one entry per game.
 - **Texts** are English in the code, and the Polish ones are in `src/shared/pl.js`. The unit test finds missing ones.

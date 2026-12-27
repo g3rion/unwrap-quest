@@ -43,7 +43,7 @@ async function page() {
   return { p, T, until, ids: await T(() => Object.keys(T.GAMES)) };
 }
 // Games of luck have no exact score to compare with
-const LUCK = { crit: 80, snake: 40, merge: 45 };
+const LUCK = { crit: 80, snake: 40, merge: 45, tower: 80 };
 const fair = (id, r) => (LUCK[id] ? r.best[id] >= LUCK[id] : r.best[id] === r.expected);
 // 1. Perfect play, three times over, on every level
 async function perfect(level, lang = 'en') {
@@ -53,8 +53,8 @@ async function perfect(level, lang = 'en') {
   for (const id of ids) {
     const before = (await T(() => T.result())).best;
     await T((id) => T.robot(id), id);
-    const r = await until(id, 90000);
-    assert.ok(r.ended, `${id} never ended (${level})`);
+    const r = await until(id, id === 'jigsaw' ? 600000 : 90000); // its picture has to be drawn first
+    assert.ok(r.ended, `${id} never ended (${level}): ${r.card}`);
     assert.ok(fair(id, r), `${id}: ${r.best[id]}, expected ${r.expected}. ${r.text}`);
     score[id] = r.best[id];
     delete r.best[id];
@@ -86,6 +86,7 @@ async function idle() {
     );
     await T((id) => (T.state.S.best[id] = 37), id);
   }
+  assert.deepEqual(await T(() => T.bare()), []);
   console.log('idle play pays nothing');
 }
 // 3. Leave a game in the middle and start the next: the old one must stay quiet
@@ -114,14 +115,16 @@ async function quiet() {
 }
 // 4. Every topic on its own, and every game on its own
 async function topics(topic, ask) {
-  const { T, until, ids } = await page();
+  const { p, T, until, ids } = await page();
   await T((gift) => T.open(gift), { topics: [topic], ask });
   for (const id of ids) {
     if (id === 'shell' && topic !== 'tech') continue;
     await T((id) => T.robot(id), id);
-    const r = await until(id, 90000);
+    const r = await until(id, id === 'jigsaw' ? 600000 : 90000); // its picture has to be drawn first
     assert.ok(r.ended && fair(id, r), `${topic}/${id}: ${r.best[id]}, expected ${r.expected}. ${r.text}`);
   }
+  // 44 pages left open are too much memory for Safari's engine.
+  await p.context().close();
 }
 // 5. The steps before the first try, and the question mark that stops the clock
 async function guide() {

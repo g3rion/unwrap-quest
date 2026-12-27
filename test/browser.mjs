@@ -93,11 +93,11 @@ const place = async (el) => {
   }
 };
 const need = () => p.locator('.need').evaluateAll((x) => x.map((i) => +i.value));
-assert.deepEqual(await need(), [1100]);
+assert.deepEqual(await need(), [1350]);
 await at(2);
 for (const g of ['Word guess', 'Deep dive', 'Name that tune', 'Four groups', 'Flag peek', 'Secret writing'])
   await p.getByRole('checkbox', { name: g, exact: true }).uncheck();
-assert.deepEqual(await need(), [950]);
+assert.deepEqual(await need(), [1150]);
 await at(0);
 await p.locator('.need').fill('500');
 await at(2);
@@ -108,7 +108,7 @@ await b('Use the recommended points').click();
 await at(2);
 for (const g of ['Deep dive', 'Name that tune', 'Four groups', 'Flag peek', 'Secret writing'])
   await p.getByRole('checkbox', { name: g, exact: true }).check();
-assert.deepEqual(await need(), [1100]);
+assert.deepEqual(await need(), [1350]);
 step('recommended points follow the games');
 await at(4);
 await p.getByLabel('Password to open it').fill('sesame street');
@@ -220,7 +220,7 @@ if (process.env.OLD_SONGS) {
   await p.locator('#out.ok').waitFor({ timeout: 60000 });
   step(await p.locator('#out').innerText());
 }
-assert.deepEqual(await need(), [500, 1000, 1550]);
+assert.deepEqual(await need(), [600, 1200, 1800]);
 await p.waitForTimeout(900);
 await shot('creator', true);
 await p.reload();
@@ -270,7 +270,7 @@ assert.match(await p.locator('.big').innerText(), /\d+ days \d\d:\d\d:\d\d/);
 step('password and opening date');
 await visit(online);
 await p.locator('.game').first().waitFor();
-assert.equal(await p.locator('.game').count(), 34);
+assert.equal(await p.locator('.game').count(), 40);
 step('a big gift from the online store');
 const [id, was] = [...shelf][0];
 shelf.clear();
@@ -288,10 +288,11 @@ shelf.clear();
 step('a gift that comes later opens by itself');
 await visit(link);
 await p.locator('.game').first().waitFor();
-assert.equal(await p.locator('.game').count(), 34);
+assert.equal(await p.locator('.game').count(), 40);
 await p.waitForTimeout(700);
 await shot('player');
-const game = (n) => p.locator('.game', { has: p.locator('b', { hasText: new RegExp(`^${n}$`) }) }).click();
+const game = (n) =>
+  p.locator('.game', { has: p.locator('b', { hasText: new RegExp(`^${n.replace('?', '\\?')}$`) }) }).click();
 const back = async () => {
   await b('Give up').click();
   await b('Back to the games').click();
@@ -492,9 +493,9 @@ const edit = (f) =>
   }, f);
 await edit({ plays: 30 });
 await p.reload();
-await p.getByText(/of 400 points/).waitFor();
-step('30 tries lower 500 points to 400');
-await edit({ plays: 1, best: ['wordle', 'tunes', 'groups', 'flags'] });
+await p.getByText(/of 480 points/).waitFor();
+step('30 tries lower 600 points to 480');
+await edit({ plays: 1, best: ['wordle', 'tunes', 'groups', 'flags', 'dive'] });
 await p.reload();
 await b('Open Reward 1').click();
 await p.getByText('AAAA-BBBB-CCCC').waitFor();

@@ -2,6 +2,35 @@
 
 The number is in `package.json`, and the start page shows it.
 
+## 0.7
+
+Seven new games, one of them about the two of you, gifts for children and five new looks.
+
+### New
+
+- **How well do you know me?** You write three questions or more about yourself or the two of you, with the right answer and wrong ones. After each answer they can read a few words from you. The creator has ideas for questions.
+- **Where is it?** Find cities and countries on a map without names. The closer you get, the more points.
+- **Shape of a country:** name it by its outline. After a wrong guess you see how far off it is and in which direction.
+- **Which year?** Set a slider to the year something happened. You can add dates of your own.
+- **Jigsaw** from your photos. Without them it shows a place that suits the look of the gift.
+- **Tower:** drop boxes on top of each other. What sticks out falls off.
+- **Shared picture:** two cards have exactly one picture in common. Find it before the time is up.
+- **Pick one for me:** a button above the games that chooses for them, first among those they haven't played.
+- **Gifts for children:** a tick in the step Games picks easy games and questions for about 6 to 10 years, more time, free hints and bigger buttons. You can still change it all, or take the tick away and get your settings back.
+- **Five looks:** wedding, anniversary, new baby, Mother's and Father's Day, new home. Each has its own landscape, opening and texts.
+
+### Changed
+
+- **More questions** where there were few: pixel pictures, computer commands and things for children, in English and in Polish.
+- **Gifts you made before** stay as they are. The new games wait unticked in the creator.
+
+### Fixed
+
+- **Pace** in the step Games looked like a thin, empty bar, because it took over the style of the recording meter.
+- **Shell shock** never accepted Ctrl+C, although that was the right answer, and the try couldn't be finished.
+- **Quickfire** took 5 points for removing two wrong answers even when hints are free.
+- **The landscapes** of some looks had dark windows and lamps that should shine.
+
 ## 0.6
 
 The games ask their questions in Polish, too, with words and answers a Polish player knows.

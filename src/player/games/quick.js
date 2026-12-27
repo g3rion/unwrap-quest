@@ -1,6 +1,6 @@
 import { tr } from '../../shared/i18n.js';
 import { h, btn, shuffle } from '../../shared/dom.js';
-import { P, draw } from '../state.js';
+import { D, P, draw } from '../state.js';
 import { fx } from '../fx.js';
 import { later } from '../loop.js';
 
@@ -8,10 +8,11 @@ export default function quick(u) {
   const qs = draw('quick', 10, P.quick);
   let i = 0,
     sc = 0,
-    cost = 0;
+    used = false;
+  const cost = D.hints === 'free' ? 0 : 5;
   u.rounds(qs.length);
   const next = () => {
-    if (i >= qs.length) return u.end((sc * 100) / qs.length - cost, tr`${sc} of ${qs.length} right.`);
+    if (i >= qs.length) return u.end((sc * 100) / qs.length - (used ? cost : 0), tr`${sc} of ${qs.length} right.`);
     const q = qs[i++];
     let done = false;
     u.say('');
@@ -24,7 +25,7 @@ export default function quick(u) {
       const good = !!(x && x.ok);
       if (good) sc++;
       u.pip(good ? 'full' : 'none');
-      u.set((sc * 100) / qs.length - cost, 'Score ');
+      u.set((sc * 100) / qs.length - (used ? cost : 0), 'Score ');
       fx(good ? 'ok' : 'bad');
       bs.forEach((b, j) => {
         b.disabled = true;
@@ -34,21 +35,24 @@ export default function quick(u) {
       if (!x) u.say(tr('Too slow.'), 'bad');
       later(next, 1100);
     };
-    const half = btn(tr('Remove two wrong answers (once, costs 5)'), () => {
-      if (done || u.over()) return;
-      cost = 5;
-      u.set((sc * 100) / qs.length - 5, 'Score ');
-      half.disabled = true;
-      shuffle(o.map((x, j) => j).filter((j) => !o[j].ok))
-        .slice(0, Math.max(1, o.length - 2))
-        .forEach((j) => (bs[j].disabled = true));
-    });
+    const half = btn(
+      cost ? tr('Remove two wrong answers (once, costs 5)') : tr('Remove two wrong answers (once)'),
+      () => {
+        if (done || u.over()) return;
+        used = true;
+        u.set((sc * 100) / qs.length - cost, 'Score ');
+        half.disabled = true;
+        shuffle(o.map((x, j) => j).filter((j) => !o[j].ok))
+          .slice(0, Math.max(1, o.length - 2))
+          .forEach((j) => (bs[j].disabled = true));
+      },
+    );
     u.turn();
     u.body.replaceChildren(
       h('p', { className: 'mut small', textContent: tr`Question ${i} of ${qs.length}, ${sc} right` }),
       h('h3', { textContent: q.q, style: 'margin-bottom:16px' }),
       h('div', { className: 'opts' }, ...bs),
-      cost ? '' : h('p', { style: 'margin:14px 0 0' }, half),
+      used ? '' : h('p', { style: 'margin:14px 0 0' }, half),
     );
     u.slide();
     u.timer(10, () => pick(null));

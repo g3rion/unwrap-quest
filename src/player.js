@@ -79,7 +79,7 @@ async function begin(gift, found) {
   put('gift:' + gift.id, { title: gift.title, at: Date.now(), ...found });
   setLang(gift.lang);
   open(gift);
-  setTheme(gift.theme);
+  setTheme(gift.theme, gift.kids);
   document.title = gift.title;
   // A soft lock: it goes by this computer's clock.
   if (gift.openAt > Date.now()) countdown(app, () => gift.openAt - Date.now(), before);

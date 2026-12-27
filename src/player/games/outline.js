@@ -1,0 +1,92 @@
+import { tr } from '../../shared/i18n.js';
+import { h, btn } from '../../shared/dom.js';
+import { P, draw } from '../state.js';
+import { was, start } from '../match.js';
+import { country, local, localPart } from '../countries.js';
+import { land, outline as shape, middle, partOf, km, heading } from '../map.js';
+import { later } from '../loop.js';
+import { move } from '../fx.js';
+const V = [20, 18, 16, 13, 10, 6];
+
+export default function outline(u) {
+  const all = draw('outline', 5, P.shapes, 0),
+    names = (n) => P.flags.find((f) => f.n[0] === n)?.n || [n],
+    WAYS = [
+      tr('to the north'),
+      tr('to the north-east'),
+      tr('to the east'),
+      tr('to the south-east'),
+      tr('to the south'),
+      tr('to the south-west'),
+      tr('to the west'),
+      tr('to the north-west'),
+    ];
+  let i = 0,
+    sum = 0;
+  const log = [];
+  u.rounds(all.length);
+  const next = () => {
+    if (i >= all.length) return u.end((sum * 5) / all.length, log.join('\n'));
+    const { n } = all[i++];
+    let miss = 0,
+      cost = 0;
+    const pic = h('div', { className: 'shape', role: 'img', ariaLabel: tr('The shape of a country') });
+    pic.innerHTML = `<svg viewBox="-6 -6 312 312" aria-hidden="true"><path fill-rule="evenodd" d="${shape(n)}"/></svg>`;
+    const go = (v) => {
+      v = Math.max(0, v - cost);
+      sum += v;
+      u.add((v * 5) / all.length, 20);
+      log.push(tr`${local(n)}: ${v} points`);
+      pic.classList.add(v ? 'known' : 'lost');
+      move(pic, [{ scale: 1 }, { scale: 1.06 }, { scale: 1 }], 380);
+      u.body.inert = true;
+      later(() => {
+        u.body.inert = false;
+        next();
+      }, 1100);
+    };
+    const wrong = (t) => {
+      if (++miss < V.length) return u.say(t, 'bad');
+      go(0);
+      u.say(tr`That was ${local(n)}.`, 'bad');
+    };
+    u.turn();
+    u.body.replaceChildren(
+      h('p', { className: 'mut small', textContent: tr`Country ${i} of ${all.length}` }),
+      pic,
+      u.ask(tr('Country'), (g) => {
+        const x = country(g, names(n));
+        if (x.ok) {
+          go(V[miss]);
+          return u.say(was(g, x) + tr('Correct.'), 'ok');
+        }
+        if (!x.name) return u.say(tr`“${g}” isn’t a country I know. That was free.`, 'bad');
+        // How far off the guess is, and which way to look
+        const there = land(x.of) && middle(x.of),
+          here = middle(n);
+        wrong(
+          was(g, x) +
+            (there
+              ? tr`Not ${x.name}. It lies about ${(Math.round(km(there, here) / 100) * 100 || 100).toLocaleString()} km ${WAYS[heading(there, here)]}.`
+              : tr`Not ${x.name}.`),
+        );
+      }),
+      h(
+        'div',
+        { className: 'row', style: 'margin-top:12px' },
+        btn(tr('Skip'), () => {
+          miss = V.length;
+          wrong('');
+        }),
+        u.hint(
+          3,
+          () => tr`${start(local(n), u.tried())} ${tr`Think ${localPart(partOf(n))}.`}`,
+          () => (cost = 3),
+        ),
+      ),
+    );
+    u.slide();
+  };
+  next();
+  u.timer(200, () => u.end((sum * 5) / all.length, tr('Out of time.\n') + log.join('\n')));
+}

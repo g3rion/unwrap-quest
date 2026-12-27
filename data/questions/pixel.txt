@@ -142,3 +142,116 @@
 🦌 = Deer | Reindeer | Rudolph | Stag | Moose ?? works one night a year
 🎅 = Santa | Santa Claus | Father Christmas | St Nicholas | Saint Nicholas | Saint Nick | Father Xmas ?? ho ho ho
 🎁 = Present | Gift | Box | Gift box | Parcel ?? it waits under the tree
+[kids]
+🐶 = Dog | Puppy | Doggy ?? it wags its tail
+🐱 = Cat | Kitten | Kitty ?? it says meow
+🐰 = Rabbit | Bunny | Hare ?? long ears
+🐸 = Frog | Toad ?? green, and it jumps
+🦁 = Lion ?? the king of animals
+🐷 = Pig | Piglet | Piggy ?? pink, with a curly tail
+🍓 = Strawberry ?? red and sweet
+🍌 = Banana ?? monkeys like it
+🍦 = Ice cream | Ice cream cone | Cone ?? it melts
+🎈 = Balloon ?? it flies away when you let go
+⭐ = Star ?? it shines at night
+🌈 = Rainbow ?? after the rain
+🚒 = Fire engine | Fire truck | Truck ?? it rushes to a fire
+🦖 = Dinosaur | T-Rex | Tyrannosaurus | Dino ?? it lived long ago
+🐼 = Panda | Bear ?? black and white
+🦒 = Giraffe ?? a very long neck
+☂️ = Umbrella ?? for the rain
+🧁 = Cupcake | Muffin | Cake ?? a small cake
+[world]
+🗻 = Mountain | Mount Fuji | Fuji | Volcano ?? high, with snow on top
+🌐 = Globe | World | Earth | Planet ?? you can turn it
+🏝️ = Island | Desert island | Beach ?? water on every side
+🐪 = Camel | Dromedary ?? the ship of the desert
+🕌 = Mosque ?? with a tall, thin tower
+🐨 = Koala | Bear ?? it sleeps in Australian trees
+[gaming]
+👻 = Ghost ?? Pac-Man runs from it
+🎲 = Die | Dice ?? six sides
+♟️ = Pawn | Chess piece | Chess ?? the smallest one on the board
+🧩 = Jigsaw | Puzzle | Jigsaw piece | Puzzle piece ?? one piece of many
+🃏 = Joker | Card | Playing card ?? it can stand for any card
+🧟 = Zombie | Undead ?? slow, and hungry for brains
+[tech]
+🔋 = Battery ?? always empty when you need it
+📷 = Camera ?? say cheese
+⌨️ = Keyboard ?? you type on it
+🤖 = Robot | Android ?? made of metal, and it obeys
+📡 = Satellite dish | Dish | Antenna | Aerial ?? it listens to the sky
+[gym]
+🥊 = Boxing glove | Glove | Boxing ?? worn in a ring
+🏊 = Swimmer | Swimming ?? in the water
+🏃 = Runner | Running | Jogger ?? faster than a walk
+🧘 = Yoga | Meditation ?? sitting still is the point
+[films]
+🦈 = Shark | Jaws ?? we need a bigger boat
+🤠 = Cowboy | Cowboy hat | Hat ?? rides into the sunset
+🦍 = Gorilla | King Kong | Ape | Monkey ?? climbed a skyscraper
+🧙 = Wizard | Magician | Gandalf ?? you shall not pass
+[music]
+🎷 = Saxophone | Sax ?? jazz loves it
+🪗 = Accordion ?? you pull it apart and push it together
+🎧 = Headphones | Earphones | Headset ?? only you can hear it
+🪕 = Banjo ?? country music, plucked
+[food]
+🥑 = Avocado ?? green, and good on toast
+🍍 = Pineapple ?? on a pizza, or never
+🥚 = Egg ?? laid by a hen
+🍿 = Popcorn ?? it jumps when it's hot
+🌶️ = Chilli | Chili | Pepper | Chilli pepper | Hot pepper ?? careful, hot
+🍯 = Honey | Honey pot | Jar ?? made by bees
+[nature]
+🐬 = Dolphin ?? clever, and it jumps out of the water
+🦩 = Flamingo ?? pink, on one leg
+🌻 = Sunflower | Flower ?? it turns to the light
+🐳 = Whale ?? the biggest of all
+🦅 = Eagle | Hawk | Bird ?? very good eyes
+[sport]
+⚽ = Football | Soccer ball | Ball | Soccer ?? eleven against eleven
+🎳 = Bowling | Bowling ball | Pins ?? strike
+⛸️ = Ice skate | Skate | Ice skates | Ice skating ?? a blade under the shoe
+🏓 = Table tennis | Ping pong | Bat | Paddle ?? a small table and a small ball
+🎯 = Dartboard | Darts | Target | Bullseye ?? hit the middle
+[books]
+🐋 = Whale | Moby Dick ?? a captain hunted it
+🕵️ = Detective | Spy | Sherlock Holmes ?? it was the butler
+🪄 = Magic wand | Wand ?? swish and flick
+[science]
+🔬 = Microscope ?? for very small things
+🌋 = Volcano ?? it sleeps, until it doesn't
+🪐 = Saturn | Planet ?? it has rings
+🦠 = Virus | Microbe | Bacteria | Germ ?? too small to see
+[history]
+👑 = Crown ?? it's put on at a coronation
+🛶 = Canoe | Kayak | Boat ?? you move it with a paddle
+📯 = Horn | Post horn ?? the postman blew it
+[travel]
+🚂 = Train | Steam train | Locomotive | Steam engine | Engine ?? it goes choo choo
+🛳️ = Ship | Cruise ship | Ferry | Boat ?? a hotel on the water
+🎡 = Ferris wheel | Big wheel | Wheel ?? London has a famous one
+🗺️ = Map | World map ?? folding it back is the hard part
+[cars]
+🏎️ = Racing car | Race car | Formula One | F1 car | Car ?? pit stop
+🚕 = Taxi | Cab ?? follow that car
+🚲 = Bicycle | Bike ?? the only one here without an engine
+[home]
+🔑 = Key ?? under the doormat
+🛁 = Bath | Bathtub | Tub ?? with a rubber duck
+🪴 = Plant | Pot plant | Houseplant | Potted plant ?? water me
+🔧 = Wrench | Spanner ?? for nuts and bolts
+[fashion]
+👜 = Handbag | Bag | Purse ?? everything is in there
+💄 = Lipstick ?? for the mouth
+👔 = Shirt | Tie | Shirt and tie ?? for the office
+👢 = Boot | Boots ?? up to the knee
+[cartoons]
+🐭 = Mouse | Mickey | Mickey Mouse ?? Disney began with one
+🦆 = Duck | Donald | Donald Duck ?? no trousers
+🍯 = Honey | Honey pot ?? a bear with a red shirt loves it
+[myths]
+🧌 = Troll ?? under a bridge
+👹 = Ogre | Demon | Monster | Oni ?? big, red and angry
+🌙 = Moon | Crescent | Crescent moon ?? werewolves wait for it

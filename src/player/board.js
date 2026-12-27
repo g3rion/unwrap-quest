@@ -1,5 +1,5 @@
 import { tr, getLang } from '../shared/i18n.js';
-import { h, btn } from '../shared/dom.js';
+import { h, btn, rnd, shuffle } from '../shared/dom.js';
 import { screen } from '../shared/screen.js';
 import { watch } from '../shared/unfold.js';
 import { sure } from '../shared/dialog.js';
@@ -9,7 +9,7 @@ import { face, clock, grouped } from '../shared/games.js';
 import { gameIcon } from '../shared/icons.js';
 import { safeUrl } from '../shared/gift.js';
 import { D, S, save, sync, reset, total, next, needs, opened, rest, resting } from './state.js';
-import { leave, every } from './loop.js';
+import { leave, every, later } from './loop.js';
 import { fx, move, calm, confetti, soundBtn } from './fx.js';
 import { manual, PLAYER } from '../shared/manual.js';
 import { opening } from './opening.js';
@@ -267,6 +267,38 @@ export function before() {
   );
   scrollTo(0, 0);
 }
+// A light runs over the tiles, slows down and stops on a game. New games come before the ones they have played.
+let rolling = 0;
+function anyGame(g) {
+  if (rolling && g.contains(rolling)) return;
+  const open = [...g.querySelectorAll('.game:not(:disabled)')],
+    fresh = open.filter((e) => !S.plays[e.dataset.game]),
+    all = fresh.length ? fresh : open.length > 1 ? open.filter((e) => e.dataset.game !== S.any) : open;
+  if (!all.length) return;
+  const it = all[rnd(all.length)];
+  S.any = it.dataset.game;
+  if (calm) return it.click();
+  rolling = it;
+  const way = [...shuffle(open.filter((e) => e !== it)).slice(0, 9), it];
+  it.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  let on,
+    i = 0;
+  const hop = () => {
+    on?.classList.remove('lit');
+    if (!g.isConnected) return (rolling = 0);
+    on = way[i++];
+    on.classList.add('lit');
+    fx('tick');
+    if (i < way.length) return later(hop, 60 + i * i * 3.5);
+    move(on, [{ scale: 1 }, { scale: 1.12 }, { scale: 1 }], { duration: 420, easing: 'ease-out' });
+    later(() => {
+      rolling = 0;
+      // Somebody may have started another tab or game meanwhile.
+      if (g.isConnected && !on.disabled) on.click();
+    }, 620);
+  };
+  hop();
+}
 let back, trying, gift, was, last;
 export function board(goBack = back, preview = trying) {
   back = goBack;
@@ -433,7 +465,7 @@ export function board(goBack = back, preview = trying) {
     app.append(
       h('h2', { textContent: now ? tr('Pick a game') : tr('Play on, just for fun'), style: 'margin:26px 0 6px' }),
       h('p', {
-        className: 'mut',
+        className: 'mut center',
         textContent: [
           tr(
             'Each game gives up to 100 points, and only your best score counts. Points carry over to the next reward.',
@@ -444,6 +476,13 @@ export function board(goBack = back, preview = trying) {
           .filter(Boolean)
           .join(' '),
       }),
+      D.games.length > 2
+        ? h(
+            'p',
+            { className: 'center any' },
+            btn(tr('🎲 Pick one for me'), () => anyGame(g)),
+          )
+        : '',
       g,
     );
   }

@@ -16,7 +16,7 @@ const make = async () => {
 };
 const tryOut = (gift, waiting) => {
   open(gift, { preview: true });
-  setTheme(gift.theme);
+  setTheme(gift.theme, gift.kids);
   enter(make);
   if (waiting) return rehearse(document.getElementById('app'), back);
   board(back, true);

@@ -69,6 +69,21 @@ export function hide() {
   if (still || home) return old.remove();
   old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' }).onfinish = () => old.remove();
 }
+// One picture to keep, for the jigsaw: a scene that has been moving for a while, as a data: address.
+export function snap({ scene: name, season, time, w, h }) {
+  hide();
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  Object.assign(stage, { season, look: LOOKS[season], time, now: 0, x: c.getContext('2d'), density: 1 });
+  Object.assign(stage, { W: w, H: h, phone: w < 700, words: null, blocks: [] });
+  Object.assign(stage.mouse, { x: -999, y: -999 });
+  clearBits();
+  scene = SCENES[name];
+  scene.start();
+  for (let i = 0; i < 90; i++) scene.draw(0.04);
+  return c.toDataURL('image/jpeg', 0.9);
+}
 function size(first) {
   const { density: d } = stage;
   stage.W = innerWidth;

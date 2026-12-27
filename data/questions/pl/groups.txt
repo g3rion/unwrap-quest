@@ -167,3 +167,19 @@ Ozdoby na choinkę: Bombka, Łańcuch, Światełka, Czubek
 Świąteczne słodycze: Piernik, Makowiec, Marcepan, Keks
 Filmy na święta: Kevin sam w domu, Grinch, Szklana pułapka, Ekspres polarny
 Szopka: Pasterz, Żłóbek, Osiołek, Trzej Królowie
+[kids]
+Zwierzęta na wsi: Krowa, Świnia, Kura, Koza
+W piórniku: Ołówek, Gumka, Linijka, Kredka
+Na twarzy: Nos, Usta, Oko, Broda
+Na nogi: Skarpety, Kapcie, Kozaki, Sandały
+Zimowe zabawy: Sanki, Bałwan, Narty, Śnieżka
+Lata po niebie: Latawiec, Samolot, Ptak, Balon
+Słodkie rzeczy: Czekolada, Miód, Dżem, Lizak
+Mieszkają w morzu: Delfin, Krab, Rekin, Rozgwiazda
+Rodzina: Mama, Tata, Siostra, Dziadek
+Na placu zabaw: Huśtawka, Zjeżdżalnia, Piaskownica, Karuzela
+Kolory: Czerwony, Niebieski, Zielony, Różowy
+Pogoda: Deszcz, Śnieg, Wiatr, Mgła
+Warzywa: Marchewka, Ziemniak, Ogórek, Burak
+W łazience: Mydło, Ręcznik, Wanna, Szczoteczka
+Instrumenty: Bęben, Pianino, Gitara, Flet

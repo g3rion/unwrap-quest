@@ -7,6 +7,7 @@ import { FMT, tipOff } from '../shared/questions.js';
 import { norm, list } from '../shared/text.js';
 import { questionsFor, withOwn, listsIn } from '../shared/content.js';
 import { fromOldWav } from './audio.js';
+import { KIDS } from './sets.js';
 const WORDS =
   'jolly candle ribbon turnip walrus pickle badger lantern goblin kettle marble otter velvet falcon hammer jacket magnet noodle oyster pepper rocket teapot violin yogurt anchor bucket cactus donkey engine feather garlic helmet island ladder napkin orange puddle rabbit walnut wizard acorn blanket copper dragon fiddle glacier harbor jungle lemon meadow nutmeg pebble'.split(
     ' ',
@@ -83,6 +84,7 @@ export const fresh = () => ({
   rest: '',
   minutes: 0, // how long they should play, 0 leaves it to the number of games
   off: [],
+  had: Object.keys(GAMES), // the games there were when this gift was opened last
   packs: {},
   more: {}, // own questions, see own.js
   only: [],
@@ -90,11 +92,42 @@ export const fresh = () => ({
   songs: [],
   pics: [],
   ownPics: false,
+  photos: [], // for the jigsaw
+  kids: false, // for a child, see forChild()
 });
+// Fewer games, easy questions and more time. What was picked before comes back when the giver changes their mind.
+const CHOICES = ['off', 'topics', 'easy', 'subs', 'level', 'hints', 'autoTopic'];
+export function forChild(st, on) {
+  if (on === st.kids) return;
+  st.kids = on;
+  if (on) {
+    st.before = Object.fromEntries(CHOICES.map((k) => [k, st[k]]));
+    Object.assign(st, {
+      off: Object.keys(GAMES).filter((id) => !KIDS.includes(id)),
+      topics: ['kids'],
+      easy: ['kids'],
+      subs: {},
+      level: 'easy',
+      hints: 'free',
+      autoTopic: false,
+    });
+  } else {
+    Object.assign(st, st.before);
+    delete st.before;
+  }
+}
 
 // A gift from the shelf or from a copy. Before 0.6 the questions were English in every gift, and one that somebody plays
 // already has to keep them.
-export const restored = (d) => ({ ...fresh(), lang: 'en', ask: d.lang === 'pl' ? 'en' : '', ...d });
+// Games that came with a newer version are there to pick, but they don't join a gift by themselves. Until 0.6 there were 34.
+export function restored(d) {
+  const st = { ...fresh(), lang: 'en', ask: d.lang === 'pl' ? 'en' : '', ...d },
+    all = Object.keys(GAMES),
+    had = d.had || all.slice(0, 34);
+  st.off = [...st.off, ...all.filter((id) => !had.includes(id) && !st.off.includes(id))];
+  st.had = all;
+  return st;
+}
 // What stops the gift from being sent. `at` names the field (see checks.js) and `text` says it in plain words. `note` is
 // shorter, for the field itself. `soon` is a hint for whoever is typing there right now, and `now` marks what is
 // wrong at once, not only when somebody has left the field empty.
@@ -170,7 +203,10 @@ export function extras(st) {
   for (const id of Object.keys(FMT))
     if ((USES[id] || [id]).some((g) => games.includes(g))) bad[id].forEach((text) => add('pack-' + id, text));
   const words = withOwn('wordle', questions.wordle, st);
+  if (games.includes('know') && st.more.know.length < KNOW)
+    add('more-know', tr`How well do you know me? needs ${KNOW} questions or more.`);
   for (const id in st.more) {
+    if (!FMT[id]) continue;
     const min = FMT[id][2];
     if ((USES[id] || [id]).some((g) => games.includes(g)) && withOwn(id, questions[id], st).length < min)
       add('more-' + id, tr`${tr(FMT[id][0])}: needs at least ${min} entries.`);
@@ -187,12 +223,14 @@ export function extras(st) {
 }
 // Songs with a clip. Name that tune is only in the gift when there are some.
 export const ready = (st) => st.songs.filter((s) => s.clips?.[s.pick]);
+const KNOW = 3;
 export const picked = (st) =>
   Object.keys(GAMES).filter(
     (g) =>
       !st.off.includes(g) &&
       (g !== 'shell' || st.topics.includes('tech') || st.packs.shell !== undefined || st.more?.shell?.length) &&
-      (g !== 'tunes' || ready(st).length),
+      (g !== 'tunes' || ready(st).length) &&
+      (g !== 'know' || st.more?.know?.length),
   );
 const USES = {
   wordle: ['wordle', 'scramble', 'cipher', 'search'],
@@ -257,6 +295,7 @@ export function toGift(st) {
     mercy: st.mercy,
     level: st.level,
     hints: st.hints,
+    ...(st.kids && { kids: true }),
     ...(st.rest && { rest: +st.rest }),
     topics: st.topics,
     ...(easy.length && { easy }),
@@ -277,6 +316,7 @@ export function toGift(st) {
       ownSongs: true,
       songs: songs.map((s) => ({ n: bar(s.n), hint: s.hint.trim(), wav: s.clips[s.pick] })),
     });
+  if (st.photos.length && games.includes('jigsaw')) gift.photos = st.photos;
   if (st.pics.length && games.includes('pixel'))
     Object.assign(gift, { ownPics: st.ownPics, pics: st.pics.map((p) => ({ n: bar(p.n), img: p.img })) });
   return gift;

@@ -109,6 +109,64 @@ const SCENES = {
   },
   graduation: { ...present('#27407f', '#f7d774'), out: ['🎓', '⭐', '🏅', '✨'] },
 };
+Object.assign(SCENES, {
+  wedding: {
+    // A box with two rings.
+    back:
+      '<g fill="none" stroke-width="7"><circle cx="88" cy="104" r="20" stroke="#f0d48a"/><circle cx="114" cy="104" r="20" stroke="#fff1cf"/></g>' +
+      path('M108 74h12l6 7-12 12-12-12z', '#cfeaff'),
+    body: rect(52, 112, 96, 58, '#f3e4d8', 12) + rect(52, 112, 96, 10, '#d9b98a', 0) + dot(100, 146, 7, '#d9b98a'),
+    lid: path('M52 114V96a30 30 0 0 1 30-26h36a30 30 0 0 1 30 26v18z', '#fbf1e8') + rect(52, 108, 96, 6, '#d9b98a', 0),
+    hinge: true,
+    out: ['💍', '🕊️', '💐', '✨'],
+  },
+  anniversary: {
+    // A bottle, and the cork flies off.
+    body:
+      path('M86 66h28v26c0 14 18 18 18 40v40a8 8 0 0 1-8 8H76a8 8 0 0 1-8-8v-40c0-22 18-26 18-40z', '#2c5b45') +
+      rect(84, 62, 32, 20, '#e8b070', 3) +
+      rect(74, 128, 52, 32, '#f7e6cf', 3) +
+      path('M100 153c-15-10-12-19-5-19 3 0 5 3 5 4 0-1 2-4 5-4 7 0 10 9-5 19z', '#b03a52'),
+    lid: path('M88 62V46a12 9 0 0 1 24 0v16z', '#d8b48a') + rect(86, 56, 28, 6, '#e8b070', 2),
+    out: ['🥂', '❤️', '✨', '🌹'],
+  },
+  baby: {
+    // A toy box with a duck looking out.
+    back:
+      dot(100, 98, 24, '#ffd94a') +
+      dot(108, 92, 3.5, '#3a2c08') +
+      path('M120 96l18 5-18 6z', '#ff9a3c') +
+      dot(88, 80, 5, '#ffd94a'),
+    body:
+      rect(56, 112, 88, 62, '#7cc4e8', 8) +
+      rect(64, 124, 22, 22, '#fff', 4) +
+      rect(90, 138, 22, 22, '#ffe08a', 4) +
+      rect(116, 124, 20, 20, '#ffb3c4', 4),
+    lid: rect(50, 98, 100, 18, '#a8dcf4', 8) + dot(100, 96, 7, '#ffe08a'),
+    out: ['🍼', '🧸', '⭐', '👶'],
+  },
+  parents: {
+    // A teapot.
+    body:
+      path('M60 122c0-14 80-14 80 0 14 30 0 52-40 52s-54-22-40-52z', '#e58a5a') +
+      path('M58 132c-20-2-24-18-34-20l-2 9c10 6 14 26 36 28z', '#e58a5a') +
+      '<path d="M140 126c30-6 30 34 0 32" fill="none" stroke="#e58a5a" stroke-width="9"/>' +
+      path('M100 162c-22-14-17-28-8-28 5 0 8 4 8 6 0-2 3-6 8-6 9 0 14 14-8 28z', '#fff1df'),
+    lid: path('M66 116c4-22 64-22 68 0z', '#c96f42') + dot(100, 92, 8, '#fff1df'),
+    out: ['☕', '❤️', '🌷', '✨'],
+  },
+  home: {
+    // A small house. The roof comes off.
+    body:
+      rect(58, 112, 84, 62, '#f0dcc0', 2) +
+      rect(90, 136, 22, 38, '#a65f3a', 2) +
+      dot(107, 156, 2.5, '#ffe08a') +
+      rect(66, 124, 18, 18, '#ffd46a', 2) +
+      rect(118, 124, 18, 18, '#ffd46a', 2),
+    lid: path('M46 114l54-50 54 50z', '#c8553d') + rect(120, 70, 13, 26, '#8d3b2a', 1),
+    out: ['🔑', '🪴', '🏡', '✨'],
+  },
+});
 const g = (inner) => {
   const e = h('div', { className: 'part' });
   e.innerHTML = `<svg viewBox="0 0 200 200" aria-hidden="true">${inner}</svg>`;

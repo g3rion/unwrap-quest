@@ -67,9 +67,45 @@ export const THEMES = {
     intro: 'One last test, and this one is fun. Win points to open your reward.',
     confetti: ['#f7d774', '#ffffff', '#9db7ff'],
   },
+  wedding: {
+    name: 'Wedding',
+    title: 'To the two of you!',
+    intro: 'The rings are on, the cake is cut. Now play together for your present.',
+    confetti: ['#fff4e2', '#e8cd97', '#f3c6cf'],
+  },
+  anniversary: {
+    name: 'Anniversary',
+    title: 'Another year of us',
+    intro: 'We’ve come a long way together. A few games, and there’s something waiting at the end.',
+    fall: ['✦', '♥', '·'],
+    tint: '#f0b58d',
+  },
+  baby: {
+    name: 'New baby',
+    title: 'Welcome, little one!',
+    intro: 'Somebody very small has arrived. Play in a quiet moment, and a present is yours.',
+    fall: ['☁', '★', '·'],
+    tint: '#ffe08a',
+  },
+  parents: {
+    name: 'Mother’s and Father’s Day',
+    title: 'For the best one there is',
+    intro: 'You’ve always had time to play with me. Today it’s your turn.',
+    fall: ['♥', '❀'],
+    tint: '#ffb27a',
+  },
+  home: {
+    name: 'New home',
+    title: 'Welcome home!',
+    intro: 'The boxes can wait a little. Play, and there’s something for the new place.',
+    fall: ['✦', '·', '·'],
+    tint: '#ffc56b',
+  },
 };
 let stop = () => {};
-export function setTheme(id) {
+// `kids` makes everything a bit bigger, for gifts for children.
+export function setTheme(id, kids = false) {
+  document.body.classList.toggle('kids', kids);
   stop();
   if (!THEMES[id]) id = 'neutral';
   const t = THEMES[id];

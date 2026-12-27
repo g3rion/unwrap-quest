@@ -144,4 +144,38 @@ export const HOW = {
     'Tap a difference in either picture. Wrong taps cost points.',
   ],
   pest: ['Tap the monsters as soon as they pop up.', 'Leave the presents alone, they cost you points.'],
+  know: [
+    'These questions come from the person who made this gift, and they are about the two of you.',
+    'Pick an answer. When it’s wrong, you get one more try for fewer points.',
+  ],
+  place: [
+    'You get the name of a city or a country, and a map.',
+    'Tap where you think it is. You can move the pin until you press Here!',
+    'The closer you are, the more points you get.',
+  ],
+  outline: [
+    'You see the shape of a country. Type its name.',
+    'After a wrong guess you learn how far away that country is, and in which direction the right one lies.',
+    'Six tries for each shape. The sooner, the more points.',
+  ],
+  year: [
+    'You read what happened. Slide to the year you think it was.',
+    'The buttons move it by one year or by ten.',
+    'You don’t have to hit it exactly. Every year off costs a little.',
+  ],
+  jigsaw: [
+    'The picture is cut into pieces that lie in the wrong places.',
+    'Drag a piece onto another one, or tap both. They change places.',
+    'Pieces that belong together lose the line between them. The fewer moves, the better.',
+  ],
+  tower: [
+    'A box slides from side to side. Tap or press space to drop it.',
+    'What sticks out over the edge is cut off, so the next box gets narrower.',
+    'Three in a row exactly on top, and it grows back a little.',
+  ],
+  common: [
+    'There are always two round cards, and exactly one picture is on both.',
+    'Find it and tap it on either card. The pictures can be turned and in another size.',
+    'A wrong tap costs a few points.',
+  ],
 };

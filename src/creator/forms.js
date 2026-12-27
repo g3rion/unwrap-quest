@@ -54,6 +54,45 @@ export const FORMS = {
     read: (v) => v.e && bar(v.answer).length && { e: v.e, n: bar(v.answer) },
     show: (e) => [e.e, e.n[0]],
   },
+  year: {
+    fields: [
+      ['q', 'What happened', 'for example: we met'],
+      ['y', 'Year', ''],
+    ],
+    read: (v) => v.q && /^\d{1,4}$/.test(v.y) && { q: v.q, y: +v.y },
+    show: (e) => [e.q, String(e.y)],
+    wrong: 'Write what happened, and the year as a number.',
+  },
+  know: {
+    fields: [
+      ['q', 'Question', ''],
+      ['right', 'Right answer', ''],
+      ['a', 'Wrong answer', ''],
+      ['b', 'Wrong answer', 'optional'],
+      ['c', 'Wrong answer', 'optional'],
+      ['say', 'What you want to add', 'optional, they read it after the answer'],
+    ],
+    read: (v) =>
+      v.q && v.right && v.a && { q: v.q, a: [v.right, v.a, v.b, v.c].filter(Boolean), ...(v.say && { say: v.say }) },
+    show: (e) => [e.q, e.a[0]],
+    // Beginnings to pick from, when nothing comes to mind.
+    ideas: [
+      'Where did we meet?',
+      'What was the first film we saw together?',
+      'What do I order most often?',
+      'What am I afraid of?',
+      'What would I take to a desert island?',
+      'What did I want to be as a child?',
+      'Which song do I sing when nobody listens?',
+      'What annoys me the most?',
+      'Where would I like to go with you?',
+      'What was the funniest thing that happened to us?',
+      'What do I do first in the morning?',
+      'Which of my habits do you know best?',
+      'What was my first job?',
+      'What could I eat every day?',
+    ],
+  },
   shell: {
     fields: [['q', 'Task', ''], ['answer', 'Command', 'other commands after a |'], HINT],
     read: (v) => v.q && bar(v.answer).length && { q: v.q, a: bar(v.answer) },
@@ -64,4 +103,5 @@ export const FORMS = {
 export const formTexts = Object.values(FORMS).flatMap((f) => [
   ...f.fields.flatMap((x) => x.slice(1)),
   f.wrong || 'Fill in the fields that aren’t optional.',
+  ...(f.ideas || []),
 ]);

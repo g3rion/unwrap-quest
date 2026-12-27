@@ -1,0 +1,196 @@
+[general]
+Pierwszy człowiek staje na Księżycu = 1969
+Upada mur berliński = 1989
+Tonie Titanic = 1912
+W Paryżu otwiera się wieża Eiffla = 1889
+Do sklepów trafia pierwszy iPhone = 2007
+Polska wchodzi do Unii Europejskiej = 2004
+Kolumb dociera do Ameryki = 1492
+Kończy się druga wojna światowa = 1945
+Karol Wojtyła zostaje papieżem = 1978
+Powstaje gra Tetris = 1984
+W Polsce działają pierwsze strony Naszej Klasy = 2006
+Startuje Facebook = 2004
+Startuje Wikipedia = 2001
+Na YouTube trafia pierwszy film = 2005
+Lego patentuje klocek, który trzyma się innych = 1958
+Powstaje kostka Rubika = 1974
+Rodzi się owca Dolly, pierwszy sklonowany ssak = 1996
+Ludzie pierwszy raz zdobywają Mount Everest = 1953
+Rusza warszawskie metro = 1995
+Do sprzedaży trafia pierwsza lalka Barbie = 1959
+[world]
+Powstaje Sudan Południowy = 2011
+Brazylia ogłasza niepodległość = 1822
+Indie odzyskują niepodległość = 1947
+Otwiera się Kanał Sueski = 1869
+Otwiera się Kanał Panamski = 1914
+Czechosłowacja dzieli się na dwa państwa = 1993
+Wielka Brytania opuszcza Unię Europejską = 2020
+Kanada dostaje flagę z liściem klonu = 1965
+[gaming]
+W Japonii pojawia się Pac-Man = 1980
+Wychodzi Super Mario Bros. = 1985
+Wychodzi pierwszy Wiedźmin na komputery = 2007
+Wychodzi Wiedźmin 3: Dziki Gon = 2015
+Wychodzi Cyberpunk 2077 = 2020
+W Japonii do sklepów trafia pierwsze PlayStation = 1994
+Minecraft wychodzi w wersji 1.0 = 2011
+Wychodzi Gothic = 2001
+Wychodzi The Sims = 2000
+[tech]
+Linus Torvalds publikuje pierwszego Linuksa = 1991
+Do sklepów trafia Windows 95 = 1995
+Powstaje firma Google = 1998
+Startuje Allegro = 1999
+Startuje komunikator Gadu-Gadu = 2000
+Do sklepów trafia pierwszy Macintosh = 1984
+ChatGPT otwiera się dla wszystkich = 2022
+Do sklepów trafia pierwsze Raspberry Pi = 2012
+[gym]
+W Atenach odbywają się pierwsze nowożytne igrzyska olimpijskie = 1896
+Arnold Schwarzenegger pierwszy raz wygrywa Mr. Olympia = 1970
+Mariusz Pudzianowski pierwszy raz zostaje najsilniejszym człowiekiem świata = 2002
+Odbywa się pierwszy konkurs Mr. Olympia = 1965
+Irena Szewińska zdobywa olimpijskie złoto na 400 metrów w Montrealu = 1976
+[films]
+Do kin wchodzą pierwsze Gwiezdne wojny = 1977
+Do kin wchodzi Titanic Jamesa Camerona = 1997
+Do kin wchodzą Krzyżacy Aleksandra Forda = 1960
+Do kin wchodzi Seksmisja = 1984
+Do kin wchodzi Miś = 1981
+Ida dostaje Oscara = 2015
+Do kin wchodzi Park Jurajski = 1993
+Do kin wchodzi Matrix = 1999
+Do kin wchodzi Kiler = 1997
+[series]
+Startuje serial Przyjaciele = 1994
+Startuje Gra o tron = 2011
+Startuje Breaking Bad = 2008
+Startuje serial Klan = 1997
+Startuje M jak miłość = 2000
+Startuje Ranczo = 2006
+Startuje Świat według Kiepskich = 1999
+Startuje Stranger Things = 2016
+[music]
+Michael Jackson wydaje Thriller = 1982
+ABBA wygrywa Eurowizję z Waterloo = 1974
+Queen wydaje Bohemian Rhapsody = 1975
+Edyta Górniak zajmuje drugie miejsce na Eurowizji = 1994
+Odbywa się pierwszy Konkurs Chopinowski = 1927
+Odbywa się pierwszy Przystanek Woodstock = 1995
+Nirvana wydaje Nevermind = 1991
+Rodzi się Fryderyk Chopin = 1810
+[food]
+Pierwszy raz sprzedają Coca-Colę = 1886
+W Polsce otwiera się pierwszy McDonald's = 1992
+W Japonii powstaje zupa instant = 1958
+W Monachium odbywa się pierwszy Oktoberfest = 1810
+Wychodzi pierwszy przewodnik Michelin = 1900
+W Wadowicach papież wspomina kremówki = 1999
+[nature]
+Yellowstone zostaje pierwszym parkiem narodowym = 1872
+Darwin wydaje O powstawaniu gatunków = 1859
+Pada ostatni tur, w Puszczy Jaktorowskiej = 1627
+Wybucha wulkan Krakatau = 1883
+Przez południe i zachód Polski przechodzi powódź tysiąclecia = 1997
+Powstaje Greenpeace = 1971
+[sport]
+W Urugwaju odbywają się pierwsze piłkarskie mistrzostwa świata = 1930
+Polska i Ukraina goszczą Euro = 2012
+Adam Małysz wygrywa Turniej Czterech Skoczni = 2001
+Justyna Kowalczyk zdobywa olimpijskie złoto w Vancouver = 2010
+Iga Świątek pierwszy raz wygrywa Roland Garros = 2020
+Robert Kubica wygrywa Grand Prix Kanady = 2008
+Polscy siatkarze zostają mistrzami świata u siebie = 2014
+Polska remisuje na Wembley = 1973
+[books]
+Wychodzi pierwszy Harry Potter = 1997
+Wychodzi Mały Książę = 1943
+Adam Mickiewicz wydaje Pana Tadeusza = 1834
+Henryk Sienkiewicz dostaje Nobla = 1905
+Wisława Szymborska dostaje Nobla = 1996
+Wychodzi Rok 1984 Orwella = 1949
+Stanisław Lem wydaje Solaris = 1961
+Wychodzi Hobbit = 1937
+[science]
+Jurij Gagarin leci w kosmos = 1961
+Mirosław Hermaszewski leci w kosmos = 1978
+Sławosz Uznański-Wiśniewski leci na stację kosmiczną = 2025
+Maria Skłodowska-Curie dostaje pierwszego Nobla = 1903
+Ukazuje się dzieło Kopernika O obrotach = 1543
+Röntgen odkrywa promienie X = 1895
+Fleming odkrywa penicylinę = 1928
+Pluton przestaje być planetą = 2006
+[history]
+Bitwa pod Grunwaldem = 1410
+Chrzest Polski = 966
+Uchwalenie Konstytucji 3 maja = 1791
+Polska odzyskuje niepodległość = 1918
+Odsiecz wiedeńska = 1683
+Wybuch powstania warszawskiego = 1944
+Wybuch powstania styczniowego = 1863
+Pierwszy rozbiór Polski = 1772
+W Stoczni Gdańskiej podpisują porozumienia sierpniowe = 1980
+Wybucha rewolucja francuska = 1789
+[travel]
+Otwiera się tunel pod kanałem La Manche = 1994
+Bracia Wright odrywają się od ziemi = 1903
+Zaczyna jeździć kolejka na Kasprowy Wierch = 1936
+Concorde leci ostatni raz = 2003
+Z Paryża rusza pierwszy Orient Express = 1883
+Pendolino zaczyna wozić pasażerów w Polsce = 2014
+W Dubaju otwiera się Burdż Chalifa = 2010
+[cars]
+Karl Benz patentuje swój samochód = 1886
+Do sprzedaży trafia Ford T = 1908
+Z fabryki wyjeżdża pierwszy Fiat 126p z Bielska-Białej = 1973
+Z fabryki wyjeżdża pierwszy Polonez = 1978
+Z taśmy schodzi pierwsza Syrena = 1957
+Do sprzedaży trafia pierwszy Volkswagen Golf = 1974
+Do sprzedaży trafia pierwszy Ford Mustang = 1964
+Rusza pierwszy sezon mistrzostw świata Formuły 1 = 1950
+[home]
+Otwiera się pierwszy sklep IKEA, w Szwecji = 1958
+Edison pokazuje ludziom swoją żarówkę = 1879
+Do sklepów trafia Roomba, odkurzacz, który jeździ sam = 2002
+Ignacy Łukasiewicz zapala lampę naftową w lwowskim szpitalu = 1853
+W Polsce otwiera się pierwszy sklep Lidl = 2002
+[fashion]
+Świat pierwszy raz widzi bikini = 1946
+Levi's patentuje dżinsy z nitami = 1873
+Coco Chanel wypuszcza perfumy No. 5 = 1921
+Do sklepów trafiają pierwsze Air Jordany = 1985
+Pierwszy raz sprzedają Crocsy = 2002
+Marka Nike dostaje swoją nazwę = 1971
+[cartoons]
+Myszka Miki pojawia się w Parowcu Willie = 1928
+Disney pokazuje Królewnę Śnieżkę = 1937
+Do telewizji trafia pierwszy odcinek Bolka i Lolka = 1963
+Do telewizji trafia pierwszy odcinek Reksia = 1967
+Do kin wchodzi Król Lew = 1994
+Do kin wchodzi Shrek = 2001
+Do kin wchodzi Kraina lodu = 2013
+Wychodzi pierwszy komiks z Asteriksem = 1959
+[myths]
+Bracia Grimm wydają swoje pierwsze baśnie = 1812
+Howard Carter znajduje grób Tutanchamona = 1922
+Schliemann zaczyna wielkie wykopaliska w Troi = 1871
+Gazeta drukuje słynne zdjęcie potwora z Loch Ness = 1934
+Jan Parandowski wydaje Mitologię = 1924
+Do kin wchodzi pierwszy Thor Marvela = 2011
+[christmas]
+Dickens wydaje Opowieść wigilijną = 1843
+Do kin wchodzi Kevin sam w domu = 1990
+Wham! wydaje Last Christmas = 1984
+Pierwszy raz śpiewają Cichą noc = 1818
+Do kin wchodzą Listy do M. = 2011
+Pierwszy raz tańczą Dziadka do orzechów = 1892
+Mariah Carey wydaje All I Want for Christmas Is You = 1994
+[kids]
+Pierwszy człowiek staje na Księżycu = 1969
+W Japonii wychodzą pierwsze Pokémony = 1996
+Do kin wchodzi Toy Story = 1995
+Do kin wchodzi Kraina lodu = 2013
+Lego patentuje klocek, który trzyma się innych = 1958
+Do telewizji trafia pierwszy odcinek Reksia = 1967

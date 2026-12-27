@@ -117,6 +117,17 @@ export const FMT = {
       return { e, n: bar(a) };
     },
   ],
+  year: [
+    'Which year',
+    'Event = year. The years can go back as far as you like.',
+    5,
+    (l) => {
+      const i = l.lastIndexOf('='),
+        y = l.slice(i + 1).trim();
+      need(i > 0 && /^\d{1,4}$/.test(y));
+      return { q: l.slice(0, i).trim(), y: +y };
+    },
+  ],
   tunes: [
     'Name that tune',
     'Title | other title = speed | notes',

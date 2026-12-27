@@ -219,3 +219,13 @@ export const read = (g, right, list, loose = true) => {
   return b ? { name: b.e[0], typo: b.e[0] } : {};
 };
 export const was = (g, r) => (r.typo ? tr`Read “${g}” as ${r.typo}. ` : '');
+// A command as it counts: without sudo, with the letters after a dash in any order. Phones like to start with a capital,
+// so the first letter can be either, and so can all of Ctrl+C.
+export const cmd = (s) =>
+  s
+    .trim()
+    .replace(/^sudo\s+/i, '')
+    .replace(/^[A-Z]/, (c) => c.toLowerCase())
+    .replace(/^ctrl\b.*/i, (c) => c.toLowerCase())
+    .replace(/\s+/g, ' ')
+    .replace(/ -([A-Za-z]+)(?= |$)/g, (_, f) => ' -' + [...f].sort().join(''));

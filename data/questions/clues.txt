@@ -326,3 +326,17 @@ Santa Claus | Santa | Father Christmas = I'm based on a bishop from what is now 
 Mistletoe = I grow on other trees | Druids liked me | I hang from the ceiling in December | People kiss under me
 Snowman | Frosty | Olaf = I'm made of three balls | I hold a broom and never sweep | My nose is a vegetable | I'm afraid of spring
 Rudolph = I was invented for a shop in Chicago | The others laughed at me | I lead the team in fog | My nose is red
+[kids]
+Snail = I'm never in a hurry | I leave a shiny trail | I like rain and lettuce | I carry my house on my back
+Snowman = I'm big in winter | I don't like the sun | My eyes are often made of coal | I have a carrot for a nose
+Elephant = I'm big and grey | I'm said to remember everything | My ears are huge | I have a trunk
+Rainbow = I need sun and rain | Nobody can touch me | I look like a bridge | I have many colours
+Dinosaur | Dinosaurs = I lived long, long ago | I came out of an egg | You can see my bones in a museum | T. rex is one of us
+Hedgehog = I sleep all winter | I walk around the garden at night | I curl up into a ball | I'm covered in spines
+Santa Claus | Santa | Father Christmas = I work one night a year | I like milk and biscuits | I have a big sack | I have a white beard and a red coat
+Moon = I change my shape | I'm far away, but people have walked on me | I shine at night | Wolves howl at me
+Toothbrush = You see me twice a day | I live in the bathroom | I work with paste | I clean your teeth
+Balloon = I'm light as air | Don't let go of me | I'm afraid of needles | You see me at birthday parties
+Owl = I sleep by day | I can turn my head very far | I hunt mice | I say hoo, hoo
+Fire engine | Fire truck = Everybody has to let me pass | I'm red | I carry a ladder and a lot of water | I rush to a fire
+Bee = I dance to tell my friends the way | I visit flowers | I have stripes and a sting | I make honey

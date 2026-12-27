@@ -1,5 +1,6 @@
 import { norm } from '../shared/text.js';
-import { inPolish } from './state.js';
+import { P, inPolish } from './state.js';
+import { fix, read } from './match.js';
 // Other ways to say a country: one telling word of a longer name (Salvador, Emirates), and the Polish name.
 // Words that stand in many names tell nothing.
 const DULL = new Set(
@@ -77,3 +78,18 @@ const PARTS = {
   'South America': 'Ameryka Południowa',
 };
 export const localPart = (n) => (inPolish() && PARTS[n]) || n;
+// Reads the name of a country, as read() in match.js does. `right` are its names, and `also` says if another country
+// counts as well.
+export function country(g, right, also = () => false) {
+  const all = P.flags.map((o) => o.n).concat(Object.keys(P.places).map((x) => [x])),
+    full = fix(g, all),
+    // Names as they stand go first, then short and Polish ones: Salvador, Salwador.
+    short = full && !full.typo ? null : fix(g, others(P.flags.map((o) => o.n))),
+    other = short && (!full || !short.typo) ? short.e[0] : null,
+    x = also(other || full?.e[0]) ? { ok: true } : read(other || g, right, all, false);
+  if (other) x.typo = other;
+  // The country they mean, by our name for it
+  x.of = x.ok ? right[0] : x.name;
+  for (const k of ['typo', 'name']) if (x[k]) x[k] = local(x[k]);
+  return x;
+}

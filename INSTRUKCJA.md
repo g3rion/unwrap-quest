@@ -27,11 +27,21 @@ Po poprawce zrób link lub plik jeszcze raz. Zdobyte punkty zostają.
 
 Przy każdym temacie zaznaczasz, czy ktoś zna go trochę, czy bardzo dobrze. Gry, filmy, seriale, muzykę, sport, książki, historię i mity możesz zawęzić, na przykład do mitologii słowiańskiej albo jednego serialu. Gdy wybranych pytań jest za mało, dochodzi reszta tematu, a potem „Po trochu wszystkiego”.
 
+## Prezent dla dziecka
+
+W kroku „Gry” zaznacz **To dla dziecka, mniej więcej 6–10 lat**. Kreator wybierze łatwe gry i pytania, doda czas, włączy darmowe podpowiedzi i powiększy przyciski. Wszystko możesz potem zmienić, a po odznaczeniu wrócą Twoje ustawienia.
+
 ## Pytania
 
 Pytania, hasła i odpowiedzi w grach są w tym samym języku co prezent. W kroku „Pytania i muzyka”, w polu **Język pytań**, możesz wybrać inny, na przykład polską stronę z angielskimi pytaniami. Odpowiedzi można pisać bez polskich znaków.
 
 W kroku „Pytania i muzyka” otwórz blok wybranej gry i wpisz pytanie w pola. Twoje pytania pojawiają się w grze jako pierwsze, a resztę uzupełniają gotowe. Możesz też zaznaczyć **Używaj tu tylko moich pytań**, gdy masz ich dość na całą grę.
+
+## Gra o Was i Wasze zdjęcia
+
+W kroku „Pytania i muzyka” jest też gra **Jak dobrze mnie znasz?**. Napisz co najmniej trzy pytania o sobie albo o Was, do każdego dobrą odpowiedź i od jednej do trzech złych. Po odpowiedzi może się pokazać kilka słów od Ciebie. Gdy brakuje Ci pomysłu, naciśnij któryś z podpowiedzianych.
+
+Niżej dodasz zdjęcia do gry „Puzzle”. Bez nich puzzle pokazują obrazek, który pasuje do wyglądu prezentu. Prezent ze zdjęciami nie mieści się w linku, więc trafia do sieci zaszyfrowany, tak samo jak ten z muzyką.
 
 ## Piosenki
 
@@ -50,7 +60,7 @@ Jest opcjonalna. Przydaje się, gdy wysyłasz prezent wcześniej, na przykład n
 
 Każda gra daje do 100 punktów i liczy się najlepszy wynik. Suwakiem **Ile ma trwać granie?** wybierasz czas, a kreator dopasuje punkty. To przybliżenie, bo każdy gra w swoim tempie. Jeśli nie ruszysz suwaka, kreator sam zaproponuje progi: przy jednej nagrodzie około 35% wszystkich punktów, przy kilku trochę więcej, najwyżej 50%. Każdy próg można wpisać ręcznie.
 
-Po próbie gra odpoczywa 10 sekund za każdą grę w prezencie, czyli przy 34 grach niecałe 6 minut. Czas można zmienić w kreatorze. Kilka gier jest zawsze otwartych, a po otwarciu wszystkich nagród przerw już nie ma.
+Po próbie gra odpoczywa 10 sekund za każdą grę w prezencie, czyli przy 41 grach niecałe 7 minut. Czas można zmienić w kreatorze. Kilka gier jest zawsze otwartych, a po otwarciu wszystkich nagród przerw już nie ma.
 
 ## Czego nie wgrywać do repozytorium
 

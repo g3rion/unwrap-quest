@@ -260,7 +260,7 @@ export function songs(st, touch) {
     const page = document.title,
       text = h('b', { textContent: tr('Pick the tab with the song') }),
       bar = h('i'),
-      meter = h('div', { className: 'level', ariaHidden: 'true' }, bar);
+      meter = h('div', { className: 'meter', ariaHidden: 'true' }, bar);
     refit(studio, () =>
       studio.replaceChildren(
         h('div', { className: 'live', role: 'status' }, h('span', { className: 'dot', ariaHidden: 'true' }), text),

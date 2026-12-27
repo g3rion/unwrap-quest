@@ -230,6 +230,228 @@ const SCENES = {
     ),
   },
 };
+const house = (x, y, s, w, tall, c, roof, lit) =>
+  put(
+    x,
+    y,
+    s,
+    r(c, -w / 2, -tall, w, tall + 60) +
+      p(roof, `M${-w / 2 - 14} ${-tall}L0 ${-tall - w * 0.55}L${w / 2 + 14} ${-tall}z`) +
+      r(roof, w / 4, -tall - w * 0.5, 14, 34) +
+      lit
+        .map(([a, b]) => r('glow', a - 10, b, 20, 26, 2) + p('bars', `M${a} ${b}v26M${a - 10} ${b + 13}h20`))
+        .join('') +
+      r('hole', -10, -38, 22, 38, 3),
+  );
+const cloud = (x, y, s, c) =>
+  put(x, y, s, p(c, 'M-70 20a26 26 0 0 1 6-51 38 38 0 0 1 72-8 30 30 0 0 1 52 22 20 20 0 0 1 4 37z'));
+Object.assign(SCENES, {
+  wedding: {
+    sky:
+      '<g class="bands"><circle cx="72" cy="112" r="56"/><circle cx="130" cy="112" r="56"/></g>' +
+      p('disc', 'M118 30h24l12 14-24 24-24-24z'),
+    stars: 34,
+    land: land(
+      HILLS,
+      // A church on the hill, and two trees like clouds
+      put(
+        1270,
+        262,
+        1.2,
+        r('b', -70, -70, 110, 90) +
+          p('b', 'M-82-70l67-48 67 48z') +
+          r('b', 34, -130, 44, 150) +
+          p('b', 'M28-130l28-62 28 62z') +
+          r('b', 54, -214, 4, 26) +
+          r('b', 47, -207, 18, 4) +
+          r('glow', -52, -46, 14, 30, 7) +
+          r('glow', -22, -46, 14, 30, 7) +
+          r('glow', 49, -108, 14, 26, 7),
+      ),
+      [
+        [210, 372, 1.1],
+        [340, 390, 0.8],
+        [1450, 372, 1],
+      ]
+        .map(([x, y, s]) =>
+          put(x, y, s, r('c', -5, -40, 10, 70) + o('c', 0, -66, 40) + o('c', -28, -48, 26) + o('c', 28, -48, 26)),
+        )
+        .join(''),
+      // An arch of flowers
+      put(
+        300,
+        452,
+        1,
+        p('string', 'M-70 0v-90a70 70 0 0 1 140 0V0', 'style="stroke-width:7"') +
+          Array.from({ length: 11 }, (_, i) => {
+            const a = Math.PI * (1 + i / 10);
+            return o(['one', 'two', 'three'][i % 3], Math.cos(a) * 70, -90 + Math.sin(a) * 70, 11 + (i % 2) * 4);
+          }).join(''),
+      ),
+    ),
+  },
+  anniversary: {
+    sky: o('disc', 100, 100, 92) + p('hole', HEART, 'transform="translate(100 108) scale(1.15)"'),
+    stars: 60,
+    land: land(
+      PEAKS,
+      '',
+      // A string of lamps between two posts
+      r('c', 150, 270, 9, 170) +
+        r('c', 1441, 270, 9, 170) +
+        p('string', 'M155 276Q470 400 800 372T1445 276') +
+        Array.from({ length: 13 }, (_, i) => {
+          const t = (i + 1) / 14,
+            x = 155 + t * 1290,
+            y = 276 + 104 * Math.sin(Math.PI * t) + 2;
+          return o(i % 3 ? 'glow' : 'one', x, y + 9, 8);
+        }).join(''),
+      // Two on a bench
+      put(
+        1240,
+        432,
+        1.2,
+        r('b', -62, -8, 124, 8, 3) +
+          r('b', -62, -34, 124, 8, 3) +
+          r('b', -54, 0, 7, 24) +
+          r('b', 47, 0, 7, 24) +
+          o('one', -16, -58, 13) +
+          p('one', 'M-36-4v-22a20 20 0 0 1 38 0V-4z') +
+          o('two', 14, -62, 13) +
+          p('two', 'M-4-4v-26a20 20 0 0 1 40 0V-4z'),
+      ),
+    ),
+  },
+  baby: {
+    sky:
+      p('disc', 'M128 14a88 88 0 1 0 58 122A74 74 0 0 1 128 14z') +
+      p('glow', 'M150 60l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z'),
+    stars: 50,
+    top: cloud(250, 150, 1.5, 'b') + cloud(700, 90, 1, 'b') + cloud(1240, 170, 1.7, 'b'),
+    land:
+      land(
+        HILLS,
+        '',
+        [
+          [220, 372, 1],
+          [330, 386, 0.8],
+        ]
+          .map(([x, y, s], i) =>
+            put(
+              x,
+              y,
+              s,
+              r(['one', 'two'][i], -34, -48, 68, 68, 8) +
+                p(
+                  'hole',
+                  i ? 'M-16 4l16-40 16 40h-10l-3-9h-8l-3 9z' : HEART,
+                  i ? '' : 'transform="translate(0 -14) scale(.5)"',
+                ),
+            ),
+          )
+          .join(''),
+      ) +
+      // A stork with its bundle
+      put(
+        1130,
+        165,
+        1.15,
+        p('string', 'M-60 16l-70 14M-56 22l-66 20', 'style="stroke-width:4"') +
+          p('c', 'M-26 0c-30-24-46-60-44-98 30 12 62 48 72 90z') +
+          p(
+            'pale',
+            'M-92 6c30-22 84-34 122-14 20-12 34-34 58-34a15 15 0 0 1 4 29c-22 4-34 36-64 44-40 10-92-4-120-25z',
+          ) +
+          p('pale', 'M-22 2c-10-42 4-84 40-112 6 34 20 70 14 112z') +
+          p('b', 'M-22 2c-6-26-3-52 8-74l8 74z') +
+          p('one', 'M98-38l50 16-54 4z') +
+          o('hole', 88, -30, 3) +
+          p('string', 'M142-22l-14 30M142-22l14 30', 'style="stroke-width:3"') +
+          p('two', 'M118 6h48c12 44-60 44-48 0z') +
+          put(142, 24, 0.24, p('hole', HEART)),
+      ),
+  },
+  parents: {
+    sky: o('disc', 100, 100, 86),
+    land: land(
+      HILLS,
+      '',
+      // An old tree with hearts for leaves, and a swing
+      put(
+        1290,
+        392,
+        1.25,
+        p('c', 'M-20 40c10-60 8-110-4-150h48c-12 40-14 90-4 150z') +
+          o('b', 0, -170, 92) +
+          o('b', -72, -128, 58) +
+          o('b', 78, -128, 60) +
+          [
+            [-70, -150],
+            [-20, -220],
+            [40, -190],
+            [90, -140],
+            [4, -150],
+            [-50, -100],
+            [60, -98],
+          ]
+            .map(([x, y], i) => put(x, y, 0.42, p(['one', 'two', 'three'][i % 3], HEART)))
+            .join('') +
+          p('string', 'M92-80v64M128-84v68', 'style="stroke-width:4"') +
+          r('one', 82, -18, 56, 9, 3),
+      ),
+      // Flowers in a mug
+      put(
+        330,
+        450,
+        1.1,
+        flower(-22, -96, 1.1, 'one') +
+          flower(20, -108, 1.2, 'two') +
+          flower(0, -78, 0.9, 'three') +
+          r('b', -40, -52, 80, 62, 8) +
+          p('string', 'M40-40c34-4 34 40 0 36', 'style="stroke-width:8"') +
+          put(0, -22, 0.5, p('one', HEART)),
+      ),
+    ),
+  },
+  home: {
+    sky:
+      '<path class="disc" d="M100 8a46 46 0 0 0-13 90v72l13 16 24-20-12-12 14-14-13-13V98a46 46 0 0 0-13-90z"/>' +
+      o('hole', 100, 46, 15),
+    stars: 46,
+    land: land(
+      HILLS,
+      house(1010, 262, 0.7, 90, 80, 'b', 'c', [
+        [-20, -62],
+        [22, -62],
+      ]) +
+        house(560, 236, 0.6, 90, 70, 'b', 'c', [
+          [-20, -56],
+          [22, -56],
+        ]),
+      house(1300, 392, 1.35, 130, 112, 'c', 'b', [
+        [-36, -92],
+        [36, -92],
+        [38, -44],
+      ]) +
+        house(1500, 384, 1, 100, 120, 'c', 'b', [
+          [-22, -100],
+          [24, -100],
+          [28, -52],
+        ]) +
+        fir(1160, 400, 0.9, 'c'),
+      // Boxes that nobody has unpacked yet
+      [
+        [250, 446, 1.1, 'one'],
+        [340, 454, 0.8, 'two'],
+        [262, 380, 0.75, 'three'],
+      ]
+        .map(([x, y, s, c]) =>
+          put(x, y, s, r(c, -36, -58, 72, 62, 3) + r('hole', -7, -58, 14, 24) + r('b', -36, -58, 72, 4)),
+        )
+        .join(''),
+    ),
+  },
+});
 const svg = (box, how, inner, name) =>
   `<svg class="${name}" viewBox="${box}" preserveAspectRatio="${how}">${inner}</svg>`;
 // The same stars every time, spread by the golden ratio.

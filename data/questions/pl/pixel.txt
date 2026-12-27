@@ -116,3 +116,111 @@
 🎅 = Święty Mikołaj | Mikołaj | Gwiazdor | Dziadek Mróz ?? ma worek i brodę
 🦌 = Renifer | Jeleń | Rudolf ?? ciągnie sanie
 ❄️ = Śnieżynka | Płatek śniegu | Śnieg | Gwiazdka ?? każda jest inna
+[kids]
+🐶 = Pies | Piesek | Szczeniak ?? merda ogonem
+🐱 = Kot | Kotek ?? mówi miau
+🐰 = Królik | Zając | Króliczek ?? długie uszy
+🐸 = Żaba | Żabka | Ropucha ?? zielona i skacze
+🦁 = Lew ?? król zwierząt
+🐷 = Świnia | Świnka | Prosiak ?? różowa, z zakręconym ogonkiem
+🍓 = Truskawka ?? czerwona i słodka
+🍌 = Banan ?? lubią go małpy
+🍦 = Lody | Lód | Lód w rożku | Rożek ?? topią się
+🎈 = Balon | Balonik ?? ucieka, gdy puścisz sznurek
+⭐ = Gwiazda | Gwiazdka ?? świeci w nocy
+🌈 = Tęcza ?? po deszczu
+🚒 = Wóz strażacki | Straż pożarna | Straż ?? pędzi do pożaru
+🦖 = Dinozaur | Tyranozaur | T-rex ?? żył bardzo dawno
+🐼 = Panda | Miś panda ?? czarno-biała
+🦒 = Żyrafa ?? bardzo długa szyja
+🐌 = Ślimak ?? nigdy się nie spieszy
+🧁 = Babeczka | Muffinka | Ciastko ?? małe ciastko
+[world]
+🗻 = Góra | Wulkan | Fudżi ?? wysoka, ze śniegiem na szczycie
+🏝️ = Wyspa | Bezludna wyspa | Plaża ?? woda z każdej strony
+🐨 = Koala | Miś koala ?? śpi na drzewach w Australii
+🕌 = Meczet ?? stoi przy nim wysoka, cienka wieża
+[gaming]
+👻 = Duch | Duszek ?? ucieka przed nim Pac-Man
+♟️ = Pionek | Pion | Szachy ?? najmniejszy na szachownicy
+🧩 = Puzzle | Puzel | Układanka ?? jeden kawałek z wielu
+🃏 = Joker | Karta | Dżoker ?? zastąpi każdą kartę
+[tech]
+📱 = Telefon | Komórka | Smartfon ?? dzwoni w kieszeni
+📷 = Aparat | Aparat fotograficzny ?? uśmiech, proszę
+⌨️ = Klawiatura ?? piszesz na niej
+💻 = Laptop | Komputer ?? komputer do torby
+📡 = Antena | Antena satelitarna | Talerz ?? słucha nieba
+[gym]
+🏊 = Pływak | Pływanie | Basen ?? w wodzie
+🏃 = Biegacz | Bieg | Bieganie ?? szybciej niż spacer
+🧘 = Joga | Medytacja ?? najważniejsze to siedzieć spokojnie
+[films]
+🦈 = Rekin | Szczęki ?? słynny film o plaży i strachu
+🤠 = Kowboj | Kapelusz ?? odjeżdża w stronę zachodzącego słońca
+🦍 = Goryl | King Kong | Małpa ?? wspiął się na wieżowiec
+[music]
+🎤 = Mikrofon ?? śpiewasz do niego
+🎷 = Saksofon ?? kocha go jazz
+🪗 = Akordeon | Harmonia ?? rozciągasz go i ściskasz
+🎧 = Słuchawki ?? słyszysz tylko ty
+[food]
+🥑 = Awokado ?? zielone, dobre na toście
+🍍 = Ananas ?? na pizzy albo wcale
+🥚 = Jajko | Jajo ?? znosi je kura
+🌶️ = Papryczka | Papryka | Chili | Ostra papryka ?? uwaga, piecze
+🍯 = Miód | Garnek miodu | Słoik ?? robią go pszczoły
+[nature]
+🐬 = Delfin ?? mądry i wyskakuje z wody
+🦩 = Flaming ?? różowy, na jednej nodze
+🐺 = Wilk ?? wyje do księżyca
+🐢 = Żółw ?? powolny, z domem na plecach
+🦅 = Orzeł | Jastrząb | Ptak ?? ma świetny wzrok
+[sport]
+🏀 = Koszykówka | Piłka do kosza | Piłka ?? do obręczy
+🎳 = Kręgle | Bowling | Kula do kręgli ?? wszystkie za jednym razem
+🏓 = Ping-pong | Tenis stołowy | Paletka | Rakietka ?? mały stół i mała piłeczka
+🎯 = Tarcza | Dart | Lotki | Rzutki ?? celuj w środek
+[books]
+🐋 = Wieloryb | Moby Dick ?? ścigał go kapitan
+🕵️ = Detektyw | Szpieg | Sherlock Holmes ?? to na pewno lokaj
+🪄 = Różdżka | Czarodziejska różdżka ?? machasz i dzieją się czary
+[science]
+🧬 = DNA | Geny | Gen | Kod genetyczny ?? masz to w każdej komórce
+🚀 = Rakieta ?? leci w kosmos
+🦠 = Wirus | Bakteria | Mikrob | Zarazek ?? za mały, żeby go zobaczyć
+[history]
+👑 = Korona ?? wkładają ją przy koronacji
+🗿 = Posąg | Moai | Rzeźba | Posąg z Wyspy Wielkanocnej ?? stoi na dalekiej wyspie
+⏳ = Klepsydra ?? odlicza piaskiem
+[travel]
+🚂 = Pociąg | Lokomotywa | Parowóz | Ciuchcia ?? stoi na stacji, u Tuwima
+🛳️ = Statek | Prom | Statek wycieczkowy ?? hotel na wodzie
+🎡 = Diabelski młyn | Koło młyńskie | Karuzela ?? Londyn ma słynny
+🗺️ = Mapa | Mapa świata ?? najtrudniej ją z powrotem złożyć
+[cars]
+🚕 = Taksówka | Taxi | Taryfa ?? proszę jechać za tamtym autem
+⛽ = Stacja benzynowa | Stacja paliw | Dystrybutor | Benzyna ?? coraz drożej
+🚲 = Rower ?? jako jedyny tutaj nie ma silnika
+[home]
+🧹 = Miotła | Szczotka ?? do zamiatania albo do latania
+🔧 = Klucz | Klucz płaski | Klucz francuski ?? do śrub i nakrętek
+🌷 = Tulipan | Kwiat | Kwiatek ?? na Dzień Kobiet
+[fashion]
+💍 = Pierścionek | Pierścionek zaręczynowy | Obrączka ?? zgoda albo odmowa
+👜 = Torebka | Torba ?? wszystko w niej jest
+👔 = Koszula | Krawat | Koszula z krawatem ?? do biura
+👢 = Kozak | But | Kozaki ?? sięga do kolana
+[cartoons]
+🐭 = Mysz | Myszka Miki | Myszka | Miki ?? od niej zaczął Disney
+🦆 = Kaczka | Kaczor Donald | Donald | Kaczor ?? chodzi bez spodni
+🐸 = Żaba | Żabka ?? czeka na pocałunek
+👸 = Księżniczka | Królewna | Królowa ?? ma koronę
+[myths]
+🧌 = Troll | Trol ?? mieszka pod mostem
+👹 = Ogr | Demon | Potwór | Diabeł ?? wielki, czerwony i zły
+🐲 = Smok ?? ten z Wawelu lubił owce
+[christmas]
+🎁 = Prezent | Podarunek | Paczka ?? leży pod choinką
+🔔 = Dzwonek | Dzwon ?? dzwoni przy saniach
+🕯️ = Świeca | Świeczka ?? stoi na wigilijnym stole

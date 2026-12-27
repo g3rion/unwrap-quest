@@ -313,9 +313,78 @@ async function minute() {
   await box.locator('.mine', { hasText: 'Paris' }).waitFor();
   step('own questions in fields');
 }
+// Questions about the giver, a photo for the jigsaw, a year, and a gift for a child
+async function family() {
+  const { p, b, at, kept } = await start(),
+    games = () => p.locator('.pick-games input:checked').count(),
+    lines = p.locator('section', { hasText: 'A game about the two of you' }),
+    add = lines.getByRole('button', { name: 'Add this question' });
+  await at(0);
+  await p.getByLabel('What’s inside').fill('ONE');
+  await at(2);
+  const all = await games();
+  const child = p.getByLabel(/^It’s for a child/);
+  await child.check();
+  await p.waitForFunction((n) => document.querySelectorAll('.pick-games input:checked').length < n, all);
+  await child.uncheck();
+  await p.waitForFunction((n) => document.querySelectorAll('.pick-games input:checked').length === n, all);
+  await child.check();
+  step('a tick for a child, and back');
+  await at(3);
+  for (const [i, idea] of ['Where did we meet?', 'What am I afraid of?', 'What do I order most often?'].entries()) {
+    await b(idea).click();
+    await lines.getByLabel('Right answer').fill('Yes ' + i);
+    await lines
+      .getByLabel('Wrong answer')
+      .first()
+      .fill('No ' + i);
+    await add.click();
+    await p.locator('.mine', { hasText: idea }).waitFor();
+  }
+  await p
+    .locator('input[type=file][accept="image/*"]')
+    .first()
+    .setInputFiles({
+      name: 'us.png',
+      mimeType: 'image/png',
+      buffer: Buffer.from(
+        await p.evaluate(() => {
+          const c = document.createElement('canvas');
+          [c.width, c.height] = [1500, 1000];
+          c.getContext('2d').fillRect(0, 0, 700, 1000);
+          return c.toDataURL().split(',')[1];
+        }),
+        'base64',
+      ),
+    });
+  await p.locator('.photos img').waitFor();
+  await kept();
+  await p.reload();
+  await p.locator('.steps').waitFor();
+  await at(3);
+  assert.equal(await p.locator('.photos img').count(), 1);
+  assert.equal(await p.locator('.photos img').evaluate((i) => i.naturalWidth), 1100);
+  await at(5);
+  await b('Try it').click();
+  await p.locator('body.kids').waitFor();
+  await p.locator('[data-game="know"]').click();
+  await p.getByText('Question 1 of 3').waitFor();
+  await b2(p, 'Give up');
+  await p.locator('[data-game="jigsaw"]').click();
+  await p.locator('.jig button').first().waitFor();
+  assert.match(await p.locator('.jig button').first().getAttribute('style'), /data:image\/jpeg/);
+  await b2(p, 'Give up');
+  await p.getByRole('button', { name: /Pick one for me/ }).click();
+  await p.locator('.card').waitFor();
+  step('questions about the giver, a photo and a random game');
+}
+const b2 = async (q, name) => {
+  await q.getByRole('button', { name, exact: true }).click();
+  await q.getByRole('button', { name: 'Back to the games' }).click();
+};
 // Firefox gives the keyboard to one page at a time, and WebKit without a graphics card draws so slowly that a living
 // picture on one page holds up the others. There they take turns.
-const parts = [creator, player, mistakes, minute];
+const parts = [creator, player, mistakes, minute, family];
 if (['firefox', 'webkit'].includes(process.env.BROWSER)) for (const f of parts) await f();
 else await Promise.all(parts.map((f) => f()));
 assert.deepEqual(errors, []);

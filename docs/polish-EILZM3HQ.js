@@ -112,6 +112,11 @@ Wymień potrawę z wigilijnego stołu: karp, barszcz z uszkami | barszcz | barsz
 Wymień coś, co wiesza się na choince: bombka | bombki, lampki | światełka, gwiazda, łańcuch | łańcuchy, aniołek | anioł / pierniczki | pierniki, cukierki, czubek | szpic, włosy anielskie, mikołaj | figurka mikołaja, świeczki, dzwonki | dzwoneczki, szyszki, kokarda | kokardy | wstążki, bałwanek / laska cukrowa | laski cukrowe | cukrowe laski, jabłka | jabłuszka, płatek śniegu | płatki śniegu | śnieżynka | śnieżynki, sople, orzechy, renifer | renifery, suszone pomarańcze | plastry pomarańczy, ozdoby ze słomy | słomki, łańcuch z papieru, ozdoby z filcu, sztuczny śnieg | wata, serduszka | serca, czekoladki, skarpeta | skarpety, girlanda | girlandy / opłatek, światy z opłatka, ptaszki | ptaszek, zdjęcia, mandarynki, karp z opłatka, laski cynamonu | cynamon, prezenciki, bucik, pajacyk | pajacyki, domek, muchomorek | muchomory, zimne ognie, grzybek, popcorn | łańcuch z popcornu, koraliki, piórka, gwiazdki z papieru | gwiazdki, żołnierzyk | dziadek do orzechów, bombka z imieniem, instrumenty | trąbka, sanki, ozdoby na szydełku, wydmuszka | wydmuszki, pióra, konik na biegunach, papierowy jeż | jeżyk, koszyczek | koszyczki, choinka, sowa, ogórek, liście laurowe, piernikowy ludzik, ozdoby z makaronu | makaron, guziki / pająk | pajęczyna
 Wymień kolędę albo świąteczną piosenkę: Cicha noc, Last Christmas, Jingle Bells, Wśród nocnej ciszy, Bóg się rodzi / Lulajże Jezuniu, All I Want for Christmas Is You | All I Want for Christmas, Przybieżeli do Betlejem, Dzisiaj w Betlejem, Gdy się Chrystus rodzi, Pójdźmy wszyscy do stajenki, Let It Snow, Feliz Navidad / Jezus malusieńki, White Christmas, Gdy śliczna Panna, Oj maluśki maluśki | Oj maluśki, Anioł pasterzom mówił, Rudolf czerwononosy renifer | Rudolf, Driving Home for Christmas, Kto wie, Jest taki dzień, Dzień jeden w roku, We Wish You a Merry Christmas, Mizerna cicha, W żłobie leży, Do szopy hej pasterze, Coraz bliżej święta, Happy Xmas, Wonderful Christmastime, Rockin' Around the Christmas Tree, Hej w dzień Narodzenia, Pada śnieg | Z kopyta kulig rwie, Świeć gwiazdeczko, Bracia patrzcie jeno / Triumfy Króla Niebieskiego, Ach ubogi żłobie, Nie było miejsca dla Ciebie, Święta noc | Holy Night | O Holy Night, Carol of the Bells | Szczedryk, Little Drummer Boy, Santa Claus Is Coming to Town, Santa Baby, It's Beginning to Look a Lot Like Christmas, Frosty the Snowman, Deck the Halls, Tryumfy, Mędrcy świata, A wczora z wieczora, Jezusa narodzonego, Witaj gwiazdko złota, Uciekali uciekali, Zaśnij Dziecino, Północ już była, Z narodzenia Pana, Wesołą nowinę, Nowy rok bieży, Kolęda dla nieobecnych, Kolędowy blues, Baby It's Cold Outside, Do They Know It's Christmas, Merry Christmas Everyone, Nad Betlejem w ciemną noc, Adeste fideles, O gwiazdo betlejemska, Oj siup choinka | Choinko piękna jak las, Winter Wonderland, Blue Christmas, Thank God It's Christmas, Stop the Cavalry, The First Noel, Underneath the Tree, Nie miały aniołki, Hola hola pasterze z pola, Maleńka miłość, Zjechały sanie, Zima lubi dzieci, Ding Dong | Ding Dong Merrily on High / Pasterze mili
 Wymień coś, co kojarzy się z zimowymi świętami: choinka, prezenty | prezent, Święty Mikołaj | Mikołaj, śnieg, Wigilia / kolędy | kolęda, opłatek, bombki, renifery | renifer, gwiazdka | pierwsza gwiazdka, karp, pierniki | pierniczki, rodzina, bałwan, lampki, sanie / elfy | elf, Kevin sam w domu | Kevin, pasterka | msza, jemioła, szopka | żłóbek, sianko, kalendarz adwentowy, wieniec, życzenia, kartki | kartki świąteczne, mandarynki, dzwoneczki | dzwonki, skarpety, świece, kominek, kolędnicy | kolędowanie, Boże Narodzenie, dodatkowy talerz | puste miejsce przy stole, sweter w renifery | świąteczny sweter, jarmark | jarmark świąteczny, adwent, reklama coca-coli | ciężarówka coca-coli, cynamon | zapach cynamonu / roraty, List do Mikołaja, Grinch, Trzej Królowie, jasełka, wolne od pracy | ferie, gwiazda betlejemska | poinsecja, rózga, dziadek do orzechów, łyżwy, przejedzenie | obżarstwo, korki, tłumy w sklepach | zakupy | wyprzedaże, papier do pakowania, Rudolf, grzane wino | grzaniec, Laponia, turoń, świeczka na oknie | świeca Caritas, zapach pomarańczy, gorąca czekolada, komin, Barbórka, Betlejem, domek z piernika, pastorałki, szczodry wieczór, mówiące zwierzęta, bigos, Opowieść wigilijna | Scrooge, Listy do M, śnieżna kula, ostrokrzew, sztuczne ognie, Mikołajki, krasnoludki, gwiazdor, śnieżynka, sprzątanie, WOŚP, łuska karpia, suszone grzyby, aniołek / podłaźniczka
+[kids]
+Wymień zwierzę, które możesz spotkać rano na wsi: krowa, świnia | świnka, kura, koń, pies / owca, koza, kot, kaczka / gęś, kogut, królik, osioł, kucyk / indyk, mysz, byk, jaskółka, bocian / perliczka | perlica
+Wymień coś, co zabierzesz na piknik: kanapka | kanapki, woda, koc, jabłko | jabłka, koszyk | kosz / sok, chipsy, ciastka | ciasteczka, ciasto, talerz | talerze | talerzyki / winogrona, serwetki | serwetka, ser, piłka, lemoniada / krem z filtrem | krem do opalania, termos, sztućce | widelce, arbuz, frisbee / środek na komary | spray na komary | płyn na komary
+Wymień postać z bajki: Kopciuszek, Królewna Śnieżka | Śnieżka, wilk, księżniczka | królewna, książę | królewicz / czarownica | wiedźma | Baba Jaga, Czerwony Kapturek, Jaś, Małgosia, krasnoludek | krasnal, smok / Pinokio, Śpiąca Królewna, olbrzym, macocha, wróżka, król | królowa / Kot w butach, Calineczka, Złotowłosa, brzydkie kaczątko, Roszpunka, Pan Twardowski / Królowa Śniegu
+Wymień coś, co leży w szkolnym plecaku: książka | książki | podręcznik, ołówek, długopis, piórnik, zeszyt | zeszyty / śniadanie | drugie śniadanie | kanapka, gumka, linijka, bidon | butelka, kredki | kredka / nożyczki, klej, temperówka, klucze | klucz, dzienniczek / kalkulator, strój na wf | strój gimnastyczny, chusteczki, cyrkiel, atlas / pognieciony rysunek | rysunek
 `;var o=`[general]
 kubek ?? pijesz z niego rano
 karta ?? bywa bankowa i do gry
@@ -495,6 +500,75 @@ barszcz ?? z uszkami
 piernik ?? pachnie cynamonem i miodem
 wigilia ?? dwanaście potraw
 sanie ?? jadą po śniegu
+[kids]
+balon
+bajka
+bocian
+burza
+chleb
+cukier
+deszcz
+domek
+drzewo
+dywan
+foka
+grzyb
+gruszka
+gwiazda
+jabłko
+jeżyk
+jogurt
+kaczka
+kakao
+klocki
+komin
+konik
+kotek
+kółko
+krowa
+królik
+książka
+kubek
+kurczak
+kwiat
+lalka
+lampa
+latawiec
+lizak
+małpa
+mleko
+motyl
+myszka
+naleśnik
+okno
+osioł
+owoce
+panda
+piesek
+pilot
+pirat
+plaża
+pociąg
+rakieta
+robot
+rower
+ryba
+sanki
+serek
+smok
+sowa
+szkoła
+śnieg
+tęcza
+tygrys
+wiatr
+wilk
+wróbel
+zamek
+zebra
+zegar
+żaba
+żyrafa
 `;var i=`[general]
 Figury szachowe: Goniec, Skoczek, Wieża, Hetman
 Gry karciane: Makao, Remik, Brydż, Wojna
@@ -664,6 +738,22 @@ Ozdoby na choinkę: Bombka, Łańcuch, Światełka, Czubek
 Świąteczne słodycze: Piernik, Makowiec, Marcepan, Keks
 Filmy na święta: Kevin sam w domu, Grinch, Szklana pułapka, Ekspres polarny
 Szopka: Pasterz, Żłóbek, Osiołek, Trzej Królowie
+[kids]
+Zwierzęta na wsi: Krowa, Świnia, Kura, Koza
+W piórniku: Ołówek, Gumka, Linijka, Kredka
+Na twarzy: Nos, Usta, Oko, Broda
+Na nogi: Skarpety, Kapcie, Kozaki, Sandały
+Zimowe zabawy: Sanki, Bałwan, Narty, Śnieżka
+Lata po niebie: Latawiec, Samolot, Ptak, Balon
+Słodkie rzeczy: Czekolada, Miód, Dżem, Lizak
+Mieszkają w morzu: Delfin, Krab, Rekin, Rozgwiazda
+Rodzina: Mama, Tata, Siostra, Dziadek
+Na placu zabaw: Huśtawka, Zjeżdżalnia, Piaskownica, Karuzela
+Kolory: Czerwony, Niebieski, Zielony, Różowy
+Pogoda: Deszcz, Śnieg, Wiatr, Mgła
+Warzywa: Marchewka, Ziemniak, Ogórek, Burak
+W łazience: Mydło, Ręcznik, Wanna, Szczoteczka
+Instrumenty: Bęben, Pianino, Gitara, Flet
 `;var e=`[general]
 # Które zwierzę biega szybciej? (km/h, najwyższa prędkość) ; szybsze ; wolniejsze ; Ułóż od najwolniejszego
 Mysz domowa = 13
@@ -898,6 +988,22 @@ Renifery z Rudolfem = 9
 Potrawy na Wigilię = 12
 Okienka zwykłego kalendarza adwentowego = 24
 Dni grudnia = 31
+[kids]
+# Które zwierzę jest większe? (wysokość albo długość w centymetrach, mniej więcej) ; większe ; mniejsze ; Ułóż od najmniejszego do największego
+Biedronka = 1
+Chomik = 12
+Kot = 45
+Wilk = 80
+Koń = 160
+Słoń = 320
+Płetwal błękitny = 2500
+# Kto ma więcej nóg? ; więcej ; mniej ; Ułóż od najmniejszej liczby nóg
+Wąż = 0
+Pingwin = 2
+Pies = 4
+Pszczoła = 6
+Pająk = 8
+Krab, razem ze szczypcami = 10
 `;var z=`[general]
 🧊🚢💔 = Titanic ?? na tych drzwiach było miejsce dla dwojga
 🦁👑 = Król Lew ?? on już nie może się doczekać tronu
@@ -1119,6 +1225,26 @@ Dni grudnia = 31
 ⭐👀🍽️ = Pierwsza gwiazdka | Wigilia ?? dopiero wtedy siada się do stołu
 💋🌿 = Jemioła | Pocałunek pod jemiołą ?? stań pod nią z kimś miłym
 🍪👨🏠 = Piernik | Pierniczki | Piernikowy ludzik | Domek z piernika | Pierniki ?? pachnie cynamonem i goździkami
+[kids]
+🐝🍯 = Miód | Pszczoła | Pszczoły ?? robią go pszczoły
+☃️❄️👸 = Kraina lodu | Elsa ?? mam tę moc
+🐟🔍 = Gdzie jest Nemo | Nemo ?? tata szuka synka
+🦁👑 = Król Lew | Simba ?? kiedyś będzie rządził
+🍎👸7️⃣ = Królewna Śnieżka | Śnieżka | Królewna Śnieżka i siedmiu krasnoludków ?? nie jedz tego jabłka
+🧽🍍🌊 = SpongeBob | SpongeBob Kanciastoporty ?? mieszka w ananasie
+👧🧺🐺 = Czerwony Kapturek | Kapturek ?? jakie masz wielkie zęby
+🐷🐷🐷🏠 = Trzy świnki | Trzy małe świnki ?? słoma, drewno, cegły
+🌧️☀️🌈 = Tęcza ?? po deszczu
+🎂🎈🎁 = Urodziny | Przyjęcie urodzinowe | Impreza ?? raz w roku
+🦷🧚 = Zębowa wróżka | Wróżka Zębuszka | Zębuszka ?? przychodzi w nocy
+👠🎃🕛 = Kopciuszek ?? w domu przed północą
+🤠🚀🧸 = Toy Story ?? zabawki, które ożywają
+🥕👃⛄ = Bałwan | Bałwanek | Olaf ?? wiosną topnieje
+🏴‍☠️🗺️💰 = Piraci | Pirat | Skarb | Mapa skarbów ?? krzyżyk pokazuje miejsce
+🐛➡️🦋 = Motyl | Gąsienica ?? najpierw była gąsienica
+🌙🛏️😴 = Noc | Sen | Spanie | Dobranoc ?? gdy jest ciemno
+🍞🏠🍬👧👦 = Jaś i Małgosia ?? zostawiali okruszki
+🐉🐑💥🏰 = Smok wawelski | Smok | Legenda o smoku wawelskim ?? zjadł owcę z siarką
 `;var r=`[general]
 Fortepian | Pianino = Wymyślono mnie we Włoszech około 1700 roku | W środku pracują małe młoteczki | Grał na mnie Chopin | Mam 88 klawiszy
 Kawa = Podobno odkryły mnie kozy | Rosnę jako czerwony owoc | Handlują mną na całym świecie | Bez mnie wielu nie zaczyna dnia
@@ -1268,6 +1394,20 @@ Opłatek = Robią mnie z mąki i wody | Jestem kolorowy, gdy idę do zwierząt |
 Karp = Przywieźli mnie do Polski cystersi | Moją łuskę nosi się w portfelu na szczęście | Dawniej mieszkałem kilka dni w wannie | Jestem rybą na Wigilię
 Kevin sam w domu | Kevin = Film w filmie, który oglądam, nigdy nie istniał | Moi rodzice lecą do Paryża | Mam pułapki na dwóch włamywaczy | Polska ogląda mnie co roku w święta
 Renifer | Rudolf = Oczy zmieniają mi kolor na zimę | U nas samice też mają poroże | Mieszkam w Laponii | Ciągnę sanie Mikołaja
+[kids]
+Ślimak = Nigdy się nie spieszę | Zostawiam błyszczący ślad | Lubię deszcz i sałatę | Noszę dom na plecach
+Bałwan | Bałwanek = Zimą jestem duży | Nie lubię słońca | Oczy mam często z węgla | Zamiast nosa mam marchewkę
+Słoń = Jestem duży i szary | Podobno wszystko pamiętam | Mam ogromne uszy | Mam trąbę
+Tęcza = Potrzebuję słońca i deszczu | Nikt nie może mnie dotknąć | Wyglądam jak most | Mam wiele kolorów
+Dinozaur | Dinozaury = Żyłem bardzo, bardzo dawno | Wyklułem się z jajka | Moje kości stoją w muzeum | T-rex to jeden z nas
+Jeż = Śpię całą zimę | Nocą chodzę po ogrodzie | Zwijam się w kulkę | Mam mnóstwo kolców
+Święty Mikołaj | Mikołaj = Pracuję w jedną noc | Lubię mleko i pierniki | Mam wielki worek | Mam białą brodę i czerwony płaszcz
+Księżyc = Zmieniam kształt | Jestem daleko, ale ludzie już po mnie chodzili | Świecę w nocy | Wyją do mnie wilki
+Szczoteczka do zębów | Szczoteczka = Widzisz mnie dwa razy dziennie | Mieszkam w łazience | Pracuję razem z pastą | Czyszczę ci zęby
+Balon | Balonik = Jestem lekki jak powietrze | Nie puszczaj mnie | Boję się igły | Wiszę na urodzinach
+Sowa = W dzień śpię | Umiem obrócić głowę prawie dookoła | Poluję na myszy | Mówię: hu, hu
+Wóz strażacki | Straż pożarna = Wszyscy muszą mnie przepuścić | Jestem czerwony | Wożę drabinę i dużo wody | Pędzę do pożaru
+Pszczoła = Tańczę, żeby pokazać drogę koleżankom | Odwiedzam kwiaty | Mam paski i żądło | Robię miód
 `;var n=`[general]
 Ile pól ma szachownica? = 64 | 48 | 81 | 100
 Która planeta jest najbliżej Słońca? = Merkury | Wenus | Mars | Ziemia
@@ -1701,6 +1841,53 @@ Dla kogo zostawia się puste miejsce przy stole? = Dla niespodziewanego gościa 
 Kto według tradycji mówi ludzkim głosem w Wigilię? = Zwierzęta | Choinki | Bombki | Bałwany
 Która kolęda zaczyna się od „moc truchleje”? = Bóg się rodzi | Cicha noc | Lulajże Jezuniu | Przybieżeli do Betlejem
 Który film Polsat pokazuje co roku w święta? = Kevin sam w domu | Titanic | Shrek | Seksmisja
+[kids]
+Ile nóg ma pająk? = 8 | 6 | 4 | 10
+Co robią pszczoły? = Miód | Mleko | Dżem | Masło
+Które zwierzę ma bardzo długą szyję? = Żyrafa | Hipopotam | Zebra | Lew
+Jaki kolor wyjdzie z niebieskiego i żółtego? = Zielony | Pomarańczowy | Fioletowy | Brązowy
+Ile dni ma tydzień? = 7 | 5 | 6 | 10
+Która pora roku przychodzi po zimie? = Wiosna | Jesień | Lato | Grudzień
+Jak nazywa się dziecko psa? = Szczenię | Kocię | Cielę | Kurczę
+Co powstaje, gdy woda zamarznie? = Lód | Para | Mgła | Piasek
+Na jakiej planecie mieszkamy? = Na Ziemi | Na Marsie | Na Wenus | Na Jowiszu
+W co zamienia się gąsienica? = W motyla | W pszczołę | W pająka | W ptaka
+Ile kół ma zwykły rower? = 2 | 3 | 4 | 1
+Gdzie król ma swój tron? = W zamku | W namiocie | W garażu | W stodole
+Kto mówi „muuu”? = Krowa | Owca | Świnia | Koń
+Jakie zwierzę jest największe na świecie? = Płetwal błękitny | Słoń | Rekin | Żyrafa
+Co najchętniej je panda? = Bambus | Ryby | Miód | Trawę
+Czym oddychamy? = Płucami | Kolanami | Uszami | Zębami
+Co z tego jest owocem? = Gruszka | Marchewka | Ziemniak | Cebula
+Co się przyda, gdy pada deszcz? = Parasol | Okulary słoneczne | Wachlarz | Strój kąpielowy
+Ile minut ma godzina? = 60 | 100 | 30 | 24
+Jak ma na imię bałwanek z Krainy lodu? = Olaf | Sven | Kristoff | Hans
+Jakim zwierzęciem jest Nemo? = Rybą | Psem | Myszą | Niedźwiedziem
+Jak ma na imię kowboj z Toy Story? = Chudy | Buzz | Rex | Andy
+Co się dzieje z nosem Pinokia, gdy kłamie? = Rośnie | Czerwienieje | Odpada | Śpiewa
+Co zgubił Kopciuszek na schodach? = Pantofelek | Koronę | Pierścionek | Klucz
+Ilu krasnoludków mieszka z Królewną Śnieżką? = 7 | 3 | 5 | 9
+Kto mieszka w ananasie na dnie morza? = SpongeBob | Patryk | Nemo | Ariel
+Jakim zwierzęciem jest Peppa? = Świnką | Owcą | Kotem | Królikiem
+Jakiego koloru są Smerfy? = Niebieskie | Zielone | Czerwone | Żółte
+Kto nosi swój dom na plecach? = Ślimak | Żaba | Mysz | Kaczka
+Skąd się bierze mleko? = Od krowy | Z drzewa | Od kury | Z rzeki
+Co znosi kura? = Jajka | Mleko | Wełnę | Miód
+Kto z nich umie latać? = Sowa | Pingwin | Struś | Pies
+Ile to jest połowa z dziesięciu? = 5 | 2 | 4 | 6
+Ile rogów ma trójkąt? = 3 | 4 | 5 | 0
+Co mamy od owcy? = Wełnę | Jajka | Miód | Papier
+Czym jeździ strażak? = Wozem strażackim | Traktorem | Taksówką | Łodzią podwodną
+Kto prowadzi samolot? = Pilot | Maszynista | Kierowca | Piekarz
+Który miesiąc jest pierwszy w roku? = Styczeń | Marzec | Grudzień | Czerwiec
+Co jest przeciwieństwem słowa „zimny”? = Gorący | Mokry | Mały | Wolny
+Gdzie mieszka smok wawelski? = W Krakowie | W Warszawie | W Gdańsku | W Zakopanem
+Co świeci na niebie w dzień? = Słońce | Księżyc | Lampa | Gwiazdy
+Czego potrzebuje roślina, żeby rosnąć? = Wody i światła | Mleka i cukru | Śniegu | Muzyki
+Czym myjemy zęby? = Szczoteczką | Grzebieniem | Widelcem | Gąbką
+Jakim zwierzęciem jest Reksio? = Psem | Kotem | Koniem | Kogutem
+Kto razem z Bolkiem przeżywa przygody? = Lolek | Reksio | Uszatek | Koziołek
+Jak miał na imię koziołek, który szukał Pacanowa? = Matołek | Bonifacy | Filemon | Uszatek
 `;var c=`[tech]
 Pokaż wszystkie pliki w tym folderze, także ukryte = ls -a | ls -A | ls -la | ls -lA | ls -lah | ls --all ?? dwie litery i opcja od „all”
 Pokaż, w którym folderze jesteś = pwd ?? skrót od „print working directory”
@@ -1722,6 +1909,36 @@ Pokaż, ile wolnego miejsca jest na dyskach = df | df -h ?? „disk free”
 Otwórz instrukcję polecenia ls = man ls | ls --help | info ls ?? skrót od „manual”
 Wyczyść ekran terminala = clear | reset | cls ?? po angielsku „wyczyść”
 Sprawdź, czy odpowiada example.com = ping example.com | ping -c 4 example.com ?? jak w tenisie stołowym
+Pokaż aktualną datę i godzinę = date ?? po angielsku „data”
+Pokaż kalendarz tego miesiąca = cal | ncal ?? trzy pierwsze litery
+Posortuj linie pliku imiona.txt = sort imiona.txt ?? prawie jak po polsku
+Pokaż, ile miejsca zajmuje folder zdjecia = du -sh zdjecia | du -h zdjecia | du -s zdjecia | du zdjecia ?? „disk usage”
+Pokaż, ile pamięci jest wolne = free -h | free -m | free ?? po angielsku „wolny”
+Rozpakuj paczka.tar.gz = tar -xzf paczka.tar.gz | tar xzf paczka.tar.gz | tar -xf paczka.tar.gz | tar xf paczka.tar.gz | tar -xzvf paczka.tar.gz | tar xzvf paczka.tar.gz | tar -xvf paczka.tar.gz ?? tar, a potem „extract”
+Rozpakuj zdjecia.zip = unzip zdjecia.zip ?? „un” i nazwa formatu
+Pobierz plik https://example.com/a.txt = wget https://example.com/a.txt | curl -O https://example.com/a.txt ?? www i „get”
+Wróć do folderu sprzed chwili = cd - ?? cd i jedna kreska
+Dopisz słowo mleko na końcu pliku lista.txt = echo mleko >> lista.txt | echo "mleko" >> lista.txt | echo 'mleko' >> lista.txt ?? dwie strzałki
+Śledź log.txt, gdy przybywają nowe linie = tail -f log.txt | tail -F log.txt | less +F log.txt ?? tail i „follow”
+Porównaj a.txt z b.txt = diff a.txt b.txt | diff -u a.txt b.txt | cmp a.txt b.txt ?? skrót od „difference”
+Pokaż zmienną środowiskową PATH = echo $PATH | printenv PATH | echo "$PATH" ?? z dolarem na początku
+Uruchom usługę nginx jeszcze raz = systemctl restart nginx | sudo systemctl restart nginx | service nginx restart | sudo service nginx restart ?? systemctl
+Uruchom komputer ponownie = reboot | sudo reboot | shutdown -r now | sudo shutdown -r now | systemctl reboot ?? „boot” jeszcze raz
+Wyłącz komputer teraz = shutdown now | poweroff | shutdown -h now | sudo shutdown now | sudo poweroff | halt | systemctl poweroff ?? „zamknij”, i powiedz kiedy
+Pokaż wszystkie działające procesy = ps aux | ps -ef | ps -e | ps -A | top | htop ?? ps albo podgląd na żywo
+Zakończ siłą proces 1337 = kill -9 1337 | kill -KILL 1337 | kill -SIGKILL 1337 ?? sygnał dziewięć
+Zmień swoje hasło = passwd ?? „password”, tylko krótsze
+Pokaż polecenia wpisane wcześniej = history ?? szkolny przedmiot
+Wyjdź z terminala = exit | logout ?? napis nad drzwiami
+Pokaż swoje adresy IP = ip a | ip addr | ip address | ip addr show | ip a show | hostname -I | ifconfig ?? dwie litery i jeszcze jedna
+Połącz się przez SSH z 10.0.0.5 jako elf = ssh elf@10.0.0.5 | ssh -l elf 10.0.0.5 ?? kto, małpa, gdzie
+Utwórz skrót o nazwie teraz, który prowadzi do log.txt = ln -s log.txt teraz ?? „link”, symboliczny
+Sklonuj repozytorium https://example.com/a.git = git clone https://example.com/a.git ?? Git i to, co spotkało owcę Dolly
+Wyjdź z vima bez zapisywania = :q! | ZQ | :qa! ?? dwukropek, litera i wykrzyknik
+Wypisz listę urządzeń USB = lsusb ?? ls i to, co chcesz zobaczyć
+Pokaż listę dysków i partycji = lsblk | fdisk -l | sudo fdisk -l ?? „list block devices”
+Wypisz słowo hej = echo hej | echo "hej" | echo 'hej' | printf hej ?? wraca do ciebie w górach
+Usuń pusty folder worek = rmdir worek | rm -d worek | rm -r worek ?? odwrotność mkdir
 `;var s=`[general]
 🎁 = Prezent | Podarunek | Upominek | Paczka | Pudełko ?? chcesz wiedzieć, co jest w środku
 🔑 = Klucz | Kluczyk ?? po to tu grasz
@@ -1840,7 +2057,311 @@ Sprawdź, czy odpowiada example.com = ping example.com | ping -c 4 example.com ?
 🎅 = Święty Mikołaj | Mikołaj | Gwiazdor | Dziadek Mróz ?? ma worek i brodę
 🦌 = Renifer | Jeleń | Rudolf ?? ciągnie sanie
 ❄️ = Śnieżynka | Płatek śniegu | Śnieg | Gwiazdka ?? każda jest inna
-`;var l=`Kot usiadł na klawiaturze i wysłał wiadomość, której nikt nie umiał przeczytać, ale wszyscy uznali ją za ważną.
+[kids]
+🐶 = Pies | Piesek | Szczeniak ?? merda ogonem
+🐱 = Kot | Kotek ?? mówi miau
+🐰 = Królik | Zając | Króliczek ?? długie uszy
+🐸 = Żaba | Żabka | Ropucha ?? zielona i skacze
+🦁 = Lew ?? król zwierząt
+🐷 = Świnia | Świnka | Prosiak ?? różowa, z zakręconym ogonkiem
+🍓 = Truskawka ?? czerwona i słodka
+🍌 = Banan ?? lubią go małpy
+🍦 = Lody | Lód | Lód w rożku | Rożek ?? topią się
+🎈 = Balon | Balonik ?? ucieka, gdy puścisz sznurek
+⭐ = Gwiazda | Gwiazdka ?? świeci w nocy
+🌈 = Tęcza ?? po deszczu
+🚒 = Wóz strażacki | Straż pożarna | Straż ?? pędzi do pożaru
+🦖 = Dinozaur | Tyranozaur | T-rex ?? żył bardzo dawno
+🐼 = Panda | Miś panda ?? czarno-biała
+🦒 = Żyrafa ?? bardzo długa szyja
+🐌 = Ślimak ?? nigdy się nie spieszy
+🧁 = Babeczka | Muffinka | Ciastko ?? małe ciastko
+[world]
+🗻 = Góra | Wulkan | Fudżi ?? wysoka, ze śniegiem na szczycie
+🏝️ = Wyspa | Bezludna wyspa | Plaża ?? woda z każdej strony
+🐨 = Koala | Miś koala ?? śpi na drzewach w Australii
+🕌 = Meczet ?? stoi przy nim wysoka, cienka wieża
+[gaming]
+👻 = Duch | Duszek ?? ucieka przed nim Pac-Man
+♟️ = Pionek | Pion | Szachy ?? najmniejszy na szachownicy
+🧩 = Puzzle | Puzel | Układanka ?? jeden kawałek z wielu
+🃏 = Joker | Karta | Dżoker ?? zastąpi każdą kartę
+[tech]
+📱 = Telefon | Komórka | Smartfon ?? dzwoni w kieszeni
+📷 = Aparat | Aparat fotograficzny ?? uśmiech, proszę
+⌨️ = Klawiatura ?? piszesz na niej
+💻 = Laptop | Komputer ?? komputer do torby
+📡 = Antena | Antena satelitarna | Talerz ?? słucha nieba
+[gym]
+🏊 = Pływak | Pływanie | Basen ?? w wodzie
+🏃 = Biegacz | Bieg | Bieganie ?? szybciej niż spacer
+🧘 = Joga | Medytacja ?? najważniejsze to siedzieć spokojnie
+[films]
+🦈 = Rekin | Szczęki ?? słynny film o plaży i strachu
+🤠 = Kowboj | Kapelusz ?? odjeżdża w stronę zachodzącego słońca
+🦍 = Goryl | King Kong | Małpa ?? wspiął się na wieżowiec
+[music]
+🎤 = Mikrofon ?? śpiewasz do niego
+🎷 = Saksofon ?? kocha go jazz
+🪗 = Akordeon | Harmonia ?? rozciągasz go i ściskasz
+🎧 = Słuchawki ?? słyszysz tylko ty
+[food]
+🥑 = Awokado ?? zielone, dobre na toście
+🍍 = Ananas ?? na pizzy albo wcale
+🥚 = Jajko | Jajo ?? znosi je kura
+🌶️ = Papryczka | Papryka | Chili | Ostra papryka ?? uwaga, piecze
+🍯 = Miód | Garnek miodu | Słoik ?? robią go pszczoły
+[nature]
+🐬 = Delfin ?? mądry i wyskakuje z wody
+🦩 = Flaming ?? różowy, na jednej nodze
+🐺 = Wilk ?? wyje do księżyca
+🐢 = Żółw ?? powolny, z domem na plecach
+🦅 = Orzeł | Jastrząb | Ptak ?? ma świetny wzrok
+[sport]
+🏀 = Koszykówka | Piłka do kosza | Piłka ?? do obręczy
+🎳 = Kręgle | Bowling | Kula do kręgli ?? wszystkie za jednym razem
+🏓 = Ping-pong | Tenis stołowy | Paletka | Rakietka ?? mały stół i mała piłeczka
+🎯 = Tarcza | Dart | Lotki | Rzutki ?? celuj w środek
+[books]
+🐋 = Wieloryb | Moby Dick ?? ścigał go kapitan
+🕵️ = Detektyw | Szpieg | Sherlock Holmes ?? to na pewno lokaj
+🪄 = Różdżka | Czarodziejska różdżka ?? machasz i dzieją się czary
+[science]
+🧬 = DNA | Geny | Gen | Kod genetyczny ?? masz to w każdej komórce
+🚀 = Rakieta ?? leci w kosmos
+🦠 = Wirus | Bakteria | Mikrob | Zarazek ?? za mały, żeby go zobaczyć
+[history]
+👑 = Korona ?? wkładają ją przy koronacji
+🗿 = Posąg | Moai | Rzeźba | Posąg z Wyspy Wielkanocnej ?? stoi na dalekiej wyspie
+⏳ = Klepsydra ?? odlicza piaskiem
+[travel]
+🚂 = Pociąg | Lokomotywa | Parowóz | Ciuchcia ?? stoi na stacji, u Tuwima
+🛳️ = Statek | Prom | Statek wycieczkowy ?? hotel na wodzie
+🎡 = Diabelski młyn | Koło młyńskie | Karuzela ?? Londyn ma słynny
+🗺️ = Mapa | Mapa świata ?? najtrudniej ją z powrotem złożyć
+[cars]
+🚕 = Taksówka | Taxi | Taryfa ?? proszę jechać za tamtym autem
+⛽ = Stacja benzynowa | Stacja paliw | Dystrybutor | Benzyna ?? coraz drożej
+🚲 = Rower ?? jako jedyny tutaj nie ma silnika
+[home]
+🧹 = Miotła | Szczotka ?? do zamiatania albo do latania
+🔧 = Klucz | Klucz płaski | Klucz francuski ?? do śrub i nakrętek
+🌷 = Tulipan | Kwiat | Kwiatek ?? na Dzień Kobiet
+[fashion]
+💍 = Pierścionek | Pierścionek zaręczynowy | Obrączka ?? zgoda albo odmowa
+👜 = Torebka | Torba ?? wszystko w niej jest
+👔 = Koszula | Krawat | Koszula z krawatem ?? do biura
+👢 = Kozak | But | Kozaki ?? sięga do kolana
+[cartoons]
+🐭 = Mysz | Myszka Miki | Myszka | Miki ?? od niej zaczął Disney
+🦆 = Kaczka | Kaczor Donald | Donald | Kaczor ?? chodzi bez spodni
+🐸 = Żaba | Żabka ?? czeka na pocałunek
+👸 = Księżniczka | Królewna | Królowa ?? ma koronę
+[myths]
+🧌 = Troll | Trol ?? mieszka pod mostem
+👹 = Ogr | Demon | Potwór | Diabeł ?? wielki, czerwony i zły
+🐲 = Smok ?? ten z Wawelu lubił owce
+[christmas]
+🎁 = Prezent | Podarunek | Paczka ?? leży pod choinką
+🔔 = Dzwonek | Dzwon ?? dzwoni przy saniach
+🕯️ = Świeca | Świeczka ?? stoi na wigilijnym stole
+`;var l=`[general]
+Pierwszy człowiek staje na Księżycu = 1969
+Upada mur berliński = 1989
+Tonie Titanic = 1912
+W Paryżu otwiera się wieża Eiffla = 1889
+Do sklepów trafia pierwszy iPhone = 2007
+Polska wchodzi do Unii Europejskiej = 2004
+Kolumb dociera do Ameryki = 1492
+Kończy się druga wojna światowa = 1945
+Karol Wojtyła zostaje papieżem = 1978
+Powstaje gra Tetris = 1984
+W Polsce działają pierwsze strony Naszej Klasy = 2006
+Startuje Facebook = 2004
+Startuje Wikipedia = 2001
+Na YouTube trafia pierwszy film = 2005
+Lego patentuje klocek, który trzyma się innych = 1958
+Powstaje kostka Rubika = 1974
+Rodzi się owca Dolly, pierwszy sklonowany ssak = 1996
+Ludzie pierwszy raz zdobywają Mount Everest = 1953
+Rusza warszawskie metro = 1995
+Do sprzedaży trafia pierwsza lalka Barbie = 1959
+[world]
+Powstaje Sudan Południowy = 2011
+Brazylia ogłasza niepodległość = 1822
+Indie odzyskują niepodległość = 1947
+Otwiera się Kanał Sueski = 1869
+Otwiera się Kanał Panamski = 1914
+Czechosłowacja dzieli się na dwa państwa = 1993
+Wielka Brytania opuszcza Unię Europejską = 2020
+Kanada dostaje flagę z liściem klonu = 1965
+[gaming]
+W Japonii pojawia się Pac-Man = 1980
+Wychodzi Super Mario Bros. = 1985
+Wychodzi pierwszy Wiedźmin na komputery = 2007
+Wychodzi Wiedźmin 3: Dziki Gon = 2015
+Wychodzi Cyberpunk 2077 = 2020
+W Japonii do sklepów trafia pierwsze PlayStation = 1994
+Minecraft wychodzi w wersji 1.0 = 2011
+Wychodzi Gothic = 2001
+Wychodzi The Sims = 2000
+[tech]
+Linus Torvalds publikuje pierwszego Linuksa = 1991
+Do sklepów trafia Windows 95 = 1995
+Powstaje firma Google = 1998
+Startuje Allegro = 1999
+Startuje komunikator Gadu-Gadu = 2000
+Do sklepów trafia pierwszy Macintosh = 1984
+ChatGPT otwiera się dla wszystkich = 2022
+Do sklepów trafia pierwsze Raspberry Pi = 2012
+[gym]
+W Atenach odbywają się pierwsze nowożytne igrzyska olimpijskie = 1896
+Arnold Schwarzenegger pierwszy raz wygrywa Mr. Olympia = 1970
+Mariusz Pudzianowski pierwszy raz zostaje najsilniejszym człowiekiem świata = 2002
+Odbywa się pierwszy konkurs Mr. Olympia = 1965
+Irena Szewińska zdobywa olimpijskie złoto na 400 metrów w Montrealu = 1976
+[films]
+Do kin wchodzą pierwsze Gwiezdne wojny = 1977
+Do kin wchodzi Titanic Jamesa Camerona = 1997
+Do kin wchodzą Krzyżacy Aleksandra Forda = 1960
+Do kin wchodzi Seksmisja = 1984
+Do kin wchodzi Miś = 1981
+Ida dostaje Oscara = 2015
+Do kin wchodzi Park Jurajski = 1993
+Do kin wchodzi Matrix = 1999
+Do kin wchodzi Kiler = 1997
+[series]
+Startuje serial Przyjaciele = 1994
+Startuje Gra o tron = 2011
+Startuje Breaking Bad = 2008
+Startuje serial Klan = 1997
+Startuje M jak miłość = 2000
+Startuje Ranczo = 2006
+Startuje Świat według Kiepskich = 1999
+Startuje Stranger Things = 2016
+[music]
+Michael Jackson wydaje Thriller = 1982
+ABBA wygrywa Eurowizję z Waterloo = 1974
+Queen wydaje Bohemian Rhapsody = 1975
+Edyta Górniak zajmuje drugie miejsce na Eurowizji = 1994
+Odbywa się pierwszy Konkurs Chopinowski = 1927
+Odbywa się pierwszy Przystanek Woodstock = 1995
+Nirvana wydaje Nevermind = 1991
+Rodzi się Fryderyk Chopin = 1810
+[food]
+Pierwszy raz sprzedają Coca-Colę = 1886
+W Polsce otwiera się pierwszy McDonald's = 1992
+W Japonii powstaje zupa instant = 1958
+W Monachium odbywa się pierwszy Oktoberfest = 1810
+Wychodzi pierwszy przewodnik Michelin = 1900
+W Wadowicach papież wspomina kremówki = 1999
+[nature]
+Yellowstone zostaje pierwszym parkiem narodowym = 1872
+Darwin wydaje O powstawaniu gatunków = 1859
+Pada ostatni tur, w Puszczy Jaktorowskiej = 1627
+Wybucha wulkan Krakatau = 1883
+Przez południe i zachód Polski przechodzi powódź tysiąclecia = 1997
+Powstaje Greenpeace = 1971
+[sport]
+W Urugwaju odbywają się pierwsze piłkarskie mistrzostwa świata = 1930
+Polska i Ukraina goszczą Euro = 2012
+Adam Małysz wygrywa Turniej Czterech Skoczni = 2001
+Justyna Kowalczyk zdobywa olimpijskie złoto w Vancouver = 2010
+Iga Świątek pierwszy raz wygrywa Roland Garros = 2020
+Robert Kubica wygrywa Grand Prix Kanady = 2008
+Polscy siatkarze zostają mistrzami świata u siebie = 2014
+Polska remisuje na Wembley = 1973
+[books]
+Wychodzi pierwszy Harry Potter = 1997
+Wychodzi Mały Książę = 1943
+Adam Mickiewicz wydaje Pana Tadeusza = 1834
+Henryk Sienkiewicz dostaje Nobla = 1905
+Wisława Szymborska dostaje Nobla = 1996
+Wychodzi Rok 1984 Orwella = 1949
+Stanisław Lem wydaje Solaris = 1961
+Wychodzi Hobbit = 1937
+[science]
+Jurij Gagarin leci w kosmos = 1961
+Mirosław Hermaszewski leci w kosmos = 1978
+Sławosz Uznański-Wiśniewski leci na stację kosmiczną = 2025
+Maria Skłodowska-Curie dostaje pierwszego Nobla = 1903
+Ukazuje się dzieło Kopernika O obrotach = 1543
+Röntgen odkrywa promienie X = 1895
+Fleming odkrywa penicylinę = 1928
+Pluton przestaje być planetą = 2006
+[history]
+Bitwa pod Grunwaldem = 1410
+Chrzest Polski = 966
+Uchwalenie Konstytucji 3 maja = 1791
+Polska odzyskuje niepodległość = 1918
+Odsiecz wiedeńska = 1683
+Wybuch powstania warszawskiego = 1944
+Wybuch powstania styczniowego = 1863
+Pierwszy rozbiór Polski = 1772
+W Stoczni Gdańskiej podpisują porozumienia sierpniowe = 1980
+Wybucha rewolucja francuska = 1789
+[travel]
+Otwiera się tunel pod kanałem La Manche = 1994
+Bracia Wright odrywają się od ziemi = 1903
+Zaczyna jeździć kolejka na Kasprowy Wierch = 1936
+Concorde leci ostatni raz = 2003
+Z Paryża rusza pierwszy Orient Express = 1883
+Pendolino zaczyna wozić pasażerów w Polsce = 2014
+W Dubaju otwiera się Burdż Chalifa = 2010
+[cars]
+Karl Benz patentuje swój samochód = 1886
+Do sprzedaży trafia Ford T = 1908
+Z fabryki wyjeżdża pierwszy Fiat 126p z Bielska-Białej = 1973
+Z fabryki wyjeżdża pierwszy Polonez = 1978
+Z taśmy schodzi pierwsza Syrena = 1957
+Do sprzedaży trafia pierwszy Volkswagen Golf = 1974
+Do sprzedaży trafia pierwszy Ford Mustang = 1964
+Rusza pierwszy sezon mistrzostw świata Formuły 1 = 1950
+[home]
+Otwiera się pierwszy sklep IKEA, w Szwecji = 1958
+Edison pokazuje ludziom swoją żarówkę = 1879
+Do sklepów trafia Roomba, odkurzacz, który jeździ sam = 2002
+Ignacy Łukasiewicz zapala lampę naftową w lwowskim szpitalu = 1853
+W Polsce otwiera się pierwszy sklep Lidl = 2002
+[fashion]
+Świat pierwszy raz widzi bikini = 1946
+Levi's patentuje dżinsy z nitami = 1873
+Coco Chanel wypuszcza perfumy No. 5 = 1921
+Do sklepów trafiają pierwsze Air Jordany = 1985
+Pierwszy raz sprzedają Crocsy = 2002
+Marka Nike dostaje swoją nazwę = 1971
+[cartoons]
+Myszka Miki pojawia się w Parowcu Willie = 1928
+Disney pokazuje Królewnę Śnieżkę = 1937
+Do telewizji trafia pierwszy odcinek Bolka i Lolka = 1963
+Do telewizji trafia pierwszy odcinek Reksia = 1967
+Do kin wchodzi Król Lew = 1994
+Do kin wchodzi Shrek = 2001
+Do kin wchodzi Kraina lodu = 2013
+Wychodzi pierwszy komiks z Asteriksem = 1959
+[myths]
+Bracia Grimm wydają swoje pierwsze baśnie = 1812
+Howard Carter znajduje grób Tutanchamona = 1922
+Schliemann zaczyna wielkie wykopaliska w Troi = 1871
+Gazeta drukuje słynne zdjęcie potwora z Loch Ness = 1934
+Jan Parandowski wydaje Mitologię = 1924
+Do kin wchodzi pierwszy Thor Marvela = 2011
+[christmas]
+Dickens wydaje Opowieść wigilijną = 1843
+Do kin wchodzi Kevin sam w domu = 1990
+Wham! wydaje Last Christmas = 1984
+Pierwszy raz śpiewają Cichą noc = 1818
+Do kin wchodzą Listy do M. = 2011
+Pierwszy raz tańczą Dziadka do orzechów = 1892
+Mariah Carey wydaje All I Want for Christmas Is You = 1994
+[kids]
+Pierwszy człowiek staje na Księżycu = 1969
+W Japonii wychodzą pierwsze Pokémony = 1996
+Do kin wchodzi Toy Story = 1995
+Do kin wchodzi Kraina lodu = 2013
+Lego patentuje klocek, który trzyma się innych = 1958
+Do telewizji trafia pierwszy odcinek Reksia = 1967
+`;var k=`Kot usiadł na klawiaturze i wysłał wiadomość, której nikt nie umiał przeczytać, ale wszyscy uznali ją za ważną.
 Gdzieś w domu leży skarpetka bez pary i od niedawna pisze o tym bardzo smutne wiersze.
 Jeśli schowasz prezent zbyt dobrze, znajdziesz go za trzy lata i nie będziesz pamiętać, dla kogo był.
 Mały smok wprowadził się w zeszłym tygodniu do kuchni i od tej pory nikt nie czeka na wodę na herbatę.
@@ -1850,7 +2371,7 @@ Pingwiny byłyby kiepskimi szpiegami, bo zawsze noszą ten sam garnitur i bardzo
 Babcia powiedziała, że zje tylko kawałeczek ciasta, a potem poprosiła, żeby ten kawałeczek nie był sam.
 Księżyc spojrzał na miasto, policzył światła, pomylił się i cicho zaczął od początku.
 Każda dobra przygoda zaczyna się od zdania, że to zajmie najwyżej pięć minut.
-`;var k=`aa
+`;var y=`aa
 aaa
 ab
 abace
@@ -178230,4 +178751,4 @@ zzywal
 zzywam
 zzywan
 zzywszy
-`;var I={questions:{wordle:o,dive:a,groups:i,ranks:e,emoji:z,clues:r,quick:n,shell:c,pixel:s},typing:l,words:k};export{I as default};
+`;var V={questions:{wordle:o,dive:a,groups:i,ranks:e,emoji:z,clues:r,quick:n,shell:c,pixel:s,year:l},typing:k,words:y};export{V as default};
