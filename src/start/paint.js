@@ -76,6 +76,7 @@ export function piece(x, kind, r, colour, t = 0) {
     x.quadraticCurveTo(r, -r * 0.1, 0, r * 0.7);
     return x.fill();
   }
+  if (kind === 'needle') return x.fillRect(-r * 1.8, -r * 0.35, r * 3.6, r * 0.7);
   if (kind === 'petal' || kind === 'leaf') {
     const s = kind === 'leaf' ? r * 1.9 : r * 1.4;
     x.beginPath();

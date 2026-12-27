@@ -43,6 +43,7 @@ function peaks(n, seed, lo, hi) {
   });
 }
 function paint() {
+  village();
   const { W, H, look, phone } = stage,
     t = time(),
     M = 70,
@@ -163,19 +164,28 @@ function paint() {
     });
   });
 }
+// The houses stand in two groups, side by side, so that every window can be reached. Returns the clearings they need.
+function village() {
+  const { W, phone } = stage,
+    wide = (h) => (h.s * (phone ? 21 : 36 * unit()) * 1.72) / W;
+  return [
+    [phone ? 0.33 : 0.362, homes.slice(0, 3)],
+    [phone ? 0.72 : 0.652, homes.slice(3)],
+  ].map(([middle, group]) => {
+    const all = group.reduce((sum, h) => sum + wide(h), 0);
+    let u = middle - all / 2;
+    for (const h of group) {
+      h.u = u + wide(h) / 2;
+      u += wide(h);
+    }
+    return [middle - all / 2 - 0.012, middle + all / 2 + 0.012];
+  });
+}
 function plant() {
   const { phone, look, W } = stage,
     n = phone ? 13 : Math.round(clamp(W / 44, 20, 46)),
     // The village keeps its own clearing.
-    clear = phone
-      ? [
-          [0.24, 0.52],
-          [0.66, 0.8],
-        ]
-      : [
-          [0.3, 0.425],
-          [0.605, 0.7],
-        ];
+    clear = village();
   trees = [];
   for (let i = 0; i < n; i++) {
     const u = (i + Math.random() * 0.8) / n;
@@ -272,8 +282,8 @@ export const valley = {
       p: rnd(0, TAU),
       v: rnd(0.6, 2.2),
     }));
-    homes = (phone ? [0.29, 0.38, 0.47, 0.7, 0.77] : [0.325, 0.36, 0.4, 0.63, 0.672]).map((u, i) => ({
-      u,
+    homes = Array.from({ length: 5 }, (_, i) => ({
+      u: 0,
       s: [1, 0.82, 1.15, 0.9, 1.1][i],
       wall: ['#a9785a', '#c9a37a', '#8f6a5a', '#b98a62', '#9a7466'][i],
       roof: ['#a8483d', '#5f6f8f', '#a8483d', '#8a5a3c', '#a8483d'][i],
@@ -292,7 +302,7 @@ export const valley = {
     beast = null;
     this.beast = rnd(3, 7);
     this.quiet = 0;
-    this.flash = 0;
+    this.flash = this.gust = 0;
     this.show = 1.5;
     old = null;
     orb = { turn: 0, goal: 0, hot: 0, taps: 0 };
@@ -328,11 +338,14 @@ export const valley = {
     const [sx, sy] = this.spot(stand.u, 14),
       tall = this.tall();
     if (near(sx, sy - tall * 0.5, tall * 0.62)) return { stand };
-    for (const h of homes) {
-      const [x, y] = this.spot(h.u),
-        k = this.homeSize(h);
-      if (near(x, y - k * 0.6, k * 1.1 * touch)) return { home: h };
-    }
+    const close = homes
+      .map((h) => {
+        const [x, y] = this.spot(h.u),
+          k = this.homeSize(h);
+        return { home: h, far: Math.hypot(x - mouse.x, y - k * 0.6 - mouse.y) / k };
+      })
+      .sort((a, b) => a.far - b.far)[0];
+    if (close.far < 1.05 * touch) return { home: close.home };
     for (const t of [...trees].reverse()) {
       const at = this.treeAt(t);
       if (Math.abs(mouse.x - at.x) < at.s * 0.42 && my < at.y + at.s * 0.1 && my > at.y - at.s * 1.6)
@@ -388,16 +401,19 @@ export const valley = {
   shakeTree(t) {
     const at = this.treeAt(t),
       { look } = stage,
-      what = t.kind === 'fir' && !look.white ? null : look.sheds;
+      what = t.kind === 'fir' && !look.white ? null : look.sheds,
+      // What falls has the colour of the tree it falls from.
+      c = lit(t.kind === 'fir' ? '#4a7a52' : t.crown),
+      own = what === 'snow' || what === 'bat' ? undefined : [c, blend(c, '#ffffff', 0.22), blend(c, '#1a1030', 0.15)];
     t.shake = 1;
     if (look.lights && t.kind === 'fir') t.lights = t.lights ? 0 : 1;
     if (what === 'bat') shed('bat', at.x, at.y - at.s, 5, at.s * 0.3, at.s * 0.3);
     else if (what) {
       const n = Math.round((stage.phone ? 14 : 34) * (0.25 + t.load));
       for (let i = 0; i < 3; i++)
-        shed(what, at.x, at.y - at.s * (0.35 + i * 0.42), n / 3, at.s * (0.44 - i * 0.1), at.s * 0.16);
+        shed(what, at.x, at.y - at.s * (0.35 + i * 0.42), n / 3, at.s * (0.44 - i * 0.1), at.s * 0.16, own);
       t.load = Math.max(0, t.load - (what === 'snow' ? 1 : 0.5));
-    } else shed('leaf', at.x, at.y - at.s * 0.8, 4, at.s * 0.2, at.s * 0.3);
+    } else shed('needle', at.x, at.y - at.s * 0.7, 9, at.s * 0.3, at.s * 0.4, own);
     // The neighbours feel it.
     for (const q of trees) if (q !== t && Math.abs(q.u - t.u) < 0.03) q.shake = Math.max(q.shake, 0.4);
   },
@@ -437,9 +453,13 @@ export const valley = {
       if (s.on) burst(x, y - 16, 26, ['#ffb45a', '#ffe37a', '#ff6a4a'], 0.6);
       else for (let i = 0; i < 6; i++) puff(x, y - 12 - i * 5, 9);
     } else if (kind === 'mill') {
-      s.push += 9;
-      const what = stage.look.sheds;
-      shed(what, x, y - tall * 0.8, 16, 30, 24);
+      // A gust: the sails race, and everything in the air flies off.
+      s.push += 11;
+      this.gust = 1;
+      for (const f of air) {
+        f.vx += rnd(160, 420);
+        f.vy -= rnd(20, 90);
+      }
     } else {
       s.on = s.on ? 0 : 1;
       s.ghost = 1.8;
@@ -501,7 +521,9 @@ export const valley = {
       flip: Math.random() < 0.5 ? -1 : 1,
     });
     sprouts.sort((a, b) => a.low - b.low);
-    if (!ready) shed(look.white ? 'snow' : 'leaf', px, py, look.white ? 14 : 4, 12, 4);
+    if (ready) return;
+    if (look.white) shed('snow', px, py, 14, 12, 4);
+    else shed('needle', px, py, 6, 12, 4, [lit(look.hill), lit(blend(look.hill, '#ffffff', 0.25))]);
   },
   sproutAt(s) {
     const [ox, oy] = shift();
@@ -570,6 +592,7 @@ export const valley = {
     for (const q of trees) if (q.front) this.tree(q);
     for (const s of [...sprouts]) this.sprouted(s, dt);
     this.weather(dt);
+    this.wind(dt);
     if (look.fireworks && dark() && (this.show -= dt) < 0) {
       this.show = rnd(0.7, 2.6);
       const b = stage.blocks[0],
@@ -1215,6 +1238,25 @@ export const valley = {
       }
     }
     x.restore();
+  },
+  // Lines in the air, after somebody has touched the windmill
+  wind(dt) {
+    if (!(this.gust > 0)) return;
+    this.gust -= dt * 0.8;
+    const { x, W, H } = stage,
+      [px] = this.spot(stand.u);
+    x.strokeStyle = `rgba(255,255,255,${0.4 * Math.sin(Math.max(0, this.gust) * Math.PI)})`;
+    x.lineWidth = 2;
+    x.lineCap = 'round';
+    x.beginPath();
+    for (let i = 0; i < 7; i++) {
+      const a = px - 170 + i * 37 + (1 - this.gust) * W * 0.55,
+        b = H * (0.58 + ((i * 37) % 23) / 100);
+      x.moveTo(a, b);
+      x.bezierCurveTo(a + 40, b - 9, a + 70, b + 9, a + 105, b);
+      if (i % 3 === 0) x.bezierCurveTo(a + 128, b - 8, a + 122, b - 24, a + 108, b - 15);
+    }
+    x.stroke();
   },
   // Snow, petals or leaves in the wind of the pointer
   weather(dt) {

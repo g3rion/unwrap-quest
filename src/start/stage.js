@@ -50,7 +50,7 @@ export const spark = (x, y, c = '#ffe3a0', force = 1) =>
 export const prize = (x, y, what = one(Object.keys(PRIZES)), r = 17) =>
   add({ kind: 'prize', what, x, y, vy: -190, r, c: '#ffe08a', pull: 130, life: 1.6 });
 // Snow, petals or leaves that come down from a tree or a cloud
-export function shed(what, x, y, n, wide = 20, high = 20) {
+export function shed(what, x, y, n, wide = 20, high = 20, colours = COLOURS[what]) {
   const up = what === 'bat';
   for (let i = 0; i < n; i++)
     add({
@@ -60,10 +60,10 @@ export function shed(what, x, y, n, wide = 20, high = 20) {
       y: y + rnd(-high, high),
       vx: up ? rnd(-150, 150) : rnd(-26, 26),
       vy: up ? rnd(-190, -80) : rnd(-20, 40),
-      r: up ? rnd(4, 7) : what === 'snow' ? rnd(1.5, 4.6) : rnd(3, 5),
+      r: up ? rnd(4, 7) : what === 'snow' ? rnd(1.5, 4.6) : what === 'needle' ? rnd(1.6, 2.6) : rnd(3, 5),
       a: up ? 0 : rnd(0, TAU),
       va: up ? 0 : rnd(-3, 3),
-      c: one(COLOURS[what]),
+      c: one(colours),
       pull: up ? -20 : what === 'snow' ? 210 : what === 'heart' ? -30 : 46,
       sway: what === 'snow' ? 0 : 30,
       life: up ? rnd(1.6, 2.8) : what === 'snow' ? rnd(0.7, 1.3) : rnd(1.8, 3.2),

@@ -1,7 +1,7 @@
-// A heap of presents to throw around, open, blow up and drop into the hoop on the wall.
+// A heap of presents to throw around, open, blow up and drop into the open one that hangs from balloons.
 import { stage, burst, prize, ring, spark, shed, firework, layer } from './stage.js';
-import { TAU, rnd, mix, one, clamp, gift, ribbon, blend, chick, TOYS, RAINBOW } from './paint.js';
-let things, held, since, from, left, wait, hoop, whirl, back, shake;
+import { TAU, rnd, mix, one, clamp, gift, ribbon, blend, disc, chick, TOYS, RAINBOW } from './paint.js';
+let things, held, since, from, left, wait, box, whirl, back, shake;
 const HEAVY = 1500;
 // What jumps out of a present
 const INSIDE = ['prize', 'ball', 'balloon', 'bomb', 'three', 'fountain', 'prize', 'three'];
@@ -33,10 +33,7 @@ function drop() {
   let x = rnd(0.06, 0.94) * W;
   // Most of them fall beside the tiles, and a few bounce off them.
   if (b && Math.random() > 0.06)
-    x =
-      Math.random() < 0.5
-        ? rnd(20, Math.max(30, b.l - 40))
-        : rnd(Math.min(W - 30, b.r + 40), W - (hoop.on ? hoop.w * 1.3 + 60 : 20));
+    x = Math.random() < 0.5 ? rnd(20, Math.max(30, b.l - 40)) : rnd(Math.min(W - 30, b.r + 40), W - 20);
   const kind = Math.random() < (phone ? 0.66 : 0.7) ? 'gift' : look.toy;
   things.push(thing(kind, x, -s - rnd(0, 120), kind === 'gift' ? s : s * 0.86));
 }
@@ -123,7 +120,7 @@ const ACTS = {
   apple(b) {
     remove(b);
     burst(b.x, b.y, 16, ['#c8443f', '#f6efe0'], 0.6);
-    shed('leaf', b.x, b.y, 6);
+    shed('leaf', b.x, b.y, 3, 8, 8, ['#7fae4a']);
   },
 };
 ACTS.beachball = (b) => (ACTS.ball(b), (b.vy *= 0.85));
@@ -143,7 +140,7 @@ export const heap = {
     held = whirl = null;
     wait = shake = 0;
     left = stage.phone ? 24 : Math.round(clamp((stage.W * stage.H) / 25000, 34, 72));
-    hoop = { lit: 0, hot: 0 };
+    box = { n: 1, open: 0, gulp: 0, grow: 1, stay: 0, up: 0, x: 0, y: -200 };
     this.size();
   },
   size() {
@@ -154,12 +151,9 @@ export const heap = {
       x.fillStyle = g;
       x.fillRect(0, 0, W, H);
     });
-    if (!hoop) return;
-    const room = blocks[0] ? W - blocks[0].r : 0;
-    hoop.on = !phone && room > 210;
-    hoop.w = clamp(size() * 1.9, 110, 170);
-    hoop.x = W - hoop.w * 0.625 - 18;
-    hoop.y = H * 0.4;
+    box.room = blocks[0] ? W - blocks[0].r : 0;
+    box.on = !phone && box.room > 170;
+    box.w = clamp(box.room * 0.42, 92, 150);
   },
   hit() {
     const { mouse } = stage;
@@ -188,7 +182,7 @@ export const heap = {
       whirl = null;
       return;
     }
-    // Only what somebody threw counts in the hoop on the wall.
+    // The open present only takes what somebody threw.
     if (b) b.thrown = 1.8;
     if (b && stage.now - since < 0.3 && Math.hypot(mouse.x - from[0], mouse.y - from[1]) < 9) ACTS[b.kind]?.(b);
   },
@@ -271,10 +265,10 @@ export const heap = {
             push(ways[1], ways[2], Math.min(ways[0] + r, 16));
           }
         }
-        if (hoop.on)
+        if (box.on && !box.away)
           for (const f of [-1, 1]) {
-            const dx = b.x - (hoop.x + (f * hoop.w) / 2),
-              dy = b.y - hoop.y,
+            const dx = b.x - (box.x + (f * box.w) / 2),
+              dy = b.y - box.y,
               d = Math.hypot(dx, dy) || 1;
             if (d < r + 5) push(dx / d, dy / d, r + 5 - d);
           }
@@ -320,17 +314,19 @@ export const heap = {
       b.va *= 1 - 5 * slow * dt;
     }
   },
-  // Something fell through the opening from above.
-  score(b) {
-    b.thrown = 0;
-    b.vx *= 0.15;
-    b.vy = Math.min(b.vy, 420);
-    hoop.lit++;
-    hoop.hot = 1;
-    burst(hoop.x, hoop.y + hoop.w * 0.6, 30, stage.look.gifts, 0.9);
-    if (hoop.lit % 5) return;
+  // Something fell into the open present.
+  caught(b) {
+    things.splice(things.indexOf(b), 1);
+    left++;
+    box.n++;
+    box.gulp = 1;
+    box.grow = 0;
+    box.stay = 0.25;
+    burst(box.x, box.y, 26, stage.look.gifts, 0.8);
+    if (box.n < 5) return;
+    box.away = true;
     for (let i = 0; i < 9; i++)
-      setTimeout(() => stage.look && firework(rnd(0.08, 0.92) * stage.W, rnd(0.08, 0.4) * stage.H), i * 210);
+      setTimeout(() => firework(rnd(0.08, 0.92) * stage.W, rnd(0.08, 0.4) * stage.H), 300 + i * 210);
   },
   draw(dt) {
     const { x, W, H, now, view, mouse } = stage;
@@ -369,8 +365,10 @@ export const heap = {
         x.stroke();
       }
     }
-    hoop.hot *= Math.max(0, 1 - dt * 3);
-    if (hoop.on) this.box(false);
+    if (box.on) {
+      this.fly(dt);
+      this.box(false);
+    }
     const high = things.map((b) => b.y);
     for (let k = 0; k < 2; k++) this.step(dt / 2);
     const hot = this.hit();
@@ -388,14 +386,16 @@ export const heap = {
         b.vx = rnd(-120, 120);
       }
       if (
-        hoop.on &&
+        box.on &&
+        !box.away &&
         b.thrown > 0 &&
         b !== held &&
-        high[i] < hoop.y &&
-        b.y >= hoop.y &&
-        Math.abs(b.x - hoop.x) < hoop.w / 2 - b.r * 0.4
+        high[i] < box.y + 6 &&
+        b.y >= box.y &&
+        Math.abs(b.x - box.x) < box.w * 0.52
       ) {
-        this.score(b);
+        this.caught(b);
+        continue;
       }
       x.save();
       x.translate(b.x, b.y);
@@ -408,71 +408,118 @@ export const heap = {
       x.restore();
       if (b.fuse && Math.random() < 0.5) spark(b.x + b.r * 0.5, b.y - b.r * 1.3, '#ffd34d', 2);
     }
-    if (hoop.on) this.box(true);
+    if (box.on) this.box(true);
     x.restore();
   },
-  // A basketball hoop on the wall, with the score on its board. The net is drawn over what falls in.
+  // An open present that hangs from balloons. Its lid goes up as soon as somebody holds something, and every present that
+  // falls in adds a balloon. With five of them it flies away, and the next one comes down.
   box(front) {
-    const { x, now } = stage,
-      { w } = hoop;
+    const { x, now, look } = stage,
+      { w, open, gulp } = box,
+      c = look.gifts[1],
+      r = ribbon(c),
+      wide = 1 + gulp * 0.12,
+      high = w * 0.66;
     x.save();
-    x.translate(hoop.x, hoop.y);
+    x.translate(box.x, box.y);
+    x.rotate(Math.sin(now * 0.9) * 0.03);
     if (!front) {
-      const bw = w * 1.25,
-        bh = w * 0.84,
-        top = -bh - w * 0.02;
-      x.fillStyle = '#0a0d1455';
-      x.beginPath();
-      x.roundRect(-bw / 2 + 5, top + 8, bw, bh, 9);
-      x.fill();
-      x.fillStyle = '#f4f1ea';
-      x.beginPath();
-      x.roundRect(-bw / 2, top, bw, bh, 9);
-      x.fill();
-      x.strokeStyle = '#d9534a';
-      x.lineWidth = w * 0.035;
-      x.beginPath();
-      x.roundRect(-bw / 2 + w * 0.05, top + w * 0.05, bw - w * 0.1, bh - w * 0.1, 5);
-      x.stroke();
-      // The score jumps when it changes.
-      x.save();
-      x.translate(0, top + bh * 0.47);
-      x.scale(1 + hoop.hot * 0.35, 1 + hoop.hot * 0.35);
-      x.fillStyle = blend('#262c40', '#d9534a', hoop.hot);
-      x.font = `800 ${w * 0.4}px Inter, system-ui, sans-serif`;
-      x.textAlign = 'center';
-      x.textBaseline = 'middle';
-      x.fillText(hoop.lit, 0, w * 0.02);
-      x.restore();
-      x.fillStyle = '#8d3a22';
-      x.fillRect(-w * 0.09, -w * 0.09, w * 0.18, w * 0.11);
-      this.rim(Math.PI, TAU, '#b8501f');
-    } else {
-      const deep = w * (0.62 + hoop.hot * 0.16),
-        sway = Math.sin(now * 14) * hoop.hot * w * 0.04;
-      x.strokeStyle = '#ffffffd0';
-      x.lineWidth = Math.max(1.4, w * 0.014);
-      x.beginPath();
-      for (let i = 0; i <= 6; i++) {
-        const u = i / 3 - 1;
-        for (const f of [-1, 1]) {
-          const v = clamp(u + f * 0.5, -1, 1);
-          x.moveTo(u * w * 0.48, Math.sqrt(1 - u * u) * w * 0.09);
-          x.quadraticCurveTo(((u + v) / 2) * w * 0.42, deep * 0.5, v * w * 0.27 + sway, deep);
-        }
+      const up = w * 1.02 + open * w * 0.24;
+      for (let i = 0; i < box.n; i++) {
+        const u = (i - (box.n - 1) / 2) * w * 0.3,
+          v = -up - w * 0.34 + Math.abs(i - (box.n - 1) / 2) * w * 0.13 + Math.sin(now * 1.5 + i * 2) * 4;
+        x.strokeStyle = '#e9ecf8a0';
+        x.lineWidth = 1.4;
+        x.beginPath();
+        x.moveTo(u < 0 ? -w * 0.5 : u > 0 ? w * 0.5 : w * (i % 2 ? 0.5 : -0.5), 0);
+        x.quadraticCurveTo(u * 1.7, -w * 0.4, u, v + w * 0.2);
+        x.stroke();
+        x.save();
+        x.translate(u, v);
+        TOYS.balloon(x, w * 0.19 * (i === box.n - 1 ? box.grow : 1), RAINBOW[(i + 2) % 5]);
+        x.restore();
       }
-      x.stroke();
-      this.rim(0, Math.PI, '#ee6a2c');
+      x.scale(wide, 1);
+      x.fillStyle = blend(c, '#150f28', 0.62);
+      x.fillRect(-w * 0.5, -w * 0.02, w, high * 0.6);
+      if (open > 0.02) {
+        // Light comes out of it.
+        const g = x.createLinearGradient(0, w * 0.1, 0, -w * 0.95);
+        g.addColorStop(0, `rgba(255,232,150,${0.6 * open})`);
+        g.addColorStop(1, 'rgba(255,232,150,0)');
+        x.fillStyle = g;
+        x.beginPath();
+        x.moveTo(-w * 0.48, 0);
+        x.lineTo(-w * 0.72, -w * 0.95);
+        x.lineTo(w * 0.72, -w * 0.95);
+        x.lineTo(w * 0.48, 0);
+        x.fill();
+      }
+    } else {
+      x.save();
+      x.scale(wide, 1 - gulp * 0.1);
+      x.fillStyle = c;
+      x.beginPath();
+      x.roundRect(-w * 0.5, 0, w, high, [0, 0, w * 0.05, w * 0.05]);
+      x.fill();
+      x.fillStyle = '#00000018';
+      x.fillRect(-w * 0.5, 0, w, high * 0.13);
+      x.fillRect(w * 0.26, 0, w * 0.24, high);
+      x.fillStyle = r;
+      x.fillRect(-w * 0.09, 0, w * 0.18, high);
+      x.restore();
+      if (open > 0.3) {
+        x.fillStyle = `rgba(255,244,200,${open})`;
+        const v = -w * 0.34 + Math.sin(now * 7) * w * 0.06;
+        x.beginPath();
+        x.moveTo(-w * 0.16, v - w * 0.06);
+        x.lineTo(w * 0.16, v - w * 0.06);
+        x.lineTo(0, v + w * 0.13);
+        x.fill();
+      }
+      // The lid turns around its left edge.
+      x.save();
+      x.translate(-w * 0.55, -w * 0.01);
+      x.rotate(-open * 1.95);
+      x.fillStyle = c;
+      x.beginPath();
+      x.roundRect(0, -w * 0.17, w * 1.1, w * 0.19, w * 0.03);
+      x.fill();
+      x.fillStyle = '#ffffff30';
+      x.fillRect(w * 0.03, -w * 0.15, w * 1.04, w * 0.035);
+      x.fillStyle = r;
+      x.fillRect(w * 0.46, -w * 0.17, w * 0.18, w * 0.19);
+      x.translate(w * 0.55, -w * 0.17);
+      for (const f of [-1, 1]) {
+        x.beginPath();
+        x.moveTo(0, 0);
+        x.bezierCurveTo(f * w * 0.08, -w * 0.3, f * w * 0.36, -w * 0.26, f * w * 0.28, -w * 0.08);
+        x.bezierCurveTo(f * w * 0.24, 0, f * w * 0.1, 0, 0, 0);
+        x.fill();
+      }
+      x.fillStyle = blend(r, '#1a1030', 0.25);
+      disc(x, 0, -w * 0.02, w * 0.055);
+      x.restore();
     }
     x.restore();
   },
-  rim(start, end, c) {
-    const { x } = stage;
-    x.strokeStyle = c;
-    x.lineWidth = hoop.w * 0.055;
-    x.lineCap = 'round';
-    x.beginPath();
-    x.ellipse(0, 0, hoop.w / 2, hoop.w * 0.1, 0, start, end);
-    x.stroke();
+  // Where the open present is, and how far its lid has gone up
+  fly(dt) {
+    const { W, H, now } = stage,
+      b = box,
+      wanted = held && now - since > 0.12 && !b.away ? 1 : 0;
+    b.open = mix(b.open, wanted || b.stay > 0 ? 1 : 0, Math.min(1, dt * 9));
+    b.stay -= dt;
+    b.gulp = Math.max(0, b.gulp - dt * 3.2);
+    b.grow = Math.min(1, b.grow + dt * 2.6);
+    if (b.away) {
+      b.up += 420 * dt;
+      b.y -= b.up * dt;
+      if (Math.random() < 0.7) spark(b.x + rnd(-30, 30), b.y + b.w * 0.7, '#ffe37a', 2);
+      if (b.y < -b.w * 2.4) Object.assign(b, { away: false, up: 0, n: 1, y: -b.w * 1.8 });
+      return;
+    }
+    b.y = mix(b.y, H * 0.46 + Math.sin(now * 0.8) * 9, Math.min(1, dt * 1.5));
+    b.x = W - b.room / 2 + Math.sin(now * 0.45) * Math.min(18, b.room * 0.06);
   },
 };
