@@ -45,6 +45,8 @@ export function show(only = {}) {
   stage.density = Math.min(devicePixelRatio || 1, 2);
   size(true);
   scene.start();
+  // Without motion the presents have to be down already.
+  if (still && scene.settles) for (let i = 0; i < 160; i++) draw(0.04);
   listen(addEventListener);
   // The picture belongs to the start page. When another screen takes its place, it goes.
   wanted = new MutationObserver(() => (home ? home.isConnected : document.querySelector('#app .doors')) || hide());

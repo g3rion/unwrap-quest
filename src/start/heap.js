@@ -138,6 +138,7 @@ function explode(b) {
 }
 export const heap = {
   bright: true,
+  settles: true,
   start() {
     things = [];
     air.start(0.7);
