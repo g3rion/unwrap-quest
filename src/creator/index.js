@@ -37,7 +37,7 @@ import {
   forChild,
   PASSWORD,
 } from './draft.js';
-import { watch, held, unfold, toggle, empty, refit, tell } from '../shared/unfold.js';
+import { watch, held, unfold, toggle, trade, empty, refit, tell } from '../shared/unfold.js';
 import { dialog, sure } from '../shared/dialog.js';
 import { checks, spot } from './checks.js';
 import { withWishes } from './suggest.js';
@@ -271,13 +271,25 @@ function inside(r) {
       ariaLabel: tr('Kind of reward'),
       onchange: () => {
         r.type = kind.value;
-        touch();
-        render();
+        show();
       },
     },
     ...Object.entries(KIND).map(([value, textContent]) => h('option', { value, textContent })),
   );
   kind.value = r.type;
+  const slot = h(
+      'div',
+      { className: 'what' },
+      content(r, () => show()),
+    ),
+    // Only this field changes, and everything around it stays where it is.
+    show = () => {
+      trade(slot, content(r, show));
+      touch();
+    };
+  return [kind, slot];
+}
+function content(r, show) {
   let what;
   if (r.type === 'text')
     what = field(
@@ -309,8 +321,7 @@ function inside(r) {
           'bad',
         );
       Object.assign(r, { file: x.name, mime: x.type || 'application/octet-stream', data: b64(await x.arrayBuffer()) });
-      touch();
-      render();
+      show();
     };
     what = h(
       'div',
@@ -329,9 +340,7 @@ function inside(r) {
       chooser(r.data ? tr('Choose another file') : tr('Choose a file'), '', take),
     );
   }
-  spot('what-' + r.id, what);
-  what.dataset.key = `what-${r.id}-${r.type}-${(r.type === 'file' && r.file) || ''}`;
-  return [kind, what];
+  return spot('what-' + r.id, what);
 }
 function reward(r, i) {
   const [kind, what] = inside(r);
@@ -1134,7 +1143,7 @@ function render() {
     ),
     section(
       1,
-      tr('Occasion'),
+      tr('Theme'),
       '',
       h(
         'div',

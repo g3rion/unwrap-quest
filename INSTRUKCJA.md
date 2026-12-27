@@ -14,7 +14,7 @@ Prezent powstaje w Twojej przeglądarce. Mały nie trafia na żaden serwer, a du
 
 ## Robienie prezentu
 
-1. Odpowiedz na cztery pytania: co dajesz, komu, z jakiej okazji i ile ma trwać granie. Kliknij **Prezent gotowy**. Jeśli wolisz przejść przez wszystkie kroki, wybierz **Ustawię wszystko po swojemu**. Całość sprawdzisz przyciskiem **Wypróbuj**.
+1. Odpowiedz na cztery pytania: co dajesz, komu, jak ma wyglądać i ile ma trwać granie. Kliknij **Prezent gotowy**. Jeśli wolisz przejść przez wszystkie kroki, wybierz **Ustawię wszystko po swojemu**. Całość sprawdzisz przyciskiem **Wypróbuj**.
 2. Wybierz sposób wysłania:
    - **Zrób link.** Mały prezent mieści się cały w linku. Prezent z muzyką, obrazkami lub plikami, do 25 MB, zostaje zapieczętowany w Twojej przeglądarce i sam trafia do sieci. Leży tam do 90 dni po tym, jak można go otworzyć. Wcześniej możesz go wycofać.
    - **Zrób plik.** Dostajesz plik `.gift`, który wysyłasz tej osobie. Otwiera go na stronie startowej pod **Otwórz prezent**. Niczego nie wgrywasz.

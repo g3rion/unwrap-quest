@@ -2,6 +2,7 @@ import { tr } from '../../shared/i18n.js';
 import { h, btn } from '../../shared/dom.js';
 import { P, sensible, draw } from '../state.js';
 import { read, was, names } from '../match.js';
+import { about } from '../category.js';
 import { move } from '../fx.js';
 
 export default function clues(u) {
@@ -40,10 +41,12 @@ export default function clues(u) {
           return u.say(tr`It was ${c.n[0]}.`, 'bad');
         }
         r++;
+        u.slip();
         add();
         u.say(t, 'bad');
       };
     u.turn();
+    u.about(about(c, c.n[0]));
     u.body.replaceChildren(h('p', { className: 'mut small', textContent: tr`Mystery ${i} of ${cs.length}` }), ul);
     u.body.append(
       u.ask(tr('Your guess'), (g) => {

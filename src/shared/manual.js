@@ -17,7 +17,7 @@ export const GIVER = [
   ],
   [
     '2. Look',
-    'Pick the occasion, type their name, and write a message for the start and one for the end. {name} in a text turns into their name.',
+    'Pick a theme, type their name, and write a message for the start and one for the end. {name} in a text turns into their name.',
     'look',
   ],
   [

@@ -2,6 +2,7 @@ import { tr } from '../../shared/i18n.js';
 import { h, btn, rnd, shuffle } from '../../shared/dom.js';
 import { D, P, known, draw } from '../state.js';
 import { was, start } from '../match.js';
+import { about } from '../category.js';
 import { lookOf } from '../../shared/games.js';
 import { norm, plain as bare } from '../../shared/text.js';
 
@@ -86,6 +87,7 @@ export default function cipher(u) {
       u.say(n + '.');
     });
     u.turn();
+    u.about(about(ws[i - 1], full));
     u.body.replaceChildren(
       h('p', { className: 'mut small', textContent: tr`Message ${i} of ${ws.length}. Each hides one word.` }),
       ...(plain ? [h('p', { textContent: tr`The key: ${n}.` })] : []),
@@ -115,6 +117,7 @@ export default function cipher(u) {
         } else if (!known(g)) u.say(tr`“${g}” isn’t in my dictionary. That was free.`, 'bad');
         else {
           v = Math.max(2, v - 3);
+          u.slip();
           u.say(tr('No. Wrong guesses cost 3.'), 'bad');
         }
       }),

@@ -52,6 +52,7 @@ import {
   land,
   view,
 } from '../src/player/map.js';
+import { about, NAMES } from '../src/player/category.js';
 import { deck } from '../src/player/deck.js';
 import { others } from '../src/player/countries.js';
 import { GIVER, PLAYER } from '../src/shared/manual.js';
@@ -561,6 +562,7 @@ console.log('100 picture puzzles', Math.round(performance.now() - t1) + ' ms');
 // Every text has its Polish version, and no version is left over
 const all = texts();
 for (const x of [
+  ...Object.values(NAMES),
   ...Object.values(GAMES).flat(),
   ...Object.values(GROUPS).map((g) => g[0]),
   ...Object.values(THEMES).flatMap((x) => [x.name, x.title, x.intro]),
@@ -768,6 +770,10 @@ for (const n of [3, 5, 7]) {
     all.slice(i + 1).forEach((b) => assert.equal(a.filter((x) => b.includes(x)).length, 1));
   });
 }
+// Every ready question has a category for whoever has missed a few times.
+for (const l of ['en', 'pl'])
+  for (const id of ['wordle', 'emoji', 'clues', 'pixel'])
+    for (const e of parse(id, listsIn(l)[id]).entries) assert.ok(about(e, e.w || e.n[0]), `${id}: ${e.w || e.n[0]}`);
 // Gifts for children, and games that came later
 {
   const st = fresh();

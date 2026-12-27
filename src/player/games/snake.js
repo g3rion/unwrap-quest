@@ -8,14 +8,13 @@ const N = 13,
   FOOD = ['🍎', '🍓', '🍒', '🍇', '🍊'];
 
 export default function snake(u) {
-  const speed = { easy: 210, hard: 120 }[D.level] || 160,
-    walls = D.level === 'hard';
+  const speed = { easy: 210, hard: 120 }[D.level] || 160;
   let body,
     dir,
     turns,
     food,
     ate = 0,
-    lives = 2,
+    lives = 3,
     moving = false;
   const cells = Array.from({ length: N * N }, () => h('i')),
     pen = h('div', { className: 'snake', role: 'img', ariaLabel: tr('Snake') }, ...cells),
@@ -44,16 +43,24 @@ export default function snake(u) {
   const tick = () => {
     if (u.over() || !moving) return;
     dir = turns.shift() || dir;
-    let x = (body[0] % N) + dir[0],
-      y = ((body[0] / N) | 0) + dir[1];
-    const out = x < 0 || y < 0 || x >= N || y >= N;
-    x = (x + N) % N;
-    y = (y + N) % N;
-    const to = y * N + x,
+    const x = (body[0] % N) + dir[0],
+      y = ((body[0] / N) | 0) + dir[1],
+      out = x < 0 || y < 0 || x >= N || y >= N,
+      to = y * N + x,
       eat = to === food[0];
-    if ((out && walls) || (eat ? body : body.slice(0, -1)).includes(to)) {
+    if (out || (eat ? body : body.slice(0, -1)).includes(to)) {
       lives--;
       paint();
+      // The wall it hit lights up.
+      if (out)
+        animate(
+          pen,
+          [
+            { borderColor: 'var(--bad)', transform: `translate(${dir[0] * 5}px, ${dir[1] * 5}px)` },
+            { transform: 'none' },
+          ],
+          420,
+        );
       // It blinks from head to tail.
       body.forEach((c, i) =>
         animate(cells[c], [{ opacity: 1 }, { opacity: 0.15 }, { opacity: 1 }], {
@@ -63,7 +70,7 @@ export default function snake(u) {
         }),
       );
       if (!lives) return u.end((ate / GOAL) * 100, tr`You ate ${ate} of ${GOAL}.`, 700);
-      u.say(tr('Ouch. One more life.'), 'bad');
+      u.say(tr`Ouch. ${lives} ${lives === 1 ? 'life' : 'lives'} left.`, 'bad');
       return later(reset, 900);
     }
     body.unshift(to);

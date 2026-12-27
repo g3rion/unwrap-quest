@@ -100,7 +100,7 @@ export const HOW = {
     'Drag across a word from its first letter to its last, or tap both ends.',
   ],
   typing: [
-    'Copy the sentence exactly as it stands.',
+    'Type the sentence right where it stands. What is right lights up, and mistakes turn red.',
     'The clock starts with your first letter. Speed counts, and every mistake you leave in costs points.',
   ],
   sums: ['Solve the sum, type the answer and press Enter.', 'You have one minute. Do as many as you can.'],
@@ -132,7 +132,7 @@ export const HOW = {
   snake: [
     'Steer the snake with the arrows on the keyboard or on the screen, or by swiping.',
     'Eat to grow and collect points.',
-    'Do not run into yourself. You have two lives.',
+    'Do not run into the walls or into yourself. You have three lives.',
   ],
   merge: [
     'Swipe or press an arrow, and all tiles slide that way.',

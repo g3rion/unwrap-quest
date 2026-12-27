@@ -1,7 +1,7 @@
 import { tr } from '../../shared/i18n.js';
 import { h } from '../../shared/dom.js';
 import { D, draw, inPolish } from '../state.js';
-import { later, now } from '../loop.js';
+import { every, later, now } from '../loop.js';
 import { follow } from '../match.js';
 import { listsIn } from '../../shared/content.js';
 import { plain } from '../../shared/text.js';
@@ -30,27 +30,35 @@ export default function typing(u) {
     done = false;
   const chars = [...text].map((c) => h('span', { textContent: c }));
   show.append(...chars);
+  // They type right into the text: the field lies over it and can’t be seen, and the text shows every letter.
   const inp = h('textarea', {
-    className: 'short',
     autocomplete: 'off',
     spellcheck: false,
     ariaLabel: tr('Type the text here'),
-    placeholder: tr('The clock starts with your first letter.'),
   });
   inp.setAttribute('autocapitalize', 'off');
   inp.setAttribute('autocorrect', 'off');
+  // Speed counts for the part that was typed, and stopping early costs the missing share. Being faster than needed
+  // doesn't make up for mistakes.
+  const sofar = () => {
+    const { at, wrong } = along(inp.value.trim()),
+      wpm = Math.max(0, at - wrong) / 5 / (Math.max(1, now() - t0) / 60000);
+    return { wrong, wpm, score: Math.min(1, wpm / goal) * 100 * (at / text.length) - wrong * SLIP };
+  };
+  const news = h('p', { className: 'mut small', textContent: tr('The clock starts with your first letter.') });
+  const tell = () => {
+    if (!t0 || done || u.over()) return;
+    const { wrong, wpm, score } = sofar();
+    u.set(score, 'Score ', true);
+    // The first letters say nothing about the speed yet.
+    news.textContent = tr`Words a minute: ${now() - t0 > 1500 ? Math.round(wpm) : '…'}. Mistakes: ${wrong}.`;
+  };
   const finish = () => {
     if (done || u.over()) return;
     done = true;
-    const v = inp.value.trim(),
-      min = Math.max(1, now() - t0) / 60000,
-      { at, wrong } = along(v),
-      right = Math.max(0, at - wrong),
-      wpm = right / 5 / min;
-    // Speed counts for the part that was typed, and stopping early costs the missing share. Being faster than needed
-    // doesn't make up for mistakes.
+    const { wrong, wpm, score } = sofar();
     u.end(
-      Math.min(1, wpm / goal) * 100 * (at / text.length) - wrong * SLIP,
+      score,
       tr`${Math.round(wpm)} words a minute, ${wrong} ${wrong === 1 ? 'mistake' : 'mistakes'}. Full points from ${goal} without mistakes, and each one costs ${SLIP}.`,
       200,
     );
@@ -77,8 +85,14 @@ export default function typing(u) {
       if (extra.has(i + 1)) c.classList.add('extra');
     });
     // The end is the last letter of the text, not the number of letters typed.
+    tell();
     if (at === text.length && (v.length >= text.length || plain(v).at(-1) === plain(text).at(-1))) finish();
   };
-  u.body.append(show, inp);
+  // The place to type is always the end.
+  inp.onselect = inp.onclick = () => inp.setSelectionRange(inp.value.length, inp.value.length);
+  const sheet = h('div', { className: 'sheet' }, show, inp);
+  chars[0].className = 'at';
+  u.body.append(sheet, news);
+  every(tell, 500);
   later(() => inp.focus(), 50);
 }

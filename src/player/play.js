@@ -31,6 +31,7 @@ export function play(id, board) {
     body = h('div'),
     msg = h('p', { className: 'msg' }),
     tip = h('p', { className: 'tip', hidden: true }),
+    topic = h('p', { className: 'tip topic', hidden: true }),
     tm = h('div', { className: 'bar', hidden: true }, h('div'));
   msg.setAttribute('role', 'status');
   const num = h('b', { textContent: '0' }),
@@ -43,7 +44,8 @@ export function play(id, board) {
   // How to play. It comes up by itself before the first try, and later behind the question mark, with the clock stopped.
   const how = h('div', { className: 'how', hidden: true }),
     ask = btn('?', () => (how.hidden ? explain(false) : shut()), { className: 'snd', ariaLabel: tr('How to play') });
-  let begun = false,
+  let misses = NaN,
+    begun = false,
     dealt = false;
   const shut = () => {
     ghostOf(how);
@@ -97,6 +99,7 @@ export function play(id, board) {
     pips,
     tm,
     body,
+    topic,
     tip,
     msg,
   );
@@ -201,7 +204,7 @@ export function play(id, board) {
     if (!delay) return show();
     // Keep the finished board on screen until Continue is pressed.
     ui.stop && ui.stop();
-    tip.hidden = true;
+    tip.hidden = topic.hidden = true;
     if (score >= 50) cheer(body);
     later(
       () => {
@@ -240,14 +243,15 @@ export function play(id, board) {
         );
     },
     // Live score. set() is for games that count down from 100, add() for games that collect points round by round.
-    set(v, word = 'Worth ') {
+    // `quiet` is for a score that moves all the time.
+    set(v, word = 'Worth ', quiet) {
       kind = word;
       lab.textContent = tr(word);
       v = Math.max(0, Math.round(v));
       const d = v - pts;
       if (!d) return;
       count(num, pts, v, 400);
-      if (pts || word === 'Score ') pop((d > 0 ? '+' : '') + d, d > 0 ? 'up' : 'down');
+      if (!quiet && (pts || word === 'Score ')) pop((d > 0 ? '+' : '') + d, d > 0 ? 'up' : 'down');
       pts = v;
     },
     rounds(n) {
@@ -297,6 +301,18 @@ export function play(id, board) {
         }
       }, 100);
       ui.stop = stop;
+    },
+    // Help that comes by itself: what the question is about, once they have missed it `after` times.
+    about(text, after = 2) {
+      if (!topic.hidden) ghostOf(topic);
+      topic.hidden = true;
+      topic.textContent = '🏷️ ' + text;
+      misses = D.hints === 'off' || !text ? NaN : after;
+    },
+    slip() {
+      if (--misses || over) return;
+      topic.hidden = false;
+      rise(topic);
     },
     // One hint per puzzle, worked out from the board as it is now. `pay` takes the cost off the score. A text of {free} costs nothing and can be asked again.
     hint(cost, text, pay) {

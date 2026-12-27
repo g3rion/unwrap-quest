@@ -2,6 +2,29 @@
 
 The number is in `package.json`, and the start page shows it.
 
+## 0.7.1
+
+You can play with the landscape behind the games, and a lot of small things work better.
+
+### New
+
+- **The landscape behind the games** reacts when you click it, in all 15 looks: trees drop their snow, lights go on and off, balloons pop, a stork flies a round. Some looks got new things to find.
+- **Category after a few mistakes:** in games where you guess a word or a picture, the topic comes up by itself and costs nothing. For flags and countries it's the continent, in Four groups the name of one group. It doesn't come up if the giver turned hints off.
+
+### Changed
+
+- **Speed typing** has no field of its own any more. You type right in the text, mistakes turn red at once, and the score, the speed and the number of mistakes follow you.
+- **Snake** dies at every wall on every difficulty, and it has three lives instead of two.
+- **Saving a file** from a reward is a big button that moves, not a small link.
+- **Theme** is the new name for Occasion in the creator, because Arcade isn't an occasion.
+- **Changing the kind of a reward** swaps just that one field, softly. Before, the whole page moved.
+
+### Fixed
+
+- **The room and the factory on the start page:** light from the window has no hard edges and falls on the floor, and a lamp shines down instead of through its own shade.
+- **Hints while you type** in the creator are yellow in every look. In Arcade they were green, as if all was well.
+- **Pour the colours:** the glass that pours no longer covers the text above.
+
 ## 0.7
 
 Seven new games, one of them about the two of you, gifts for children and five new looks.

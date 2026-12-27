@@ -2,17 +2,15 @@ import { tr } from '../../shared/i18n.js';
 import { h, btn, rnd } from '../../shared/dom.js';
 import { P, known, draw, inPolish } from '../state.js';
 import { was, start } from '../match.js';
+import { about } from '../category.js';
 import { plain, POLISH } from '../../shared/text.js';
 import { move, calm, fx } from '../fx.js';
 import { later, setKeys } from '../loop.js';
 const WG = [100, 100, 95, 85, 70, 50];
 
 export default function wordle(u) {
-  const { w, hint } = draw(
-      'wordle',
-      1,
-      ((l) => (l.length ? l : P.wordle))(P.wordle.filter((x) => x.w.length === 5)),
-    )[0],
+  const it = draw('wordle', 1, ((l) => (l.length ? l : P.wordle))(P.wordle.filter((x) => x.w.length === 5)))[0],
+    { w, hint } = it,
     n = w.length,
     rows = [],
     green = new Set();
@@ -86,6 +84,7 @@ export default function wordle(u) {
       cur = '';
       if (++r > 5) return u.end(0, tr`The word was ${w.toUpperCase()}.`, n * 130 + 350);
       u.set(WG[r] - cost);
+      later(u.slip, calm ? 0 : n * 130 + 200);
     } else if (cur.length < n + 8) {
       cur += c;
       const t = rows[r].children[cur.length - 1];
@@ -139,6 +138,7 @@ export default function wordle(u) {
       ),
     ),
   );
+  u.about(about(it, w), 3);
   u.set(100);
   u.timer(300, () => u.end(0, tr`Out of time. The word was ${w.toUpperCase()}.`));
 }

@@ -89,6 +89,24 @@ export function refit(box, change) {
   box.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: 280, easing: EASE }).onfinish = () =>
     (box.style.overflow = '');
 }
+// One thing takes the place of another: the old one fades out where it was, the new one fades in, and the box glides to
+// its new size.
+export function trade(box, e) {
+  const from = box.offsetHeight,
+    old = !still && from && box.firstElementChild && picture(box.firstElementChild);
+  box.replaceChildren(e);
+  if (!old) return;
+  const to = box.offsetHeight;
+  Object.assign(old.style, { position: 'absolute', inset: '0 0 auto', margin: 0 });
+  Object.assign(box.style, { position: 'relative', overflow: 'hidden' });
+  box.append(old);
+  old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'ease-in', fill: 'forwards' });
+  e.animate([{ opacity: 0 }, { opacity: 0, offset: 0.35 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' });
+  box.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: 300, easing: EASE }).onfinish = () => {
+    old.remove();
+    box.style.overflow = '';
+  };
+}
 // Writes a line of news. An empty line opens up for it, and a line that only changes stays still.
 export function tell(e, text) {
   const was = e.textContent;

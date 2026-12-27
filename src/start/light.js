@@ -20,34 +20,81 @@ export function halo(px, py, r, c, o) {
   x.fillStyle = q;
   x.fillRect(px - r, py - r, r * 2, r * 2);
 }
-// What the sun or the moon throws into a room through a window at x, y. `way` is -1 when it falls to the left.
-export function beam(px, py, w, h, floor, way) {
-  const { x, time: t } = stage,
-    [c, o, lean] = {
-      night: ['150,175,255', 0.07, 0.5],
-      dawn: ['255,190,150', 0.2, 1.15],
-      day: ['255,250,215', 0.2, 0.42],
-      dusk: ['255,150,95', 0.22, 1.05],
-    }[t],
-    slide = (floor - py) * lean * way,
-    low = (floor - py - h) * lean * way,
-    g = x.createLinearGradient(0, py, 0, floor);
-  g.addColorStop(0, `rgba(${c},0)`);
-  g.addColorStop(h / (floor - py), `rgba(${c},${o})`);
-  g.addColorStop(1, `rgba(${c},${o * 0.35})`);
+// What the sun or the moon throws into a room through a window at x, y: two soft shafts below the sill, and two bright
+// panes where they meet the floor. `way` is -1 when the light falls to the left. Drawn small and stretched, so that it
+// has no hard edges. The panes lie under the furniture, so the scene draws the two parts apart: first `true` for the
+// floor, later `false` for the air.
+const SMALL = 14;
+const drawn = {};
+export function beam(px, py, w, h, floor, way, base, flat) {
+  const { x, W, H, time: t } = stage,
+    key = [px, py, w, h, floor, way, base, t, W, H].join(),
+    kept = (drawn[flat] ||= { shaft: document.createElement('canvas') }),
+    { shaft } = kept;
+  if (kept.key !== key) {
+    kept.key = key;
+    shaft.width = Math.ceil(W / SMALL) + 1;
+    shaft.height = Math.ceil(H / SMALL) + 1;
+    const q = shaft.getContext('2d'),
+      [c, o, lean] = {
+        night: ['150,175,255', 0.13, 0.5],
+        dawn: ['255,190,150', 0.24, 1.05],
+        day: ['255,250,215', 0.22, 0.42],
+        dusk: ['255,150,95', 0.26, 0.95],
+      }[t],
+      sill = py + h,
+      at = (y) => (y - sill) * lean * way,
+      // Where the panes lie on the floor
+      top = base + (floor - base) * 0.16,
+      low = base + (floor - base) * 0.8;
+    q.setTransform(1 / SMALL, 0, 0, 1 / SMALL, 0, 0);
+    const pane = (a, b, y0, y1, wide) => {
+      q.beginPath();
+      q.moveTo(a + at(y0), y0);
+      q.lineTo(b + at(y0), y0);
+      q.lineTo(b + at(y1) + wide, y1);
+      q.lineTo(a + at(y1) - wide, y1);
+      q.fill();
+    };
+    for (const k of [0, 1]) {
+      const a = px + (k * w) / 2 + w * 0.05,
+        b = a + w * 0.4;
+      // A few on top of each other, each a bit wider: that is the soft edge.
+      for (let i = 0; i < 5 && !flat; i++) {
+        const g = q.createLinearGradient(0, sill, 0, low);
+        g.addColorStop(0, `rgba(${c},0)`);
+        g.addColorStop(0.3, `rgba(${c},${o * 0.12})`);
+        g.addColorStop(1, `rgba(${c},${o * 0.03})`);
+        q.fillStyle = g;
+        pane(a - i * w * 0.03, b + i * w * 0.03, sill, low, w * 0.04);
+      }
+      if (!flat) continue;
+      // At night the dark that comes on top takes some of it away.
+      q.fillStyle = `rgba(${c},${o * (dark() ? 2 : 1.15)})`;
+      pane(a, b, top, low, w * 0.05);
+    }
+  }
   x.save();
   x.globalCompositeOperation = 'lighter';
-  x.fillStyle = g;
-  for (const k of [0, 1]) {
-    // Two panes, with the bar between them
-    const a = px + (k * w) / 2 + w * 0.02,
-      b = a + w * 0.46;
-    x.beginPath();
-    x.moveTo(a, py + h * 0.05);
-    x.lineTo(b, py + h * 0.05);
-    x.lineTo(b + (way > 0 ? slide : low), floor);
-    x.lineTo(a + (way > 0 ? low : slide), floor);
-    x.fill();
-  }
+  x.imageSmoothingEnabled = true;
+  x.imageSmoothingQuality = 'high';
+  x.drawImage(shaft, 0, 0, shaft.width * SMALL, shaft.height * SMALL);
   x.restore();
+}
+// Light under a shade: it goes down and to the sides, never up through the shade. `half` is half the width of the
+// shade, and the canvas already stands at the middle of its rim.
+export function cone(q, half, r, paint) {
+  for (let i = 0; i < 12; i++) {
+    const wide = half + r * (0.5 + i * 0.065);
+    q.beginPath();
+    q.moveTo(-half, 0);
+    q.lineTo(half, 0);
+    q.lineTo(wide, r);
+    q.lineTo(-wide, r);
+    q.closePath();
+    const g = q.createRadialGradient(0, 0, 0, 0, 0, r);
+    paint(g);
+    q.fillStyle = g;
+    q.fill();
+  }
 }

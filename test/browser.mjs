@@ -382,7 +382,13 @@ await b('Back to the games').click();
 step('Quick sums');
 await game('Speed typing');
 const text = await p.locator('.typing').getAttribute('aria-label');
-await p.getByLabel('Type the text here').pressSequentially(text, { delay: 8 });
+const field = p.getByLabel('Type the text here');
+await field.pressSequentially(text.slice(0, 20) + '#', { delay: 8 });
+await p.waitForFunction(() => +document.querySelector('.live b').textContent > 0);
+await p.getByText('Mistakes: 1').waitFor();
+await field.press('Backspace');
+await p.getByText('Mistakes: 0').waitFor();
+await field.pressSequentially(text.slice(20), { delay: 8 });
 await b('Continue').click();
 await p.getByText(/0 mistakes/).waitFor();
 await b('Back to the games').click();
@@ -511,6 +517,23 @@ assert.equal(await linkOf(), link);
 await visit(link);
 await p.getByText('AAAA-BBBB-DDDD').waitFor();
 step('a corrected gift keeps its link and the progress');
+
+// The landscape reacts to a click on empty space, and a button over it keeps its own click.
+const reacts = await p.evaluate(async () => {
+  const away = document.querySelector('.games');
+  for (const e of document.querySelectorAll('#scene [data-act]')) {
+    const r = e.getBoundingClientRect(),
+      [x, y] = [r.x + r.width / 2, r.y + r.height / 2];
+    const at = { bubbles: true, clientX: x, clientY: y };
+    away.querySelector('h3').dispatchEvent(new MouseEvent('click', at));
+    if (e.getAnimations({ subtree: true }).some((a) => !a.animationName)) return 'reacts under a text';
+    document.body.dispatchEvent(new MouseEvent('click', at));
+    if (e.getAnimations({ subtree: true }).some((a) => !a.animationName)) return 'yes';
+  }
+  return 'no';
+});
+assert.equal(reacts, 'yes');
+step('the landscape reacts');
 
 // The hidden way out: a wrong word only closes the box
 const blank = async () => {

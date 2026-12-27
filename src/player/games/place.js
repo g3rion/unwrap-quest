@@ -1,4 +1,4 @@
-import { tr } from '../../shared/i18n.js';
+import { tr, getLang } from '../../shared/i18n.js';
 import { h, btn, rnd } from '../../shared/dom.js';
 import { D, P, draw, inPolish } from '../state.js';
 import { local, localPart } from '../countries.js';
@@ -116,10 +116,10 @@ export default function place(u) {
           ? tr`Out of time. That’s where it is: ${where}.`
           : hit || dist < 1
             ? tr`Right there: ${where}.`
-            : tr`${where}: ${dist.toLocaleString()} km away.`,
+            : tr`${where}: ${dist.toLocaleString(getLang())} km away.`,
         pts >= full / 2 ? 'ok' : 'bad',
       );
-      log.push(`${name}: ${put ? (hit ? '✓' : `${dist.toLocaleString()} km`) : '–'}`);
+      log.push(`${name}: ${put ? (hit ? '✓' : `${dist.toLocaleString(getLang())} km`) : '–'}`);
       later(next, 2300);
     };
     const ok = btn(tr('Here!'), go, { className: 'main', disabled: true });
