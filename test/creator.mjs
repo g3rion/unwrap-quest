@@ -241,7 +241,8 @@ async function mistakes() {
   await p.waitForFunction(() => document.activeElement.matches('[data-check^=what] textarea'));
   assert.equal(await p.locator('.steps .on').innerText(), '1. Rewards');
   await p.keyboard.type('KEY');
-  await b('The password needs at least six characters.').click();
+  // Pressed slowly, as people do: the list must not change under the finger.
+  await b('The password needs at least six characters.').click({ delay: 150 });
   await p.waitForFunction(() => document.activeElement.closest('[data-check=password]'));
   await p.keyboard.press('End');
   await p.keyboard.type('ef');
@@ -303,7 +304,10 @@ async function minute() {
   await box.locator('.mine', { hasText: 'Paris' }).waitFor();
   step('own questions in fields');
 }
-await Promise.all([creator(), player(), mistakes(), minute()]);
+// Firefox gives the keyboard to one page at a time, so there they take turns.
+const parts = [creator, player, mistakes, minute];
+if (process.env.BROWSER === 'firefox') for (const f of parts) await f();
+else await Promise.all(parts.map((f) => f()));
 assert.deepEqual(errors, []);
 await browser.close();
 console.log('creator tests passed');

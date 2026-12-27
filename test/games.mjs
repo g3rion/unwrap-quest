@@ -26,6 +26,7 @@ async function page() {
     }),
   );
   await p.goto('http://test.local/');
+  await p.waitForFunction(() => document.body.dataset.ready).catch(() => assert.fail(errors.join('\n') || 'no page'));
   const T = (f, a) => p.evaluate(f, a);
   const until = async (id, max) => {
     const r = await p

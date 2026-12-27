@@ -21,6 +21,12 @@ Your first gift takes four questions, and you say how long it should last instea
 - **Pour the colours and Repeat after me** have a sign on every colour, so you don't have to tell colours apart.
 - **Tests** now run in the engines of Chrome, Firefox and Safari.
 
+### Fixed
+
+- **Clicking a mistake on the list** straight from a field always takes you there.
+- **Record a song** in Safari tells you to use Chrome or Edge, because Safari doesn't share the sound of a tab.
+- **Pest control:** monsters that are still up when the time ends no longer count as missed.
+
 ## 0.4.1
 
 Record songs instead of looking for files, and a creator that tells you what's wrong while you type.

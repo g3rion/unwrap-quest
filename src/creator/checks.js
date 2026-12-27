@@ -19,6 +19,8 @@ export function checks(app, { find, praise, go, news }) {
     typed = new Set(),
     strict = false,
     shown = new Map(),
+    down = false,
+    waits = false,
     timer;
   const spots = () => [...app.querySelectorAll('[data-check]')];
   const reach = async (key) => {
@@ -35,6 +37,7 @@ export function checks(app, { find, praise, go, news }) {
   };
   const paint = (quick) => {
     clearTimeout(timer);
+    waits = false;
     const all = find(quick),
       at = document.activeElement?.closest?.('[data-check]')?.dataset.check,
       now = new Map(),
@@ -91,9 +94,23 @@ export function checks(app, { find, praise, go, news }) {
       news([tr('All fixed. You can send it now.')], 'ok');
     }
   };
+  // Nothing may move or be drawn anew between pressing the mouse and letting go, or a click on it would be lost.
+  const calm = () => (down ? (waits = true) : paint());
+  addEventListener('pointerdown', () => (down = true), true);
+  for (const up of ['pointerup', 'pointercancel', 'dragend'])
+    addEventListener(
+      up,
+      () => {
+        down = false;
+        setTimeout(() => {
+          if (waits && !down) paint();
+        });
+      },
+      true,
+    );
   const later = () => {
     clearTimeout(timer);
-    timer = setTimeout(() => paint(), 400);
+    timer = setTimeout(calm, 400);
   };
   const place = (e) => e.target.closest?.('[data-check]')?.dataset.check;
   app.addEventListener('input', (e) => {
@@ -105,7 +122,7 @@ export function checks(app, { find, praise, go, news }) {
   app.addEventListener('focusout', (e) => {
     const key = place(e);
     if (typed.has(key)) left.add(key);
-    if (key) setTimeout(() => paint());
+    if (key) setTimeout(calm);
   });
   return {
     paint,

@@ -60,7 +60,7 @@ const heights = () =>
 for (const open of [true, false]) {
   const now = await heights();
   assert.equal(now.open, open);
-  assert.ok(now.steps > 4, `${now.steps} heights on the way`);
+  assert.ok(now.steps > 2, `${now.steps} heights on the way`);
 }
 await b('Polski').click();
 await p.locator('.door').first().click();

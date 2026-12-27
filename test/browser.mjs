@@ -196,19 +196,24 @@ await p.evaluate(() => {
   };
 });
 await b('Record a song').click();
-await p.locator('.studio').getByLabel('Song title').fill('Third Song');
-await b('Start').click();
-await p.getByText(/Recording, 1[0-6]s left/).waitFor();
-await b('Stop').click();
-await p.getByText('Recorded “Third Song”').waitFor();
-assert.equal(await p.getByLabel('Song title').count(), 3);
-step('recording a song');
-await p
-  .getByLabel('Song title')
-  .last()
-  .locator('xpath=ancestor::div[contains(@class,"item")]')
-  .getByRole('button', { name: 'Remove' })
-  .click();
+if (/^(firefox|webkit)$/.test(process.env.BROWSER)) {
+  await p.getByText('This needs Chrome or Edge on a computer.').waitFor();
+  await p.locator('.studio').getByRole('button', { name: 'Close' }).click();
+} else {
+  await p.locator('.studio').getByLabel('Song title').fill('Third Song');
+  await b('Start').click();
+  await p.getByText(/Recording, 1[0-6]s left/).waitFor();
+  await b('Stop').click();
+  await p.getByText('Recorded “Third Song”').waitFor();
+  assert.equal(await p.getByLabel('Song title').count(), 3);
+  step('recording a song');
+  await p
+    .getByLabel('Song title')
+    .last()
+    .locator('xpath=ancestor::div[contains(@class,"item")]')
+    .getByRole('button', { name: 'Remove' })
+    .click();
+}
 if (process.env.OLD_SONGS) {
   await at(5);
   await choose(process.env.OLD_SONGS, () => b('Load a copy or old songs').click());

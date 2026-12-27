@@ -522,7 +522,7 @@ window.T = {
         if (go) go.click();
         else if (!$('.card > div[inert]')) move();
       },
-      id === 'crit' ? 16 : id === 'snake' ? 60 : id === 'simon' ? 50 : 250,
+      { crit: 16, snake: 60, simon: 50, pest: 120 }[id] || 250,
     );
   },
   result: () => ({
