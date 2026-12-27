@@ -1,5 +1,6 @@
 import { tr } from '../../shared/i18n.js';
 import { h, rnd } from '../../shared/dom.js';
+import { move } from '../fx.js';
 const GOAL = 16;
 
 export default function sums(u) {
@@ -30,6 +31,14 @@ export default function sums(u) {
       text = `${a * y} ÷ ${y}`;
     }
     q.textContent = text;
+    move(
+      q,
+      [
+        { opacity: 0, translate: '30px 0' },
+        { opacity: 1, translate: '0 0' },
+      ],
+      { duration: 170, easing: 'ease-out' },
+    );
   };
   const q = h('div', { className: 'big' });
   const row = u.ask(tr('Answer'), (g) => {

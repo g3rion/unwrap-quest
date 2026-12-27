@@ -11,7 +11,10 @@ const tmp = process.env.OUT || '/tmp/unwrap-quest-test',
 mkdirSync(tmp, { recursive: true });
 const browser = await chromium.launch(),
   open = async (locale) => {
-    const ctx = await browser.newContext({ locale, viewport: { width: 380, height: 800 } });
+    const ctx = await browser.newContext({
+      locale,
+      viewport: { width: 380, height: 800 },
+    });
     await skip(ctx);
     const p = await ctx.newPage();
     p.setDefaultTimeout(8000);

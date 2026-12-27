@@ -239,7 +239,7 @@ const stars = (n) =>
   ).join('');
 export function scene(theme) {
   const s = SCENES[theme],
-    e = h('div', { id: 'scene', className: 'place' });
+    e = h('div', { className: 'place' });
   e.dataset.of = theme;
   e.setAttribute('aria-hidden', 'true');
   e.innerHTML =

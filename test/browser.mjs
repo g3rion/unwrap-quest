@@ -58,29 +58,30 @@ await b('Make the link').click();
 const small = await linkOf();
 assert.ok(small.includes('/some/folder/#g=') && small.length < 1000);
 step(`a small gift is a link of ${small.length} characters`);
+// Where something is, once neither it nor the page moves any more
+const place = async (el) => {
+  for (let was = ''; ;) {
+    const q = await el.boundingBox();
+    if (was === (was = JSON.stringify(q))) return q;
+    await p.waitForTimeout(150);
+  }
+};
 const need = () => p.locator('.need').evaluateAll((x) => x.map((i) => +i.value));
 assert.deepEqual(await need(), [1150]);
 await at(2);
-for (const g of [
-  '🟩 Word guess',
-  '🌊 Deep dive',
-  '🎵 Name that tune',
-  '🧩 Four groups',
-  '🚩 Flag peek',
-  '🔐 Secret writing',
-])
-  await p.getByLabel(g).uncheck();
+for (const g of ['Word guess', 'Deep dive', 'Name that tune', 'Four groups', 'Flag peek', 'Secret writing'])
+  await p.getByRole('checkbox', { name: g, exact: true }).uncheck();
 assert.deepEqual(await need(), [950]);
 await at(0);
 await p.locator('.need').fill('500');
 await at(2);
-await p.getByLabel('🟩 Word guess').check();
+await p.getByRole('checkbox', { name: 'Word guess', exact: true }).check();
 assert.deepEqual(await need(), [500]);
 await at(0);
 await b('Use the recommended points').click();
 await at(2);
-for (const g of ['🌊 Deep dive', '🎵 Name that tune', '🧩 Four groups', '🚩 Flag peek', '🔐 Secret writing'])
-  await p.getByLabel(g).check();
+for (const g of ['Deep dive', 'Name that tune', 'Four groups', 'Flag peek', 'Secret writing'])
+  await p.getByRole('checkbox', { name: g, exact: true }).check();
 assert.deepEqual(await need(), [1150]);
 step('recommended points follow the games');
 await at(4);
@@ -107,11 +108,14 @@ await p.getByText('letter.txt').waitFor();
 await p.getByLabel('Wrapping').nth(2).selectOption('box');
 await at(2);
 for (const t of ['Video games', 'Computers and Linux']) {
-  await p.getByLabel(t, { exact: true }).check();
-  await p.getByLabel('How well: ' + t).selectOption('very well');
+  await p.getByRole('checkbox', { name: t }).check();
+  await p
+    .getByLabel('How well: ' + t)
+    .getByRole('button', { name: 'very well' })
+    .click();
 }
 await at(1);
-await p.getByLabel('Look').selectOption('birthday');
+await p.getByRole('radio', { name: 'Birthday' }).check();
 assert.equal(await p.getByLabel(/^Title/).inputValue(), 'Happy birthday!');
 await at(4);
 await p.getByLabel('Way-out word').fill('dość tego');
@@ -294,6 +298,7 @@ await game('Word search');
 const letters = await p.locator('.search button').allInnerTexts(),
   words = await p.locator('.names span').allInnerTexts();
 await shot('game-search');
+await place(p.locator('.search'));
 for (const [k, word] of words.entries()) {
   const at = letters
     .flatMap((_, i) =>
@@ -431,7 +436,7 @@ await p.keyboard.press('Enter');
 await p.locator('.scratch canvas').waitFor();
 await p.waitForTimeout(500);
 await shot('wrapped');
-const s = await p.locator('.scratch canvas').boundingBox();
+const s = await place(p.locator('.scratch canvas'));
 await p.mouse.move(s.x + 5, s.y + 10);
 await p.mouse.down();
 for (let y = 10; y < s.height; y += 22) {
@@ -473,7 +478,7 @@ step('hidden word with taps on a phone');
 await p.setViewportSize({ width: 1000, height: 640 });
 for (const t of ['paper', 'arcade', 'love', 'halloween', 'spring', 'thanks', 'graduation', 'christmas', 'neutral']) {
   await at(1);
-  await p.getByLabel('Look').selectOption(t);
+  await p.locator(`[data-key=look-${t}] input`).check();
   await at(5);
   await b('Try it').click();
   await p.locator('.game').first().waitFor();

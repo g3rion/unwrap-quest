@@ -90,7 +90,7 @@ export default function dive(u) {
       u.ask(tr('Your answer'), (g) => {
         const same = fix(g, p.t.flat()),
           f = same || simpler(g, p.t.flat(), p.q);
-        if (!f) return u.say(tr`“${g}” isn’t on my list. Try another.`, 'bad');
+        if (!f) return u.say(tr`“${g}” isn’t on my list. Try a simpler word, or another idea.`, 'bad');
         go(
           f.e[0],
           p.t.findIndex((x) => x.includes(f.e)),
@@ -103,7 +103,8 @@ export default function dive(u) {
         u.hint(
           4,
           () => {
-            const a = p.t[3][rnd(p.t[3].length)][0];
+            const l = p.t[3].filter((e) => norm(e[0]).length > 3),
+              a = (l.length ? l : p.t[3])[rnd(l.length || p.t[3].length)][0];
             return tr`One obscure answer starts with ${a.slice(0, 2)} and has ${norm(a).length} letters.`;
           },
           () => (cost = 20),

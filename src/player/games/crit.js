@@ -31,6 +31,7 @@ export default function crit(u) {
     lab.textContent = plain
       ? tr`Try ${n + 1} of ${N}. Press space or the button. Gold gives full points, red gives half.`
       : tr`Shot ${n + 1} of ${N}. Press space or the button. Gold is a crit, red is half.`;
+    for (const e of [z, z2]) move(e, [{ transform: 'scaleX(0)' }, { transform: 'none' }], 200);
     frozen = false;
   };
   const fire = () => {
@@ -41,6 +42,12 @@ export default function crit(u) {
     sum += v;
     u.add((v * 100) / (2 * N), 100 / N);
     move(m, [{ transform: 'scaleX(1)' }, { transform: `scaleX(${v === 2 ? 9 : 4})` }, { transform: 'scaleX(1)' }], 300);
+    if (v)
+      move(
+        v === 2 ? z2 : z,
+        [{ filter: 'brightness(1)' }, { filter: 'brightness(1.8)' }, { filter: 'brightness(1)' }],
+        420,
+      );
     u.say(
       (plain ? [tr('Miss.'), tr('Close.'), tr('Bullseye!')] : [tr('Miss.'), tr('Hit.'), tr('Crit!')])[v],
       v ? 'ok' : 'bad',

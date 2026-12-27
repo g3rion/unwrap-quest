@@ -1,12 +1,13 @@
 import { tr } from '../shared/i18n.js';
 import { h, btn } from '../shared/dom.js';
-import { screen } from '../shared/screen.js';
+import { screen, ghostOf } from '../shared/screen.js';
+import { gameIcon, star } from '../shared/icons.js';
 import { face } from '../shared/games.js';
 import { HOW } from '../shared/how.js';
 import { D, S, save, total, next, needs, rest } from './state.js';
 import { leave, every, later, setKeys, now, pause } from './loop.js';
 import { enter, back } from '../shared/nav.js';
-import { fx, move, calm, count, confetti, soundBtn } from './fx.js';
+import { fx, move, calm, count, confetti, soundBtn, deal, cheer, rise } from './fx.js';
 import { RUN } from './games/index.js';
 // Difficulty changes how long the timers run. Points stay the same.
 const LEVEL = { easy: { time: 1.5 }, normal: { time: 1 }, hard: { time: 0.75 } };
@@ -26,7 +27,7 @@ export function play(id, board) {
   });
   let over = false,
     tried = [];
-  const [ic, n] = face(id, D),
+  const [n] = face(id, D),
     body = h('div'),
     msg = h('p', { className: 'msg' }),
     tip = h('p', { className: 'tip', hidden: true }),
@@ -42,17 +43,23 @@ export function play(id, board) {
   // How to play. It comes up by itself before the first try, and later behind the question mark, with the clock stopped.
   const how = h('div', { className: 'how', hidden: true }),
     ask = btn('?', () => (how.hidden ? explain(false) : shut()), { className: 'snd', ariaLabel: tr('How to play') });
-  let begun = false;
+  let begun = false,
+    dealt = false;
   const shut = () => {
     how.hidden = true;
     card.classList.remove('asking');
-    if (begun) return pause(false);
+    if (begun) {
+      rise(body);
+      return pause(false);
+    }
     begun = true;
     S.guide = { ...S.guide, [id]: 1 };
     S.plays[k] = (S.plays[k] || 0) + 1;
     S.wait[id] = Date.now() + rest() * 1000;
     save();
+    dealt = false;
     RUN[id](ui);
+    if (!dealt) deal(body);
   };
   const explain = (first) => {
     if (over) return;
@@ -65,6 +72,7 @@ export function play(id, board) {
     );
     how.hidden = false;
     card.classList.add('asking');
+    if (!first) rise(how);
     b.focus({ preventScroll: true });
   };
   const card = h(
@@ -73,7 +81,7 @@ export function play(id, board) {
     h(
       'div',
       { className: 'top' },
-      h('h2', {}, h('span', { className: 'ic', textContent: ic }), ' ' + tr(n)),
+      h('h2', {}, gameIcon(id, D), ' ' + tr(n)),
       h(
         'div',
         { className: 'row' },
@@ -106,6 +114,32 @@ export function play(id, board) {
         need = next() ? needs(next()) : 0;
       const b = btn(tr('Back to the games'), () => back(), { className: 'main' });
       let big;
+      // One star for any points, two from half of them, three where the confetti starts.
+      const won = [1, 50, 80].filter((x) => score >= x).length,
+        stars = h(
+          'div',
+          { className: 'stars-won', role: 'img', ariaLabel: tr`${won} of 3 stars` },
+          star(),
+          star(),
+          star(),
+        );
+      // On the way to the next reward: the bar starts where it was and grows by what this try has added.
+      const bar = h('div', { className: 'bar' }, h('div')),
+        fill = (p) => (bar.firstChild.style.transform = `scaleX(${Math.min(1, p / need)})`),
+        goal =
+          next() &&
+          h(
+            'div',
+            { className: 'goal' },
+            h(
+              'div',
+              { className: 'row' },
+              h('b', { textContent: next().name }),
+              pts > was_ ? h('span', { className: 'gain', textContent: '+' + (pts - was_) }) : '',
+            ),
+            bar,
+          );
+      fill(was_);
       screen(
         app,
         'result',
@@ -113,9 +147,11 @@ export function play(id, board) {
         h(
           'div',
           { className: 'card result' },
-          h('h2', {}, h('span', { className: 'ic', textContent: ic }), ' ' + tr(n)),
+          h('h2', {}, gameIcon(id, D), ' ' + tr(n)),
+          stars,
           (big = h('div', { className: 'score', textContent: 0 })),
           text ? h('p', { textContent: text }) : '',
+          goal || '',
           h('p', {
             className: 'mut',
             textContent:
@@ -130,6 +166,20 @@ export function play(id, board) {
         ),
       );
       count(big, 0, score, 900);
+      [...stars.children].slice(0, won).forEach((s, i) =>
+        later(
+          () => {
+            s.classList.add('on');
+            if (i) fx('tick');
+            move(s, [{ scale: 0.3, rotate: '-50deg' }, { scale: 1.35, offset: 0.6 }, { scale: 1 }], {
+              duration: 420,
+              easing: 'ease-out',
+            });
+          },
+          calm ? 0 : 260 + i * 240,
+        ),
+      );
+      later(() => fill(pts), calm ? 0 : 900);
       // Once the number has arrived, it swells and the confetti flies out of it.
       if (score >= 80 || (next() && was_ < need && pts >= need))
         later(
@@ -150,11 +200,14 @@ export function play(id, board) {
     // Keep the finished board on screen until Continue is pressed.
     ui.stop && ui.stop();
     tip.hidden = true;
+    if (score >= 50) cheer(body);
     later(
       () => {
         body.inert = true;
         const b = btn(tr('Continue'), show, { className: 'main' });
-        card.append(h('p', { style: 'margin:14px 0 0' }, b));
+        const p = h('p', { style: 'margin:14px 0 0' }, b);
+        card.append(p);
+        rise(p);
         card.querySelector('.top button:last-child').hidden = ask.hidden = true;
         b.scrollIntoView({ block: 'nearest' });
         later(() => b.focus(), 400);
@@ -174,6 +227,7 @@ export function play(id, board) {
     say: (t, c = '') => {
       msg.textContent = t;
       msg.className = 'msg ' + c;
+      if (t) rise(msg, 180);
       if (!t || !c || (over && c !== 'ok')) return;
       fx(c);
       if (c === 'bad')
@@ -208,7 +262,11 @@ export function play(id, board) {
       ui.set(ui.raw, 'Score ');
       ui.pip(v >= max * 0.95 ? 'full' : v > 0 ? 'part' : 'none');
     },
+    // Call turn() before a question goes away and slide() once the next one is there.
+    turn: () => ghostOf(body),
     slide() {
+      dealt = true;
+      deal(body);
       move(
         body,
         [
@@ -247,6 +305,7 @@ export function play(id, board) {
         const t = typeof text === 'function' ? text() : text;
         fx('hint');
         tip.hidden = false;
+        rise(tip);
         if (t.free) tip.textContent = tr`💡 ${t.free} No charge.`;
         else {
           b.disabled = true;

@@ -8,7 +8,10 @@ const file = 'file://' + process.cwd() + '/unwrap-quest-try.html',
   errors = [];
 const browser = await chromium.launch();
 const start = async () => {
-  const ctx = await browser.newContext({ locale: 'en-US', viewport: { width: 1000, height: 850 } }),
+  const ctx = await browser.newContext({
+      locale: 'en-US',
+      viewport: { width: 1000, height: 850 },
+    }),
     p = (await skip(ctx), await ctx.newPage());
   p.setDefaultTimeout(8000);
   p.asked = [];
@@ -45,12 +48,12 @@ async function creator() {
   step('order and undo');
 
   await at(2);
-  await p.getByLabel('Myths and legends', { exact: true }).check();
+  await p.getByRole('checkbox', { name: 'Myths and legends' }).check();
   await b('Slavic').click();
   assert.equal(await b('Slavic').getAttribute('aria-pressed'), 'true');
   await b('Slavic').click();
   assert.equal(await b('Slavic').getAttribute('aria-pressed'), 'false');
-  await p.getByLabel('Myths and legends', { exact: true }).uncheck();
+  await p.getByRole('checkbox', { name: 'Myths and legends' }).uncheck();
   step('parts of a topic');
 
   await at(4);
@@ -112,19 +115,19 @@ async function creator() {
 
   await at(2);
   await b('Short, six games').click();
-  assert.equal(await p.locator('.gl').first().locator('input:checked').count(), 6);
+  assert.equal(await p.locator('.pick-games input:checked').count(), 6);
   await b('None').click();
-  assert.equal(await p.locator('.gl').first().locator('input:checked').count(), 0);
+  assert.equal(await p.locator('.pick-games input:checked').count(), 0);
   await b('All').click();
   await at(1);
-  await p.getByLabel('Look').selectOption('christmas');
+  await p.getByRole('radio', { name: 'Christmas' }).check();
   await p.getByLabel(/^Title/).fill('For Ann');
   assert.equal(await p.locator('#demo h1').innerText(), 'For Ann');
   await at(2);
-  const xmas = p.getByLabel('Christmas', { exact: true });
+  const xmas = p.getByRole('checkbox', { name: 'Christmas' });
   assert.ok(await xmas.isChecked());
   await at(1);
-  await p.getByLabel('Look').selectOption('paper');
+  await p.getByRole('radio', { name: 'Paper, light' }).check();
   await at(2);
   assert.ok(!(await xmas.isChecked()));
   step('sets of games, the preview, Christmas questions');
@@ -199,7 +202,10 @@ async function player() {
   const left = () => p.evaluate(() => +/[\d.]+/.exec(document.querySelector('.card .bar > div').style.transform)[0]);
   const hide = (v) =>
     p.evaluate((v) => {
-      Object.defineProperty(document, 'hidden', { value: v, configurable: true });
+      Object.defineProperty(document, 'hidden', {
+        value: v,
+        configurable: true,
+      });
       document.dispatchEvent(new Event('visibilitychange'));
     }, v);
   await p.waitForTimeout(400);

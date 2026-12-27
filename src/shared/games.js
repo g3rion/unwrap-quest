@@ -1,48 +1,64 @@
 export const GAMES = {
-  wordle: ['🟩', 'Word guess', 'Six tries at a word. Like Wordle.'],
-  dive: ['🌊', 'Deep dive', 'Name the most obscure answer you can. Like Krillion.'],
-  tunes: ['🎵', 'Name that tune', 'Guess the song from as little as possible. Like Songless.'],
-  groups: ['🧩', 'Four groups', 'Sort 16 tiles into four groups. Like Connections.'],
-  flags: ['🚩', 'Flag peek', 'Name the country from a piece of its flag.'],
-  shell: ['🐧', 'Shell shock', 'Type the right Linux command.'],
-  cipher: ['🔐', 'Decrypt', 'Work out what the scrambled word says.'],
-  ranks: ['⚖️', 'Higher or lower', 'Eight calls. Keep the streak going.'],
-  order: ['📅', 'In order', 'Put six things in the right order.'],
-  emoji: ['😶', 'Emoji talk', 'What do these emojis stand for?'],
-  clues: ['🔎', 'Who or what am I', 'Fewer clues, more points.'],
-  scramble: ['🔀', 'Unscramble', 'Four jumbled words, 90 seconds.'],
-  pixel: ['🖼️', 'Pixelated', 'Name the picture before it gets sharp.'],
-  quick: ['⚡', 'Quickfire', 'Ten questions, ten seconds each.'],
-  code: ['🎨', 'Colour code', 'Crack the four-colour code. Like Mastermind.'],
-  memory: ['🧠', 'Memory grid', 'Click the numbers in order, once they vanish.'],
-  crit: ['🎯', 'Crit check', 'Stop the marker in the gold zone.'],
-  odd: ['🦆', 'Odd one out', 'Three belong together. Find the fourth.'],
-  cable: ['🔌', 'Fix the network', 'Turn the cables until everyone is online.'],
-  simon: ['🚦', 'Repeat after me', 'Watch the lights, then play them back.'],
-  pairs: ['🃏', 'Pairs', 'Find eight pairs in as few turns as you can.'],
-  mines: ['💥', 'Minefield', 'Clear the field without stepping on a mine.'],
-  search: ['🔤', 'Word search', 'Six words are hiding in the letters.'],
-  typing: ['⌨️', 'Speed typing', 'Type a silly sentence, fast and without mistakes.'],
-  sums: ['➗', 'Quick sums', 'One minute of mental arithmetic.'],
-  picross: ['🔲', 'Picture logic', 'Fill the grid so that every number is right.'],
-  chess: ['♟️', 'Chess puzzle', 'Find the move that ends the game.'],
-  sudoku: ['🔢', 'Small sudoku', 'Numbers 1 to 6, each once in every row, column and box.'],
-  parking: ['🚗', 'Parking', 'Get the car with the present out of the car park.'],
-  pour: ['🧪', 'Pour the colours', 'Sort the colours, one to a glass.'],
-  snake: ['🐍', 'Snake', 'Eat, grow, and don’t bite yourself.'],
-  merge: ['🔷', 'Join the tiles', 'Join equal numbers. Like 2048.'],
-  spot: ['👀', 'Spot the difference', 'Two pictures, five differences.'],
-  pest: ['🦎', 'Pest control', 'Hit the monsters, not the presents.'],
+  wordle: ['Word guess', 'Six tries at a word. Like Wordle.'],
+  dive: ['Deep dive', 'Name the most obscure answer you can. Like Krillion.'],
+  tunes: ['Name that tune', 'Guess the song from as little as possible. Like Songless.'],
+  groups: ['Four groups', 'Sort 16 tiles into four groups. Like Connections.'],
+  flags: ['Flag peek', 'Name the country from a piece of its flag.'],
+  shell: ['Shell shock', 'Type the right Linux command.'],
+  cipher: ['Decrypt', 'Work out what the scrambled word says.'],
+  ranks: ['Higher or lower', 'Eight calls. Keep the streak going.'],
+  order: ['In order', 'Put six things in the right order.'],
+  emoji: ['Emoji talk', 'What do these emojis stand for?'],
+  clues: ['Who or what am I', 'Fewer clues, more points.'],
+  scramble: ['Unscramble', 'Four jumbled words, 90 seconds.'],
+  pixel: ['Pixelated', 'Name the picture before it gets sharp.'],
+  quick: ['Quickfire', 'Ten questions, ten seconds each.'],
+  code: ['Colour code', 'Crack the four-colour code. Like Mastermind.'],
+  memory: ['Memory grid', 'Click the numbers in order, once they vanish.'],
+  crit: ['Crit check', 'Stop the marker in the gold zone.'],
+  odd: ['Odd one out', 'Three belong together. Find the fourth.'],
+  cable: ['Fix the network', 'Turn the cables until everyone is online.'],
+  simon: ['Repeat after me', 'Watch the lights, then play them back.'],
+  pairs: ['Pairs', 'Find eight pairs in as few turns as you can.'],
+  mines: ['Minefield', 'Clear the field without stepping on a mine.'],
+  search: ['Word search', 'Six words are hiding in the letters.'],
+  typing: ['Speed typing', 'Type a silly sentence, fast and without mistakes.'],
+  sums: ['Quick sums', 'One minute of mental arithmetic.'],
+  picross: ['Picture logic', 'Fill the grid so that every number is right.'],
+  chess: ['Chess puzzle', 'Find the move that ends the game.'],
+  sudoku: ['Small sudoku', 'Numbers 1 to 6, each once in every row, column and box.'],
+  parking: ['Parking', 'Get the car with the present out of the car park.'],
+  pour: ['Pour the colours', 'Sort the colours, one to a glass.'],
+  snake: ['Snake', 'Eat, grow, and don’t bite yourself.'],
+  merge: ['Join the tiles', 'Join equal numbers. Like 2048.'],
+  spot: ['Spot the difference', 'Two pictures, five differences.'],
+  pest: ['Pest control', 'Hit the monsters, not the presents.'],
+};
+
+// On a page with many games they stand in groups. Every game is in exactly one.
+export const GROUPS = {
+  words: ['Words', 'wordle groups scramble cipher search emoji typing'.split(' ')],
+  facts: ['Knowledge', 'dive tunes flags shell ranks order clues pixel quick odd'.split(' ')],
+  logic: ['Logic', 'code cable mines picross chess sudoku parking pour merge'.split(' ')],
+  quick: ['Quick hands and memory', 'memory crit simon pairs sums snake spot pest'.split(' ')],
+};
+export const groupOf = (id) => Object.keys(GROUPS).find((g) => GROUPS[g][1].includes(id));
+// The groups that have any of these games: [[group, name, games], ...]. A handful of games needs no headings.
+export const grouped = (ids) => {
+  const all = Object.entries(GROUPS)
+    .map(([g, [name, on]]) => [g, name, on.filter((id) => ids.includes(id))])
+    .filter((x) => x[2].length);
+  return ids.length > 8 ? all : [['', '', all.flatMap((x) => x[2])]];
 };
 
 // Some games wear other clothes for people who don't share the topic the game was first made for.
 export const LOOKS = {
   cable: {
-    garden: ['🌷', 'Water the garden', 'Turn the pipes until every flower gets water.'],
-    lights: ['💡', 'Light the tree', 'Turn the wires until every bulb is on.'],
+    garden: ['Water the garden', 'Turn the pipes until every flower gets water.'],
+    lights: ['Light the tree', 'Turn the wires until every bulb is on.'],
   },
-  crit: { plain: ['🎯', 'Bullseye', 'Stop the marker in the gold zone.'] },
-  cipher: { plain: ['🔐', 'Secret writing', 'Work out what the hidden word is.'] },
+  crit: { plain: ['Bullseye', 'Stop the marker in the gold zone.'] },
+  cipher: { plain: ['Secret writing', 'Work out what the hidden word is.'] },
 };
 export const lookOf = (id, { topics, theme }) =>
   id === 'cable'
@@ -54,7 +70,7 @@ export const lookOf = (id, { topics, theme }) =>
     : (id === 'crit' && !topics.includes('gaming')) || (id === 'cipher' && !topics.includes('tech'))
       ? 'plain'
       : '';
-// Icon, name and description of a game, as this gift shows it.
+// Name and description of a game, as this gift shows it. Its icon is in icons.js.
 export const face = (id, gift) => LOOKS[id]?.[lookOf(id, gift)] || GAMES[id];
 // After a try a game rests, so that the others get their turn: ten seconds for every game in the gift, unless the giver
 // chose a time. In seconds.

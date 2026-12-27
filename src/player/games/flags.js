@@ -44,6 +44,7 @@ export default function flags(u) {
       cover.children[order[r]].className = 'off';
       u.say(t, 'bad');
     };
+    u.turn();
     u.body.replaceChildren(
       h('p', { className: 'mut small', textContent: tr`Flag ${i} of ${fs.length}` }),
       h(
@@ -62,7 +63,7 @@ export default function flags(u) {
         const all = P.flags.map((o) => o.n).concat(Object.keys(P.places).map((x) => [x])),
           twin = fix(g, all)?.e[0],
           // Two pairs of flags differ only in a shade or in their shape, so either name will do.
-          x = TWINS.some((t) => t.includes(twin) && t.includes(f.n[0])) ? { ok: true } : read(g, f.n, all);
+          x = TWINS.some((t) => t.includes(twin) && t.includes(f.n[0])) ? { ok: true } : read(g, f.n, all, false);
         if (x.ok) {
           go(V[r]);
           u.say(was(g, x) + tr('Correct.'), 'ok');

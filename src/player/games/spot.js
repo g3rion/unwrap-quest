@@ -1,7 +1,7 @@
 import { tr } from '../../shared/i18n.js';
 import { h, rnd, shuffle } from '../../shared/dom.js';
 import { D } from '../state.js';
-import { fx } from '../fx.js';
+import { fx, move } from '../fx.js';
 // Things that look alike. One stands in for the other in the second picture.
 const TWINS =
   '🍎🍅 🍋🍐 🐶🐻 🐱🦊 🌲🌳 🌷🌹 🚗🚕 🚌🚎 ⚽🏀 🌙⭐ 🐟🐠 🦋🐝 🍪🍩 🎈🎀 ☂️⛱️ 🏠🏡 🐸🐢 🍒🍓 🔔🎁 🧢🎩 🥕🌶️ 🐷🐮 🌻🌼 🕯️💡'
@@ -20,6 +20,12 @@ export default function spot(u) {
     if (u.over() || found.has(i)) return;
     if (!odd.has(i)) {
       slips++;
+      for (const s of sides)
+        move(
+          s.children[i],
+          [0, -6, 5, -3, 0].map((x) => ({ translate: `${x}px 0` })),
+          240,
+        );
       u.say(tr('These two are the same. That cost 5 points.'), 'bad');
       return u.set(worth(), 'Score ');
     }

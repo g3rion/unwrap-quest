@@ -1,6 +1,6 @@
 import { tr } from '../../shared/i18n.js';
 import { h, btn, shuffle } from '../../shared/dom.js';
-import { fx } from '../fx.js';
+import { fx, move } from '../fx.js';
 const MEM = [0, 0, 0, 0, 20, 40, 55, 70, 80, 90, 95, 100];
 
 export default function memory(u) {
@@ -10,6 +10,7 @@ export default function memory(u) {
   const round = () => {
     const at = shuffle([...Array(30).keys()]).slice(0, n);
     let k = 0;
+    u.turn();
     u.body.replaceChildren(
       h('p', {
         className: 'mut',
@@ -26,6 +27,7 @@ export default function memory(u) {
         if (i >= k) {
           bs[c].textContent = '';
           bs[c].classList.add('hid');
+          move(bs[c], [{ transform: 'rotateY(90deg)' }, { transform: 'none' }], { duration: 200, easing: 'ease-out' });
         }
       });
     };
@@ -50,6 +52,7 @@ export default function memory(u) {
               }
             } else {
               lives--;
+              b.classList.add('w');
               u.say(tr('Wrong one.'), 'bad');
               if (!lives) return u.end(MEM[best], best ? tr`You remembered ${best}.` : tr('You didn’t clear a round.'));
               round();

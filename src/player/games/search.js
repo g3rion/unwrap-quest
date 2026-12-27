@@ -1,7 +1,7 @@
 import { tr } from '../../shared/i18n.js';
 import { h, rnd } from '../../shared/dom.js';
 import { P, D, draw } from '../state.js';
-import { fx } from '../fx.js';
+import { fx, move } from '../fx.js';
 const N = 10;
 
 export default function search(u) {
@@ -75,7 +75,10 @@ export default function search(u) {
     mark([]);
     if (!w) return at.length && u.say(tr('That isn’t one of the words.'), 'bad');
     found.add(w);
-    at.forEach((i) => cells[i].classList.add('hit'));
+    at.forEach((i, k) => {
+      cells[i].classList.add('hit');
+      move(cells[i], [{ scale: 1 }, { scale: 1.35 }, { scale: 1 }], { duration: 300, delay: k * 45 });
+    });
     names[words.indexOf(w)].className = 'okay';
     u.say('');
     fx('ok');

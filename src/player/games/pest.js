@@ -27,7 +27,7 @@ export default function pest(u) {
         fx('bad');
         c.textContent = '💔';
       }
-      move(c, [{ transform: 'scale(1.15)' }, { transform: 'none' }], 160);
+      move(c, [{ transform: 'scale(1.35) rotate(8deg)' }, { transform: 'none' }], 200);
       up();
       setTimeout(() => {
         if (!c.k) c.textContent = '';
@@ -54,7 +54,10 @@ export default function pest(u) {
       c.t = setTimeout(
         () => {
           c.k = 0;
-          c.textContent = '';
+          move(c, [{ transform: 'none' }, { transform: 'translateY(18px) scale(.4)', opacity: 0 }], 130);
+          setTimeout(() => {
+            if (!c.k) c.textContent = '';
+          }, 120);
         },
         1350 - 450 * k,
       );

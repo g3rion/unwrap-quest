@@ -40,6 +40,20 @@ export default function sudoku(u) {
     fx('tick');
     paint();
     if (v) animate(cells[on], [{ transform: 'scale(1.3)' }, { transform: 'none' }], 160);
+    // A row, column or box that has just been finished lights up.
+    const row = (on / 6) | 0,
+      col = on % 6,
+      part = (k) => ((k / 12) | 0) * 2 + (((k % 6) / 3) | 0);
+    for (const same of [(k) => ((k / 6) | 0) === row, (k) => k % 6 === col, (k) => part(k) === part(on)]) {
+      const all = [...at.keys()].filter(same);
+      if (v && new Set(all.map((k) => at[k])).size === 6 && all.every((k) => at[k]))
+        all.forEach((k, i) =>
+          animate(cells[k], [{ filter: 'none' }, { filter: 'brightness(1.9)' }, { filter: 'none' }], {
+            duration: 340,
+            delay: i * 45,
+          }),
+        );
+    }
     if (at.every(Boolean) && at.every((v, i) => near[i].every((k) => at[k] !== v)))
       u.end(worth(), tr('Every number is in its place.'), 500);
     else if (at.every(Boolean)) u.say(tr('Full, but some numbers repeat. They are marked in red.'), 'bad');

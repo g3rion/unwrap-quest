@@ -84,6 +84,7 @@ export default function cipher(u) {
       hb.disabled = true;
       u.say(n + '.');
     });
+    u.turn();
     u.body.replaceChildren(
       h('p', { className: 'mut small', textContent: tr`Message ${i} of ${ws.length}. Each hides one word.` }),
       ...(plain ? [h('p', { textContent: tr`The key: ${n}.` })] : []),

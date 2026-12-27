@@ -22,6 +22,12 @@ export default function code(u) {
     b.style.background = COL[i][1];
     return b;
   };
+  const pop = (i, from) =>
+    move(
+      u.body.querySelectorAll('.bau')[hist.length].children[i],
+      [{ transform: `scale(${from})` }, { transform: 'scale(1.12)', offset: 0.7 }, { transform: 'none' }],
+      { duration: 200, easing: 'ease-out' },
+    );
   const show = () => {
     const row = (a, t) =>
       h(
@@ -41,8 +47,10 @@ export default function code(u) {
           const b = btn(
             c[0],
             () => {
-              if (cur.length < 4) cur.push(i);
+              if (cur.length > 3) return;
+              cur.push(i);
               show();
+              pop(cur.length - 1, 0.2);
             },
             { className: 'ball' },
           );
@@ -96,6 +104,7 @@ export default function code(u) {
           () => {
             cur.pop();
             show();
+            pop(cur.length, 1.3);
           },
           { disabled: !cur.length },
         ),

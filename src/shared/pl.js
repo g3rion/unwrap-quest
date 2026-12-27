@@ -508,7 +508,8 @@ export default {
   '{0}, +{1} points': (a, n) => `${a}, +${pts(n)}`,
   'Prompt {0} of {1}. The rarer the answer, the deeper you go: 10, 30, 60 or 85, and 100 for one special answer.':
     'Pytanie {0} z {1}. Im rzadsza odpowiedź, tym głębiej: 10, 30, 60 lub 85, a 100 za jedną wyjątkową.',
-  '“{0}” isn’t on my list. Try another.': 'Nie mam „{0}” na liście. Spróbuj inaczej.',
+  '“{0}” isn’t on my list. Try a simpler word, or another idea.':
+    'Nie mam „{0}” na liście. Spróbuj prostszego słowa albo innego pomysłu.',
   'One obscure answer starts with {0} and has {1} letters.': (a, n) =>
     `Jedna z rzadkich odpowiedzi zaczyna się na ${a} i ma ${letters(n)}.`,
   'no answer': 'brak odpowiedzi',
@@ -1097,4 +1098,10 @@ export default {
   'Counted “{0}” as {1}. ': 'Liczę „{0}” jako {1}. ',
   'There is a new version of this page.': 'Jest nowa wersja tej strony.',
   'Load it': 'Wczytaj ją',
+  Words: 'Słowa',
+  Knowledge: 'Wiedza',
+  Logic: 'Logika',
+  'Quick hands and memory': 'Zręczność i pamięć',
+  '{0} of 3 stars': '{0} z 3 gwiazdek',
+  'They know it': 'Znajomość:',
 };

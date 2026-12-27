@@ -1,7 +1,7 @@
 import { tr } from '../../shared/i18n.js';
 import { h, btn, rnd, shuffle } from '../../shared/dom.js';
 import { P, S, draw } from '../state.js';
-import { move } from '../fx.js';
+import { move, glide } from '../fx.js';
 import { norm } from '../../shared/text.js';
 
 export default function groups(u) {
@@ -48,12 +48,16 @@ export default function groups(u) {
     tiles = [];
     sel = [];
     draw_();
+    [...u.body.querySelectorAll('.missed')].forEach((e, i) =>
+      move(e, [{ opacity: 0, translate: '0 14px' }, {}], { duration: 260, delay: i * 90, fill: 'backwards' }),
+    );
     u.set(v, 'Score ');
     u.say(t, 'bad');
     u.end(v, all(), 300);
   };
   let miss = new Set();
-  const draw_ = () => {
+  const draw_ = () => glide(u.body, '.tiles button', (e) => e.textContent, paint);
+  const paint = () => {
     const ok = btn(
       tr('Submit'),
       () => {
@@ -109,6 +113,10 @@ export default function groups(u) {
             () => {
               sel = sel.includes(x) ? sel.filter((y) => y !== x) : sel.length < 4 ? [...sel, x] : sel;
               draw_();
+              move([...u.body.querySelectorAll('.tiles button')][tiles.indexOf(x)], [{ scale: 0.92 }, { scale: 1 }], {
+                duration: 160,
+                easing: 'ease-out',
+              });
             },
             { className: sel.includes(x) ? 'sel' : '' },
           );

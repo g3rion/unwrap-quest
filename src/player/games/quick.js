@@ -43,6 +43,7 @@ export default function quick(u) {
         .slice(0, Math.max(1, o.length - 2))
         .forEach((j) => (bs[j].disabled = true));
     });
+    u.turn();
     u.body.replaceChildren(
       h('p', { className: 'mut small', textContent: tr`Question ${i} of ${qs.length}, ${sc} right` }),
       h('h3', { textContent: q.q, style: 'margin-bottom:16px' }),

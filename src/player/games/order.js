@@ -81,6 +81,11 @@ export default function order(u) {
           const c = ok.filter(Boolean).length;
           left--;
           show();
+          u.body
+            .querySelectorAll('.sort .r')
+            .forEach((e, i) =>
+              move(e, [{ scale: 1 }, { scale: 1.04 }, { scale: 1 }], { duration: 260, delay: i * 70 }),
+            );
           if (c === cur.length) return u.end([40, 70, 100][left] - cost, list(), 300);
           if (!left) return u.end(c * 8, list(), 300);
           u.set([40, 70, 100][left - 1] - cost);

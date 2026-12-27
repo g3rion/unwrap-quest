@@ -17,8 +17,28 @@ export const check = (label, on, f) =>
     h('input', { type: 'checkbox', checked: on, onchange: (e) => f(e.target.checked) }),
     h('span', { textContent: label }),
   );
+// Something to pick: a picture with a name and a tick in the corner. With `group` only one of the group can be on.
+export const tile = (key, label, picture, on, f, group) => {
+  const e = h(
+    'label',
+    { className: 'tile' },
+    h('input', {
+      type: group ? 'radio' : 'checkbox',
+      name: group || '',
+      checked: on,
+      onchange: (x) => f(x.target.checked),
+    }),
+    picture,
+    h('span', { className: 'name', textContent: label }),
+  );
+  e.dataset.key = key;
+  return e;
+};
 export const save = (name, text, type) => {
-  const a = h('a', { href: URL.createObjectURL(new Blob([text], { type })), download: name });
+  const a = h('a', {
+    href: URL.createObjectURL(new Blob([text], { type })),
+    download: name,
+  });
   document.body.append(a);
   a.click();
   a.remove();
