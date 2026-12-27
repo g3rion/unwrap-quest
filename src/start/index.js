@@ -7,7 +7,10 @@ import { valley } from './valley.js';
 import { heap } from './heap.js';
 import { stars } from './stars.js';
 import { city } from './city.js';
-const SCENES = { valley, heap, stars, city },
+import { sea } from './sea.js';
+import { roomScene as room } from './room.js';
+import { factory } from './factory.js';
+const SCENES = { valley, heap, stars, city, sea, room, factory },
   still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let canvas, scene, wanted, last, slow, frames, tick, before, enough, old;
 
