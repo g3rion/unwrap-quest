@@ -13,7 +13,7 @@ import { factory } from './factory.js';
 import { water } from './pond.js';
 const SCENES = { valley, heap, stars, city, sea, room, factory, pond: water },
   still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-let canvas, home, scene, wanted, last, slow, frames, tick, before, enough, old;
+let canvas, home, scene, wanted, last, slow, seen, rest, tick, pause, before, enough, old;
 
 // For trying things out: ?look=halloween,night,valley
 const asked = () => (new URLSearchParams(location.search).get('look') || '').split(',');
@@ -39,7 +39,7 @@ export function show(only = {}) {
   stage.x = canvas.getContext('2d');
   stage.now = 0;
   clearBits();
-  frames = slow = 0;
+  seen = slow = rest = 0;
   before = old = null;
   enough = false;
   stage.density = Math.min(devicePixelRatio || 1, 2);
@@ -60,6 +60,7 @@ export function hide() {
   const old = canvas;
   canvas = null;
   cancelAnimationFrame(tick);
+  clearTimeout(pause);
   wanted.disconnect();
   listen(removeEventListener);
   document.body.style.cursor = '';
@@ -109,28 +110,34 @@ function measure() {
   }
 }
 function frame(t) {
-  const dt = Math.min(0.04, Math.max(0.001, (t - last) / 1000));
-  // A computer that can't keep up gets a coarser picture instead of a slow one.
-  if (t - last < 200 && ++frames > 40) {
-    slow = mix(slow || 16, t - last, 0.05);
+  const took = t - last - rest,
+    dt = Math.min(0.04, Math.max(0.001, (t - last) / 1000));
+  // A computer that can't keep up gets a coarser picture instead of a slow one. Longer than a second was another tab.
+  if (took < 1000 && (seen += took) > 1000) {
+    slow = mix(slow || 16, took, 1 - Math.exp(-took / 320));
     // When that didn't help, the screen itself is slow, and the picture gets its detail back.
-    if (before && frames > 90) {
+    if (before && seen > 2000) {
       if (slow > before.slow * 0.85) {
         stage.density = before.density;
         size();
         enough = true;
       }
       before = null;
-    } else if (!before && !enough && slow > 27 && stage.density > 0.75) {
+    } else if (!before && !enough && seen > 1600 && slow > 27 && stage.density > 0.75) {
       before = { slow, density: stage.density };
-      stage.density = Math.max(0.75, stage.density * 0.7);
-      slow = frames = 0;
+      stage.density = Math.max(0.75, stage.density * (slow > 60 ? 0 : 0.7));
+      slow = seen = 0;
       size();
     }
   }
   last = t;
   draw(dt);
-  if (!still) tick = requestAnimationFrame(frame);
+  if (still) return;
+  // And one that still can't gets a break after every frame, so that the page itself answers at once.
+  rest = slow > 60 ? Math.min(slow, 300) : 0;
+  const next = () => (tick = requestAnimationFrame(frame));
+  if (rest) pause = setTimeout(next, rest);
+  else next();
 }
 stage.turn = () => {
   const order = Object.keys(TIMES),

@@ -18,6 +18,7 @@ The start page has a living picture behind it, and it follows the calendar and t
 - **The glass in front of a gift with an opening date** has one of these places behind it. It suits the theme of the gift, and you see the same place on every visit.
 - **The two tiles** say what they do: **Make a gift** and **Open a gift**. The second one opens a field for a link and a button for a file, so both ways are in one place.
 - **If your system asks for less motion,** the picture stands still.
+- **On a slow computer** the picture gets coarser and takes breaks, so the page itself stays quick.
 
 ## 0.5
 

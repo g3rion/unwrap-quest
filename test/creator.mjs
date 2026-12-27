@@ -56,6 +56,13 @@ async function creator() {
   await at(4);
   await p.getByLabel(/^Teaser/).fill('Soon');
   await b('See the countdown').click();
+  // The glass follows the clock a moment later, and a slow computer needs longer.
+  const until = async (is, what) => {
+    for (let i = 0; !(await is()); i++) {
+      assert.ok(i < 40, what);
+      await p.waitForTimeout(100);
+    }
+  };
   const gone = async () => +(await p.locator('.wall').getAttribute('data-gone'));
   for (const [stage, share] of [
     ['2 weeks', 0],
@@ -63,8 +70,7 @@ async function creator() {
     ['10 minutes', 0.8],
   ]) {
     await b(stage).click();
-    await p.waitForTimeout(400);
-    assert.ok(Math.abs((await gone()) - share) < 0.03, stage);
+    await until(async () => Math.abs((await gone()) - share) < 0.03, stage);
   }
   assert.equal(await p.locator('.tease').innerText(), 'Soon');
   // One of the living pictures is behind the glass.
