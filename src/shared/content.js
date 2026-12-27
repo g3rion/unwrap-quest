@@ -7,7 +7,7 @@ import clues from '../../data/questions/clues.txt';
 import quick from '../../data/questions/quick.txt';
 import shell from '../../data/questions/shell.txt';
 import pixel from '../../data/questions/pixel.txt';
-// Melodies for gifts from before 0.5, which could have Name that tune without any songs. New gifts never use them.
+// Melodies for gifts from before 0.4.1, which could have Name that tune without any songs. New gifts never use them.
 import tunes from '../../data/questions/tunes.txt';
 import { FMT, parse } from './questions.js';
 export const DEFAULTS = Object.fromEntries(
@@ -138,7 +138,7 @@ export function questionsFor(topics, packs = {}, easy = [], subs = {}) {
 // Everything the games need. Only the giver's changes, songs and pictures travel with a gift, which keeps links short.
 export function questionsOf(gift) {
   const { questions: q } = questionsFor(gift.topics, gift.packs, gift.easy, gift.subs);
-  // Before 0.5 the giver could mix the melodies in.
+  // Before 0.4.1 the giver could mix the melodies in.
   if (gift.songs?.length) q.tunes = gift.ownSongs ? gift.songs : [...gift.songs, ...q.tunes];
   if (gift.pics?.length) q.pixel = gift.ownPics ? gift.pics : [...gift.pics, ...q.pixel];
   return q;

@@ -2,7 +2,7 @@
 
 The number is in `package.json`, and the start page shows it.
 
-## 0.5
+## 0.4.1
 
 Record songs instead of looking for files, and a creator that tells you what's wrong while you type.
 
