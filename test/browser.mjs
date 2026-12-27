@@ -482,6 +482,27 @@ await back();
 await game('Colour code');
 await p.getByText('no repeats').waitFor();
 await back();
+// Whoever leaves the jigsaw while its picture is still loading has left: nothing is saved after that.
+{
+  const q = await ctx.newPage();
+  watch(q);
+  await q.route('**/start-*.js', async (r) => {
+    await new Promise((ok) => setTimeout(ok, 1200));
+    await r.continue();
+  });
+  await q.goto(link);
+  await q.locator('.game', { hasText: 'Jigsaw' }).click();
+  await q.getByText('Cutting the picture').waitFor();
+  await q.waitForTimeout(200);
+  await q.getByRole('button', { name: 'Give up' }).click();
+  await q.getByRole('button', { name: 'Back to the games' }).click();
+  const state = () => q.evaluate(() => Object.values(localStorage).find((v) => v.includes('"plays"')));
+  const left = await state();
+  await q.waitForTimeout(2500);
+  assert.equal(await state(), left);
+  await q.close();
+}
+step('a game that was left saves nothing later');
 for (const n of await p.locator('.game:not(:disabled) b').allInnerTexts()) {
   await game(n);
   await p.waitForTimeout(40);

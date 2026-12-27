@@ -18,6 +18,10 @@ More ways to send a gift, three new things to put into one, and word back from t
 - **A picture next to the link** in chats. It's the same for every gift and says nothing about yours.
 - **Report a problem** at the bottom of the page opens a form on GitHub.
 
+### Fixed
+
+- **Jigsaw:** when you leave it before its picture is ready, it stops at once and saves nothing afterwards.
+
 ## 0.7.1
 
 You can play with the landscape behind the games, and a lot of small things work better.
