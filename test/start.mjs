@@ -50,6 +50,21 @@ await shot(p, 'home-phone');
 await p.setViewportSize({ width: 1000, height: 850 });
 await b('English').click();
 await p.getByRole('heading', { name: 'Welcome' }).waitFor();
+// The box for a link grows out of its line and folds back, instead of popping up.
+const heights = () =>
+  p.evaluate(async () => {
+    const e = document.querySelector('.welcome details'),
+      seen = new Set([e.offsetHeight]);
+    e.querySelector('summary').click();
+    for (const end = performance.now() + 600; performance.now() < end;)
+      await new Promise((r) => requestAnimationFrame(() => r(seen.add(e.offsetHeight))));
+    return { open: e.open, steps: seen.size };
+  });
+for (const open of [true, false]) {
+  const now = await heights();
+  assert.equal(now.open, open);
+  assert.ok(now.steps > 4, `${now.steps} heights on the way`);
+}
 await b('Polski').click();
 await p.locator('.door').first().click();
 await p.getByRole('heading', { name: 'Zanim zaczniesz' }).waitFor();
@@ -103,6 +118,7 @@ await b('Otwórz').click();
 await p.getByText('To nie to hasło.').waitFor();
 await word.last().fill('tajne haslo');
 await b('Otwórz').last().click();
+await b('Zastąp').click();
 await p.getByText('Twoja kopia jest wczytana.').waitFor();
 await at(0);
 assert.equal(await p.getByLabel('Co jest w środku').inputValue(), 'AAAA-BBBB');

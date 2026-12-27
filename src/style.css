@@ -2030,8 +2030,11 @@ details > div {
   padding: 10px 14px;
   border-radius: 16px;
   text-align: center;
+  transition:
+    background 0.28s,
+    border-color 0.28s;
 }
-.welcome details:not([open]) {
+.welcome details:is(:not([open]), .closing) {
   border-color: transparent;
   background: none;
 }
@@ -2987,24 +2990,6 @@ textarea {
     translate: 0 30px;
   }
 }
-@supports (interpolate-size: allow-keywords) {
-  :root {
-    interpolate-size: allow-keywords;
-  }
-  details::details-content {
-    height: 0;
-    overflow: clip;
-    opacity: 0;
-    transition:
-      height 0.3s cubic-bezier(0.2, 0.8, 0.3, 1),
-      opacity 0.25s,
-      content-visibility 0.3s allow-discrete;
-  }
-  details[open]::details-content {
-    height: auto;
-    opacity: 1;
-  }
-}
 summary {
   list-style: none;
 }
@@ -3022,7 +3007,7 @@ summary::before {
   rotate: -45deg;
   transition: rotate 0.25s;
 }
-details[open] > summary::before {
+details[open]:not(.closing) > summary::before {
   rotate: 45deg;
 }
 
@@ -3441,6 +3426,33 @@ dialog[open] {
 dialog[open]::backdrop {
   animation: dim 0.25s;
 }
+dialog.leaving {
+  animation: leave 0.2s ease-in forwards;
+}
+dialog.leaving::backdrop {
+  animation: dim 0.2s reverse forwards;
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+    translate: 0 20px;
+  }
+}
+dialog .question {
+  margin: 0 0 20px;
+  font-size: 1.1em;
+  text-wrap: pretty;
+}
+#prev,
+#next,
+#retune {
+  animation: in 0.25s ease-out;
+}
+.drop {
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
 @keyframes dim {
   from {
     opacity: 0;
@@ -3609,4 +3621,68 @@ dialog[open]::backdrop {
   .studio.on .dot {
     animation: none;
   }
+}
+
+/* What is wrong with a field: yellow while somebody types there, red once they have left it. */
+.flaw {
+  display: block;
+  margin-top: 7px;
+  color: var(--bad);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+.soon > .flaw,
+.soon > div > .flaw {
+  color: var(--hot);
+}
+.fine > .flaw {
+  color: var(--ok);
+}
+[data-check] :is(input, textarea),
+section[class*='step'],
+.steps button {
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    background 0.2s;
+}
+.bad[data-check] > :is(input, textarea),
+details.bad > div > textarea {
+  border-color: var(--bad);
+  box-shadow: 0 0 0 1px var(--bad);
+}
+.soon[data-check] > :is(input, textarea),
+details.soon > div > textarea {
+  border-color: var(--hot);
+}
+.filed.bad,
+details.bad {
+  border-color: var(--bad);
+}
+section:has([data-check].bad) {
+  border-color: var(--bad);
+}
+.steps button.bad {
+  border-color: var(--bad);
+  box-shadow: inset 0 0 0 1px var(--bad);
+}
+.steps button.bad:not(.on) {
+  color: var(--bad);
+}
+.look {
+  animation: look 0.7s ease-in-out 2;
+}
+@keyframes look {
+  50% {
+    filter: drop-shadow(0 0 12px var(--bad));
+  }
+}
+.fix {
+  display: block;
+  width: fit-content;
+  margin-top: 6px;
+  padding: 6px 12px;
+  text-align: left;
 }

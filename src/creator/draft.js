@@ -83,35 +83,87 @@ export const fresh = () => ({
   ownPics: false,
 });
 
-// What stops the gift from being saved, in plain words.
-export function problems(st) {
+// What stops the gift from being sent. `at` names the field (see checks.js) and `text` says it in plain words. `note` is
+// shorter, for the field itself. `soon` is a hint for whoever is typing there right now, and `now` marks what is
+// wrong at once, not only when somebody has left the field empty.
+export const PASSWORD = 6,
+  WAY_OUT = 4;
+const more = (n) => (n === 1 ? tr('one more') : tr`${n} more`);
+// The hint starts when somebody is about to stop, not at the first letter.
+export const short = (word, min) =>
+  word.length >= Math.min(4, min - 2) && word.length < min
+    ? tr`At least ${min} characters, ${more(min - word.length)}.`
+    : undefined;
+const isLink = (s) => /^https?:\/\/\S+\.\S+/.test(s);
+export function basics(st) {
   const e = [],
     games = picked(st),
-    most = games.length * 100;
-  if (!games.length) e.push(tr('Pick at least one game.'));
-  if (!st.topics.length) e.push(tr('Pick at least one topic.'));
-  if (!st.rewards.length) e.push(tr('Add at least one reward.'));
+    most = games.length * 100,
+    add = (at, text, rest) => e.push({ at, text, ...rest });
+  if (!games.length) add('games', tr('Pick at least one game.'), { now: true });
+  if (!st.topics.length) add('topics', tr('Pick at least one topic.'), { now: true });
+  if (!st.rewards.length) add('rewards', tr('Add at least one reward.'), { now: true });
   st.rewards.forEach((r, i) => {
-    const n = r.name.trim() || tr`Reward ${i + 1}`;
-    if (r.type === 'text' && !r.text.trim()) e.push(tr`${n}: the text is empty.`);
-    if (r.type === 'link' && !/^https?:\/\/\S+\.\S+/.test(r.url.trim()))
-      e.push(tr`${n}: the link has to start with https://.`);
-    if (r.type === 'file' && !r.data) e.push(tr`${n}: no file was added.`);
-    if (!(r.need > 0)) e.push(tr`${n}: set the points.`);
-    else if (i && r.need < st.rewards[i - 1].need)
-      e.push(
+    const n = r.name.trim() || tr`Reward ${i + 1}`,
+      what = 'what-' + r.id,
+      points = 'need-' + r.id,
+      url = r.url.trim();
+    if (r.type === 'text' && !r.text.trim())
+      add(what, tr`${n}: the text is empty.`, { note: tr('It’s still empty. Write what they get.') });
+    if (r.type === 'link' && !isLink(url)) {
+      const note = tr('Paste the whole address. It starts with https://.');
+      add(what, tr`${n}: the link has to start with https://.`, {
+        note,
+        soon: 'https://'.startsWith(url) || /^https?:/.test(url) ? undefined : note,
+      });
+    }
+    if (r.type === 'file' && !r.data) add(what, tr`${n}: no file was added.`, { note: tr('There is no file yet.') });
+    if (!(r.need > 0)) add(points, tr`${n}: set the points.`, { note: tr('Set the points.'), now: true });
+    else if (i && r.need < st.rewards[i - 1].need) {
+      const note = tr`At least ${st.rewards[i - 1].need}, like the reward before.`;
+      add(
+        points,
         tr`${n}: it needs fewer points than the reward before it. The score carries over, so targets should go up.`,
+        { note, soon: note, now: true },
       );
-    else if (games.length && r.need > most * 0.8)
-      e.push(
+    } else if (games.length && r.need > most * 0.8) {
+      const note = tr`Too many. At most ${games.length * 80}.`;
+      add(
+        points,
         tr`${n}: ${r.need} points is too many. ${games.length} ${games.length === 1 ? 'game gives' : 'games give'} ${most} at most, so stay under ${games.length * 80}.`,
+        { note, soon: note, now: true },
       );
+    }
   });
-  if (st.password.trim() && st.password.trim().length < 6) e.push(tr('The password needs at least six characters.'));
+  const password = st.password.trim();
+  if (password && password.length < PASSWORD)
+    add('password', tr('The password needs at least six characters.'), { soon: short(password, PASSWORD) });
   // A date that was fine when the link was made may pass. Later corrections just go out without a countdown.
-  if (st.openAt && st.openAt !== st.sentAt && new Date(st.openAt) < Date.now())
-    e.push(tr('The opening date has already passed.'));
-  if (st.word.trim() && norm(st.word).length < 4) e.push(tr('The way-out word needs at least four letters.'));
+  if (st.openAt && st.openAt !== st.sentAt && new Date(st.openAt) < Date.now()) {
+    const text = tr('The opening date has already passed.');
+    add('openAt', text, { now: true, soon: text });
+  }
+  const word = norm(st.word);
+  if (st.word.trim() && word.length < WAY_OUT)
+    add('word', tr('The way-out word needs at least four letters.'), { soon: short(word, WAY_OUT) });
+  return e;
+}
+// What is wrong with the questions, songs and pictures
+export function extras(st) {
+  const e = [],
+    add = (at, text) => e.push({ at, text, soon: text, now: true }),
+    { errors: bad, questions } = questionsFor(st.topics, st.packs, st.easy, st.subs),
+    games = picked(st);
+  for (const id of Object.keys(FMT))
+    if ((USES[id] || [id]).some((g) => games.includes(g))) bad[id].forEach((text) => add('pack-' + id, text));
+  const nameless = (s) => !list(s.n, '|').length;
+  st.songs.forEach((s, i) => {
+    if (s.clips?.[s.pick] && nameless(s)) add('song-' + i, tr('One of your songs has no title.'));
+  });
+  st.pics.forEach((p, i) => nameless(p) && add('pic-' + i, tr('One of your pictures has no answer.')));
+  // Word search needs six words that fit its grid.
+  if (games.includes('search') && questions.wordle.filter((x) => x.w.length <= 8).length < 6)
+    add('pack-wordle', tr`${tr(FMT.wordle[0])}: Word search needs six words of up to 8 letters.`);
   return e;
 }
 // Songs with a clip. Name that tune is only in the gift when there are some.
@@ -148,19 +200,11 @@ export const waitOnly = (st) => ({
   ...early(st),
 });
 export function toGift(st) {
-  const errors = problems(st),
-    bar = (s) => list(s, '|'),
-    { errors: bad, questions } = questionsFor(st.topics, st.packs, st.easy, st.subs);
-  // Shell shock only has Linux questions, so it needs that topic.
-  const games = picked(st);
-  for (const id of Object.keys(FMT)) if ((USES[id] || [id]).some((g) => games.includes(g))) errors.push(...bad[id]);
-  const songs = ready(st);
-  songs.forEach((s) => bar(s.n).length || errors.push(tr('One of your songs has no title.')));
-  st.pics.forEach((p) => bar(p.n).length || errors.push(tr('One of your pictures has no answer.')));
-  // Word search needs six words that fit its grid.
-  if (games.includes('search') && questions.wordle.filter((x) => x.w.length <= 8).length < 6)
-    errors.push(tr`${tr(FMT.wordle[0])}: Word search needs six words of up to 8 letters.`);
-  if (errors.length) throw Object.assign(Error(errors.join('\n')), { list: errors });
+  const flaws = [...basics(st), ...extras(st)];
+  if (flaws.length) throw Object.assign(Error(flaws.map((x) => x.text).join('\n')), { flaws });
+  const bar = (s) => list(s, '|'),
+    games = picked(st),
+    songs = ready(st);
   const name = named(st),
     easy = st.topics.filter((t) => st.easy.includes(t)),
     subs = Object.fromEntries(st.topics.filter((t) => st.subs?.[t]?.length).map((t) => [t, st.subs[t]]));

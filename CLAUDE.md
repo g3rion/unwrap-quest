@@ -9,4 +9,5 @@
 - A new version must open every gift that was ever sent. `test/sent-*.json` holds gifts from older versions: never change or regenerate them. If the format grows, add a new file for the new version. Don't rename or remove ids of games, topics, parts of topics or themes.
 - Never commit gifts (`.gift`), creators' copies, keys or recordings.
 - `README.md` and `CHANGELOG.md` are read by people who get gifts, so they don't tell what only the giver's manual tells.
-- Tests and structure: see "Change the code" in `README.md`.
+- Tests and structure: see `CONTRIBUTING.md`.
+- Style of README, CHANGELOG and pull requests: like https://github.com/g3rion/trackrill-krillion-tracker. Plain and concrete, "you", no slogans. A pull request is titled `0.5: what is new, what is fixed`, starts with one sentence, then has short bold parts (by place in the app, **Fixed**) with bullets, and ends with **Checked**, which also says what wasn't checked. A changelog section starts with one sentence, then has `### New`, `### Changed` and `### Fixed`, with bullets that begin with the thing in bold.

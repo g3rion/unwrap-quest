@@ -46,6 +46,7 @@ export function play(id, board) {
   let begun = false,
     dealt = false;
   const shut = () => {
+    ghostOf(how);
     how.hidden = true;
     card.classList.remove('asking');
     if (begun) {
@@ -70,6 +71,7 @@ export function play(id, board) {
       h('ol', {}, ...HOW[id].map((t) => h('li', { textContent: tr(t) }))),
       b,
     );
+    if (!first) ghostOf(body);
     how.hidden = false;
     card.classList.add('asking');
     if (!first) rise(how);
@@ -297,6 +299,7 @@ export function play(id, board) {
     },
     // One hint per puzzle, worked out from the board as it is now. `pay` takes the cost off the score. A text of {free} costs nothing and can be asked again.
     hint(cost, text, pay) {
+      if (!tip.hidden) ghostOf(tip);
       tip.hidden = true;
       if (D.hints === 'off') return h('span');
       const free = D.hints === 'free';

@@ -97,7 +97,6 @@ export default {
   'Saved. Keep it to yourself: it shows the rewards.':
     'Zapisane. Zachowaj ten plik dla siebie, bo widać w nim nagrody.',
   'Load a copy or old songs': 'Wczytaj kopię lub stare piosenki',
-  '\nAnd {0} more.': '\nI jeszcze {0}.',
   'Saved {0}, {1}. Upload it to the folder docs/gifts in your repository. The link works a minute or two later.':
     'Zapisano {0}, {1}. Wgraj ten plik do folderu docs/gifts w swoim repozytorium. Link zadziała po minucie lub dwóch.',
   'Ready. The whole gift is in this link.': 'Gotowe. Cały prezent jest w tym linku.',
@@ -120,6 +119,23 @@ export default {
 
   New: 'Nowy',
   Duplicate: 'Powiel',
+  'one more': 'brakuje jednego',
+  '{0} more': 'brakuje {0}',
+  'At least {0} characters, {1}.': 'Co najmniej {0} znaków, {1}.',
+  '✓ Long enough': '✓ Wystarczająco długie',
+  'It’s still empty. Write what they get.': 'Tu jest jeszcze pusto. Wpisz, co dostaną.',
+  'Paste the whole address. It starts with https://.': 'Wklej cały adres. Zaczyna się od https://.',
+  'There is no file yet.': 'Nie ma jeszcze pliku.',
+  'Set the points.': 'Ustaw punkty.',
+  'At least {0}, like the reward before.': 'Co najmniej {0}, jak w poprzedniej nagrodzie.',
+  'Too many. At most {0}.': 'Za dużo. Najwyżej {0}.',
+  'Something here needs a fix': 'Coś tu wymaga poprawki',
+  'One thing to fix:': 'Jedna rzecz do poprawy:',
+  '{0} things to fix:': 'Rzeczy do poprawy: {0}',
+  'All fixed. You can send it now.': 'Wszystko poprawione. Możesz już wysłać.',
+  'And {0} more.': 'I jeszcze {0}.',
+  Cancel: 'Anuluj',
+  'Replace it': 'Zastąp',
   'Delete gift': 'Usuń prezent',
   'Delete “{0}” from this browser? Links you already sent keep working.':
     'Usunąć „{0}” z tej przeglądarki? Wysłane już linki nadal będą działać.',

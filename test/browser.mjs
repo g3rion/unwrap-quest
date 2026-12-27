@@ -521,7 +521,7 @@ const blank = async () => {
 await blank();
 await p.locator('.aux').fill('nope');
 await p.keyboard.press('Enter');
-assert.equal(await p.locator('.aux').count(), 0);
+await p.locator('.aux').waitFor({ state: 'detached' });
 await p.waitForTimeout(500);
 await blank();
 await p.locator('.aux').fill('Dosc tego');

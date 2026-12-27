@@ -1,6 +1,8 @@
 import { tr } from '../shared/i18n.js';
 import { h, btn } from '../shared/dom.js';
 import { screen } from '../shared/screen.js';
+import { watch } from '../shared/unfold.js';
+import { sure } from '../shared/dialog.js';
 import { un } from '../shared/bytes.js';
 import { norm } from '../shared/text.js';
 import { face, clock, grouped } from '../shared/games.js';
@@ -227,7 +229,11 @@ addEventListener('pointerup', (e) => {
   const shut = () => {
     const b = box;
     box = null;
-    b?.remove();
+    if (!b) return;
+    const run = move(b, [{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' });
+    b.inert = true;
+    if (run) run.onfinish = () => b.remove();
+    else b.remove();
   };
   box = h('input', { className: 'aux', autocomplete: 'off', spellcheck: false, onblur: shut });
   box.style.left = Math.max(8, Math.min(e.pageX - 80, innerWidth - 190)) + 'px';
@@ -294,6 +300,8 @@ export function board(goBack = back, preview = trying) {
   fill(was);
   was = pts;
   last = null;
+  // Drawn again in place, for example after a reward has been unwrapped: only what is new unfolds.
+  const moved = app.querySelector('.games') ? watch(app) : null;
   screen(
     app,
     'board',
@@ -323,14 +331,13 @@ export function board(goBack = back, preview = trying) {
     road,
     ...D.rewards.map((r) => {
       const got = S.found[r.id],
-        ready = !got && pts >= needs(r);
-      return h(
+        ready = !got && pts >= needs(r),
+        closed = got && r.wrap && !S.seen?.[r.id];
+      const inside = h(
         'div',
-        { className: 'key' + (got ? ' got' : r === now ? ' now' : '') + (ready ? ' ready' : '') },
-        h('b', { textContent: r.name }),
-        h('small', { textContent: got ? tr(' Opened') : tr` ${pts} of ${needs(r)} points` }),
+        {},
         got
-          ? r.wrap && !S.seen?.[r.id]
+          ? closed
             ? wrapped(r)
             : h('div', {}, contents(r), r.note ? h('p', { className: 'note', textContent: r.note }) : null)
           : ready
@@ -341,6 +348,16 @@ export function board(goBack = back, preview = trying) {
               )
             : null,
       );
+      inside.dataset.key = `in-${r.id}-${got ? (closed ? 'closed' : 'got') : ready ? 'ready' : ''}`;
+      const e = h(
+        'div',
+        { className: 'key' + (got ? ' got' : r === now ? ' now' : '') + (ready ? ' ready' : '') },
+        h('b', { textContent: r.name }),
+        h('small', { textContent: got ? tr(' Opened') : tr` ${pts} of ${needs(r)} points` }),
+        inside,
+      );
+      e.dataset.key = 'reward-' + r.id;
+      return e;
     }),
   );
   if (trying && now)
@@ -439,8 +456,8 @@ export function board(goBack = back, preview = trying) {
   app.append(
     btn(
       tr('Start over'),
-      () => {
-        if (confirm(tr('Erase your points and start over?'))) {
+      async () => {
+        if (await sure(tr('Erase your points and start over?'), tr('Start over'))) {
           reset();
           board();
         }
@@ -448,6 +465,7 @@ export function board(goBack = back, preview = trying) {
       { className: 'reset' },
     ),
   );
+  moved?.();
 }
 
 // Another tab earned something: show it here too.

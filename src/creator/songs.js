@@ -1,5 +1,5 @@
 import { drop as takeOff } from './undo.js';
-import { watch, unfold } from './unfold.js';
+import { watch, toggle, refit, tell } from '../shared/unfold.js';
 import { tr } from '../shared/i18n.js';
 import { h, btn } from '../shared/dom.js';
 import { un } from '../shared/bytes.js';
@@ -7,6 +7,7 @@ import { norm } from '../shared/text.js';
 import { suggest } from './analyze.js';
 import { mono, clip, nameOf, record, canRecord, RATE } from './audio.js';
 import { bind, field } from './form.js';
+import { spot } from './checks.js';
 
 // The full sound of files added in this visit, so the clip can still be moved. Only the last one is kept decoded.
 const SOURCE = new WeakMap();
@@ -64,8 +65,8 @@ export function songs(st, touch) {
   const box = h('div'),
     msg = h('p', { className: 'msg', role: 'status' });
   const say = (t, bad) => {
-    msg.textContent = t;
     msg.className = 'msg' + (bad ? ' bad' : '');
+    tell(msg, t);
   };
   let busy = false;
   const work = async (f) => {
@@ -124,7 +125,10 @@ export function songs(st, touch) {
           { className: s.pick === j ? 'on' : '' },
         );
         choose.setAttribute('aria-pressed', s.pick === j);
-        return h('span', { className: 'pick' }, play, choose);
+        const both = h('span', { className: 'pick' }, play, choose);
+        both.dataset.key = `${keyOf(s)}-${p.name}`;
+        both.dataset.pop = '';
+        return both;
       }),
     );
     let move = null;
@@ -172,7 +176,14 @@ export function songs(st, touch) {
       h(
         'div',
         { className: 'two' },
-        bind(s, 'n', touch, { ariaLabel: tr('Song title'), placeholder: tr('Title | other accepted title') }),
+        spot(
+          'song-' + i,
+          h(
+            'div',
+            {},
+            bind(s, 'n', touch, { ariaLabel: tr('Song title'), placeholder: tr('Title | other accepted title') }),
+          ),
+        ),
         bind(s, 'hint', touch, { ariaLabel: tr('Hint'), placeholder: tr('Hint (optional)') }),
       ),
       s.clips
@@ -205,10 +216,7 @@ export function songs(st, touch) {
   const guide = (song) => {
     if (busy) return;
     const title = h('input', { value: song?.n || '', placeholder: tr('Title | other accepted title') }),
-      close = btn(tr('Close'), () => {
-        studio.hidden = true;
-        draw();
-      });
+      close = btn(tr('Close'), () => toggle(studio, false));
     const steps = canRecord()
       ? [
           [tr('Open the song in another tab'), tr('Any player will do. Stop it just before the part you want.')],
@@ -244,9 +252,7 @@ export function songs(st, touch) {
           ]
         : [close]),
     );
-    const was = studio.hidden;
-    studio.hidden = false;
-    if (was) unfold(studio);
+    toggle(studio, true);
     studio.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   };
   const listenIn = (song, name) => {
@@ -255,10 +261,12 @@ export function songs(st, touch) {
       text = h('b', { textContent: tr('Pick the tab with the song') }),
       bar = h('i'),
       meter = h('div', { className: 'level', ariaHidden: 'true' }, bar);
-    studio.replaceChildren(
-      h('div', { className: 'live', role: 'status' }, h('span', { className: 'dot', ariaHidden: 'true' }), text),
-      meter,
-      btn(tr('Stop'), () => (stop = true)),
+    refit(studio, () =>
+      studio.replaceChildren(
+        h('div', { className: 'live', role: 'status' }, h('span', { className: 'dot', ariaHidden: 'true' }), text),
+        meter,
+        btn(tr('Stop'), () => (stop = true)),
+      ),
     );
     work(async () => {
       const s = song || { n: name, hint: '' };
@@ -280,7 +288,7 @@ export function songs(st, touch) {
         text.textContent = tr('Finding the best part…');
         await prepare(s, b);
         if (!st.songs.includes(s)) st.songs.push(s);
-        studio.hidden = true;
+        toggle(studio, false);
         say(
           s.n
             ? tr`Recorded “${s.n.split('|')[0].trim()}”. Listen to the suggestions and keep the one you like.`
