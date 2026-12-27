@@ -53,7 +53,7 @@ assert.equal(await e.locator('html').getAttribute('lang'), 'pl');
 await at(e, 0);
 await e.getByLabel('Co jest w środku').fill('AAAA-BBBB');
 await e.getByLabel('Opakowanie').selectOption('scratch');
-await e.getByText('Zapisane w tej przeglądarce').waitFor({ state: 'attached' });
+await e.locator('.mark:not(.due)', { hasText: 'Zapisane w tej przeglądarce' }).waitFor({ state: 'attached' });
 await e.reload();
 await e.getByRole('heading', { name: 'Zrób prezent' }).waitFor();
 await at(e, 5);

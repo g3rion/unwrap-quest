@@ -5595,3 +5595,10 @@ html.reach body {
     0 0 6px var(--deep),
     0 0 14px var(--deep);
 }
+
+.mark {
+  transition: opacity 0.2s;
+}
+.mark.due {
+  opacity: 0.45;
+}

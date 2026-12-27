@@ -582,6 +582,7 @@ window.T = {
       },
       { preview: true },
     );
+    await state.load();
     state.S.mute = true;
   },
   robot: (id) => {

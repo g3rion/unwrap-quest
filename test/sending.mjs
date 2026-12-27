@@ -125,6 +125,8 @@ await friend.evaluate(() => {
 });
 await friend.reload();
 await b(friend, 'Open Reward 1').click();
+// Past the final challenge
+await b(friend, 'Skip and open it').click();
 await friend.locator('.coupon').waitFor();
 await friend.getByText('Good until February 14, 2099').waitFor();
 await friend.locator('.coupon').screenshot({ path: tmp + '/coupon.png' });

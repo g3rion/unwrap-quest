@@ -439,6 +439,7 @@ await ready('pl');
 }
 // Polish answers: no Polish letters needed, any ending, and the plain word for a longer one
 state.open({ id: 'p', topics: ['general'], games: [], rewards: [], ask: 'pl' }, { preview: true });
+await state.load();
 {
   const l = [['kot'], ['pies'], ['żółw'], ['ser', 'mozzarella'], ['sowa']];
   for (const [g, n] of [

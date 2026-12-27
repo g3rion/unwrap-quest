@@ -1623,6 +1623,9 @@ export default {
   'May it always be warm, loud and full of friends here.': 'Niech zawsze będzie tu ciepło, głośno i pełno przyjaciół.',
   'All the best in your new place. When is the party?': 'Wszystkiego dobrego w nowym miejscu. Kiedy parapetówka?',
   'Lots of good days between these walls!': 'Wielu dobrych dni w tych ścianach!',
+  'Try again': 'Spróbuj jeszcze raz',
+  'Getting the game ready…': 'Przygotowuję grę…',
+  'This game didn’t load. Check your connection.': 'Ta gra się nie wczytała. Sprawdź połączenie.',
   'See what a gift can be': 'Zobacz, jaki może być prezent',
   'Play a finished one first. You don’t have to fill in anything.':
     'Najpierw zagraj w gotowy. Niczego nie musisz wypełniać.',

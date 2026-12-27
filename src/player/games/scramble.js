@@ -16,7 +16,7 @@ export default function scramble(u) {
     (e) => h('div', { className: 'big', textContent: e.q.toUpperCase().split('').join(' ') }),
     (g, word) => {
       const w = norm(word);
-      return g === w || (W && W.has(g) && [...g].sort().join('') === [...w].sort().join(''));
+      return g === w || (W.has(g) && [...g].sort().join('') === [...w].sort().join(''));
     },
   );
 }

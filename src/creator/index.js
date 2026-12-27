@@ -66,12 +66,15 @@ const keep = async () => {
   clearTimeout(timer);
   timer = 0;
   const kept = await gifts.store(st);
+  if (!timer) mark.classList.remove('due');
   mark.classList.toggle('bad', !kept);
   mark.textContent = kept ? tr('Kept in this browser') : tr('This browser won’t keep your work. Save your copy.');
 };
 const touch = () => {
   clearTimeout(timer);
-  timer = setTimeout(keep, 600);
+  // Short, because a browser may not finish saving once the page is closing.
+  timer = setTimeout(keep, 200);
+  mark.classList.add('due');
   // A link made before this change would still bring the old gift.
   const link = document.getElementById('link');
   if (link?.firstChild) {
@@ -103,7 +106,7 @@ const tally = () => {
   const retune = document.getElementById('retune');
   if (retune) retune.hidden = !st.rewards.some((r) => r.own) && !st.minutes;
 };
-addEventListener('pagehide', () => timer && keep());
+for (const e of ['pagehide', 'blur', 'visibilitychange']) addEventListener(e, () => timer && keep());
 const leave = async () => {
   hush();
   if (timer) await keep();
@@ -1205,6 +1208,7 @@ function render() {
         return;
       clearTimeout(timer);
       timer = 0;
+      mark.classList.remove('due');
       await gifts.drop(st.id);
       const next = await gifts.load();
       open(next ? restored(next) : fresh());

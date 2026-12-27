@@ -16,12 +16,8 @@ import { setTheme } from './shared/theme.js';
 import './shared/lively.js';
 import { get, put, del, keys } from './shared/store.js';
 import { enter } from './shared/nav.js';
-import { open } from './player/state.js';
-import { ready } from './shared/content.js';
-import { board, before } from './player/board.js';
 import { report } from './shared/report.js';
 import { refresh, outdated } from './shared/newest.js';
-import { countdown } from './player/wait.js';
 const app = document.getElementById('app');
 const load = async (path) => {
   const r = await fetch(path, { cache: 'no-cache' });
@@ -94,7 +90,9 @@ const remember = (gift) =>
     { style: 'margin-top:14px' },
   );
 // Puts an opened gift on screen and remembers how to find it again without the message it came in.
+const games = () => import('./player/all.js');
 async function begin(gift, found) {
+  const { ready, open, before, countdown } = await games();
   await ready(gift.ask);
   put('gift:' + gift.id, { title: gift.title, at: Date.now(), ...found });
   setLang(gift.lang);
@@ -110,6 +108,7 @@ let looking;
 async function start(from = load) {
   if (!/^#[gpfc]=/.test(location.hash)) return home();
   clearInterval(looking);
+  games().catch(() => {});
   // Most gifts open at once. Only a longer wait gets a line of its own.
   const slow = setTimeout(
     () => screen(app, 'opening', 0, h('p', { className: 'mut', textContent: tr('Opening…') })),

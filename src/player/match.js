@@ -80,7 +80,7 @@ export function fix(g, list) {
   for (const e of list) if (e.some((x) => norm(x) === n)) return { e, typo: false };
   for (const e of list) if (e.some((x) => one(norm(x)) === one(n))) return { e, typo: false };
   const real =
-      W &&
+      P &&
       g
         .trim()
         .split(/\s+/)

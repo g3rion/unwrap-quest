@@ -221,7 +221,7 @@ if (process.env.OLD_SONGS) {
   await p.locator('#out.ok').waitFor({ timeout: 60000 });
   step(await p.locator('#out').innerText());
 }
-assert.deepEqual(await need(), [600, 1200, 1800]);
+assert.deepEqual(await need(), [650, 1250, 1900]);
 await p.waitForTimeout(900);
 await shot('creator', true);
 await p.reload();
@@ -271,7 +271,7 @@ assert.match(await p.locator('.big').innerText(), /\d+ days \d\d:\d\d:\d\d/);
 step('password and opening date');
 await visit(online);
 await p.locator('.game').first().waitFor();
-assert.equal(await p.locator('.game').count(), 40);
+assert.equal(await p.locator('.game').count(), 42);
 step('a big gift from the online store');
 const [id, was] = [...shelf][0];
 shelf.clear();
@@ -289,7 +289,7 @@ shelf.clear();
 step('a gift that comes later opens by itself');
 await visit(link);
 await p.locator('.game').first().waitFor();
-assert.equal(await p.locator('.game').count(), 40);
+assert.equal(await p.locator('.game').count(), 42);
 await p.waitForTimeout(700);
 await shot('player');
 const game = (n) =>
@@ -361,7 +361,7 @@ for (let i = 0, seen = {}; i < 60 && !(await p.locator('.score').count()); i++) 
     next = [...Array(16).keys()].filter((k) => !flat.includes(k)).slice(0, 2);
   for (const k of next) {
     await c.nth(k).click();
-    (seen[await c.nth(k).innerText()] ??= []).push(k);
+    (seen[await c.nth(k).locator('.art').innerHTML()] ??= []).push(k);
   }
   const same = Object.values(seen).find((x) => x.length === 2 && next.every((k) => x.includes(k)));
   if (same) same.done = true;
@@ -521,8 +521,8 @@ const edit = (f) =>
   }, f);
 await edit({ plays: 30 });
 await p.reload();
-await p.getByText(/of 480 points/).waitFor();
-step('30 tries lower 600 points to 480');
+await p.getByText(/of 520 points/).waitFor();
+step('30 tries lower 650 points to 520');
 await edit({ plays: 1, best: ['wordle', 'tunes', 'groups', 'flags', 'dive'] });
 await p.reload();
 await b('Open Reward 1').click();
@@ -546,7 +546,7 @@ const reacts = await p.evaluate(async () => {
     const r = e.getBoundingClientRect(),
       [x, y] = [r.x + r.width / 2, r.y + r.height / 2];
     const at = { bubbles: true, clientX: x, clientY: y };
-    document.querySelector('.any button').dispatchEvent(new MouseEvent('click', at));
+    document.querySelector('.snd').dispatchEvent(new MouseEvent('click', at));
     if (e.getAnimations({ subtree: true }).some((a) => !a.animationName)) return 'reacts under a text';
     document.body.dispatchEvent(new MouseEvent('click', at));
     if (e.getAnimations({ subtree: true }).some((a) => !a.animationName)) return 'yes';

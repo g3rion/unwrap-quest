@@ -5,7 +5,7 @@ import { screen, ghostOf } from '../shared/screen.js';
 import { gameIcon, star } from '../shared/icons.js';
 import { face } from '../shared/games.js';
 import { HOW } from '../shared/how.js';
-import { D, S, save, total, next, needs, rest } from './state.js';
+import { D, S, save, total, next, needs, rest, load, loaded } from './state.js';
 import { leave, every, later, setKeys, now, pause } from './loop.js';
 import { enter, back } from '../shared/nav.js';
 import { fx, move, calm, count, confetti, soundBtn, deal, cheer, rise } from './fx.js';
@@ -61,6 +61,24 @@ export function play(id, board) {
     S.plays[k] = (S.plays[k] || 0) + 1;
     S.wait[id] = Date.now() + rest() * 1000;
     save();
+    run();
+  };
+  // The dictionary and the flags may still be on their way
+  const run = async () => {
+    if (!loaded()) {
+      body.replaceChildren(h('p', { className: 'mut', role: 'status', textContent: tr('Getting the game ready…') }));
+      try {
+        await load();
+      } catch (e) {
+        if (over) return;
+        return body.replaceChildren(
+          h('p', { className: 'msg bad', textContent: tr('This game didn’t load. Check your connection.') }),
+          btn(tr('Try again'), run, { className: 'main' }),
+        );
+      }
+      if (over) return;
+      body.replaceChildren();
+    }
     dealt = false;
     RUN[id](ui);
     if (!dealt) deal(body);
@@ -307,7 +325,7 @@ export function play(id, board) {
     about(text, after = 2) {
       if (!topic.hidden) ghostOf(topic);
       topic.hidden = true;
-      topic.replaceChildren(gameIcon('clues'), ' ' + text);
+      topic.replaceChildren(gameIcon('clues', D), ' ' + text);
       misses = D.hints === 'off' || !text ? NaN : after;
     },
     slip() {

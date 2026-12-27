@@ -22,7 +22,7 @@ export const DEFAULTS = Object.fromEntries(
 const MORE = {};
 export async function ready(ask) {
   if (ask !== 'pl' || MORE.pl) return;
-  const { questions, typing, words } = (
+  const { questions, typing } = (
     await import('./polish.js').catch(() => {
       throw Error(tr('The Polish questions didn’t load. Check your connection and try again.'));
     })
@@ -31,7 +31,6 @@ export async function ready(ask) {
     ...DEFAULTS,
     ...Object.fromEntries(Object.entries(questions).map(([k, v]) => [k, v.trim()])),
     typing,
-    words,
   };
 }
 export const listsIn = (ask) => MORE[ask] || DEFAULTS;
