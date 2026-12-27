@@ -15,6 +15,8 @@ import { manual, PLAYER } from '../shared/manual.js';
 import { steam } from '../shared/steam.js';
 import { voice } from '../shared/voice.js';
 import { coupon } from './coupon.js';
+import { notice, hello, thanks } from './answer.js';
+import { report } from '../shared/report.js';
 import { opening } from './opening.js';
 import { play } from './play.js';
 const app = document.getElementById('app');
@@ -234,6 +236,7 @@ function finale() {
           textContent: tr`Played most often: ${tr(face(top, D)[0])}.`,
         })
       : null,
+    thanks(),
   );
 }
 
@@ -372,7 +375,10 @@ export function board(goBack = back, preview = trying) {
     ),
     fill = (p) => (bar.firstChild.style.transform = `scaleX(${now ? Math.min(1, p / most) : 1})`);
   const fresh = gift !== D;
-  if (fresh) was = pts;
+  if (fresh) {
+    was = pts;
+    hello();
+  }
   gift = D;
   const gain = pts - was,
     game = last;
@@ -438,6 +444,7 @@ export function board(goBack = back, preview = trying) {
       return e;
     }),
     now ? '' : finale(),
+    notice(),
   );
   if (trying && now)
     app.append(
@@ -556,6 +563,7 @@ export function board(goBack = back, preview = trying) {
       },
       { className: 'reset' },
     ),
+    h('p', { className: 'center' }, report()),
   );
   moved?.();
 }

@@ -17,11 +17,21 @@ Prezent powstaje w Twojej przeglądarce. Mały nie trafia na żaden serwer, a du
 1. Odpowiedz na cztery pytania: co dajesz, komu, jak ma wyglądać i ile ma trwać granie. Kliknij **Prezent gotowy**. Jeśli wolisz przejść przez wszystkie kroki, wybierz **Ustawię wszystko po swojemu**. Całość sprawdzisz przyciskiem **Wypróbuj**.
 2. Wybierz sposób wysłania:
    - **Zrób link.** Mały prezent mieści się cały w linku. Prezent z muzyką, obrazkami lub plikami, do 25 MB, zostaje zapieczętowany w Twojej przeglądarce i sam trafia do sieci. Leży tam do 90 dni po tym, jak można go otworzyć. Wcześniej możesz go wycofać.
+   - **Skróć link.** Mały prezent też możesz umieścić w sieci. Link robi się krótki, a obok pojawia się kod QR, który zapiszesz jako obrazek albo wydrukujesz na kartce.
    - **Zrób plik.** Dostajesz plik `.gift`, który wysyłasz tej osobie. Otwiera go na stronie startowej pod **Otwórz prezent**. Niczego nie wgrywasz.
 3. Ustaw hasło, jeśli chcesz, i wyślij je osobno. Bez hasła prezent otworzy każdy, kto ma link lub plik.
 4. Kliknij **Zapisz moją kopię**. Dzięki niej poprawisz prezent na innym komputerze. Kopia też może mieć hasło.
 
+Jeśli zaznaczysz **Daj mi znać o otwarciu i pozwól odpisać**, w ostatnim kroku zobaczysz, kiedy prezent został otwarty, i przeczytasz odpowiedź. Osoba obdarowana dowie się, że to widzisz.
+
 Po poprawce zrób link lub plik jeszcze raz. Zdobyte punkty zostają.
+
+## Rodzaje nagród
+
+- **Kod lub wiadomość.** Przy kluczu Steam pojawia się przycisk, który otwiera Steam z wpisanym kluczem. Klucz z pięciu grup znaków działa tak tylko wtedy, gdy w nazwie nagrody lub w wiadomości jest słowo „Steam”.
+- **Link** albo **plik** do 15 MB.
+- **Wiadomość głosowa** do dwóch minut, nagrana mikrofonem.
+- **Kupon od Ciebie** na coś, co zrobisz dla tej osoby. Może mieć datę ważności, a po wykorzystaniu dostaje pieczątkę. Pieczątka zostaje w przeglądarce tej osoby, więc traktuj ją jako zabawę, a nie zabezpieczenie.
 
 ## Tematy
 

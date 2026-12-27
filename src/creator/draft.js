@@ -70,6 +70,7 @@ export const fresh = () => ({
   pen: newKey(), // the secret that lets only the giver change the gift in the online store
   online: 0, // until when it is there
   mercy: true,
+  tell: false, // the giver sees when the gift was opened, and can get an answer
   password: '',
   openAt: '',
   teaser: '',
@@ -300,6 +301,7 @@ export function toGift(st) {
     theme: st.theme,
     word: st.word.trim(),
     mercy: st.mercy,
+    ...(st.tell && { tell: true }),
     level: st.level,
     hints: st.hints,
     ...(st.kids && { kids: true }),

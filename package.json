@@ -1,12 +1,12 @@
 {
   "name": "unwrap-quest",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "scripts": {
     "build": "node build.mjs",
     "test": "npm run test:unit && npm run test:games && npm run build && npm run test:browser",
     "test:unit": "esbuild test/unit.mjs --bundle --platform=node --format=esm --loader:.txt=text --outfile=node_modules/.cache/unit.mjs --log-level=error && node node_modules/.cache/unit.mjs",
     "test:games": "node test/games.mjs",
-    "test:browser": "node test/browser.mjs && node test/creator.mjs && node test/polish.mjs && node test/start.mjs",
+    "test:browser": "node test/browser.mjs && node test/creator.mjs && node test/polish.mjs && node test/start.mjs && node test/sending.mjs",
     "version:check": "node scripts/version.mjs"
   },
   "license": "MIT",

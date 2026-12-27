@@ -10,7 +10,7 @@ import { FMT, HINTED } from '../shared/questions.js';
 import { THEMES, setTheme } from '../shared/theme.js';
 import { listsIn, ready as load, TOPICS, SUBS } from '../shared/content.js';
 import { manual, GIVER } from '../shared/manual.js';
-import { STORE, sendUp, takeBack } from '../shared/online.js';
+import { STORE, sendUp, takeBack, news as newsOf } from '../shared/online.js';
 import { get, put, del, keys } from '../shared/store.js';
 import { toHash, toFile, newKey, lockCopy } from '../shared/gift.js';
 import * as gifts from './gifts.js';
@@ -44,6 +44,7 @@ import { withWishes } from './suggest.js';
 import { timer as playtime, inWords } from './time.js';
 import { ownQuestions, hasForm } from './own.js';
 import { share, FITS } from './card.js';
+import { report } from '../shared/report.js';
 import { minute } from './minute.js';
 import { speak, letGo } from './voice.js';
 import { songs, hush } from './songs.js';
@@ -842,8 +843,31 @@ const online = () =>
         ),
       ]
     : [];
+// What came back from the person who got the gift
+function heard() {
+  const box = h('div', { className: 'heard' });
+  const look = async () => {
+    try {
+      const { open, thanks } = await newsOf(st.pen, st.key);
+      box.replaceChildren(
+        h('p', {
+          className: open ? 'ok' : 'mut',
+          textContent: open
+            ? tr`✓ Opened on ${new Date(open).toLocaleString(getLang(), { dateStyle: 'long', timeStyle: 'short' })}`
+            : tr('Not opened yet.'),
+        }),
+        thanks ? h('blockquote', { textContent: thanks }) : '',
+        btn(tr('Look again'), (e) => run(e.target, look), { className: 'quiet' }),
+      );
+    } catch (e) {
+      box.replaceChildren(h('p', { className: 'mut small', textContent: e.message }));
+    }
+  };
+  if (STORE && st.tell && st.online > Date.now()) look();
+  return box;
+}
 // `tiny` puts a gift online that would also fit into the link, so that the link gets short.
-async function deliver(own, tiny) {
+async function deliver(own, tiny = st.tell) {
   const gift = toGift(st),
     box = document.getElementById('link'),
     web = /^https?:$/.test(location.protocol);
@@ -866,8 +890,15 @@ async function deliver(own, tiny) {
       st.online = sent.until;
     } catch (e) {
       if (!small || small.length > LONGEST) return tooBig(box, e.message);
-      await deliver();
-      return say(e.message + ' ' + tr('The long link works all the same.'), 'bad');
+      await deliver(false, false);
+      return say(
+        e.message +
+          ' ' +
+          (st.tell
+            ? tr('The long link works, but it doesn’t tell you anything.')
+            : tr('The long link works all the same.')),
+        'bad',
+      );
     }
     say(tr('Ready. The gift is online, sealed, and this link opens it.'), 'ok');
   } else if (big) {
@@ -946,6 +977,7 @@ async function deliver(own, tiny) {
     }),
   );
   document.getElementById('online').replaceChildren(...online());
+  app.querySelector('.heard')?.replaceWith(heard());
   unfold(box);
 }
 
@@ -1446,6 +1478,21 @@ function render() {
         style: 'margin:12px 0 0',
         id: 'locked',
       }),
+      STORE
+        ? check(tr('Tell me when it’s opened, and let them write back'), st.tell, (v) => {
+            st.tell = v;
+            touch();
+          })
+        : '',
+      STORE
+        ? h('p', {
+            className: 'mut small',
+            textContent: tr(
+              'You find both here. They are told that you can see it. The gift then goes online, sealed, and so does their answer.',
+            ),
+          })
+        : '',
+      heard(),
       h('div', { id: 'online' }, ...online()),
     ),
     section(
@@ -1483,6 +1530,7 @@ function render() {
       btn(tr('Previous'), () => go(step - 1), { id: 'prev' }),
       btn(tr('Next'), () => go(step + 1), { id: 'next', className: 'main' }),
     ),
+    h('p', { className: 'center' }, report()),
   );
   tally();
   show();

@@ -38,7 +38,8 @@ await ctx.route(STORE + '/**', async (route) => {
         SITES: new URL(url).origin,
         GIFTS: {
           get: async (k) => shelf.get(k) ?? null,
-          put: async (k, v) => void shelf.set(k, new TextDecoder().decode(v)),
+          getWithMetadata: async (k) => ({ value: shelf.get(k) ?? null }),
+          put: async (k, v) => void shelf.set(k, typeof v === 'string' ? v : new TextDecoder().decode(v)),
           delete: async (k) => void shelf.delete(k),
           list: async () => ({ keys: storeWorks ? [] : [{ metadata: { size: 1e9 } }], list_complete: true }),
         },

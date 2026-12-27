@@ -27,19 +27,21 @@ const hash = (...files) => {
   for (const f of files) h.update(readFileSync('docs/' + f));
   return h.digest('hex').slice(0, 10);
 };
-const { STORE } = await import('./src/shared/online.js');
-const page = readFileSync('src/page.html', 'utf8').replace('{{store}}', STORE),
+const { STORE, SITE } = await import('./src/shared/online.js');
+const page = readFileSync('src/page.html', 'utf8').replace('{{store}}', STORE).replaceAll('{{site}}', SITE),
   stamp = hash('player.js', 'player.css', 'creator.js', 'creator.css');
 writeFileSync('docs/version.json', JSON.stringify({ build: stamp }) + '\n');
 writeFileSync(
   'docs/index.html',
-  page.replace('{{create}}', './create.html').replaceAll('{{build}}', stamp).replaceAll('{{name}}', 'player').replace('{{play}}', './').replace('{{title}}', 'Unwrap Quest'),
+  page.replace('{{create}}', './create.html').replaceAll('{{build}}', stamp).replaceAll('{{name}}', 'player').replace('{{headline}}', 'There’s a gift hidden here').replaceAll('{{about}}', 'Play small games, collect points and unwrap what’s inside.').replace('{{play}}', './').replace('{{title}}', 'Unwrap Quest'),
 );
 writeFileSync(
   'docs/create.html',
-  page.replace('{{create}}', './create.html').replaceAll('{{build}}', stamp).replaceAll('{{name}}', 'creator').replace('{{play}}', './').replace('{{title}}', 'Make a gift'),
+  page.replace('{{create}}', './create.html').replaceAll('{{build}}', stamp).replaceAll('{{name}}', 'creator').replace('{{headline}}', 'Make a gift to play for').replaceAll('{{about}}', 'Hide a game key, a voucher or a letter behind small games and send one link.').replace('{{play}}', './').replace('{{title}}', 'Make a gift'),
 );
 copyFileSync('NOTICE.md', 'docs/NOTICE.md');
+// What chats show next to a link. The part after # never reaches them, so it's the same for every gift.
+copyFileSync('src/preview.png', 'docs/preview.png');
 writeFileSync('docs/.nojekyll', '');
 
 // One file for trying it out without a server.
@@ -59,6 +61,7 @@ const [js, css] = ['.js', '.css'].map((x) => one.outputFiles.find((f) => f.path.
 writeFileSync(
   'unwrap-quest-try.html',
   page
+    .replace(/ +<meta (property|name)="(og|twitter|description)[^>]*>\n/g, '')
     .replace('data-build="{{build}}"', '')
     .replace('{{play}}', '')
     .replace('{{create}}', '#create')

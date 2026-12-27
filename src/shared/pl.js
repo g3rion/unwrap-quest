@@ -34,6 +34,25 @@ export default {
   'Reward {0}': 'Nagroda {0}',
   'Code or message': 'Kod lub wiadomość',
   'Coupon from you': 'Kupon od Ciebie',
+  'Report a problem': 'Zgłoś problem',
+  'Opens a form on GitHub. You need an account there.': 'Otwiera formularz na GitHubie. Potrzebne jest tam konto.',
+  '{0} can see when you opened this gift.': '{0} zobaczy, kiedy ten prezent został otwarty.',
+  'The person who sent this gift can see when you opened it.':
+    'Osoba, od której jest ten prezent, zobaczy, kiedy został otwarty.',
+  'Your answer': 'Twoja odpowiedź',
+  '✓ Your answer is on its way.': '✓ Odpowiedź wysłana.',
+  'Send it back': 'Wyślij odpowiedź',
+  'Write back to {0}': 'Odpisz: {0}',
+  'Write back': 'Odpisz',
+  'This gift isn’t online any more, so nothing can be sent back.':
+    'Tego prezentu nie ma już w sieci, więc nie da się odpisać.',
+  'The long link works, but it doesn’t tell you anything.': 'Długi link działa, ale nie da Ci znać o otwarciu.',
+  'Tell me when it’s opened, and let them write back': 'Daj mi znać o otwarciu i pozwól odpisać',
+  'You find both here. They are told that you can see it. The gift then goes online, sealed, and so does their answer.':
+    'Jedno i drugie pojawi się tutaj. Osoba obdarowana dowie się, że to widzisz. Prezent trafi wtedy do sieci zaszyfrowany, tak samo jak odpowiedź.',
+  '✓ Opened on {0}': '✓ Otwarty {0}',
+  'Not opened yet.': 'Jeszcze nieotwarty.',
+  'Look again': 'Sprawdź ponownie',
   'Voice message': 'Wiadomość głosowa',
   'Play the message': 'Odtwórz wiadomość',
   'Say it yourself, up to two minutes.': 'Powiedz to własnym głosem, do dwóch minut.',
@@ -592,7 +611,6 @@ export default {
   'Too slow.': 'Za wolno.',
   'Out of time.': 'Koniec czasu.',
   'Out of time.\n': 'Koniec czasu.\n',
-  'Your answer': 'Twoja odpowiedź',
   '{0} of {1}': '{0} z {1}',
   '{0} of {1} right.': 'Dobre odpowiedzi: {0} z {1}.',
   'It starts with {0}, and it has {1} letters.': (a, n) => `Zaczyna się na ${a} i ma ${letters(n)}.`,
@@ -1130,8 +1148,8 @@ export default {
   'You hide something digital, such as a game key, a voucher, a letter, a link or a file, behind small games. The other person plays, collects points and opens your rewards. Four questions are enough for a gift, and you can change everything afterwards.':
     'Chowasz coś cyfrowego za mini-grami: klucz do gry, bon, list, link albo plik. Druga osoba gra, zbiera punkty i otwiera Twoje nagrody. Na prezent wystarczą cztery pytania, a potem możesz wszystko zmienić.',
   '1. Rewards': '1. Nagrody',
-  'Add one reward or several and set how many points each one needs. The slider sets how long it should take, and the points follow it. A reward can carry a message, and it can hide under a scratch card or in a box.':
-    'Dodaj jedną nagrodę lub kilka i ustaw, ile punktów potrzeba na każdą. Suwakiem wybierasz, ile ma trwać granie, a punkty dopasują się same. Do nagrody możesz dołączyć wiadomość, a samą nagrodę ukryć pod zdrapką albo w pudełku.',
+  'Add one reward or several: a code, a letter, a link, a file, your own voice or a coupon for something you do for them. Set how many points each one needs. The slider sets how long it should take, and the points follow it. A reward can carry a message, and it can hide under a scratch card or in a box.':
+    'Dodaj jedną nagrodę lub kilka: kod, list, link, plik, nagranie Twojego głosu albo kupon na coś, co zrobisz dla tej osoby. Ustaw, ile punktów potrzeba na każdą. Suwakiem wybierasz, ile ma trwać granie, a punkty dopasują się same. Do nagrody możesz dołączyć wiadomość, a samą nagrodę ukryć pod zdrapką albo w pudełku.',
   '2. Look': '2. Wygląd',
   'Pick a theme, type their name, and write a message for the start and one for the end. {name} in a text turns into their name.':
     'Wybierz motyw, wpisz imię tej osoby i napisz wiadomość na start oraz na koniec. Wpisane w tekście {imię} zamieni się w jej imię.',
@@ -1319,8 +1337,8 @@ export default {
     'Schowaj coś cyfrowego za małymi grami. Dostaniesz link albo plik do wysłania. Nic nie opuszcza tej strony, dopóki nie klikniesz „Zrób link”.',
   'Send a link, and they start playing right away, or send a file they open on the start page. A small gift is in the link itself. One with songs, pictures or files is sealed first and kept online until 90 days after it can be opened. After a change, make the link again: the points they already have stay.':
     'Wyślij link, a ta osoba od razu zacznie grać, albo plik, który otworzy na stronie startowej. Mały prezent mieści się w samym linku. Prezent z piosenkami, obrazkami lub plikami zostaje najpierw zapieczętowany i leży w sieci do 90 dni po tym, jak można go otworzyć. Po zmianie zrób link jeszcze raz. Zdobyte punkty zostają.',
-  'Press Try it and play a round yourself. Then make a link, or a file they open on the start page, under Open a gift. Files, pictures and songs don’t fit into a link, so such a gift is sealed and kept online until 90 days after it can be opened. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well.':
-    'Naciśnij „Wypróbuj” i zagraj rundę na próbę. Potem zrób link albo plik, który otwiera się na stronie startowej pod „Otwórz prezent”. Pliki, obrazki i piosenki nie mieszczą się w linku, więc taki prezent zostaje zapieczętowany i leży w sieci do 90 dni po tym, jak można go otworzyć. Hasło wyślij osobno. Zapisz też swoją kopię, bo tylko dzięki niej zmienisz prezent na innym komputerze. Kopia też może mieć hasło.',
+  'Press Try it and play a round yourself. Then make a link, or a file they open on the start page, under Open a gift. Files, pictures and songs don’t fit into a link, so such a gift is sealed and kept online until 90 days after it can be opened. A short link comes with a QR code that you can print on a card. If you want to know when the gift is opened, tick that here: they are told, and they can write back. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well.':
+    'Naciśnij „Wypróbuj” i zagraj rundę na próbę. Potem zrób link albo plik, który otwiera się na stronie startowej pod „Otwórz prezent”. Pliki, obrazki i piosenki nie mieszczą się w linku, więc taki prezent zostaje zapieczętowany i leży w sieci do 90 dni po tym, jak można go otworzyć. Przy krótkim linku jest kod QR, który możesz wydrukować na kartce. Jeśli chcesz wiedzieć, kiedy prezent zostanie otwarty, zaznacz to tutaj. Osoba obdarowana dowie się o tym i będzie mogła odpisać. Hasło wyślij osobno. Zapisz też swoją kopię, bo tylko dzięki niej zmienisz prezent na innym komputerze. Kopia też może mieć hasło.',
   'Everything stays in this browser until you make the link. What goes online is sealed, and only the link opens it. Whoever has the link or the file and the password can open the gift. The questions and answers in the games follow the language of the gift, and you can pick another one in the step Questions and music.':
     'Wszystko zostaje w tej przeglądarce, dopóki nie zrobisz linku. Do sieci trafia tylko zapieczętowany prezent, a otwiera go sam link. Prezent otworzy każdy, kto ma link lub plik, a jeśli ustawisz hasło, musi znać także hasło. Pytania i odpowiedzi w grach są w języku prezentu, a inny wybierzesz w kroku „Pytania i muzyka”.',
   // Version 0.5

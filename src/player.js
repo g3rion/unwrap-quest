@@ -19,6 +19,7 @@ import { enter } from './shared/nav.js';
 import { open } from './player/state.js';
 import { ready } from './shared/content.js';
 import { board, before } from './player/board.js';
+import { report } from './shared/report.js';
 import { refresh, outdated } from './shared/newest.js';
 import { countdown } from './player/wait.js';
 const app = document.getElementById('app');
@@ -77,17 +78,20 @@ const passwords = (hash) => {
 };
 // The opening date for their calendar. The link goes in too, so the reminder leads straight to the gift.
 const remember = (gift) =>
-  btn(tr('Add to my calendar'), () =>
-    save(
-      'unwrap-quest.ics',
-      calendar({
-        id: gift.id,
-        title: tr`Open ${gift.title}`,
-        at: gift.openAt,
-        url: /^https?:$/.test(location.protocol) && location.hash ? location.href : '',
-      }),
-      'text/calendar',
-    ),
+  btn(
+    tr('Add to my calendar'),
+    () =>
+      save(
+        'unwrap-quest.ics',
+        calendar({
+          id: gift.id,
+          title: tr`Open ${gift.title}`,
+          at: gift.openAt,
+          url: /^https?:$/.test(location.protocol) && location.hash ? location.href : '',
+        }),
+        'text/calendar',
+      ),
+    { style: 'margin-top:14px' },
   );
 // Puts an opened gift on screen and remembers how to find it again without the message it came in.
 async function begin(gift, found) {
@@ -300,11 +304,13 @@ async function home(problem) {
             ),
           ]
         : []),
-      h('p', {
-        className: 'small mut',
-        style: 'margin-top:28px',
-        textContent: tr`Version ${version.replace(/\.0$/, '')}`,
-      }),
+      h(
+        'p',
+        { className: 'small mut', style: 'margin-top:28px' },
+        h('span', { textContent: tr`Version ${version.replace(/\.0$/, '')}` }),
+        ' · ',
+        report(),
+      ),
     ),
   );
   moved();

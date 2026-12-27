@@ -13,14 +13,14 @@
 1. Open **Make a gift** and answer four questions: what you're giving, who it's for, the theme and how long they should play. Press **My gift is ready**.
 2. Want more say? Go through the steps and pick the games, the topics they like and your own questions. All of it is filled in already, so you can skip what you don't care about.
 3. Press **Try it** and play a round yourself.
-4. Press **Make the link** and send it. If you'd rather send a file, press **Make a file**. They open it on the start page under **Open a gift**.
+4. Press **Make the link** and send it. **Make it short** gives you a shorter one with a QR code. If you'd rather send a file, press **Make a file**. They open it on the start page under **Open a gift**.
 5. Press **Save my copy** and keep that file. With it you can change the gift later or on another computer.
 
 If something is wrong, like a password that's too short, the creator tells you at the field while you type.
 
 ## What you get
 
-- **Rewards:** one or more, each with its own points, a message, and a scratch card or a box to unwrap.
+- **Rewards:** a code or a letter, a link, a file, a voice message, or a coupon for something you do yourself. Each has its own points, a message, and a scratch card or a box to unwrap.
 - **41 games:** words, maps, flags, chess puzzles, sudoku, jigsaws, snake, reflexes and more. Each one gives up to 100 points and only the best try counts, so playing again never costs anything.
 - **22 topics:** films, food, sport, science, myths and others. You set how well they know each one, and some can be narrowed down, for example to one series or one mythology.
 - **15 looks:** birthday, wedding, new baby, new home, Christmas, love and more, each with its own landscape and opening animation.
@@ -30,6 +30,8 @@ If something is wrong, like a password that's too short, the creator tells you a
 - **Your own questions,** typed into simple fields. They come up first, mixed with the ready ones or alone.
 - **Playing time:** a slider from 10 minutes to 3 hours sets the points for you.
 - **Opening date:** send the gift early. Until that day they see a countdown behind a wall of glass that slowly falls apart.
+- **A link, a file or a card:** send a short link, or print a card with a QR code and hand it over.
+- **Word back:** if you want, you see when they opened the gift, and they can write back to you. They are told about it.
 - **Password,** if the link alone isn't enough.
 
 ## The app
@@ -41,7 +43,8 @@ If something is wrong, like a password that's too short, the creator tells you a
 
 ## Your gift and your data
 
-- A small gift is in the link itself and never reaches a server. One with songs, pictures or files (up to 25 MB) is encrypted in your browser and kept online until 90 days after it can be opened. The key is only in the link. You can take the gift back earlier.
+- A small gift is in the link itself and never reaches a server. One with songs, pictures or files (up to 25 MB), or with a short link, is encrypted in your browser and kept online until 90 days after it can be opened. The key is only in the link. You can take the gift back earlier.
+- If you ask to know when it's opened, the store keeps that time and their answer next to the gift. The answer is encrypted too, and all of it is deleted together.
 - Anyone with the link or the file can open the gift, unless you set a password. Send the password separately, because nobody can recover it.
 - The games aren't a lock. Somebody technical who has the gift can read the rewards without playing, and the opening date goes by the clock on their device. Only the password really protects it.
 - Your own copy shows the rewards. Keep it to yourself or lock it with a password.

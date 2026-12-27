@@ -2,6 +2,22 @@
 
 The number is in `package.json`, and the start page shows it.
 
+## 0.8
+
+More ways to send a gift, three new things to put into one, and word back from the person who got it.
+
+### New
+
+- **Coupon:** a reward for something you do yourself, like a dinner or a day out. It looks like a ticket, can have a last day, gets a stamp when it's used, and can be saved as a picture.
+- **Voice message:** record up to two minutes with your microphone, and they play it as a reward.
+- **Short link:** one press puts a small gift online, sealed, and the link fits into any chat.
+- **QR code:** save it as a picture, or print a card with it and put it into a box or an envelope. It comes with every short link.
+- **Know when it's opened:** tick it in the last step, and you see there when they opened the gift. They can write back at the end. They are told that you can see it, and it's off unless you turn it on.
+- **Calendar:** while they wait for the opening date, they can add it to their calendar.
+- **Steam:** a Steam key gets a button that opens Steam with the key filled in.
+- **A picture next to the link** in chats. It's the same for every gift and says nothing about yours.
+- **Report a problem** at the bottom of the page opens a form on GitHub.
+
 ## 0.7.1
 
 You can play with the landscape behind the games, and a lot of small things work better.
