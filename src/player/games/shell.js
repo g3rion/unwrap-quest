@@ -1,8 +1,7 @@
 import { tr } from '../../shared/i18n.js';
 import { h } from '../../shared/dom.js';
 import { P, draw } from '../state.js';
-import { was } from '../match.js';
-import { move } from '../fx.js';
+import { cmd } from '../match.js';
 
 export default function shell(u) {
   const ts = draw('shell', 5, P.shell);
@@ -12,18 +11,12 @@ export default function shell(u) {
     cost;
   const log = [],
     BIN = new Set([
-      ...P.shell.flatMap((t) => t.a.map((a) => a.split(' ')[0])),
+      ...P.shell.flatMap((t) => t.a.map((a) => cmd(a).split(' ')[0])),
       ...P.dive.filter((p) => /linux command/i.test(p.q)).flatMap((p) => p.t.flat(2)),
       ...'dir vi pico rename del copy move md type egrep fgrep pgrep pkill killall ipconfig pidstat find locate head stat groups rmdir unlink install su w who logname info help netcat nc telnet sftp nohup exec bash sh zsh'.split(
         ' ',
       ),
     ]);
-  const cmd = (s) =>
-    s
-      .trim()
-      .replace(/^sudo\s+/, '')
-      .replace(/\s+/g, ' ')
-      .replace(/ -([A-Za-z]+)(?= |$)/g, (_, f) => ' -' + [...f].sort().join(''));
   u.rounds(ts.length);
   const next = () => {
     if (i >= ts.length) return u.end((sum * 5) / ts.length, log.join('\n'));
@@ -45,8 +38,8 @@ export default function shell(u) {
     );
     u.body.append(
       u.ask(tr('Command'), (typed) => {
-        // Phones like to start with a capital and to join two dashes.
-        const g = typed.replace(/—/g, '--').replace(/^\s*[A-Z]/, (c) => c.toLowerCase());
+        // Phones like to join two dashes.
+        const g = typed.replace(/—/g, '--');
         if (t.a.some((a) => cmd(a) === cmd(g))) {
           {
             const v = (tries ? 14 : 20) - cost;
@@ -56,14 +49,7 @@ export default function shell(u) {
           log.push(`${t.q}: ${t.a[0]}`);
           u.say(tr('Correct.'), 'ok');
           next();
-        } else if (
-          !BIN.has(
-            g
-              .trim()
-              .replace(/^sudo\s+/, '')
-              .split(/\s+/)[0],
-          )
-        )
+        } else if (!BIN.has(cmd(g).split(' ')[0]))
           u.say(tr`bash: ${g.trim().split(/\s+/)[0]}: command not found. That was free.`, 'bad');
         else if (tries++) {
           u.add(0, 20);

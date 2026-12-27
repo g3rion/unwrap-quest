@@ -588,6 +588,7 @@ window.T = {
     ended: !!$('.score'),
     name: $('.card h2')?.textContent,
     text: $('.score + p')?.textContent,
+    card: $('.card')?.innerText,
     best: { ...state.S.best },
     expected: expected === null ? null : Math.round(expected),
   }),

@@ -36,7 +36,7 @@ import { make, solve } from '../src/player/sudoku-grid.js';
 import { deal, solve as solvePour } from '../src/player/pour-rules.js';
 import { push } from '../src/player/push.js';
 import { STAGES, gone } from '../src/player/glass.js';
-import { read, simpler, fix, follow } from '../src/player/match.js';
+import { read, simpler, fix, follow, cmd } from '../src/player/match.js';
 import store, { idOf } from '../store/worker.js';
 import {
   CITIES,
@@ -601,6 +601,11 @@ assert.deepEqual(
   [],
   'no longer used',
 );
+// Capitals at the start don't matter in Shell shock, and flags can stand in any order.
+for (const x of ['Ctrl+C', 'ctrl+c', 'CTRL+C', ' ctrl+C ']) assert.equal(cmd(x), cmd('Ctrl+C'), x);
+assert.equal(cmd('Sudo  ls -al'), cmd('ls -la'));
+assert.equal(cmd('zQ'), cmd('ZQ'));
+assert.notEqual(cmd('ls -A'), cmd('ls -a'));
 const slots = (s) => [...new Set(s.match(/\{\d\}/g))].sort().join();
 for (const [k, v] of Object.entries(pl)) if (typeof v === 'string') assert.equal(slots(v), slots(k), k);
 setLang('pl');

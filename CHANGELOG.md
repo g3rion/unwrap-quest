@@ -27,6 +27,7 @@ Seven new games, one of them about the two of you, gifts for children and five n
 ### Fixed
 
 - **Pace** in the step Games looked like a thin, empty bar, because it took over the style of the recording meter.
+- **Shell shock** never accepted Ctrl+C, although that was the right answer, and the try couldn't be finished.
 - **Quickfire** took 5 points for removing two wrong answers even when hints are free.
 - **The landscapes** of some looks had dark windows and lamps that should shine.
 
