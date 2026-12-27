@@ -1,10 +1,8 @@
 // Plays all games with robots on a fast clock: full marks for perfect play, nothing for no play, and no game touches another one.
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
-import { execSync } from 'node:child_process';
+import { browser } from './open.mjs';
 import { readFileSync } from 'node:fs';
 import { build } from 'esbuild';
-const { chromium } = createRequire(import.meta.url)(execSync('npm root -g').toString().trim() + '/playwright');
 const out = await build({
   entryPoints: ['test/arcade.js'],
   bundle: true,
@@ -15,8 +13,7 @@ const out = await build({
   write: false,
 });
 const [js, css] = ['.js', '.css'].map((x) => out.outputFiles.find((f) => f.path.endsWith(x)).text);
-const browser = await chromium.launch(),
-  errors = [];
+const errors = [];
 // Each part gets a page and a clock of its own, so they can run side by side.
 async function page() {
   const p = await (await browser.newContext()).newPage();

@@ -476,7 +476,7 @@ const ROBOTS = {
   },
   pest: () => () =>
     $$('.pest button')
-      .find((b) => ['🦎', '🪲', '👾', '🦀'].includes(b.textContent))
+      .find((b) => b.k === 1)
       ?.dispatchEvent(new PointerEvent('pointerdown')),
 };
 let tried,

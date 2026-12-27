@@ -9,7 +9,7 @@ export const spot = (key, e) => {
   e.dataset.check = key;
   return e;
 };
-const stepOf = (e) => +/\bstep(\d)/.exec(e.closest('[class*=step]').className)[1];
+const stepOf = (e) => +/\bstep(\d)/.exec(e.closest('section[class*=step]').className)[1];
 const wait = (ms) => new Promise((f) => setTimeout(f, ms));
 
 // `find` returns the mistakes, `praise` a good word for a field that is fine, `go` opens a step, and `news` is the line at
@@ -25,7 +25,7 @@ export function checks(app, { find, praise, go, news }) {
     const e = spots().find((x) => x.dataset.check === key);
     if (!e) return;
     go(stepOf(e));
-    if (e.localName === 'details') e.open = true;
+    for (let d = e.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
     e.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
     e.querySelector('input:not([hidden]), textarea, button')?.focus({ preventScroll: true });
     if (still) return;
@@ -48,7 +48,7 @@ export function checks(app, { find, praise, go, news }) {
       else if (m && at === key && m.soon) state = 'soon';
       else if (good) state = 'fine';
       const host = e.localName === 'details' ? e.lastElementChild : e;
-      let note = host.querySelector(':scope > .flaw');
+      let note = host.querySelector(':scope > [id^=flaw-]');
       if (!note && !state) continue;
       if (!note) {
         note = h('span', { className: 'flaw', id: 'flaw-' + key, hidden: true });

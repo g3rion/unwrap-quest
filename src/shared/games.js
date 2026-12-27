@@ -72,6 +72,46 @@ export const lookOf = (id, { topics, theme }) =>
       : '';
 // Name and description of a game, as this gift shows it. Its icon is in icons.js.
 export const face = (id, gift) => LOOKS[id]?.[lookOf(id, gift)] || GAMES[id];
+// About how many minutes one try takes. A try gives about 60 points.
+const MINUTES = {
+  wordle: 3,
+  dive: 2,
+  tunes: 3,
+  groups: 4,
+  flags: 2,
+  shell: 3,
+  cipher: 3,
+  ranks: 1.5,
+  order: 2,
+  emoji: 2,
+  clues: 3,
+  scramble: 1.5,
+  pixel: 2,
+  quick: 1.5,
+  code: 3,
+  memory: 2,
+  crit: 1,
+  odd: 2,
+  cable: 2,
+  simon: 2,
+  pairs: 2,
+  mines: 3,
+  search: 3,
+  typing: 1,
+  sums: 1,
+  picross: 5,
+  chess: 2,
+  sudoku: 5,
+  parking: 3,
+  pour: 3,
+  snake: 3,
+  merge: 4,
+  spot: 2,
+  pest: 1,
+};
+const pace = (ids) => ids.reduce((a, id) => a + (MINUTES[id] || 2.5), 0) / (ids.length || 1) / 60;
+export const minutesOf = (ids, points) => points * pace(ids);
+export const pointsIn = (ids, minutes) => minutes / (pace(ids) || 1);
 // After a try a game rests, so that the others get their turn: ten seconds for every game in the gift, unless the giver
 // chose a time. In seconds.
 export const restOf = (games, own) => (own === undefined || own === '' ? Math.max(30, games * 10) : +own);

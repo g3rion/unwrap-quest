@@ -2362,14 +2362,6 @@ dialog::backdrop {
 .games.calm .game {
   animation: none;
 }
-@media (max-width: 640px) {
-  .maker {
-    display: block;
-  }
-  .maker .row {
-    margin: 10px 0 14px;
-  }
-}
 @media (max-width: 350px) {
   .card .top .row {
     flex-wrap: wrap;
@@ -3685,4 +3677,178 @@ section:has([data-check].bad) {
   margin-top: 6px;
   padding: 6px 12px;
   text-align: left;
+}
+
+/* A gift in a minute: four questions under each other */
+.minute .ask {
+  margin-top: 14px;
+}
+.minute .ask h2 {
+  margin: 0 0 12px;
+  font-size: 21px;
+}
+.minute .ask > select {
+  margin-bottom: 14px;
+}
+.minute .looks {
+  margin-bottom: 0;
+}
+.minute .walk {
+  margin-top: 18px;
+}
+/* How long a gift takes */
+.takes .row {
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.takes b {
+  font-size: 19px;
+}
+.takes input {
+  width: 100%;
+  margin: 12px 0 6px;
+}
+section > .takes {
+  margin-bottom: 14px;
+}
+/* Texts to pick from, next to a field */
+.wished {
+  margin-bottom: 14px;
+}
+.wished > label {
+  margin-bottom: 0;
+}
+.wish {
+  margin-top: 4px;
+  padding: 4px 2px;
+  color: var(--hot);
+  font-size: 14px;
+}
+.wishlist button {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px 13px;
+  font-weight: 400;
+  text-align: left;
+}
+/* The giver's own questions */
+.own {
+  margin-bottom: 14px;
+}
+.ownform {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  align-items: end;
+  gap: 0 12px;
+}
+.own .flaw {
+  margin: 0 0 12px;
+}
+.mine {
+  display: flex;
+  align-items: center;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+  padding: 8px 8px 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.mine b {
+  overflow-wrap: anywhere;
+}
+.mine span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mine button {
+  padding: 6px 12px;
+}
+details.lines {
+  margin: 14px 0 0;
+}
+/* Signs on colours, for those who can't tell the colours apart */
+.glass i {
+  display: grid;
+  place-items: center;
+  color: rgb(0 0 0 / 0.55);
+  font: 700 22px/1 sans-serif;
+}
+.pad {
+  color: rgb(0 0 0 / 0.6);
+  font-size: 40px;
+}
+.key ~ .finale {
+  margin-top: 16px;
+}
+.shelf .which {
+  flex: 1 1 220px;
+}
+.shelf .whose {
+  flex: 1 1 160px;
+}
+.shelf .dots3 {
+  display: none;
+}
+@media (max-width: 760px) {
+  .maker {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .maker h1 {
+    font-size: 22px;
+  }
+  .maker .row {
+    flex: none;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .maker .quiet {
+    padding: 8px 4px;
+  }
+  /* A house instead of the words */
+  .maker a {
+    padding: 4px;
+    font-size: 0;
+    text-decoration: none;
+  }
+  .maker a::before {
+    content: '⌂';
+    font-size: 26px;
+    line-height: 1;
+  }
+  .maker .mark:not(.bad),
+  .maker ~ .intro {
+    display: none;
+  }
+  .minute .maker ~ .intro {
+    display: block;
+  }
+  .maker ~ .shelf {
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .shelf .which {
+    flex: 1 1 60%;
+  }
+  .shelf .whose {
+    flex: 1 1 100%;
+  }
+  .shelf .dots3 {
+    display: block;
+  }
+  .shelf:not(.all) > button:not(.dots3) {
+    display: none;
+  }
+  .shelf.all > button {
+    animation: in 0.2s ease-out;
+  }
+}
+
+/* A longer text makes its field higher, where the browser can do it */
+textarea.short {
+  field-sizing: content;
+  max-height: 260px;
 }

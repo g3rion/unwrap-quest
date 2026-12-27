@@ -2,10 +2,10 @@ import { tr, getLang } from '../shared/i18n.js';
 import { newId, newKey, openCopy } from '../shared/gift.js';
 import { THEMES } from '../shared/theme.js';
 import { rnd } from '../shared/dom.js';
-import { GAMES } from '../shared/games.js';
+import { GAMES, pointsIn } from '../shared/games.js';
 import { FMT, tipOff } from '../shared/questions.js';
 import { norm, list } from '../shared/text.js';
-import { questionsFor, DEFAULTS } from '../shared/content.js';
+import { questionsFor, withOwn, DEFAULTS } from '../shared/content.js';
 import { fromOldWav } from './audio.js';
 const WORDS =
   'jolly candle ribbon turnip walrus pickle badger lantern goblin kettle marble otter velvet falcon hammer jacket magnet noodle oyster pepper rocket teapot violin yogurt anchor bucket cactus donkey engine feather garlic helmet island ladder napkin orange puddle rabbit walnut wizard acorn blanket copper dragon fiddle glacier harbor jungle lemon meadow nutmeg pebble'.split(
@@ -21,16 +21,21 @@ export const newWord = () => {
 };
 // Recommended targets: about a third of all the points there are, a bit more with several rewards, in even steps.
 // Twenty games and one reward make 700, as in the first version.
-export function recommended(games, rewards) {
-  const last = games * 100 * Math.min(0.5, 0.35 + 0.05 * (rewards - 1)),
+// With `goal` they lead up to that many points instead, as far as the games allow.
+export function recommended(games, rewards, goal) {
+  const last = goal ? Math.min(goal, games * 60) : games * 100 * Math.min(0.5, 0.35 + 0.05 * (rewards - 1)),
     step = last >= 500 ? 50 : 10;
   return Array.from({ length: rewards }, (_, i) =>
     Math.max(10 * (i + 1), Math.round((last * (i + 1)) / rewards / step) * step),
   );
 }
+export const advice = (st) => {
+  const games = picked(st);
+  return recommended(games.length, st.rewards.length, st.minutes && pointsIn(games, st.minutes));
+};
 // Fills in the recommended points wherever the giver hasn't typed a number of their own.
 export function tune(st) {
-  const r = recommended(picked(st).length, st.rewards.length);
+  const r = advice(st);
   st.rewards.forEach((x, i) => {
     if (!x.own) x.need = Math.max(r[i], st.rewards[i - 1]?.need || 0);
   });
@@ -76,8 +81,11 @@ export const fresh = () => ({
   level: 'normal',
   hints: 'normal',
   rest: '',
+  minutes: 0, // how long they should play, 0 leaves it to the number of games
   off: [],
   packs: {},
+  more: {}, // own questions, see own.js
+  only: [],
   songs: [],
   pics: [],
   ownPics: false,
@@ -156,13 +164,19 @@ export function extras(st) {
     games = picked(st);
   for (const id of Object.keys(FMT))
     if ((USES[id] || [id]).some((g) => games.includes(g))) bad[id].forEach((text) => add('pack-' + id, text));
+  const words = withOwn('wordle', questions.wordle, st);
+  for (const id in st.more) {
+    const min = FMT[id][2];
+    if ((USES[id] || [id]).some((g) => games.includes(g)) && withOwn(id, questions[id], st).length < min)
+      add('more-' + id, tr`${tr(FMT[id][0])}: needs at least ${min} entries.`);
+  }
   const nameless = (s) => !list(s.n, '|').length;
   st.songs.forEach((s, i) => {
     if (s.clips?.[s.pick] && nameless(s)) add('song-' + i, tr('One of your songs has no title.'));
   });
   st.pics.forEach((p, i) => nameless(p) && add('pic-' + i, tr('One of your pictures has no answer.')));
   // Word search needs six words that fit its grid.
-  if (games.includes('search') && questions.wordle.filter((x) => x.w.length <= 8).length < 6)
+  if (games.includes('search') && words.filter((x) => x.w.length <= 8).length < 6)
     add('pack-wordle', tr`${tr(FMT.wordle[0])}: Word search needs six words of up to 8 letters.`);
   return e;
 }
@@ -172,7 +186,7 @@ export const picked = (st) =>
   Object.keys(GAMES).filter(
     (g) =>
       !st.off.includes(g) &&
-      (g !== 'shell' || st.topics.includes('tech') || st.packs.shell !== undefined) &&
+      (g !== 'shell' || st.topics.includes('tech') || st.packs.shell !== undefined || st.more?.shell?.length) &&
       (g !== 'tunes' || ready(st).length),
   );
 const USES = {
@@ -249,6 +263,9 @@ export function toGift(st) {
     Object.entries(st.packs).filter(([k, v]) => k !== 'tunes' && v.trim() !== DEFAULTS[k]),
   );
   if (Object.keys(packs).length) gift.packs = packs;
+  const more = Object.fromEntries(Object.entries(st.more).filter(([, v]) => v.length));
+  if (Object.keys(more).length) gift.more = more;
+  if (st.only.length) gift.only = st.only;
   if (songs.length && games.includes('tunes'))
     Object.assign(gift, {
       ownSongs: true,

@@ -28,7 +28,7 @@ npm run test:games    # robots play every game
 npm run test:browser  # from the creator to the reward, in both languages
 ```
 
-The last two need Playwright installed globally. Commit `docs/` together with your change, because the site is served from there.
+The last two need Playwright installed globally. They run in Chromium, or in the browser you name: `BROWSER=firefox npm run test:browser`, `BROWSER=webkit` for the engine of Safari. Pull requests run all three. Commit `docs/` together with your change, because the site is served from there.
 
 - `src/creator/`, `src/player/`, `src/shared/`: the creator, the games and what they share.
 - **A new game** is a file in `src/player/games/`, an entry in `src/player/games/index.js` and `src/shared/games.js`, an icon in `src/shared/icons.js`, its steps in `src/shared/how.js` and a robot in `test/arcade.js`.
@@ -36,4 +36,6 @@ The last two need Playwright installed globally. Commit `docs/` together with yo
 - **Versions:** the number in `package.json` goes up with every change, `patch` for fixes and improvements and `minor` for big additions, with a note in `CHANGELOG.md`. A check on pull requests looks after that, and merging makes the tag and the release. New versions open gifts from all the older ones.
 - **Looks** are in `src/shared/theme.js`, the landscapes in `src/shared/scene.js` and the colours in `src/style.css`. Every new screen goes through `screen()` in `src/shared/screen.js`, which slides it in. On pages that are drawn anew, `data-key` tells `src/shared/unfold.js` what to unfold, fold up or move.
 - **Mistakes in the creator:** `basics()` and `extras()` in `src/creator/draft.js` list them, and `src/creator/checks.js` shows them at the fields marked with `spot()`.
+- **The short way** in the creator is `src/creator/minute.js`, on top of the same draft. `src/creator/time.js` turns minutes into points, with the length of each game in `MINUTES` in `src/shared/games.js`.
+- **Fields for own questions** are described in `src/creator/forms.js`, one entry per game.
 - **Texts** are English in the code, and the Polish ones are in `src/shared/pl.js`. The unit test finds missing ones.

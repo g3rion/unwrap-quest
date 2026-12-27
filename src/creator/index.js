@@ -23,7 +23,7 @@ import {
   newWord,
   picked,
   ready,
-  recommended,
+  advice,
   tune,
   toGift,
   waitOnly,
@@ -36,22 +36,28 @@ import {
 import { watch, held, unfold, toggle, empty, refit, tell } from '../shared/unfold.js';
 import { dialog, sure } from '../shared/dialog.js';
 import { checks, spot } from './checks.js';
+import { withWishes } from './suggest.js';
+import { timer as playtime, inWords } from './time.js';
+import { ownQuestions, hasForm } from './own.js';
+import { minute } from './minute.js';
 import { songs, hush } from './songs.js';
 const app = document.getElementById('app');
 const BIG = 15e6;
 let st,
   preview,
   timer,
-  step = 0;
-const mark = h('span', { className: 'mut small', role: 'status' });
+  step = 0,
+  // The short way (minute.js) or the whole creator
+  brief = false;
+const mark = h('span', { className: 'mut small mark', role: 'status' });
 
 // Every change is kept in this browser a moment later, so closing the tab loses nothing.
 const keep = async () => {
   clearTimeout(timer);
   timer = 0;
-  mark.textContent = (await gifts.store(st))
-    ? tr('Kept in this browser')
-    : tr('This browser won’t keep your work. Save your copy.');
+  const kept = await gifts.store(st);
+  mark.classList.toggle('bad', !kept);
+  mark.textContent = kept ? tr('Kept in this browser') : tr('This browser won’t keep your work. Save your copy.');
 };
 const touch = () => {
   clearTimeout(timer);
@@ -70,7 +76,7 @@ const automatic = () => tr`Automatic, now ${clock(restOf(picked(st).length))}`;
 const tally = () => {
   tune(st);
   const n = picked(st).length,
-    best = recommended(n, st.rewards.length),
+    best = advice(st),
     text = tr`${n} ${n === 1 ? 'game gives' : 'games give'} up to ${n * 100} points. Recommended: ${best.join(', ')}.`;
   app.querySelectorAll('.tally').forEach((e) => (e.textContent = text));
   app.querySelectorAll('.need').forEach((e, i) => e !== document.activeElement && (e.value = st.rewards[i].need));
@@ -78,7 +84,12 @@ const tally = () => {
   if (songless) toggle(songless, !st.off.includes('tunes') && !ready(st).length);
   const auto = app.querySelector('select.rest option');
   if (auto) auto.textContent = automatic();
-  document.getElementById('retune').hidden = !st.rewards.some((r) => r.own);
+  app.querySelectorAll('.takes').forEach((e) => e.paint());
+  const sum = app.querySelector('.sum');
+  if (sum)
+    sum.textContent = tr`${n} ${n === 1 ? 'game' : 'games'}, ${st.rewards.length} ${st.rewards.length === 1 ? 'reward' : 'rewards'}. ${inWords(st)} of play.`;
+  const retune = document.getElementById('retune');
+  if (retune) retune.hidden = !st.rewards.some((r) => r.own) && !st.minutes;
 };
 addEventListener('pagehide', () => timer && keep());
 const leave = async () => {
@@ -145,6 +156,7 @@ export async function creator(play) {
   const kept = await gifts.load();
   st = kept ? { ...fresh(), lang: 'en', ...kept } : fresh();
   // The manual comes first, once. A button brings it back.
+  brief = !kept;
   if (kept || (await get('manual'))) render();
   else read();
 }
@@ -192,11 +204,12 @@ const askPass = (wrong) =>
     inp.focus();
   });
 // Puts another gift on screen, after the one there is safe.
-async function open(next) {
+async function open(next, quickly = false) {
   if (timer) await keep();
   forget();
   flaws.forget();
   st = next;
+  brief = quickly;
   step = 0;
   render();
   scrollTo(0, 0);
@@ -237,7 +250,8 @@ function demo() {
   );
 }
 
-function reward(r, i) {
+// The kind of a reward and the field for what is in it
+function inside(r) {
   const KIND = {
     text: tr('Code or message'),
     link: tr('Link'),
@@ -309,6 +323,10 @@ function reward(r, i) {
   }
   spot('what-' + r.id, what);
   what.dataset.key = `what-${r.id}-${r.type}-${(r.type === 'file' && r.file) || ''}`;
+  return [kind, what];
+}
+function reward(r, i) {
+  const [kind, what] = inside(r);
   const item = h(
     'div',
     { className: 'item' },
@@ -343,7 +361,13 @@ function reward(r, i) {
     h(
       'div',
       { className: 'two' },
-      field(tr('Your message'), tr('optional, shown with the reward'), bind(r, 'note', touch)),
+      withWishes(
+        field(tr('Your message'), tr('optional, shown with the reward'), bind(r, 'note', touch)),
+        r,
+        'note',
+        () => st.theme,
+        touch,
+      ),
       field(
         tr('Wrapping'),
         '',
@@ -563,32 +587,49 @@ function questions(id) {
         touch();
       },
     });
+  const lines = h(
+    'div',
+    {},
+    h('p', {
+      className: 'mut small',
+      textContent: how + (HINTED.includes(id) ? tr(' End a line with ?? and a hint.') : ''),
+    }),
+    t,
+    h(
+      'p',
+      { style: 'margin:8px 0 0' },
+      btn(tr('Restore the original'), async () => {
+        if (await sure(tr`Restore the original “${label}”?`, tr('Restore the original'))) {
+          delete st.packs[id];
+          tally();
+          t.value = DEFAULTS[id];
+          touch();
+        }
+      }),
+    ),
+  );
+  if (!hasForm(id)) {
+    d.append(h('summary', { textContent: label }), lines);
+    return spot('pack-' + id, d);
+  }
+  // Fields for the giver's own questions first, and the whole list as text for those who want it.
   d.append(
     h('summary', { textContent: label }),
     h(
       'div',
       {},
-      h('p', {
-        className: 'mut small',
-        textContent: how + (HINTED.includes(id) ? tr(' End a line with ?? and a hint.') : ''),
+      ownQuestions(id, st, () => {
+        tally();
+        touch();
       }),
-      t,
-      h(
-        'p',
-        { style: 'margin:8px 0 0' },
-        btn(tr('Restore the original'), async () => {
-          if (await sure(tr`Restore the original “${label}”?`, tr('Restore the original'))) {
-            delete st.packs[id];
-            tally();
-            t.value = DEFAULTS[id];
-            touch();
-          }
-        }),
-      ),
       id === 'pixel' ? pictures() : null,
+      spot(
+        'pack-' + id,
+        h('details', { className: 'lines' }, h('summary', { textContent: tr('The whole list as text') }), lines),
+      ),
     ),
   );
-  return spot('pack-' + id, d);
+  return d;
 }
 async function run(b, f) {
   b.disabled = true;
@@ -748,7 +789,73 @@ async function deliver(own) {
   unfold(box);
 }
 
+// The player sees the same language. Texts the giver hasn't touched switch along.
+const language = () =>
+  flags((l) => {
+    const t = THEMES[st.theme],
+      same = { title: st.title === tr(t.title), intro: st.intro === tr(t.intro) };
+    st.lang = l;
+    keepLang(l);
+    for (const k in same) if (same[k]) st[k] = tr(t[k]);
+    mark.textContent = '';
+    touch();
+    render();
+    fade(app);
+  });
+const time = () =>
+  playtime(st, () => {
+    tally();
+    touch();
+  });
+// The short way. The same draft, only with four questions on it.
+function quick() {
+  const moved = watch(app),
+    focus = held(app),
+    y = scrollY;
+  hush();
+  setLang(st.lang);
+  setTheme(st.theme);
+  tune(st);
+  document.title = tr('Make a gift') + ' · Unwrap Quest';
+  const on = (at) => {
+    brief = false;
+    step = at;
+    touch();
+    render();
+    scrollTo(0, 0);
+  };
+  screen(
+    app,
+    'minute',
+    0.5,
+    minute({
+      inside: inside(st.rewards[0]),
+      name: bind(st, 'who', touch, {
+        ariaLabel: tr('Who is it for'),
+        placeholder: tr('Their name, shown in the gift'),
+      }),
+      looks: h(
+        'div',
+        { className: 'pick looks', role: 'radiogroup', ariaLabel: tr('Look') },
+        ...Object.keys(THEMES).map(look),
+      ),
+      time: time(),
+      language: language(),
+      manual: () => leave().then(read),
+      make: () => (basics(st).length ? flaws.refuse() : on(5)),
+      all: () => {
+        flaws.forget();
+        on(0);
+      },
+    }),
+  );
+  scrollTo(0, y);
+  focus();
+  flaws.paint();
+  moved();
+}
 function render() {
+  if (brief) return quick();
   const moved = watch(app),
     focus = held(app);
   hush();
@@ -785,18 +892,6 @@ function render() {
     placeholder: tr('Password, optional'),
   });
   setTheme(st.theme);
-  // The player sees the same language. Texts the giver hasn't touched switch along.
-  const language = flags((l) => {
-    const t = THEMES[st.theme],
-      same = { title: st.title === tr(t.title), intro: st.intro === tr(t.intro) };
-    st.lang = l;
-    keepLang(l);
-    for (const k in same) if (same[k]) st[k] = tr(t[k]);
-    mark.textContent = '';
-    touch();
-    render();
-    fade(app);
-  });
   const section = (at, title, text, ...c) =>
     h(
       'section',
@@ -816,19 +911,30 @@ function render() {
       list.replaceChildren(...[st, ...saved].map((g) => h('option', { value: g.id, textContent: label(g) })));
     };
   fill();
+  // On a phone the buttons for whole gifts wait behind three dots.
+  const more = btn(
+    '⋯',
+    () => {
+      const on = shelf.classList.toggle('all');
+      more.setAttribute('aria-expanded', on);
+    },
+    { className: 'dots3', ariaLabel: tr('More') },
+  );
+  more.setAttribute('aria-expanded', false);
   const shelf = h(
     'div',
     { className: 'shelf row' },
-    h('div', { style: 'flex:1 1 220px' }, list),
+    h('div', { className: 'which' }, list),
+    more,
     h(
       'div',
-      { style: 'flex:1 1 160px' },
+      { className: 'whose' },
       bind(st, 'who', () => (touch(), (list.firstChild.textContent = label(st))), {
         ariaLabel: tr('Who is it for'),
         placeholder: tr('Their name, shown in the gift'),
       }),
     ),
-    btn(tr('New'), () => open(fresh())),
+    btn(tr('New'), () => open(fresh(), true)),
     btn(tr('Duplicate'), () => open(gifts.copyOf(st)).then(touch)),
     btn(tr('Delete gift'), async () => {
       if (
@@ -868,7 +974,7 @@ function render() {
         { className: 'row' },
         mark,
         btn(tr('Manual'), () => leave().then(read), { className: 'quiet' }),
-        language,
+        language(),
         h('a', { className: 'small', href: document.body.dataset.play || '#', textContent: tr('Start page') }),
       ),
     ),
@@ -887,6 +993,8 @@ function render() {
         'They open in this order. Each game gives up to 100 points for the best try, and the score carries over. The points adjust to the games you pick below, and you can type your own.',
       ),
       h('p', { className: 'tip tally', role: 'status' }),
+      h('h3', { textContent: tr('How long should they play?'), style: 'margin:18px 0 6px' }),
+      time(),
       ...st.rewards.map(reward),
       btn(tr('Add a reward'), () => {
         st.rewards.push(newReward());
@@ -898,6 +1006,7 @@ function render() {
         tr('Use the recommended points'),
         () => {
           st.rewards.forEach((r) => (r.own = false));
+          st.minutes = 0;
           tally();
           touch();
         },
@@ -914,11 +1023,23 @@ function render() {
         ...Object.keys(THEMES).map(look),
       ),
       field(tr('Title'), tr('{name} turns into their name, here and in every message'), bind(st, 'title', touch)),
-      field(tr('Opening message'), tr('optional'), bind(st, 'intro', touch, { className: 'short' }, 'textarea')),
-      field(
-        tr('Last message'),
-        tr('optional, shown when everything is open'),
-        bind(st, 'finale', touch, { className: 'short' }, 'textarea'),
+      withWishes(
+        field(tr('Opening message'), tr('optional'), bind(st, 'intro', touch, { className: 'short' }, 'textarea')),
+        st,
+        'intro',
+        () => st.theme,
+        touch,
+      ),
+      withWishes(
+        field(
+          tr('Last message'),
+          tr('optional, shown when everything is open'),
+          bind(st, 'finale', touch, { className: 'short' }, 'textarea'),
+        ),
+        st,
+        'finale',
+        () => st.theme,
+        touch,
       ),
       field(tr('Signed'), tr('optional, under the last message'), bind(st, 'from', touch)),
       h('p', {
@@ -1101,9 +1222,7 @@ function render() {
     section(
       3,
       tr('Questions'),
-      tr(
-        'Everything is filled in already. Open a block to change it, one entry per line. A line like [gaming] starts a topic.',
-      ),
+      tr('Everything is filled in already. Open a block to add questions of your own.'),
       ...Object.keys(FMT)
         .filter((id) => id !== 'tunes')
         .map(questions),
@@ -1114,9 +1233,10 @@ function render() {
       tr(
         'Send a link, and they start playing right away, or send a file they open on the start page. A small gift is in the link itself. One with songs, pictures or files is sealed first and kept online until 90 days after it can be opened. After a change, make the link again: the points they already have stay.',
       ),
+      h('p', { className: 'tip sum' }),
       h(
         'div',
-        { className: 'row' },
+        { className: 'row', style: 'margin-top:14px' },
         btn(tr('Make the link'), (e) => run(e.target, () => deliver()), { className: 'main' }),
         btn(tr('Make a file'), (e) => run(e.target, asFile), { className: 'main' }),
         btn(tr('Try it'), (e) =>

@@ -5,6 +5,8 @@ import { every, now } from '../loop.js';
 import { fx, move as animate } from '../fx.js';
 import { deal, fits, pour as move, done, solve } from '../pour-rules.js';
 
+// A sign for each colour, for those who can't tell the colours apart
+const SIGNS = ['▲', '●', '★', '■', '◆', '✚'];
 export default function pour(u) {
   const COLOURS = [
     ['#ef6b7b', tr('Red')],
@@ -72,6 +74,7 @@ export default function pour(u) {
           ...x.map((c) => {
             const l = h('i');
             l.style.background = COLOURS[c][0];
+            l.textContent = SIGNS[c];
             return l;
           }),
         );

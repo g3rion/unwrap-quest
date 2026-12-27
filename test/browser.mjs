@@ -1,12 +1,10 @@
 // The whole path in a real browser: make a gift, get its link, play it, open the rewards. Needs Playwright.
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
-import { execSync } from 'node:child_process';
+import { browser } from './open.mjs';
 import { createServer } from 'node:http';
 import store from '../store/worker.js';
-import { skip } from './skip.js';
+import { skip, maker } from './skip.js';
 import { readFileSync, existsSync, mkdirSync, renameSync } from 'node:fs';
-const { chromium } = createRequire(import.meta.url)(execSync('npm root -g').toString().trim() + '/playwright');
 const tmp = process.env.OUT || '/tmp/unwrap-quest-test';
 mkdirSync(tmp, { recursive: true });
 // Served from a subfolder, like GitHub Pages does. Uploaded gifts come from the test's own folder.
@@ -20,8 +18,7 @@ const server = createServer((q, r) => {
 }).listen(0);
 const STORE = /STORE = '([^']+)'/.exec(readFileSync('src/shared/online.js', 'utf8'))[1];
 const url = `http://localhost:${server.address().port}/some/folder/`;
-const browser = await chromium.launch(),
-  ctx = await browser.newContext({ viewport: { width: 1000, height: 850 }, acceptDownloads: true }),
+const ctx = await browser.newContext({ viewport: { width: 1000, height: 850 }, acceptDownloads: true }),
   p = (await skip(ctx), await ctx.newPage()),
   errors = [];
 p.setDefaultTimeout(12000);
@@ -582,6 +579,7 @@ for (const t of ['paper', 'arcade', 'love', 'halloween', 'spring', 'thanks', 'gr
 }
 // The one-file version from the disk
 await p.goto('file://' + process.cwd() + '/unwrap-quest-try.html#create');
+await maker(p);
 await p.getByLabel('What’s inside').fill('X-Y-Z');
 await at(5);
 await b('Make the link').click();

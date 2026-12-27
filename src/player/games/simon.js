@@ -11,6 +11,7 @@ export default function simon(u) {
         type: 'button',
         className: 'pad p' + i,
         ariaLabel: n,
+        textContent: '▲■●★'[i],
         onpointerdown: (e) => e.button === 0 && press(i),
         onclick: (e) => e.detail === 0 && press(i),
       }),

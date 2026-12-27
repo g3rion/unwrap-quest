@@ -154,7 +154,7 @@ function unlock(rewards) {
     fresh.map((r) => r.name),
     () => {
       board();
-      const at = app.querySelector(next() ? `[data-id="${CSS.escape(from.id)}"]` : '.finale');
+      const at = app.querySelector(`[data-id="${CSS.escape(from.id)}"]`);
       at?.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
     },
   );
@@ -327,7 +327,6 @@ export function board(goBack = back, preview = trying) {
     ),
     D.who && now ? h('p', { className: 'hello', textContent: tr`Hi ${D.who}!` }) : '',
     h('p', { className: 'intro', textContent: D.intro || '' }),
-    now ? '' : finale(),
     road,
     ...D.rewards.map((r) => {
       const got = S.found[r.id],
@@ -359,6 +358,7 @@ export function board(goBack = back, preview = trying) {
       e.dataset.key = 'reward-' + r.id;
       return e;
     }),
+    now ? '' : finale(),
   );
   if (trying && now)
     app.append(

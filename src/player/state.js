@@ -112,6 +112,8 @@ export function draw(id, n, pool, again) {
     seen = [...new Set(u)];
   const old = shuffle(seen.filter((i) => !last.has(i))),
     free = shuffle(pool.map((_, i) => i).filter((i) => !seen.includes(i)));
+  // What the giver wrote comes first.
+  free.sort((a, b) => !!pool[b].mine - !!pool[a].mine);
   const mix = again ?? (n >= 8 ? 2 : n >= 4 ? 1 : old.length >= 3 && rnd(4) === 0 ? 1 : 0);
   const out = old.splice(0, Math.min(mix, n));
   out.push(...free.splice(0, n - out.length));
