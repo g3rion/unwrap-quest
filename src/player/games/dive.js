@@ -4,6 +4,7 @@ import { P, draw } from '../state.js';
 import { fix, simpler, was } from '../match.js';
 import { calm, fx, count } from '../fx.js';
 import { later } from '../loop.js';
+import { art } from '../../shared/art.js';
 import { norm } from '../../shared/text.js';
 
 export default function dive(u) {
@@ -17,7 +18,7 @@ export default function dive(u) {
     score = 0;
   const log = [];
   const left = h('div'),
-    sub = h('div', { className: 'sub', textContent: '🦐' }),
+    sub = h('div', { className: 'sub' }, art('Submarine')),
     dep = h('b', { textContent: '0' }),
     sea = h(
       'div',

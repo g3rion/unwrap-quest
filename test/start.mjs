@@ -131,6 +131,36 @@ await b('Ustawię wszystko po swojemu').click();
 await p.locator('.steps').waitFor();
 await p.locator('.ghost').waitFor({ state: 'detached' });
 
+{
+  // Finished gifts to play before anything is filled in, a key, a link and a file. The one that was played can be the start.
+  const s = await open();
+  await b('Polski', s).click();
+  await s.locator('.door').first().click();
+  await s.getByRole('heading', { name: 'Zanim zaczniesz' }).waitFor();
+  assert.equal(await s.locator('.sample').count(), 3);
+  for (const [i, n] of [
+    [0, 1],
+    [1, 2],
+    [2, 2],
+  ]) {
+    await s.locator('.sample').nth(i).locator('button').first().click();
+    await s.getByText('To tylko próba.').waitFor();
+    assert.equal(await s.locator('.trail .game').count(), 6);
+    await b('Daj mi 100 punktów', s).click();
+    await b('Daj mi 100 punktów', s).click();
+    assert.equal(await s.getByRole('button', { name: /^Otwórz: / }).count(), n);
+    await b('Wróć do kreatora', s).click();
+    await s.locator('.sample.seen').waitFor();
+    assert.equal(await b('Zrób podobny', s).count(), 1);
+  }
+  await b('Zrób podobny', s).click();
+  await s.getByRole('heading', { name: 'Prezent w minutę' }).waitFor();
+  assert.equal(await s.locator('.minute [type=file]').count(), 1);
+  assert.equal(await s.getByLabel('Co jest w środku').inputValue(), '');
+  await s.screenshot({ path: `${tmp}/start-sample.png`, fullPage: true });
+  step('finished gifts to play before making one');
+  await s.close();
+}
 // A named gift with a password, as a file
 await p.getByLabel('Co jest w środku').fill('AAAA-BBBB');
 await p.getByLabel('Twoja wiadomość').fill('To dla ciebie, {imię}');
@@ -212,6 +242,8 @@ await q.locator('.fly').waitFor();
 await q.waitForTimeout(300);
 await shot(q, 'fly');
 await q.getByRole('button', { name: /^Otwórz: / }).click();
+// The final challenge can be passed by
+await b('Pomiń i otwórz', q).click();
 await q.locator('.veil').waitFor();
 await q.waitForTimeout(2300);
 await shot(q, 'opening');

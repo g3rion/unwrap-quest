@@ -56,7 +56,9 @@ let st,
   timer,
   step = 0,
   // The short way (minute.js) or the whole creator
-  brief = false;
+  brief = false,
+  // Back from a finished gift: the page it was started from
+  back = false;
 const mark = h('span', { className: 'mut small mark', role: 'status' });
 
 // Every change is kept in this browser a moment later, so closing the tab loses nothing.
@@ -167,9 +169,11 @@ export async function creator(play) {
   st = kept ? restored(kept) : fresh();
   await loaded(askOf(st));
   // The manual comes first, once. A button brings it back.
-  brief = !kept;
-  if (kept || (await get('manual'))) render();
+  brief = !kept || back === 'brief';
+  if ((kept && !back) || back === 'brief' || (await get('manual'))) render();
   else read();
+  if (back) app.querySelector('.sample.seen')?.scrollIntoView({ block: 'center' });
+  back = false;
 }
 // Finished gifts to play first. The draft waits, and afterwards it can get the same shape.
 const trying = () =>
@@ -180,6 +184,7 @@ const trying = () =>
     h('p', { className: 'mut', textContent: tr('Play a finished one first. You don’t have to fill in anything.') }),
     samples(
       async (s) => {
+        back = app.querySelector('.minute') ? 'brief' : 'manual';
         await leave();
         await loaded(askOf(s));
         tune(s);

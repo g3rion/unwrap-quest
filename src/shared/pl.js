@@ -1714,6 +1714,7 @@ export default {
   Rocket: 'Rakieta',
   Helicopter: 'Helikopter',
   Boat: 'Żaglówka',
+  Submarine: 'Okręt podwodny',
   Bicycle: 'Rower',
   Dice: 'Kostka do gry',
   Balloon: 'Balon',

@@ -5567,3 +5567,31 @@ html.reach body {
 .minute .ask h3 {
   margin: 14px 0 6px;
 }
+
+.snd .ico {
+  width: 24px;
+  height: 24px;
+  background: none;
+}
+.snd .ico svg {
+  width: 100%;
+  fill: var(--ink);
+  filter: none;
+}
+.snd .ico .line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.sub .art {
+  width: 36px;
+  height: 36px;
+}
+/* The landscape shows between the cards. Words that stand right on it get a little of the ground around them. */
+#app > :is(h1, h2, p, .center) {
+  text-shadow:
+    0 0 6px var(--deep),
+    0 0 6px var(--deep),
+    0 0 14px var(--deep);
+}

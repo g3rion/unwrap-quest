@@ -1,5 +1,6 @@
 import { tr } from '../shared/i18n.js';
 import { h, rnd, btn } from '../shared/dom.js';
+import { icon } from '../shared/icons.js';
 import { S, save } from './state.js';
 // Small sounds, confetti and number tweens. Motion is skipped when the system asks for less.
 export const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -119,7 +120,7 @@ export const soundBtn = () => {
       { className: 'snd' },
     ),
     set = () => {
-      b.textContent = S.mute ? '🔇' : '🔊';
+      b.replaceChildren(icon(S.mute ? 'silent' : 'loud'));
       b.setAttribute('aria-label', S.mute ? tr('Turn sounds on') : tr('Turn sounds off'));
     };
   set();
