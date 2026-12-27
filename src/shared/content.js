@@ -7,12 +7,13 @@ import clues from '../../data/questions/clues.txt';
 import quick from '../../data/questions/quick.txt';
 import shell from '../../data/questions/shell.txt';
 import pixel from '../../data/questions/pixel.txt';
+import year from '../../data/questions/year.txt';
 // Melodies for gifts from before 0.4.1, which could have Name that tune without any songs. New gifts never use them.
 import tunes from '../../data/questions/tunes.txt';
 import { FMT, parse } from './questions.js';
 import { tr } from './i18n.js';
 export const DEFAULTS = Object.fromEntries(
-  Object.entries({ wordle, dive, groups, ranks, emoji, clues, quick, shell, pixel, tunes }).map(([k, v]) => [
+  Object.entries({ wordle, dive, groups, ranks, emoji, clues, quick, shell, pixel, year, tunes }).map(([k, v]) => [
     k,
     v.trim(),
   ]),
@@ -56,6 +57,7 @@ export const TOPICS = {
   cartoons: 'Cartoons and fairy tales',
   myths: 'Myths and legends',
   christmas: 'Christmas',
+  kids: 'For children',
 };
 // Narrower choices inside a topic. None picked means all of it.
 export const SUBS = {
@@ -116,6 +118,7 @@ const ENOUGH = {
   shell: 5,
   pixel: 5,
   tunes: 4,
+  year: 15,
 };
 
 // Some of a list, taken evenly from all of it, and always the same ones.
@@ -163,6 +166,8 @@ export const withOwn = (id, ready, { more, only }) => {
 export function questionsOf(gift) {
   const { questions: q } = questionsFor(gift.topics, gift.packs, gift.easy, gift.subs, gift.ask);
   for (const id in gift.more) if (q[id]) q[id] = withOwn(id, q[id], gift);
+  // Only what the giver wrote. There are no ready questions about people.
+  q.know = gift.more?.know || [];
   // Before 0.4.1 the giver could mix the melodies in.
   if (gift.songs?.length) q.tunes = gift.ownSongs ? gift.songs : [...gift.songs, ...q.tunes];
   if (gift.pics?.length) q.pixel = gift.ownPics ? gift.pics : [...gift.pics, ...q.pixel];

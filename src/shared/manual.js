@@ -22,12 +22,12 @@ export const GIVER = [
   ],
   [
     '3. Games',
-    'Take a ready-made set or tick the games yourself. Then choose what they like and how well they know it, so nobody gets questions about things they have never heard of. Some topics can be narrowed down, for example to one mythology or one series.',
+    'Take a ready-made set or tick the games yourself. Then choose what they like and how well they know it, so nobody gets questions about things they have never heard of. Some topics can be narrowed down, for example to one mythology or one series. If the gift is for a child, tick that at the top, and the games, the questions and the time follow.',
     'pad',
   ],
   [
     '4. Questions and music',
-    'You can skip this step. Name that tune needs your songs: record them from another tab or add files. Your own questions make it personal: type them into the fields, and they come up first.',
+    'You can skip this step. Name that tune needs your songs: record them from another tab or add files. Your own questions make it personal: type them into the fields, and they come up first. How well do you know me? is a game about the two of you, and your photos can become a jigsaw.',
     'note',
   ],
   ['5. Safety: a password', 'A password locks the gift for real, in the link and in the file.', 'lock'],

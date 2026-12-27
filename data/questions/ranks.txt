@@ -331,3 +331,19 @@ Labours of Hercules = 12
 Thieves in the tale of Ali Baba = 40
 Eyes of Argus = 100
 Nights in the tales of Scheherazade = 1001
+[kids]
+# Which animal is bigger? (shoulder height or length in centimetres, roughly) ; bigger ; smaller ; Sort by size, smallest first
+Ladybird = 1
+Hamster = 12
+Cat = 45
+Wolf = 80
+Horse = 160
+Elephant = 320
+Blue whale = 2500
+# Which one has more legs? ; more ; fewer ; Sort by the number of legs, fewest first
+Snake = 0
+Penguin = 2
+Dog = 4
+Bee = 6
+Spider = 8
+Crab, claws counted in = 10

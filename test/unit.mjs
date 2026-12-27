@@ -15,6 +15,8 @@ import {
   picked,
   readDraft,
   toGift,
+  restored,
+  forChild,
 } from '../src/creator/draft.js';
 import { tr, setLang } from '../src/shared/i18n.js';
 import { formTexts } from '../src/creator/forms.js';
@@ -36,6 +38,21 @@ import { push } from '../src/player/push.js';
 import { STAGES, gone } from '../src/player/glass.js';
 import { read, simpler, fix, follow } from '../src/player/match.js';
 import store, { idOf } from '../store/worker.js';
+import {
+  CITIES,
+  KNOWN,
+  isIn,
+  partOf,
+  nearest,
+  km,
+  outline,
+  shapes,
+  spots,
+  heart,
+  land,
+  view,
+} from '../src/player/map.js';
+import { deck } from '../src/player/deck.js';
 import { others } from '../src/player/countries.js';
 import { GIVER, PLAYER } from '../src/shared/manual.js';
 import { HOW } from '../src/shared/how.js';
@@ -488,7 +505,7 @@ for (let n = 1; n <= ids.length; n++)
   const st = fresh();
   setLang('en');
   tune(st);
-  assert.equal(st.rewards[0].need, 1100);
+  assert.equal(st.rewards[0].need, 1350);
   st.off = ids.slice(20);
   setLang('en');
   tune(st);
@@ -713,5 +730,84 @@ assert.equal(state.resting('wordle'), 0);
   assert.equal(new Set(seen.slice(0, names.length)).size, names.length);
   seen.forEach((n, i) => assert.ok(!seen.slice(i + 1, i + 1 + Math.floor(names.length / 3)).includes(n), n));
   delete globalThis.localStorage;
+}
+// The map: every city lies in its country, every country to find is there, and distances are right.
+{
+  assert.ok(CITIES.length > 100);
+  for (const c of CITIES)
+    assert.ok(
+      isIn(c.at, c.country) || km(c.at, nearest(c.at, c.country)) < 70,
+      `${c.n} isn’t in ${c.country}: ${km(c.at, nearest(c.at, c.country))} km`,
+    );
+  assert.equal(new Set(CITIES.map((c) => c.pl)).size, CITIES.length);
+  const at = (n) => CITIES.find((c) => c.n === n).at;
+  assert.ok(Math.abs(km(at('Warsaw'), at('Rome')) - 1315) < 30);
+  for (const n of KNOWN) assert.ok(land(n), n);
+  for (const n of shapes()) {
+    assert.match(outline(n), /^M[\d.]/, n);
+    assert.ok(n in pl || tr(n) === n, n);
+  }
+  for (const hard of [false, true])
+    for (const s of spots(hard)) {
+      const goal = s.at || heart(s.n);
+      assert.ok(view(partOf(s.country)), s.n);
+      if (s.whole) assert.ok(isIn(goal, s.n) || km(goal, nearest(goal, s.n)) < 1, s.n);
+    }
+}
+// Any two cards share one picture, and only one.
+for (const n of [3, 5, 7]) {
+  const all = deck(n);
+  assert.equal(all.length, n * n + n + 1);
+  all.forEach((a, i) => {
+    assert.equal(new Set(a).size, n + 1);
+    all.slice(i + 1).forEach((b) => assert.equal(a.filter((x) => b.includes(x)).length, 1));
+  });
+}
+// Gifts for children, and games that came later
+{
+  const st = fresh();
+  Object.assign(st, { topics: ['tech'], easy: [], level: 'hard', off: ['snake'] });
+  forChild(st, true);
+  assert.deepEqual([st.topics, st.level, st.hints], [['kids'], 'easy', 'free']);
+  assert.ok(picked(st).includes('sums') && !picked(st).includes('shell') && !picked(st).includes('dive'));
+  st.rewards[0].text = 'X';
+  tune(st);
+  for (const lang of ['en', 'pl']) {
+    st.lang = lang;
+    const g = toGift(st);
+    assert.equal(g.kids, true);
+    assert.deepEqual(ready(g), ready(g));
+  }
+  forChild(st, false);
+  assert.deepEqual([st.topics, st.easy, st.level, st.off], [['tech'], [], 'hard', ['snake']]);
+  assert.ok(!('kids' in toGift(st)));
+
+  const old = fresh();
+  delete old.had;
+  old.off = ['snake'];
+  const now = restored(JSON.parse(JSON.stringify(old)));
+  for (const id of ['place', 'outline', 'year', 'jigsaw', 'tower', 'common', 'know'])
+    assert.ok(now.off.includes(id), id);
+  assert.ok(now.off.includes('snake') && !now.off.includes('pest'));
+  now.off = [];
+  assert.deepEqual(restored(now).off, []);
+}
+// How well do you know me? needs three questions, and photos travel only with the jigsaw.
+{
+  const st = fresh(),
+    ask = (n) => ({ q: 'Q' + n, a: ['a', 'b'] });
+  st.rewards[0].text = 'X';
+  st.photos = ['data:image/jpeg;base64,AAAA'];
+  tune(st);
+  assert.ok(!toGift(st).games.includes('know'));
+  st.more.know = [ask(1), ask(2)];
+  assert.throws(
+    () => toGift(st),
+    (e) => e.flaws[0].at === 'more-know',
+  );
+  st.more.know.push(ask(3));
+  assert.ok(toGift(st).games.includes('know') && toGift(st).photos.length === 1);
+  st.off = ['jigsaw'];
+  assert.ok(!('photos' in toGift(st)));
 }
 console.log('unit tests passed');

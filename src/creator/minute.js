@@ -1,7 +1,7 @@
 import { tr } from '../shared/i18n.js';
 import { h, btn } from '../shared/dom.js';
 // The short way to a gift: what, for whom, for what occasion and for how long. Everything else is filled in already.
-export function minute({ inside, name, looks, time, language, manual, make, all }) {
+export function minute({ inside, name, child, looks, time, language, manual, make, all }) {
   const ask = (title, ...c) => h('section', { className: 'step0 ask' }, h('h2', { textContent: title }), ...c);
   return h(
     'div',
@@ -17,7 +17,7 @@ export function minute({ inside, name, looks, time, language, manual, make, all 
       textContent: tr('Answer four questions, and the gift is ready to send. You can change everything afterwards.'),
     }),
     ask(tr('What are you giving?'), ...inside),
-    ask(tr('Who is it for?'), name),
+    ask(tr('Who is it for?'), name, child),
     ask(tr('What’s the occasion?'), looks),
     ask(tr('How long should they play?'), time),
     h('p', { id: 'out', className: 'msg', role: 'status' }),

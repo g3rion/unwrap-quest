@@ -10,7 +10,7 @@ import { MIN, HOUR, DAY, CX, CY, STAGES, gone, line, splinters } from './glass.j
 // it has cracked and fallen, and what is behind it wakes up. Nothing behind the glass comes from the rewards: it's one of
 // the living pictures of the start page that suits the theme, the thing that opens, and a teaser if the giver wrote one.
 // A birthday in December is still no Christmas, so these have `of` and only follow the seasons of the year.
-const BEHIND = {
+export const BEHIND = {
   christmas: { season: 'christmas' },
   halloween: { season: 'halloween' },
   spring: { season: 'spring' },
@@ -19,6 +19,11 @@ const BEHIND = {
   thanks: { of: ['pond', 'valley', 'sea'] },
   graduation: { of: ['stars', 'city', 'valley'] },
   paper: { of: ['room', 'valley', 'pond'] },
+  wedding: { of: ['heap', 'pond', 'city'] },
+  anniversary: { of: ['city', 'stars', 'sea'] },
+  baby: { of: ['room', 'stars', 'factory'] },
+  parents: { of: ['pond', 'valley', 'room'] },
+  home: { of: ['room', 'city', 'valley'] },
   arcade: { of: ['stars', 'city', 'factory', 'sea'] },
 };
 // The same gift shows the same place on every visit.

@@ -76,6 +76,51 @@ const SETS = {
     ],
   },
 };
+Object.assign(SETS, {
+  wedding: {
+    intro: ['Two people, one present. Help each other!', 'A small test of how well you play together.'],
+    finale: [
+      'All the best on your new path together!',
+      'May every day be as good as your wedding day.',
+      'Be good to each other, and laugh a lot.',
+    ],
+  },
+  anniversary: {
+    intro: ['Do you remember how it all began?', 'One more year, one more reason to celebrate.'],
+    finale: [
+      'Thank you for all these years. Here’s to the next ones.',
+      'I would choose you again, every time.',
+      'To us, and to everything still ahead.',
+    ],
+  },
+  baby: {
+    intro: [
+      'Congratulations! This one is for the new parents.',
+      'Something to play with one hand, while the other one rocks the cradle.',
+    ],
+    finale: [
+      'All the best to the whole family, and many quiet nights.',
+      'Welcome to the world! We can’t wait to meet you.',
+      'Enjoy every moment. They grow so fast.',
+    ],
+  },
+  parents: {
+    intro: ['You taught me how to play. Show me you still can.', 'For everything you do, here’s a little something.'],
+    finale: [
+      'Thank you for everything. I love you.',
+      'You’re the best. Today you have it in writing.',
+      'Put your feet up today. You’ve earned it.',
+    ],
+  },
+  home: {
+    intro: ['New keys, new walls, and something hidden inside.', 'A new home needs a present. Can you find it?'],
+    finale: [
+      'May it always be warm, loud and full of friends here.',
+      'All the best in your new place. When is the party?',
+      'Lots of good days between these walls!',
+    ],
+  },
+});
 const NOTES = [
   'I thought of you when I saw this.',
   'Use it soon and tell me how it was.',

@@ -463,3 +463,19 @@ Christmas songs: Jingle Bells, Silent Night, Deck the Halls, Last Christmas
 Winter clothes: Scarf, Mittens, Beanie, Boots
 Things Santa needs: Sleigh, Chimney, Stocking, Sack
 The Nutcracker: Clara, Mouse King, Sugar Plum Fairy, Drosselmeyer
+[kids]
+Farm animals: Cow, Pig, Hen, Goat
+Things in a pencil case: Pencil, Rubber, Ruler, Pen
+Parts of a face: Nose, Mouth, Eye, Chin
+Things you wear on your feet: Socks, Slippers, Boots, Sandals
+Winter fun: Sledge, Snowman, Skis, Snowball
+Things that fly: Kite, Plane, Bird, Balloon
+Sweet things: Chocolate, Honey, Jam, Lollipop
+Sea animals: Dolphin, Crab, Shark, Starfish
+Family: Mum, Dad, Sister, Grandpa
+Things on a playground: Swing, Slide, Sandpit, Seesaw
+Colours: Red, Blue, Green, Pink
+Weather: Rain, Snow, Wind, Fog
+Vegetables: Carrot, Potato, Cucumber, Beetroot
+Things in the bathroom: Soap, Towel, Bath, Toothbrush
+Musical instruments: Drum, Piano, Guitar, Flute

@@ -1,0 +1,197 @@
+[general]
+The first person walks on the Moon = 1969
+The Berlin Wall falls = 1989
+The Titanic sinks = 1912
+The Eiffel Tower opens in Paris = 1889
+The first iPhone goes on sale = 2007
+The euro comes into people's wallets as notes and coins = 2002
+Columbus reaches America = 1492
+The Second World War ends = 1945
+The Statue of Liberty is unveiled in New York = 1886
+Tetris is made = 1984
+Facebook starts = 2004
+The first text message is sent = 1992
+The World Wide Web becomes free for everyone = 1993
+Wikipedia opens = 2001
+The first video is uploaded to YouTube = 2005
+Lego gets its patent for the brick that clicks = 1958
+The first Barbie doll is sold = 1959
+The Rubik's Cube is invented = 1974
+Dolly the sheep is born, the first cloned mammal = 1996
+The first successful climb of Mount Everest = 1953
+[world]
+South Sudan becomes a country = 2011
+Brazil becomes independent = 1822
+India becomes independent = 1947
+The Suez Canal opens = 1869
+The Panama Canal opens = 1914
+Canada gets its flag with the maple leaf = 1965
+Czechoslovakia splits into two countries = 1993
+The United Kingdom leaves the European Union = 2020
+[gaming]
+Pac-Man comes out in Japan = 1980
+Super Mario Bros. comes out = 1985
+The first PlayStation goes on sale in Japan = 1994
+Minecraft leaves beta, version 1.0 = 2011
+Pokémon Red and Green come out in Japan = 1996
+The Nintendo Switch goes on sale = 2017
+The Sims comes out = 2000
+Pong comes out, a game of table tennis on a screen = 1972
+[tech]
+Linus Torvalds releases the first Linux = 1991
+Windows 95 goes on sale = 1995
+The first Apple Macintosh goes on sale = 1984
+Google is founded as a company = 1998
+The first Raspberry Pi goes on sale = 2012
+Android runs on its first phone in the shops = 2008
+ChatGPT opens to everyone = 2022
+The first computer mouse is shown to an audience by Douglas Engelbart = 1968
+[gym]
+The first modern Olympic Games take place in Athens = 1896
+Arnold Schwarzenegger wins Mr. Olympia for the first time = 1970
+The first Mr. Olympia contest takes place = 1965
+The film Pumping Iron comes out = 1977
+The first World's Strongest Man takes place = 1977
+[films]
+Star Wars opens in cinemas = 1977
+Titanic by James Cameron opens in cinemas = 1997
+The first Harry Potter film comes out = 2001
+Jurassic Park opens in cinemas = 1993
+The Matrix opens in cinemas = 1999
+Jaws opens in cinemas = 1975
+Pulp Fiction comes out = 1994
+The Lumière brothers show films to a paying audience in Paris = 1895
+The first Oscars are given out = 1929
+[series]
+The first episode of Friends = 1994
+The first episode of Game of Thrones = 2011
+The first episode of Breaking Bad = 2008
+The first episode of The Simpsons as its own show = 1989
+The first episode of Doctor Who = 1963
+The first episode of Stranger Things = 2016
+Netflix starts streaming = 2007
+[music]
+Michael Jackson releases Thriller = 1982
+ABBA win Eurovision with Waterloo = 1974
+Queen release Bohemian Rhapsody = 1975
+The Beatles release their first album = 1963
+Nirvana release Nevermind = 1991
+The Live Aid concerts take place = 1985
+The first iPod goes on sale = 2001
+The first Eurovision Song Contest takes place = 1956
+Woodstock takes place = 1969
+[food]
+Coca-Cola is sold for the first time = 1886
+The Oktoberfest takes place for the first time = 1810
+The first Michelin Guide comes out = 1900
+Red Bull starts selling in Austria = 1987
+Instant noodles are invented in Japan = 1958
+The first microwave oven for shops and restaurants goes on sale = 1947
+[nature]
+Yellowstone becomes the first national park = 1872
+The last known Tasmanian tiger dies in a zoo = 1936
+Darwin publishes On the Origin of Species = 1859
+The volcano Krakatoa explodes = 1883
+Greenpeace is founded = 1971
+Mount St. Helens erupts = 1980
+The first Earth Day is held = 1970
+[sport]
+The first football World Cup is played, in Uruguay = 1930
+The first Tour de France sets off = 1903
+Germany beat Brazil 7 to 1 at the World Cup = 2014
+Usain Bolt runs 100 metres in 9.58 seconds = 2009
+Maradona scores with the "Hand of God" = 1986
+The first Super Bowl is played = 1967
+The first Winter Olympics take place, in Chamonix = 1924
+Michael Jordan wins his first NBA title = 1991
+[books]
+The first Harry Potter book comes out = 1997
+The Hobbit comes out = 1937
+The Little Prince comes out = 1943
+Frankenstein comes out = 1818
+Orwell's Nineteen Eighty-Four comes out = 1949
+The first Sherlock Holmes story comes out = 1887
+Dracula comes out = 1897
+Dan Brown publishes The Da Vinci Code = 2003
+[science]
+Yuri Gagarin flies into space = 1961
+Wilhelm Röntgen discovers X-rays = 1895
+Alexander Fleming discovers penicillin = 1928
+Marie Curie wins her first Nobel Prize = 1903
+Pluto is discovered = 1930
+Pluto stops being called a planet = 2006
+The first satellite, Sputnik, is launched = 1957
+The Hubble telescope is launched = 1990
+The Higgs boson is found at CERN = 2012
+[history]
+The French Revolution begins = 1789
+Napoleon loses at Waterloo = 1815
+The First World War begins = 1914
+The American Declaration of Independence is signed = 1776
+The battle of Hastings is fought = 1066
+Constantinople falls to the Ottomans = 1453
+The Magna Carta is sealed = 1215
+Martin Luther King says "I have a dream" = 1963
+The Great Fire of London = 1666
+[travel]
+The Channel Tunnel opens = 1994
+The Wright brothers make their first powered flight = 1903
+Concorde flies for the last time = 2003
+The first Orient Express leaves Paris = 1883
+Airbnb starts = 2008
+Lindbergh flies alone from New York to Paris = 1927
+The Burj Khalifa in Dubai opens = 2010
+[cars]
+Karl Benz patents his motor car = 1886
+The Ford Model T goes on sale = 1908
+The first Tesla Roadster is delivered = 2008
+The first Ford Mustang goes on sale = 1964
+The first Volkswagen Golf goes on sale = 1974
+The first Mini goes on sale = 1959
+The first Formula One world championship is held = 1950
+The Toyota Prius goes on sale in Japan = 1997
+[home]
+The first IKEA shop opens = 1958
+Velcro gets its patent in the United States = 1958
+James Dyson's first own vacuum cleaner, the DC01, goes on sale = 1993
+The Roomba goes on sale = 2002
+Edison shows his light bulb to the public = 1879
+[fashion]
+The bikini is shown for the first time = 1946
+Levi's get the patent for jeans with rivets = 1873
+Coco Chanel brings out Chanel No. 5 = 1921
+Crocs are sold for the first time = 2002
+The first Air Jordans go on sale = 1985
+The brand Nike gets its name = 1971
+[cartoons]
+Mickey Mouse appears in Steamboat Willie = 1928
+Snow White, Disney's first long cartoon, comes out = 1937
+Toy Story comes out = 1995
+The Lion King comes out = 1994
+Shrek comes out = 2001
+Frozen comes out = 2013
+The first Asterix comic comes out = 1959
+Tom and Jerry chase each other for the first time = 1940
+[myths]
+The brothers Grimm publish their first book of fairy tales = 1812
+Schliemann starts his big dig for Troy = 1871
+The tomb of Tutankhamun is found = 1922
+The famous photo of the Loch Ness monster is in the newspaper = 1934
+Thor comes to cinemas in his first Marvel film = 2011
+Percy Jackson and the Lightning Thief comes out as a book = 2005
+[christmas]
+Dickens publishes A Christmas Carol = 1843
+Home Alone comes out = 1990
+Last Christmas by Wham! comes out = 1984
+Silent Night is sung for the first time = 1818
+Mariah Carey releases All I Want for Christmas Is You = 1994
+The Nutcracker is danced for the first time = 1892
+Soldiers stop fighting for the Christmas truce = 1914
+Love Actually comes out = 2003
+[kids]
+The first person walks on the Moon = 1969
+The first Pokémon games come out in Japan = 1996
+Toy Story comes out = 1995
+Frozen comes out = 2013
+Lego gets its patent for the brick that clicks = 1958
+Mickey Mouse appears in Steamboat Willie = 1928

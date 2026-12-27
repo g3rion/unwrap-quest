@@ -232,3 +232,19 @@ Renifery z Rudolfem = 9
 Potrawy na Wigilię = 12
 Okienka zwykłego kalendarza adwentowego = 24
 Dni grudnia = 31
+[kids]
+# Które zwierzę jest większe? (wysokość albo długość w centymetrach, mniej więcej) ; większe ; mniejsze ; Ułóż od najmniejszego do największego
+Biedronka = 1
+Chomik = 12
+Kot = 45
+Wilk = 80
+Koń = 160
+Słoń = 320
+Płetwal błękitny = 2500
+# Kto ma więcej nóg? ; więcej ; mniej ; Ułóż od najmniejszej liczby nóg
+Wąż = 0
+Pingwin = 2
+Pies = 4
+Pszczoła = 6
+Pająk = 8
+Krab, razem ze szczypcami = 10

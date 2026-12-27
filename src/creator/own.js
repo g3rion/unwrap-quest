@@ -10,6 +10,8 @@ export const hasForm = (id) => !!FORMS[id];
 export function ownQuestions(id, st, touch) {
   const f = FORMS[id],
     box = h('div', { className: 'own' }),
+    // The game about the giver has no ready questions to mix with.
+    ready = id !== 'know',
     mine = () => (st.more[id] ||= []),
     keep = () => {
       if (!mine().length) {
@@ -70,7 +72,7 @@ export function ownQuestions(id, st, touch) {
             ),
           );
         }),
-        all.length
+        all.length && ready
           ? check(tr('Use only my questions here'), st.only.includes(id), (v) => {
               st.only = [...st.only.filter((x) => x !== id), ...(v ? [id] : [])];
               touch();
@@ -88,7 +90,9 @@ export function ownQuestions(id, st, touch) {
       { style: 'margin:0' },
       btn(tr('Add'), add, { className: 'main', ariaLabel: tr('Add this question') }),
       ' ',
-      h('span', { className: 'mut small', textContent: tr('Yours come up first, mixed with the ready ones.') }),
+      ready
+        ? h('span', { className: 'mut small', textContent: tr('Yours come up first, mixed with the ready ones.') })
+        : '',
     ),
   );
   return spot('more-' + id, box);

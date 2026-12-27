@@ -147,3 +147,17 @@ Opłatek = Robią mnie z mąki i wody | Jestem kolorowy, gdy idę do zwierząt |
 Karp = Przywieźli mnie do Polski cystersi | Moją łuskę nosi się w portfelu na szczęście | Dawniej mieszkałem kilka dni w wannie | Jestem rybą na Wigilię
 Kevin sam w domu | Kevin = Film w filmie, który oglądam, nigdy nie istniał | Moi rodzice lecą do Paryża | Mam pułapki na dwóch włamywaczy | Polska ogląda mnie co roku w święta
 Renifer | Rudolf = Oczy zmieniają mi kolor na zimę | U nas samice też mają poroże | Mieszkam w Laponii | Ciągnę sanie Mikołaja
+[kids]
+Ślimak = Nigdy się nie spieszę | Zostawiam błyszczący ślad | Lubię deszcz i sałatę | Noszę dom na plecach
+Bałwan | Bałwanek = Zimą jestem duży | Nie lubię słońca | Oczy mam często z węgla | Zamiast nosa mam marchewkę
+Słoń = Jestem duży i szary | Podobno wszystko pamiętam | Mam ogromne uszy | Mam trąbę
+Tęcza = Potrzebuję słońca i deszczu | Nikt nie może mnie dotknąć | Wyglądam jak most | Mam wiele kolorów
+Dinozaur | Dinozaury = Żyłem bardzo, bardzo dawno | Wyklułem się z jajka | Moje kości stoją w muzeum | T-rex to jeden z nas
+Jeż = Śpię całą zimę | Nocą chodzę po ogrodzie | Zwijam się w kulkę | Mam mnóstwo kolców
+Święty Mikołaj | Mikołaj = Pracuję w jedną noc | Lubię mleko i pierniki | Mam wielki worek | Mam białą brodę i czerwony płaszcz
+Księżyc = Zmieniam kształt | Jestem daleko, ale ludzie już po mnie chodzili | Świecę w nocy | Wyją do mnie wilki
+Szczoteczka do zębów | Szczoteczka = Widzisz mnie dwa razy dziennie | Mieszkam w łazience | Pracuję razem z pastą | Czyszczę ci zęby
+Balon | Balonik = Jestem lekki jak powietrze | Nie puszczaj mnie | Boję się igły | Wiszę na urodzinach
+Sowa = W dzień śpię | Umiem obrócić głowę prawie dookoła | Poluję na myszy | Mówię: hu, hu
+Wóz strażacki | Straż pożarna = Wszyscy muszą mnie przepuścić | Jestem czerwony | Wożę drabinę i dużo wody | Pędzę do pożaru
+Pszczoła = Tańczę, żeby pokazać drogę koleżankom | Odwiedzam kwiaty | Mam paski i żądło | Robię miód

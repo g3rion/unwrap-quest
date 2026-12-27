@@ -15,6 +15,7 @@ import { get, put, del, keys } from '../shared/store.js';
 import { toHash, toFile, newKey, lockCopy } from '../shared/gift.js';
 import * as gifts from './gifts.js';
 import { SETS } from './sets.js';
+import { FORMS } from './forms.js';
 import { drop, forget } from './undo.js';
 import { field, bind, check, tile, save, chooser } from './form.js';
 import {
@@ -33,6 +34,7 @@ import {
   short,
   askOf,
   restored,
+  forChild,
   PASSWORD,
 } from './draft.js';
 import { watch, held, unfold, toggle, empty, refit, tell } from '../shared/unfold.js';
@@ -82,8 +84,10 @@ const tally = () => {
     text = tr`${n} ${n === 1 ? 'game gives' : 'games give'} up to ${n * 100} points. Recommended: ${best.join(', ')}.`;
   app.querySelectorAll('.tally').forEach((e) => (e.textContent = text));
   app.querySelectorAll('.need').forEach((e, i) => e !== document.activeElement && (e.value = st.rewards[i].need));
-  const songless = app.querySelector('.songless');
-  if (songless) toggle(songless, !st.off.includes('tunes') && !ready(st).length);
+  const songless = app.querySelector('.songless'),
+    askless = app.querySelector('.askless');
+  if (songless) toggle(songless, !st.kids && !st.off.includes('tunes') && !ready(st).length);
+  if (askless) toggle(askless, !st.off.includes('know') && !st.more.know?.length);
   const auto = app.querySelector('select.rest option');
   if (auto) auto.textContent = automatic();
   app.querySelectorAll('.takes').forEach((e) => e.paint());
@@ -488,7 +492,7 @@ function wear(id) {
   if (st.title === tr(old.title)) st.title = tr(now.title);
   if (st.intro === tr(old.intro)) st.intro = tr(now.intro);
   // Christmas brings its questions along, unless the giver has already chosen them.
-  if (id === 'christmas' && !st.topics.includes('christmas')) {
+  if (id === 'christmas' && !st.kids && !st.topics.includes('christmas')) {
     st.topics = [...st.topics, 'christmas'];
     st.autoTopic = true;
   } else if (st.autoTopic && id !== 'christmas') {
@@ -577,6 +581,108 @@ function pictures() {
   draw();
   return box;
 }
+// The game about the giver has a place of its own, because it has no ready questions.
+function aboutUs() {
+  const box = ownQuestions('know', st, () => {
+      tally();
+      touch();
+    }),
+    first = box.querySelector('.ownform input'),
+    ideas = h(
+      'div',
+      { className: 'chips ideas', role: 'group', ariaLabel: tr('Ideas for questions') },
+      ...FORMS.know.ideas.map((t) =>
+        btn(tr(t), () => {
+          first.value = tr(t);
+          box.querySelectorAll('.ownform input')[1].focus();
+        }),
+      ),
+    );
+  box
+    .querySelector('.ownform')
+    .before(
+      h('p', { className: 'mut small', style: 'margin:0 0 6px', textContent: tr('Ideas, press one to use it:') }),
+      ideas,
+    );
+  return box;
+}
+// Whole photos, small enough to travel
+async function photo(f) {
+  const u = URL.createObjectURL(f),
+    i = new Image();
+  try {
+    i.src = u;
+    await i.decode();
+    const k = Math.min(1, 1100 / Math.max(i.naturalWidth, i.naturalHeight)),
+      c = h('canvas', { width: Math.round(i.naturalWidth * k), height: Math.round(i.naturalHeight * k) });
+    c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.82);
+  } finally {
+    URL.revokeObjectURL(u);
+  }
+}
+function photos() {
+  const box = h('div'),
+    draw = () =>
+      refit(box, () =>
+        box.replaceChildren(
+          h(
+            'div',
+            { className: 'photos' },
+            ...st.photos.map((src, i) =>
+              h(
+                'figure',
+                {},
+                h('img', { src, alt: tr`Photo ${i + 1}` }),
+                btn(
+                  '×',
+                  () =>
+                    drop(st.photos, i, tr`Photo ${i + 1}`, () => {
+                      touch();
+                      draw();
+                    }),
+                  { ariaLabel: tr`Remove photo ${i + 1}` },
+                ),
+              ),
+            ),
+          ),
+          chooser(
+            tr('Add photos'),
+            '',
+            async (files) => {
+              for (const f of files)
+                try {
+                  st.photos.push(await photo(f));
+                } catch (x) {
+                  say(tr`Can’t read ${f.name}.`, 'bad');
+                }
+              touch();
+              draw();
+            },
+            { accept: 'image/*', multiple: true },
+          ),
+        ),
+      );
+  draw();
+  return box;
+}
+// One tick that sets the games, the topics, the pace and the hints for somebody small
+const child = () =>
+  h(
+    'div',
+    { className: 'child' },
+    check(tr('It’s for a child, about 6 to 10 years old'), st.kids, (v) => {
+      forChild(st, v);
+      touch();
+      render();
+    }),
+    h('p', {
+      className: 'mut small',
+      textContent: tr(
+        'Easy games and questions, more time, free hints and bigger buttons. You can still change it all.',
+      ),
+    }),
+  );
 function questions(id) {
   const [label, how] = FMT[id].slice(0, 2).map((x) => tr(x)),
     d = h('details'),
@@ -716,7 +822,7 @@ async function deliver(own) {
     web = /^https?:$/.test(location.protocol);
   box.replaceChildren();
   let hash =
-      gift.songs || gift.pics || gift.rewards.some((r) => r.type === 'file')
+      gift.songs || gift.pics || gift.photos || gift.rewards.some((r) => r.type === 'file')
         ? ''
         : await toHash(gift, st.password.trim()),
     file = '';
@@ -846,6 +952,7 @@ function quick() {
         ariaLabel: tr('Who is it for'),
         placeholder: tr('Their name, shown in the gift'),
       }),
+      child: child(),
       looks: h(
         'div',
         { className: 'pick looks', role: 'radiogroup', ariaLabel: tr('Look') },
@@ -1136,6 +1243,7 @@ function render() {
       2,
       tr('Games'),
       '',
+      child(),
       h(
         'div',
         { className: 'row sets' },
@@ -1154,6 +1262,12 @@ function render() {
         { className: 'tip songless' },
         tr('Name that tune joins in once you add songs.') + ' ',
         btn(tr('Add songs'), () => go(3)),
+      ),
+      h(
+        'p',
+        { className: 'tip askless' },
+        tr('How well do you know me? joins in once you write questions about the two of you.') + ' ',
+        btn(tr('Write questions'), () => go(3)),
       ),
       ...Object.values(GROUPS).map(([name, ids]) =>
         h(
@@ -1219,6 +1333,22 @@ function render() {
       ),
       spot('topics', h('div')),
       h('div', { className: 'pick topics' }, ...Object.keys(TOPICS).flatMap(topic)),
+    ),
+    section(
+      3,
+      tr('How well do you know me?'),
+      tr(
+        'A game about the two of you. Write three questions or more, with the right answer and one to three wrong ones. After the answer they can read a few words from you.',
+      ),
+      aboutUs(),
+    ),
+    section(
+      3,
+      tr('Photos for the jigsaw'),
+      tr(
+        'Add photos of the two of you, or any other pictures. Without them the jigsaw shows a place that suits the look.',
+      ),
+      photos(),
     ),
     section(
       3,

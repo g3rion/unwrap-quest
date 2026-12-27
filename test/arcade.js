@@ -11,6 +11,11 @@ import { solve as pouring } from '../src/player/pour-rules.js';
 import { board } from '../src/player/chess-rules.js';
 import { shift } from '../src/player/push.js';
 import chess from '../data/chess.txt';
+import { outline } from '../src/player/map.js';
+import { sceneThemes } from '../src/shared/scene.js';
+import { THEMES } from '../src/shared/theme.js';
+import { sceneNames } from '../src/player/opening.js';
+import { BEHIND } from '../src/player/wait.js';
 import { runs } from '../src/player/picross-puzzle.js';
 // Only the screen on show: the one before it may still be sliding out.
 const app = document.getElementById('app'),
@@ -475,6 +480,50 @@ const ROBOTS = {
     const [a, b] = $$('.scene').map((s) => [...s.children]);
     b.find((x, i) => x.textContent !== a[i].textContent && !x.classList.contains('hit'))?.click();
   },
+  know: () => () => {
+    const q = state.P.know.find((q) => q.q === $('.card h3').textContent);
+    (button('Next') || $$('.opts button').find((b) => b.textContent === q.a[0])).click();
+  },
+  place: () => () => {
+    const m = $('.map'),
+      b = m.getBoundingClientRect(),
+      [, , w, hh] = m.getAttribute('viewBox').split(' ');
+    m.dispatchEvent(
+      new MouseEvent('click', {
+        clientX: b.left + (m.spot[0] / w) * b.width,
+        clientY: b.top + (m.spot[1] / hh) * b.height,
+      }),
+    );
+    button('Here!')?.click();
+  },
+  outline: () => () => {
+    const d = $('.shape path').getAttribute('d');
+    if (!$('.shape.known')) type(state.P.shapes.find((s) => outline(s.n) === d).n);
+  },
+  year: () => () => {
+    const r = $('.years input');
+    if (r.disabled) return;
+    r.value = state.P.year.find((e) => e.q === $('.card h3').textContent).y;
+    r.dispatchEvent(new Event('input'));
+    button('That’s the year').click();
+  },
+  jigsaw: () => () => {
+    const p = $$('.jig button'),
+      i = p.findIndex((e, k) => e.at !== k);
+    if (i < 0) return;
+    p[i].click();
+    p.find((e) => e.at === i).click();
+  },
+  tower: () => () => {
+    if (!$('.floor.moving')) return;
+    const all = $$('.floor:not(.cut)').map((e) => parseFloat(e.style.left)),
+      [below, box] = all.slice(-2);
+    if (Math.abs(below - box) < 1) $('.tower').dispatchEvent(new PointerEvent('pointerdown', { button: 0 }));
+  },
+  common: () => () => {
+    const [a, b] = $$('.disc').map((d) => [...d.children]);
+    if (!$('.disc .hit')) a.find((x) => b.some((y) => y.textContent === x.textContent)).click();
+  },
   pest: () => () =>
     $$('.pest button')
       .find((b) => b.k === 1)
@@ -506,6 +555,9 @@ window.T = {
         guide: 'ask',
         games: Object.keys(GAMES),
         rewards: [{ id: 'a', need: 1e5 }],
+        more: {
+          know: [1, 2, 3, 4].map((n) => ({ q: `Question ${n}`, a: ['right', 'a', 'b', 'c'], say: 'More' })),
+        },
         ...gift,
       },
       { preview: true },
@@ -524,9 +576,14 @@ window.T = {
         if (go) go.click();
         else if (!$('.card > div[inert]')) move();
       },
-      { crit: 16, snake: 60, simon: 50, pest: 120 }[id] || 250,
+      { crit: 16, snake: 60, simon: 50, pest: 120, tower: 16 }[id] || 250,
     );
   },
+  // Looks that miss a part of theirs
+  bare: () =>
+    Object.keys(THEMES).filter(
+      (id) => !(sceneThemes.includes(id) && sceneNames.includes(id) && (BEHIND[id] || id === 'neutral')),
+    ),
   result: () => ({
     ended: !!$('.score'),
     name: $('.card h2')?.textContent,

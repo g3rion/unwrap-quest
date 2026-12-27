@@ -279,7 +279,8 @@ export function play(id, board) {
       );
     },
     timer(sec, done) {
-      sec *= level().time;
+      // Children get more time than that.
+      sec *= level().time * (D.kids ? 1.5 : 1);
       ui.stop && ui.stop();
       tm.hidden = false;
       const t0 = now(),

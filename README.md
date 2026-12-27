@@ -21,9 +21,11 @@ If something is wrong, like a password that's too short, the creator tells you a
 ## What you get
 
 - **Rewards:** one or more, each with its own points, a message, and a scratch card or a box to unwrap.
-- **34 games:** words, flags, chess puzzles, sudoku, snake, pairs, reflexes and more. Each one gives up to 100 points and only the best try counts, so playing again never costs anything.
-- **21 topics:** films, food, sport, science, myths and others. You set how well they know each one, and some can be narrowed down, for example to one series or one mythology.
-- **Ten looks:** birthday, thank you, Christmas, Halloween, love and more, each with its own landscape and opening animation.
+- **41 games:** words, maps, flags, chess puzzles, sudoku, jigsaws, snake, reflexes and more. Each one gives up to 100 points and only the best try counts, so playing again never costs anything.
+- **22 topics:** films, food, sport, science, myths and others. You set how well they know each one, and some can be narrowed down, for example to one series or one mythology.
+- **15 looks:** birthday, wedding, new baby, new home, Christmas, love and more, each with its own landscape and opening animation.
+- **How well do you know me?** Write a few questions about the two of you, and they become a game. Your photos can become a jigsaw.
+- **Gifts for children:** one tick picks easy games and questions, more time and bigger buttons.
 - **Songs:** record a piece from another browser tab (Chrome and Edge on a computer) or add music files, and they have to name that tune.
 - **Your own questions,** typed into simple fields. They come up first, mixed with the ready ones or alone.
 - **Playing time:** a slider from 10 minutes to 3 hours sets the points for you.

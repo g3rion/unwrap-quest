@@ -1,8 +1,8 @@
 import { tr } from '../../shared/i18n.js';
 import { h, btn, shuffle } from '../../shared/dom.js';
 import { P, draw } from '../state.js';
-import { fix, read, was, start } from '../match.js';
-import { others, local, localPart } from '../countries.js';
+import { fix, was, start } from '../match.js';
+import { country, local, localPart } from '../countries.js';
 import { later } from '../loop.js';
 
 const TWINS = [
@@ -11,7 +11,6 @@ const TWINS = [
 ];
 
 export default function flags(u) {
-  others(P.flags.map((o) => o.n));
   const fs = draw('flags', 5, P.flags, 0);
   let i = 0,
     sum = 0;
@@ -62,18 +61,8 @@ export default function flags(u) {
     );
     u.body.append(
       u.ask(tr('Country'), (g) => {
-        const all = P.flags.map((o) => o.n).concat(Object.keys(P.places).map((x) => [x])),
-          full = fix(g, all),
-          // Names as they stand go first, then short and Polish ones: Salvador, Salwador.
-          short = full && !full.typo ? null : fix(g, others(P.flags.map((o) => o.n))),
-          other = short && (!full || !short.typo) ? short.e[0] : null,
-          twin = other || full?.e[0],
-          // Two pairs of flags differ only in a shade or in their shape, so either name will do.
-          x = TWINS.some((t) => t.includes(twin) && t.includes(f.n[0]))
-            ? { ok: true }
-            : read(other || g, f.n, all, false);
-        if (other) x.typo = other;
-        for (const k of ['typo', 'name']) if (x[k]) x[k] = local(x[k]);
+        // Two pairs of flags differ only in a shade or in their shape, so either name will do.
+        const x = country(g, f.n, (n) => TWINS.some((t) => t.includes(n) && t.includes(f.n[0])));
         if (x.ok) {
           go(V[r]);
           u.say(was(g, x) + tr('Correct.'), 'ok');

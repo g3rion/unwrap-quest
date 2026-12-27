@@ -32,6 +32,13 @@ import crit from './crit.js';
 import odd from './odd.js';
 import cable from './cable.js';
 import pest from './pest.js';
+import know from './know.js';
+import place from './place.js';
+import outline from './outline.js';
+import year from './year.js';
+import jigsaw from './jigsaw.js';
+import tower from './tower.js';
+import common from './common.js';
 
 export const RUN = {
   chess,
@@ -69,4 +76,11 @@ export const RUN = {
   odd,
   cable,
   pest,
+  know,
+  place,
+  outline,
+  year,
+  jigsaw,
+  tower,
+  common,
 };

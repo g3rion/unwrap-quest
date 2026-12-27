@@ -5,6 +5,7 @@ import { questionsOf, listsIn } from '../shared/content.js';
 import { restOf } from '../shared/games.js';
 import { norm } from '../shared/text.js';
 import { shuffle, rnd } from '../shared/dom.js';
+import { shapes, spots, KNOWN } from './map.js';
 
 // D is the open gift, P its questions, S the player's progress, W every word the games know.
 export let D, P, S, W;
@@ -13,7 +14,16 @@ const fresh = () => ({ run: Date.now() + Math.random(), found: {}, best: {}, pla
 
 export function open(gift, { preview = false } = {}) {
   D = gift;
-  P = { ...questionsOf(gift), flags, places };
+  const q = questionsOf(gift),
+    // Whoever knows the world well gets all of it, others the countries that most people have seen.
+    far = gift.level !== 'easy' && gift.topics.includes('world') && !gift.easy?.includes('world');
+  P = {
+    ...q,
+    flags,
+    places,
+    spots: spots(far),
+    shapes: (far ? shapes() : shapes().filter((n) => KNOWN.includes(n))).map((n) => ({ n })),
+  };
   // Progress belongs to the gift's id, so a corrected file with the same id keeps the points.
   slot = preview ? null : 'keyhunt-' + gift.id;
   S = null;
@@ -36,6 +46,7 @@ export function open(gift, { preview = false } = {}) {
     P.emoji.map((e) => e.n),
     P.clues.map((e) => e.n),
     P.pixel.map((e) => e.n),
+    P.know,
     P.tunes.map((e) => e.n),
     Object.keys(places),
   ])

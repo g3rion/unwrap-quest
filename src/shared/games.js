@@ -33,14 +33,21 @@ export const GAMES = {
   merge: ['Join the tiles', 'Join equal numbers. Like 2048.'],
   spot: ['Spot the difference', 'Two pictures, five differences.'],
   pest: ['Pest control', 'Hit the monsters, not the presents.'],
+  know: ['How well do you know me?', 'Questions from the one who sent you this.'],
+  place: ['Where is it?', 'Find cities and countries on the map.'],
+  outline: ['Shape of a country', 'Name the country from its outline.'],
+  year: ['Which year?', 'When did it happen? The closer, the better.'],
+  jigsaw: ['Jigsaw', 'Put the picture back together.'],
+  tower: ['Tower', 'Stack the boxes, one on top of the other.'],
+  common: ['Shared picture', 'Two cards, one picture in common. Be quick.'],
 };
 
 // On a page with many games they stand in groups. Every game is in exactly one.
 export const GROUPS = {
   words: ['Words', 'wordle groups scramble cipher search emoji typing'.split(' ')],
-  facts: ['Knowledge', 'dive tunes flags shell ranks order clues pixel quick odd'.split(' ')],
-  logic: ['Logic', 'code cable mines picross chess sudoku parking pour merge'.split(' ')],
-  quick: ['Quick hands and memory', 'memory crit simon pairs sums snake spot pest'.split(' ')],
+  facts: ['Knowledge', 'dive tunes flags shell ranks order clues pixel quick odd know place outline year'.split(' ')],
+  logic: ['Logic', 'code cable mines picross chess sudoku parking pour merge jigsaw'.split(' ')],
+  quick: ['Quick hands and memory', 'memory crit simon pairs sums snake spot pest tower common'.split(' ')],
 };
 export const groupOf = (id) => Object.keys(GROUPS).find((g) => GROUPS[g][1].includes(id));
 // The groups that have any of these games: [[group, name, games], ...]. A handful of games needs no headings.
@@ -108,6 +115,13 @@ const MINUTES = {
   merge: 4,
   spot: 2,
   pest: 1,
+  know: 2,
+  place: 2,
+  outline: 3,
+  year: 2,
+  jigsaw: 4,
+  tower: 1.5,
+  common: 1.5,
 };
 const pace = (ids) => ids.reduce((a, id) => a + (MINUTES[id] || 2.5), 0) / (ids.length || 1) / 60;
 export const minutesOf = (ids, points) => points * pace(ids);

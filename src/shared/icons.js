@@ -76,6 +76,18 @@ export const ICON = {
     '<rect class="soft" x="4" y="4" width="34" height="34" rx="7"/><rect class="dots" x="21" y="21" width="42" height="42" rx="10"/><rect x="25" y="25" width="35" height="35" rx="7"/><path class="cut" d="M45 33l-9 13h14M45 33v19"/>',
   spot: '<ellipse cx="17" cy="32" rx="14" ry="21"/><ellipse cx="47" cy="32" rx="14" ry="21"/><circle class="dots" cx="21" cy="37" r="7"/><circle class="dots" cx="51" cy="37" r="7"/>',
   pest: '<path d="M15 23L7 6l17 8zM49 23l8-17-17 8z"/><path d="M10 58V32a22 22 0 0 1 44 0v26l-7-6-7 6-8-6-8 6-7-6z"/><circle class="dots" cx="24" cy="31" r="5"/><circle class="dots" cx="40" cy="31" r="5"/><path class="cut" d="M25 43h14"/>',
+  know: '<path d="M32 58C-2 34 5 8 21 8c6 0 11 5 11 9 0-4 5-9 11-9 16 0 23 26-11 50z"/><path class="cut" d="M25 25c0-10 15-9 14 0-1 5-7 5-7 10M32 43v.1"/>',
+  place:
+    '<path class="soft" d="M4 18l17-7v45L4 62zM43 18l17-7v45l-17 6z"/><path class="soft" d="M23 11l18 7v44l-18-6z"/><path d="M32 47C27 35 17 29 17 18a15 15 0 0 1 30 0c0 11-10 17-15 29z"/><circle class="dots" cx="32" cy="18" r="6"/>',
+  outline:
+    '<path d="M9 17l12-9 9 5 12-7 9 9 6 3-4 11 5 9-9 9-3 11-13-3-9 4-6-9-12-3 3-11-5-8z"/><path class="cut" d="M26 25c0-9 14-8 13 0-1 5-7 5-7 9M32 42v.1"/>',
+  year: '<path class="line" d="M6 46h52"/><path class="soft" d="M10 38h6v16h-6zM29 38h6v16h-6zM48 38h6v16h-6z"/><path d="M38 34C35 28 28 24 28 17a10.5 10.5 0 0 1 21 0c0 7-8 11-11 17z"/><circle class="dots" cx="38.5" cy="17" r="4"/>',
+  jigsaw:
+    '<path d="M6 22h14c-7-15 15-15 8 0h14v13c15-7 15 15 0 8v15H28c7-14-15-14-8 0H6V43c14 7 14-15 0-8z"/><path class="soft" d="M46 5h13v13H46z"/>',
+  tower:
+    '<rect x="8" y="48" width="48" height="12" rx="3"/><rect class="soft" x="12" y="34" width="40" height="12" rx="3"/><rect x="17" y="20" width="32" height="12" rx="3"/><rect class="soft" x="30" y="4" width="28" height="12" rx="3"/>',
+  common:
+    '<circle class="soft" cx="22" cy="32" r="19"/><circle class="soft" cx="42" cy="32" r="19"/><path d="M32 16a19 19 0 0 1 0 32 19 19 0 0 1 0-32z"/><circle class="dots" cx="32" cy="32" r="4.5"/>',
   // The topics.
   't-world':
     '<circle cx="32" cy="32" r="28"/><path class="cut" d="M4 32h56M32 4c-17 16-17 40 0 56M32 4c17 16 17 40 0 56"/>',
@@ -112,6 +124,8 @@ export const ICON = {
     '<path d="M5 59V22h7v6h6v-6h7v11h14V22h7v6h6v-6h7v37H39V47a7 7 0 0 0-14 0v12z"/><path class="soft" d="M14 20V4l12 5-9 4v7zM47 20V4l12 5-9 4v7z"/>',
   't-myths':
     '<path d="M28 61V38C13 37 7 28 7 12l5-8 5 8c0 9 3 14 11 16V11l4-8 4 8v17c8-2 11-7 11-16l5-8 5 8c0 16-6 25-21 26v23z"/>',
+  't-kids':
+    '<circle cx="14" cy="16" r="9"/><circle cx="50" cy="16" r="9"/><circle cx="32" cy="34" r="25"/><g class="dots"><circle cx="23" cy="29" r="4"/><circle cx="41" cy="29" r="4"/><ellipse cx="32" cy="43" rx="11" ry="9"/></g><ellipse cx="32" cy="40" rx="4.5" ry="3.5"/>',
   't-christmas':
     '<path d="M32 3l15 17h-7l12 14h-8l15 16H5l15-16h-8l12-14h-7z"/><rect class="soft" x="27" y="52" width="10" height="9" rx="2"/><g class="dots"><circle cx="31" cy="19" r="2.5"/><circle cx="37" cy="30" r="2.5"/><circle cx="25" cy="41" r="2.5"/><circle cx="42" cy="44" r="2.5"/></g>',
 };
