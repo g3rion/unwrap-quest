@@ -47,21 +47,66 @@ await shot(p, 'home-phone');
 await p.setViewportSize({ width: 1000, height: 850 });
 await b('English').click();
 await p.getByRole('heading', { name: 'Welcome' }).waitFor();
-// The box for a link grows out of its line and folds back, instead of popping up.
+// The two ways to open a gift unfold under the tiles and fold back, instead of popping up.
 const heights = () =>
   p.evaluate(async () => {
-    const e = document.querySelector('.welcome details'),
+    const e = document.querySelector('.ways'),
       seen = new Set([e.offsetHeight]);
-    e.querySelector('summary').click();
+    document.querySelectorAll('.door')[1].click();
     for (const end = performance.now() + 600; performance.now() < end;)
       await new Promise((r) => requestAnimationFrame(() => r(seen.add(e.offsetHeight))));
-    return { open: e.open, steps: seen.size };
+    return { open: !e.hidden, steps: seen.size };
   });
 for (const open of [true, false]) {
   const now = await heights();
   assert.equal(now.open, open);
   assert.ok(now.steps > 2, `${now.steps} heights on the way`);
 }
+// The living picture behind the page: every scene in every season can be touched all over, and it goes with the page.
+{
+  const q = await open(),
+    base = q.url().split('#')[0];
+  for (const [i, season] of [
+    'winter',
+    'christmas',
+    'newyear',
+    'valentine',
+    'spring',
+    'easter',
+    'summer',
+    'autumn',
+    'halloween',
+  ].entries()) {
+    const time = ['night', 'dawn', 'day', 'dusk'][i % 4];
+    for (const scene of ['valley', 'heap', 'stars', 'city', 'sea', 'room', 'factory', 'pond']) {
+      await q.goto(`${base}?look=${season},${time},${scene}`);
+      await q.locator('#live').waitFor({ state: 'attached' });
+      for (const [x, y] of [
+        [60, 300],
+        [30, 760],
+        [300, 790],
+        [340, 745],
+        [500, 830],
+        [780, 760],
+        [960, 740],
+        [960, 400],
+        [700, 40],
+      ]) {
+        await q.mouse.move(x, y);
+        await q.mouse.down();
+        await q.mouse.move(x + 25, y - 20, { steps: 2 });
+        await q.mouse.up();
+        await q.mouse.click(x, y);
+      }
+    }
+  }
+  assert.equal(await q.locator('.doors').count(), 1);
+  await q.locator('.door').first().click();
+  await q.locator('.doors').waitFor({ state: 'detached' });
+  assert.equal(await q.locator('#live').count(), 0);
+  await q.close();
+}
+step('the living start page in all seasons');
 await b('Polski').click();
 await p.locator('.door').first().click();
 await p.getByRole('heading', { name: 'Zanim zaczniesz' }).waitFor();
@@ -130,9 +175,13 @@ step('a locked copy opens with its password');
 const q = await open();
 await b('Polski', q).click();
 await q.getByRole('heading', { name: 'Witaj' }).waitFor();
-await pick(q, copy, () => q.locator('.door').nth(1).click());
+const choose = async () => {
+  if (!(await q.locator('.ways').isVisible())) await q.locator('.door').nth(1).click();
+  await b('Wybierz plik z prezentem', q).click();
+};
+await pick(q, copy, choose);
 await q.getByText('To kopia dla autora prezentu').waitFor();
-await pick(q, gift, () => q.locator('.door').nth(1).click());
+await pick(q, gift, choose);
 await q.getByLabel('Hasło').fill('zle');
 await b('Otwórz', q).click();
 await q.getByText('To nie to hasło.').waitFor();

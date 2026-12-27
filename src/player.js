@@ -4,7 +4,7 @@ import { version } from '../package.json';
 import './style.css';
 import { h, btn } from './shared/dom.js';
 import { screen, fade } from './shared/screen.js';
-import { watch, tell } from './shared/unfold.js';
+import { watch, tell, toggle } from './shared/unfold.js';
 import { sure } from './shared/dialog.js';
 import { icon } from './shared/icons.js';
 import { flags } from './shared/flags.js';
@@ -200,6 +200,33 @@ async function home(problem) {
       if (m) location.hash = m[0];
       else tell(msg, tr('That isn’t a link to a gift.'));
     };
+  // Whoever has a gift has it as a link or as a file. Both ways in open under the tiles.
+  const ways = h(
+      'div',
+      { className: 'ways', id: 'ways', hidden: true },
+      h('div', { className: 'row' }, link, btn(tr('Open'), go, { className: 'main' })),
+      h('div', { className: 'or', textContent: tr('or') }),
+      btn(tr('Choose the file with the gift'), () => file.click()),
+      file,
+    ),
+    play = h(
+      'button',
+      {
+        type: 'button',
+        className: 'door',
+        onclick() {
+          const on = play.getAttribute('aria-expanded') !== 'true';
+          play.setAttribute('aria-expanded', on);
+          toggle(ways, on);
+          if (on && matchMedia('(hover:hover)').matches) link.focus({ preventScroll: true });
+          if (on) setTimeout(() => ways.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 310);
+        },
+      },
+      h('b', { textContent: tr('Open a gift') }),
+      icon('pad'),
+    );
+  play.setAttribute('aria-expanded', 'false');
+  play.setAttribute('aria-controls', 'ways');
   screen(
     app,
     'home',
@@ -221,30 +248,12 @@ async function home(problem) {
         h(
           'a',
           { className: 'door', href: document.body.dataset.create },
-          h('b', { textContent: tr('Creator') }),
+          h('b', { textContent: tr('Make a gift') }),
           icon('plus'),
-          h('span', { textContent: tr('make a gift') }),
         ),
-        h(
-          'button',
-          { type: 'button', className: 'door', onclick: () => file.click() },
-          h('b', { textContent: tr('Play') }),
-          icon('pad'),
-          h('span', { textContent: tr('I already have a file') }),
-        ),
-        file,
+        play,
       ),
-      h(
-        'details',
-        {},
-        h('summary', { textContent: tr('I have a link') }),
-        h(
-          'div',
-          { className: 'row' },
-          h('div', { style: 'flex:1 1 240px' }, link),
-          btn(tr('Open'), go, { className: 'main' }),
-        ),
-      ),
+      ways,
       ...(old.length
         ? [
             h('h2', { textContent: tr('Carry on'), style: 'margin:28px 0 12px' }),
@@ -282,6 +291,7 @@ async function home(problem) {
   );
   moved();
   tell(msg, problem || '');
+  import('./start/index.js').then((m) => document.querySelector('#app .doors') && m.show());
 }
 // A gift file can also be dropped on the start page.
 const drops = (e) =>

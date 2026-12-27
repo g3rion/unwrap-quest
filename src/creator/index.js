@@ -644,7 +644,7 @@ async function run(b, f) {
 
 // Links up to this long are used on their own. Longer ones break in many chats, so the gift goes into a file instead.
 const LONGEST = 8000;
-// The whole gift as one file. They open it on the start page, under Play.
+// The whole gift as one file. They open it on the start page, under Open a gift.
 async function asFile() {
   const gift = toGift(st),
     file = fileName(st.title) + '.gift',
@@ -654,7 +654,7 @@ async function asFile() {
   st.sentAt = st.openAt;
   keep();
   say(
-    tr`Saved ${file}, ${size(text.length)}. Send it to them. They open the start page, choose Play and pick this file. Don’t put it online: it opens without a link.`,
+    tr`Saved ${file}, ${size(text.length)}. Send it to them. They open the start page, choose Open a gift and pick this file. Don’t put it online: it opens without a link.`,
     'ok',
   );
 }
@@ -667,7 +667,7 @@ function tooBig(box, why = '') {
       'div',
       { className: 'ways' },
       h('p', {
-        textContent: tr('You can still send this gift as one file. They open it on the start page under Play.'),
+        textContent: tr('You can still send this gift as one file. They open it on the start page, under Open a gift.'),
       }),
       btn(tr('Make the file to send'), (e) => run(e.target, asFile), { className: 'main' }),
       h(

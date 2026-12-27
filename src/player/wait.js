@@ -7,8 +7,27 @@ import { D } from './state.js';
 import { fx, move, calm, confetti } from './fx.js';
 import { MIN, HOUR, DAY, CX, CY, STAGES, gone, line, splinters } from './glass.js';
 // The wait before an opening date. A wall of glass hides a scene from the gift's theme. The closer the date, the more of
-// it has cracked and fallen, and what is behind it wakes up. Nothing behind the glass comes from the rewards: it's the
-// scene, and a teaser if the giver wrote one.
+// it has cracked and fallen, and what is behind it wakes up. Nothing behind the glass comes from the rewards: it's one of
+// the living pictures of the start page that suits the theme, the thing that opens, and a teaser if the giver wrote one.
+// A birthday in December is still no Christmas, so these have `of` and only follow the seasons of the year.
+const BEHIND = {
+  christmas: { season: 'christmas' },
+  halloween: { season: 'halloween' },
+  spring: { season: 'spring' },
+  love: { season: 'valentine' },
+  birthday: { of: ['factory', 'heap', 'city'] },
+  thanks: { of: ['pond', 'valley', 'sea'] },
+  graduation: { of: ['stars', 'city', 'valley'] },
+  paper: { of: ['room', 'valley', 'pond'] },
+  arcade: { of: ['stars', 'city', 'factory', 'sea'] },
+};
+// The same gift shows the same place on every visit.
+const place = ({ NAMES }) => {
+  const { season, of } = BEHIND[D.theme] || {},
+    all = of || NAMES,
+    n = [...(D.id || 'gift')].reduce((s, c) => (s * 31 + c.charCodeAt(0)) % 9973, 7);
+  return { season, plain: !!of, scene: all[n % all.length] };
+};
 const two = (n) => String(n).padStart(2, '0');
 // `left` tells how many milliseconds there are to go, and `done` comes after the burst. `extra` stands under the clock.
 export function countdown(app, left, done, extra) {
@@ -16,20 +35,9 @@ export function countdown(app, left, done, extra) {
     glass = document.createElementNS('http://www.w3.org/2000/svg', 'svg'),
     all = splinters(D.id || 'gift'),
     thing = h('div', { className: 'thing' }, h('div', { className: 'glow' }), ...s.parts),
-    bits = s.out.concat(s.out).map((t, i) => {
-      const e = h('i', { textContent: t });
-      e.style.cssText = `left:${[14, 82, 24, 74, 8, 90, 34, 64][i]}%;top:${[18, 14, 52, 48, 74, 78, 88, 90][i]}%;animation-delay:${-i * 0.7}s`;
-      return e;
-    }),
     tease = D.teaser ? h('p', { className: 'tease', textContent: D.teaser }) : null,
     // Hidden from screen readers too, until it can be seen.
-    back = h(
-      'div',
-      { className: 'behind', ariaHidden: 'true' },
-      ...bits,
-      h('div', { className: 'stage' }, thing),
-      tease,
-    ),
+    back = h('div', { className: 'behind', ariaHidden: 'true' }, h('div', { className: 'stage' }, thing), tease),
     clock = h('div', { className: 'big', role: 'timer' }),
     say = h('p', { className: 'mut stagesay', role: 'status' }),
     wall = h('div', { className: 'wall' }, back, glass);
@@ -51,7 +59,13 @@ export function countdown(app, left, done, extra) {
       ],
       { duration: 900 + p.luck * 500, easing: 'cubic-bezier(.5,0,.9,.6)' },
     );
-  let first = true,
+  // A knock on the glass
+  glass.onpointerdown = (e) => {
+    const p = all.find((q) => q.e === e.target);
+    if (p && !p.off) move(p.e, [{ scale: 1 }, { scale: 0.93, rotate: `${(p.luck - 0.5) * 5}deg` }, { scale: 1 }], 260);
+  };
+  let awake = false,
+    first = true,
     over = false,
     stop = () => {},
     last = -1;
@@ -89,6 +103,11 @@ export function countdown(app, left, done, extra) {
       d = Math.floor(sec / DAY);
     wall.style.setProperty('--g', g.toFixed(3));
     wall.dataset.gone = g.toFixed(2);
+    // As long as the glass is whole, nobody could see it.
+    if (g > 0 && !awake) {
+      awake = true;
+      import('../start/index.js').then((m) => wall.isConnected && m.show({ ...place(m), home: wall, fresh: true }));
+    }
     wall.classList.toggle('near', sec <= 10 * MIN);
     wall.classList.toggle('now', sec <= MIN);
     if (sec <= MIN) back.removeAttribute('aria-hidden');

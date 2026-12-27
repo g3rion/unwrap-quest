@@ -43,7 +43,7 @@ export const GIVER = [
   ],
   [
     '6. Send',
-    'Press Try it and play a round yourself. Then make a link, or a file they open on the start page under Play. Files, pictures and songs don’t fit into a link, so such a gift is sealed and kept online until 90 days after it can be opened. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well.',
+    'Press Try it and play a round yourself. Then make a link, or a file they open on the start page, under Open a gift. Files, pictures and songs don’t fit into a link, so such a gift is sealed and kept online until 90 days after it can be opened. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well.',
     'send',
   ],
   [

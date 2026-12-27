@@ -1940,7 +1940,11 @@ details > div {
   font-size: clamp(17px, 2.1vh, 26px);
 }
 .welcome .msg {
-  margin: 6px 0;
+  margin: 6px 0 0;
+}
+.welcome .msg:empty {
+  min-height: 0;
+  margin: 0;
 }
 .welcome .row {
   justify-content: center;
@@ -1951,7 +1955,7 @@ details > div {
   gap: clamp(12px, 4vw, 52px);
   justify-content: center;
   width: 100%;
-  margin: 4px 0 clamp(18px, 3.5vh, 44px);
+  margin: clamp(20px, 3.6vh, 46px) 0 clamp(18px, 3.5vh, 44px);
 }
 .door {
   display: grid;
@@ -2025,18 +2029,38 @@ details > div {
 .door:hover svg {
   transform: scale(1.1) rotate(-5deg);
 }
-.welcome details {
-  width: min(100%, 480px);
-  padding: 10px 14px;
-  border-radius: 16px;
-  text-align: center;
-  transition:
-    background 0.28s,
-    border-color 0.28s;
+.ways {
+  display: grid;
+  gap: 10px;
+  width: min(100%, 520px);
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--hot) 32%, var(--line));
+  border-radius: 20px;
+  background: linear-gradient(165deg, var(--up), var(--card) 70%);
+  box-shadow: 0 5px 0 var(--edge);
 }
-.welcome details:is(:not([open]), .closing) {
-  border-color: transparent;
-  background: none;
+.ways .row {
+  flex-wrap: nowrap;
+}
+.ways .row input {
+  flex: 1;
+  min-width: 0;
+}
+.or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--mut);
+}
+.or::before,
+.or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.door[aria-expanded='true'] {
+  border-color: var(--hot);
 }
 .flags {
   display: flex;
@@ -2405,12 +2429,6 @@ dialog::backdrop {
   opacity: calc(var(--g) * 0.9 + 0.1);
   animation: breathe 3.4s ease-in-out infinite alternate;
 }
-.behind > i {
-  position: absolute;
-  font-style: normal;
-  font-size: 34px;
-  animation: float 5s ease-in-out infinite alternate;
-}
 .behind .tease {
   position: absolute;
   left: 6%;
@@ -2422,6 +2440,10 @@ dialog::backdrop {
   font-weight: 700;
   line-height: 1.25;
   overflow-wrap: anywhere;
+  color: #fff;
+  text-shadow:
+    0 1px 3px rgb(8 12 30 / 0.8),
+    0 0 18px rgb(8 12 30 / 0.7);
 }
 .near .stage {
   animation: shiver 1.6s linear infinite;
@@ -2432,11 +2454,6 @@ dialog::backdrop {
 @keyframes breathe {
   from {
     scale: 0.82;
-  }
-}
-@keyframes float {
-  to {
-    transform: translateY(-22px) rotate(12deg);
   }
 }
 @keyframes shiver {
@@ -2807,7 +2824,6 @@ section[class*='step'] {
   }
 }
 
-.welcome details,
 .welcome > .small {
   font-size: clamp(14px, 1.7vh, 22px);
 }
@@ -3851,4 +3867,35 @@ details.lines {
 textarea.short {
   field-sizing: content;
   max-height: 260px;
+}
+/* The living picture behind the start page, see src/start */
+#live {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* Behind the glass of a gift with an opening date */
+.wall > #live {
+  position: absolute;
+  z-index: 0;
+}
+body[data-sky] {
+  --mut: #c9d0e4;
+}
+body[data-sky] .welcome :is(h1, h2, .intro, .brand, .small) {
+  text-shadow: 0 1px 14px rgb(8 11 24 / 0.6);
+}
+body[data-sky='day'] {
+  --mut: #f2f6ff;
+}
+body[data-sky='day'] .welcome :is(h1, h2, .intro, .brand, .small) {
+  text-shadow:
+    0 1px 3px rgb(8 24 60 / 0.75),
+    0 0 16px rgb(8 24 60 / 0.6);
+}
+body[data-sky='day'] .ways {
+  --mut: #c9d0e4;
 }
