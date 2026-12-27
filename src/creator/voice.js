@@ -21,6 +21,8 @@ export function speak(r, done) {
   const start = async () => {
     letGo();
     say('');
+    const cannot = () => say(tr('This browser can’t record your voice. Try another one.'), true);
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return cannot();
     let str;
     try {
       str = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -35,11 +37,19 @@ export function speak(r, done) {
     const c = new (window.AudioContext || webkitAudioContext)(),
       an = c.createAnalyser(),
       buf = new Uint8Array(1024),
-      rec = new MediaRecorder(str),
       parts = [],
       t0 = performance.now(),
       time = h('b', { textContent: '0:00' });
-    let kept = false;
+    let kept = false,
+      rec;
+    try {
+      rec = new MediaRecorder(str);
+      rec.start();
+    } catch (e) {
+      str.getTracks().forEach((t) => t.stop());
+      c.close();
+      return cannot();
+    }
     c.createMediaStreamSource(str).connect(an);
     const tick = setInterval(() => {
       const t = (performance.now() - t0) / 1000;
@@ -72,7 +82,6 @@ export function speak(r, done) {
       }
     };
     running = () => finish(false);
-    rec.start();
     box.replaceChildren(
       h(
         'div',

@@ -57,6 +57,7 @@ export default {
   'Play the message': 'Odtwórz wiadomość',
   'Say it yourself, up to two minutes.': 'Powiedz to własnym głosem, do dwóch minut.',
   Done: 'Gotowe',
+  'This browser can’t record your voice. Try another one.': 'Ta przeglądarka nie nagra głosu. Spróbuj w innej.',
   'Start recording': 'Zacznij nagrywać',
   'Record again': 'Nagraj jeszcze raz',
   'One moment…': 'Chwileczkę…',

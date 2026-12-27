@@ -151,11 +151,26 @@ await giver.locator('input[type=datetime-local]').fill('2099-01-02T18:00');
 await at(0);
 await giver.getByLabel('Kind of reward').first().selectOption('voice');
 await b(giver, 'Start recording').click();
-await giver.waitForTimeout(2200);
-await b(giver, 'Done').click();
-await b(giver, 'Play the message').click();
-await b(giver, 'Stop').waitFor();
-await b(giver, 'Play the message').waitFor();
+const done = b(giver, 'Done'),
+  cannot = giver.getByText('This browser can’t record your voice.');
+await done.or(cannot).waitFor();
+// WebKit on the test computers has no recorder, so there it's the message that counts. Safari itself can record.
+if (await cannot.isVisible()) {
+  assert.equal(browser.browserType().name(), 'webkit');
+  await giver.getByLabel('Kind of reward').first().selectOption('coupon');
+} else {
+  await giver.waitForTimeout(2200);
+  await b(giver, 'Done').click();
+  await b(giver, 'Play the message').click();
+  await b(giver, 'Stop').click();
+  await b(giver, 'Play the message').waitFor();
+  // To its end only in Chromium: without a sound card the clock of the sound stands still in the other two.
+  if (browser.browserType().name() === 'chromium') {
+    await b(giver, 'Play the message').click();
+    await b(giver, 'Stop').waitFor();
+    await b(giver, 'Play the message').waitFor();
+  }
+}
 step('a voice message');
 await at(5);
 await b(giver, 'Make the link').click();
