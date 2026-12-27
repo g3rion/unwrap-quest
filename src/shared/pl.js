@@ -132,7 +132,6 @@ export default {
   '{0} things to fix:': 'Rzeczy do poprawy: {0}',
   'All fixed. You can send it now.': 'Wszystko poprawione. Możesz już wysłać.',
   'And {0} more.': 'I jeszcze {0}.',
-  'make a gift': 'zrób prezent',
   'The whole list as text': 'Cała lista jako tekst',
   More: 'Więcej',
   'How long should they play?': 'Ile ma trwać granie?',
@@ -832,10 +831,9 @@ export default {
   Welcome: 'Witaj',
   'Hide something digital behind small games, or play for what somebody hid for you.':
     'Ukryj coś cyfrowego za mini-grami albo zagraj o to, co ktoś ukrył dla Ciebie.',
-  Creator: 'Kreator',
-  Play: 'Graj',
-  'I already have a file': 'mam już plik',
-  'I have a link': 'Mam link',
+  'Open a gift': 'Otwórz prezent',
+  or: 'albo',
+  'Choose the file with the gift': 'Wybierz plik z prezentem',
   'Remove “{0}” from this list? The link or file will still work.':
     'Usunąć „{0}” z tej listy? Link lub plik nadal będzie działać.',
   'That isn’t a gift file.': 'To nie jest plik z prezentem.',
@@ -848,8 +846,8 @@ export default {
   'How well: {0}': 'Jak dobrze: {0}',
   'a little': 'trochę',
   'very well': 'bardzo dobrze',
-  'Saved {0}, {1}. Send it to them. They open the start page, choose Play and pick this file. Don’t put it online: it opens without a link.':
-    'Zapisano {0}, {1}. Wyślij ten plik tej osobie. Na stronie startowej wybiera się „Graj” i wskazuje ten plik. Nie wrzucaj go do sieci, bo otwiera się bez linku.',
+  'Saved {0}, {1}. Send it to them. They open the start page, choose Open a gift and pick this file. Don’t put it online: it opens without a link.':
+    'Zapisano {0}, {1}. Wyślij ten plik tej osobie. Na stronie startowej wybiera się „Otwórz prezent” i wskazuje ten plik. Nie wrzucaj go do sieci, bo otwiera się bez linku.',
   'Their name, shown in the gift': 'Imię tej osoby, widoczne w prezencie',
   'Start page': 'Strona startowa',
   '{name} turns into their name, here and in every message': '{imię} zamieni się w imię, tutaj i w każdej wiadomości',
@@ -1242,8 +1240,8 @@ export default {
   'That was a lot of gifts at once. Wait a minute and try again.':
     'Za dużo prezentów naraz. Odczekaj minutę i spróbuj jeszcze raz.',
   'The online store didn’t take the gift ({0}).': 'Schowek w sieci nie przyjął prezentu ({0}).',
-  'You can still send this gift as one file. They open it on the start page under Play.':
-    'Możesz wysłać ten prezent jako jeden plik. Ta osoba otworzy go na stronie startowej pod Graj.',
+  'You can still send this gift as one file. They open it on the start page, under Open a gift.':
+    'Możesz wysłać ten prezent jako jeden plik. Ta osoba otworzy go na stronie startowej pod „Otwórz prezent”.',
   'Sending {0}… {1}%': 'Wysyłam {0}… {1}%',
   'Ready. The gift is online, sealed, and this link opens it.':
     'Gotowe. Zapieczętowany prezent jest w sieci, a ten link go otwiera.',
@@ -1259,8 +1257,8 @@ export default {
     'Schowaj coś cyfrowego za małymi grami. Dostaniesz link albo plik do wysłania. Nic nie opuszcza tej strony, dopóki nie klikniesz „Zrób link”.',
   'Send a link, and they start playing right away, or send a file they open on the start page. A small gift is in the link itself. One with songs, pictures or files is sealed first and kept online until 90 days after it can be opened. After a change, make the link again: the points they already have stay.':
     'Wyślij link, a ta osoba od razu zacznie grać, albo plik, który otworzy na stronie startowej. Mały prezent mieści się w samym linku. Prezent z piosenkami, obrazkami lub plikami zostaje najpierw zapieczętowany i leży w sieci do 90 dni po tym, jak można go otworzyć. Po zmianie zrób link jeszcze raz. Zdobyte punkty zostają.',
-  'Press Try it and play a round yourself. Then make a link, or a file they open on the start page under Play. Files, pictures and songs don’t fit into a link, so such a gift is sealed and kept online until 90 days after it can be opened. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well.':
-    'Naciśnij „Wypróbuj” i zagraj rundę na próbę. Potem zrób link albo plik, który otwiera się na stronie startowej pod „Graj”. Pliki, obrazki i piosenki nie mieszczą się w linku, więc taki prezent zostaje zapieczętowany i leży w sieci do 90 dni po tym, jak można go otworzyć. Hasło wyślij osobno. Zapisz też swoją kopię, bo tylko dzięki niej zmienisz prezent na innym komputerze. Kopia też może mieć hasło.',
+  'Press Try it and play a round yourself. Then make a link, or a file they open on the start page, under Open a gift. Files, pictures and songs don’t fit into a link, so such a gift is sealed and kept online until 90 days after it can be opened. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well.':
+    'Naciśnij „Wypróbuj” i zagraj rundę na próbę. Potem zrób link albo plik, który otwiera się na stronie startowej pod „Otwórz prezent”. Pliki, obrazki i piosenki nie mieszczą się w linku, więc taki prezent zostaje zapieczętowany i leży w sieci do 90 dni po tym, jak można go otworzyć. Hasło wyślij osobno. Zapisz też swoją kopię, bo tylko dzięki niej zmienisz prezent na innym komputerze. Kopia też może mieć hasło.',
   'Everything stays in this browser until you make the link. What goes online is sealed, and only the link opens it. Whoever has the link or the file and the password can open the gift. The questions and answers in the games are in English.':
     'Wszystko zostaje w tej przeglądarce, dopóki nie zrobisz linku. Do sieci trafia tylko zapieczętowany prezent, a otwiera go sam link. Prezent otworzy każdy, kto ma link lub plik, a jeśli ustawisz hasło, musi znać także hasło. Pytania i odpowiedzi w grach są po angielsku.',
   // Version 0.5

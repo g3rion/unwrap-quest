@@ -3,7 +3,7 @@
 Prezent ukryty za mini-grami. Strona startowa ma dwie drogi:
 
 - **Kreator** dla osoby, która robi prezent: nagrody, wygląd, gry, pytania i muzyka, zabezpieczenia, wysyłka.
-- **Graj** dla osoby obdarowanej: otwiera link lub plik, zbiera punkty i otwiera nagrody. Link prowadzi od razu do prezentu.
+- **Gra** dla osoby obdarowanej: otwiera link lub plik, zbiera punkty i otwiera nagrody. Link prowadzi od razu do prezentu.
 
 Prezent powstaje w Twojej przeglądarce. Mały nie trafia na żaden serwer, a duży leży w schowku w sieci zaszyfrowany, bez klucza. Aplikacja startuje po angielsku, a flagi na górze strony przełączają ją na polski. Przed kreatorem i przed grami pojawia się krótka instrukcja, krok po kroku, do której można wrócić przyciskiem.
 
@@ -17,7 +17,7 @@ Prezent powstaje w Twojej przeglądarce. Mały nie trafia na żaden serwer, a du
 1. Odpowiedz na cztery pytania: co dajesz, komu, z jakiej okazji i ile ma trwać granie. Kliknij **Prezent gotowy**. Jeśli wolisz przejść przez wszystkie kroki, wybierz **Ustawię wszystko po swojemu**. Całość sprawdzisz przyciskiem **Wypróbuj**.
 2. Wybierz sposób wysłania:
    - **Zrób link.** Mały prezent mieści się cały w linku. Prezent z muzyką, obrazkami lub plikami, do 25 MB, zostaje zapieczętowany w Twojej przeglądarce i sam trafia do sieci. Leży tam do 90 dni po tym, jak można go otworzyć. Wcześniej możesz go wycofać.
-   - **Zrób plik.** Dostajesz plik `.gift`, który wysyłasz tej osobie. Otwiera go na stronie startowej pod **Graj**. Niczego nie wgrywasz.
+   - **Zrób plik.** Dostajesz plik `.gift`, który wysyłasz tej osobie. Otwiera go na stronie startowej pod **Otwórz prezent**. Niczego nie wgrywasz.
 3. Ustaw hasło, jeśli chcesz, i wyślij je osobno. Bez hasła prezent otworzy każdy, kto ma link lub plik.
 4. Kliknij **Zapisz moją kopię**. Dzięki niej poprawisz prezent na innym komputerze. Kopia też może mieć hasło.
 

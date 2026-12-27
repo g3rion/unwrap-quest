@@ -2,6 +2,22 @@
 
 The number is in `package.json`, and the start page shows it.
 
+## 0.5.1
+
+The start page has a living picture behind it, and it follows the calendar and the clock of your computer.
+
+### New
+
+- **Three scenes that take turns:** a valley, a heap of presents and a sky full of stars. Nearly everything in them does something when you touch it, and the heap has a hoop to throw presents through.
+- **Nine looks for the time of the year:** winter, Christmas, New Year's Eve, Valentine's Day, spring, Easter, summer, autumn and Halloween. South of the equator the seasons are the other way round.
+- **Night, dawn, day and dusk** in the valley, by your clock.
+- **Star pictures:** about 40 all year round and a few more for each season. They're turned, mirrored and placed at random, and one doesn't come back until the others had their turn. Some are made up on the spot.
+
+### Changed
+
+- **The two tiles** say what they do: **Make a gift** and **Open a gift**. The second one opens a field for a link and a button for a file, so both ways are in one place.
+- **If your system asks for less motion,** the picture stands still.
+
 ## 0.5
 
 Your first gift takes four questions, and you say how long it should last instead of counting points.

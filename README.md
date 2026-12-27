@@ -6,14 +6,14 @@
 
 | Start | Play | Wait for the day |
 | --- | --- | --- |
-| ![The start page with two tiles, Creator and Play](images/start.png) | ![The page with the rewards, the points and the games](images/play.png) | ![A countdown in front of cracked glass](images/countdown.png) |
+| ![The start page with two tiles, Make a gift and Open a gift](images/start.png) | ![The page with the rewards, the points and the games](images/play.png) | ![A countdown in front of cracked glass](images/countdown.png) |
 
 ## How it works
 
-1. Open **Creator** and answer four questions: what you're giving, who it's for, the occasion and how long they should play. Press **My gift is ready**.
+1. Open **Make a gift** and answer four questions: what you're giving, who it's for, the occasion and how long they should play. Press **My gift is ready**.
 2. Want more say? Go through the steps and pick the games, the topics they like and your own questions. All of it is filled in already, so you can skip what you don't care about.
 3. Press **Try it** and play a round yourself.
-4. Press **Make the link** and send it. If you'd rather send a file, press **Make a file**. They open it on the start page under **Play**.
+4. Press **Make the link** and send it. If you'd rather send a file, press **Make a file**. They open it on the start page under **Open a gift**.
 5. Press **Save my copy** and keep that file. With it you can change the gift later or on another computer.
 
 If something is wrong, like a password that's too short, the creator tells you at the field while you type.

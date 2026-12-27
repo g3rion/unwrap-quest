@@ -20,6 +20,9 @@ import { tr, setLang } from '../src/shared/i18n.js';
 import { formTexts } from '../src/creator/forms.js';
 import { allTexts } from '../src/creator/wishes.js';
 import { questionsOf } from '../src/shared/content.js';
+import { easter, seasonOf, timeOf, southern, LOOKS as YEAR, TIMES } from '../src/start/season.js';
+import { picturesOf, linesOf } from '../src/start/shapes.js';
+import { deal as dealt } from '../src/start/stage.js';
 import { STOPS, lasts } from '../src/creator/time.js';
 import pl from '../src/shared/pl.js';
 import { THEMES } from '../src/shared/theme.js';
@@ -597,5 +600,55 @@ assert.equal(state.resting('wordle'), 0);
   st.more.quick = Array.from({ length: 10 }, (_, i) => ({ q: 'Q' + i, a: ['a', 'b'] }));
   g = toGift(st);
   assert.equal(questionsOf(g).quick.length, 10);
+}
+// The start page follows the calendar, on both halves of the globe.
+{
+  const on = (m, d, south = false, y = 2027) => seasonOf(new Date(y, m - 1, d, 12), south);
+  for (const [y, m, d] of [
+    [2024, 3, 31],
+    [2025, 4, 20],
+    [2026, 4, 5],
+    [2027, 3, 28],
+    [2038, 4, 25],
+  ])
+    assert.equal(+easter(y), +new Date(y, m - 1, d));
+  assert.equal(on(1, 1), 'newyear');
+  assert.equal(on(1, 2), 'winter');
+  assert.equal(on(2, 14), 'valentine');
+  assert.equal(on(3, 20), 'spring');
+  assert.equal(on(3, 21), 'easter');
+  assert.equal(on(3, 29), 'easter');
+  assert.equal(on(3, 30), 'spring');
+  assert.equal(on(7, 1), 'summer');
+  assert.equal(on(7, 1, true), 'winter');
+  assert.equal(on(10, 23), 'autumn');
+  assert.equal(on(10, 31), 'halloween');
+  assert.equal(on(12, 24), 'christmas');
+  assert.equal(on(12, 31), 'newyear');
+  assert.ok(southern('Australia/Sydney') && !southern('Europe/Warsaw'));
+  for (let i = 0; i < 366; i++) {
+    const season = on(1, 1 + i, i % 2 > 0);
+    assert.ok(YEAR[season], season);
+    for (let h = 0; h < 24; h++) assert.ok(TIMES[timeOf(new Date(2027, 0, 1 + i, h), season)]);
+    if (i % 30) continue;
+    const names = Object.keys(picturesOf(season));
+    assert.ok(names.length >= 40);
+    for (const n of names)
+      for (const line of linesOf(season, n)) {
+        assert.ok(line.length > 1, n);
+        assert.ok(
+          line.flat().every((v) => Math.abs(v) <= 1.1),
+          n,
+        );
+      }
+  }
+  // No picture comes back before all the others were dealt, not even across two rounds.
+  const kept = {};
+  globalThis.localStorage = { getItem: (k) => kept[k] ?? null, setItem: (k, v) => (kept[k] = v) };
+  const names = Object.keys(picturesOf('winter')),
+    seen = Array.from({ length: names.length * 4 }, () => dealt('test', names));
+  assert.equal(new Set(seen.slice(0, names.length)).size, names.length);
+  seen.forEach((n, i) => assert.ok(!seen.slice(i + 1, i + 1 + Math.floor(names.length / 3)).includes(n), n));
+  delete globalThis.localStorage;
 }
 console.log('unit tests passed');
