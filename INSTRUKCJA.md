@@ -5,7 +5,7 @@ Prezent ukryty za mini-grami. Strona startowa ma dwie drogi:
 - **Kreator** dla osoby, która robi prezent: nagrody, wygląd, gry, pytania i muzyka, zabezpieczenia, wysyłka.
 - **Graj** dla osoby obdarowanej: otwiera link lub plik, zbiera punkty i otwiera nagrody. Link prowadzi od razu do prezentu.
 
-Nic nie jest wysyłane na żaden serwer. Aplikacja startuje po angielsku, a flagi na górze strony przełączają ją na polski. Przed kreatorem i przed grami pojawia się krótka instrukcja, krok po kroku, do której można wrócić przyciskiem.
+Prezent powstaje w Twojej przeglądarce. Mały nie trafia na żaden serwer, a duży leży w schowku w sieci zaszyfrowany, bez klucza. Aplikacja startuje po angielsku, a flagi na górze strony przełączają ją na polski. Przed kreatorem i przed grami pojawia się krótka instrukcja, krok po kroku, do której można wrócić przyciskiem.
 
 ## Publikacja na GitHub Pages (za darmo)
 
@@ -16,7 +16,7 @@ Nic nie jest wysyłane na żaden serwer. Aplikacja startuje po angielsku, a flag
 
 1. Uzupełnij pola w kreatorze i sprawdź całość przyciskiem **Wypróbuj**.
 2. Wybierz sposób wysłania:
-   - **Zrób link.** Mały prezent mieści się cały w linku. Prezent z muzyką, obrazkami lub plikami jest na to za duży, więc kreator zaproponuje plik. Jeśli masz własną kopię strony, możesz też wgrać plik `.keyhunt` do folderu `docs/gifts` w swoim repozytorium i wysłać link. Zadziała po minucie lub dwóch.
+   - **Zrób link.** Mały prezent mieści się cały w linku. Prezent z muzyką, obrazkami lub plikami, do 25 MB, zostaje zapieczętowany w Twojej przeglądarce i sam trafia do sieci. Leży tam do 90 dni po tym, jak można go otworzyć. Wcześniej możesz go wycofać.
    - **Zrób plik.** Dostajesz plik `.gift`, który wysyłasz tej osobie. Otwiera go na stronie startowej pod **Graj**. Niczego nie wgrywasz.
 3. Ustaw hasło, jeśli chcesz, i wyślij je osobno. Bez hasła prezent otworzy każdy, kto ma link lub plik.
 4. Kliknij **Zapisz moją kopię**. Dzięki niej poprawisz prezent na innym komputerze. Kopia też może mieć hasło.
@@ -43,4 +43,4 @@ Po próbie gra odpoczywa 10 sekund za każdą grę w prezencie, czyli przy 34 gr
 - plików `.gift`, bo bez hasła otworzy je każdy,
 - linków do prezentów.
 
-Plik `.keyhunt` jest zaszyfrowany (AES-256), a klucz jest tylko w linku, więc może leżeć w publicznym repozytorium.
+Duży prezent w sieci jest zaszyfrowany (AES-256), a klucz jest tylko w linku.

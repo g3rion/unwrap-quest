@@ -1,0 +1,14 @@
+// The store for big gifts, on Cloudflare's free plan. See "Run your own copy" in README.md.
+{
+  "name": "unwrap-quest-gifts",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Addresses of the app that may put gifts here, with spaces between them
+  "vars": { "SITES": "https://g3rion.github.io" },
+  // For a store of your own, leave out the id and Cloudflare makes a new place for the gifts
+  "kv_namespaces": [{ "binding": "GIFTS", "id": "dd614af49f464576b7a7f5f5ab1225f0" }],
+  // At most ten gifts a minute from one connection
+  "ratelimits": [{ "name": "PACE", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }]
+}

@@ -1,4 +1,4 @@
-import { tr, setLang, keepLang } from '../shared/i18n.js';
+import { tr, setLang, keepLang, getLang } from '../shared/i18n.js';
 import { screen, slide } from '../shared/screen.js';
 import { flags } from '../shared/flags.js';
 import { h, btn } from '../shared/dom.js';
@@ -10,6 +10,7 @@ import { FMT, HINTED } from '../shared/questions.js';
 import { THEMES, setTheme } from '../shared/theme.js';
 import { DEFAULTS, TOPICS, SUBS } from '../shared/content.js';
 import { manual, GIVER } from '../shared/manual.js';
+import { STORE, sendUp, takeBack } from '../shared/online.js';
 import { get, put, del, keys } from '../shared/store.js';
 import { toHash, toFile, newKey, lockCopy } from '../shared/gift.js';
 import * as gifts from './gifts.js';
@@ -544,18 +545,16 @@ async function asFile() {
     'ok',
   );
 }
-// A gift with files is too big for a link. Most people send it as a file; somebody with their own copy of the site can put
-// it there and get a link.
-function tooBig(box) {
-  say('');
+// What to do with a big gift when the online store can't take it. Most people send a file; somebody with their own copy of
+// the site can put it there and get a link.
+function tooBig(box, why = '') {
+  say(why, 'bad');
   box.replaceChildren(
     h(
       'div',
       { className: 'ways' },
       h('p', {
-        textContent: tr(
-          'This gift has files, pictures or songs in it, so it is too big for a link. Send it as one file: they open it on the start page under Play.',
-        ),
+        textContent: tr('You can still send this gift as one file. They open it on the start page under Play.'),
       }),
       btn(tr('Make the file to send'), (e) => run(e.target, asFile), { className: 'main' }),
       h(
@@ -574,6 +573,26 @@ function tooBig(box) {
   );
   unfold(box);
 }
+// How long the gift stays in the online store, and the way to take it back
+const online = () =>
+  st.online > Date.now()
+    ? [
+        h('p', {
+          className: 'mut small',
+          textContent: tr`This gift is online until ${new Date(st.online).toLocaleDateString(getLang(), { dateStyle: 'long' })}. Then it is deleted and the link stops working.`,
+        }),
+        btn(tr('Take the gift back'), (e) =>
+          run(e.target, async () => {
+            await takeBack(st.pen);
+            st.online = 0;
+            keep();
+            document.getElementById('link').replaceChildren();
+            document.getElementById('online').replaceChildren();
+            say(tr('Taken back. In a minute the link stops working. To send it again, make the link again.'), 'ok');
+          }),
+        ),
+      ]
+    : [];
 async function deliver(own) {
   const gift = toGift(st),
     box = document.getElementById('link'),
@@ -584,8 +603,21 @@ async function deliver(own) {
         ? ''
         : await toHash(gift, st.password.trim()),
     file = '';
-  if ((!hash || hash.length > LONGEST) && !own) return tooBig(box);
-  if (!hash || hash.length > LONGEST) {
+  const big = !hash || hash.length > LONGEST;
+  if (big && !own) {
+    if (!STORE || !web) return tooBig(box);
+    try {
+      const text = await toFile(gift, st.key, st.password.trim()),
+        sent = await sendUp(text, st.pen, st.openAt && +new Date(st.openAt), (part) =>
+          say(tr`Sending ${size(text.length)}… ${Math.round(part * 100)}%`),
+        );
+      hash = `#c=${sent.id}.${st.key}`;
+      st.online = sent.until;
+    } catch (e) {
+      return tooBig(box, e.message);
+    }
+    say(tr('Ready. The gift is online, sealed, and this link opens it.'), 'ok');
+  } else if (big) {
     const name = `${fileName(st.title)}-${st.id.replace(/\W/g, '').slice(0, 5)}`,
       text = await toFile(gift, st.key, st.password.trim());
     file = name + '.keyhunt';
@@ -640,6 +672,7 @@ async function deliver(own) {
       textContent: notes.join('\n'),
     }),
   );
+  document.getElementById('online').replaceChildren(...online());
   unfold(box);
 }
 
@@ -762,7 +795,7 @@ function render() {
     h('p', {
       className: 'intro',
       textContent: tr(
-        'Hide something digital behind small games. You get a link or a file to send. This page doesn’t send anything anywhere.',
+        'Hide something digital behind small games. You get a link or a file to send. Nothing leaves this page before you press “Make the link”.',
       ),
     }),
     shelf,
@@ -980,7 +1013,7 @@ function render() {
       5,
       tr('Finish'),
       tr(
-        'Send a link, and they start playing right away, or send a file they open on the start page. A link is enough for a small gift. A gift with songs, pictures or files goes as a file. After a change, make the link again: the points they already have stay.',
+        'Send a link, and they start playing right away, or send a file they open on the start page. A small gift is in the link itself. One with songs, pictures or files is sealed first and kept online until 90 days after it can be opened. After a change, make the link again: the points they already have stay.',
       ),
       h(
         'div',
@@ -1000,6 +1033,7 @@ function render() {
         style: 'margin:12px 0 0',
         id: 'locked',
       }),
+      h('div', { id: 'online' }, ...online()),
     ),
     section(
       5,

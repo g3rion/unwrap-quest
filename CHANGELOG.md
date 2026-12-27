@@ -2,6 +2,13 @@
 
 The number is in `package.json`, and the start page shows it.
 
+## 0.4
+
+- Big gifts get a link too. The creator seals a gift with files, pictures or songs in your browser, puts it online by itself and gives you the link. Nobody needs an account.
+- Such a gift stays online until 90 days after it can be opened. You see the date and can take the gift back earlier.
+- Only the person who made a gift can change it. A corrected gift keeps its link.
+- If the online store can't take a gift, for example over 25 MB, you can still send it as one file.
+
 ## 0.3.1
 
 - The creator shows clearly which file is in a reward, with its name, size and a small picture of it.

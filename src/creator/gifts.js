@@ -34,6 +34,8 @@ export const copyOf = (st) => ({
   ...structuredClone(st),
   id: newId(),
   key: newKey(),
+  pen: newKey(),
+  online: 0,
   who: '',
   sentAt: '',
   rewards: st.rewards.map((r) => ({ ...r, id: newId() })),

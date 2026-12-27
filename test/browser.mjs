@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
 import { createServer } from 'node:http';
+import store from '../store/worker.js';
 import { skip } from './skip.js';
 import { readFileSync, existsSync, mkdirSync, renameSync } from 'node:fs';
 const { chromium } = createRequire(import.meta.url)(execSync('npm root -g').toString().trim() + '/playwright');
@@ -17,15 +18,43 @@ const server = createServer((q, r) => {
     'content-type': f.endsWith('.js') ? 'text/javascript' : f.endsWith('.css') ? 'text/css' : 'text/html',
   }).end(readFileSync(f));
 }).listen(0);
+const STORE = /STORE = '([^']+)'/.exec(readFileSync('src/shared/online.js', 'utf8'))[1];
 const url = `http://localhost:${server.address().port}/some/folder/`;
 const browser = await chromium.launch(),
   ctx = await browser.newContext({ viewport: { width: 1000, height: 850 }, acceptDownloads: true }),
   p = (await skip(ctx), await ctx.newPage()),
   errors = [];
 p.setDefaultTimeout(12000);
+// The online store runs right here instead of at Cloudflare.
+const shelf = new Map();
+let storeWorks = true;
+await ctx.route(STORE + '/**', async (route) => {
+  const q = route.request(),
+    body = q.postDataBuffer(),
+    r = await store.fetch(
+      new Request(q.url(), {
+        method: q.method(),
+        body,
+        headers: { ...(await q.allHeaders()), ...(body && { 'content-length': String(body.length) }) },
+      }),
+      {
+        SITES: new URL(url).origin,
+        GIFTS: {
+          get: async (k) => shelf.get(k) ?? null,
+          put: async (k, v) => void shelf.set(k, new TextDecoder().decode(v)),
+          delete: async (k) => void shelf.delete(k),
+          list: async () => ({ keys: storeWorks ? [] : [{ metadata: { size: 1e9 } }], list_complete: true }),
+        },
+      },
+    );
+  await route.fulfill({ status: r.status, headers: Object.fromEntries(r.headers), body: await r.text() });
+});
 const watch = (x) => {
   x.on('pageerror', (e) => errors.push(e.message));
-  x.on('console', (m) => m.type() === 'error' && !/favicon/.test(m.text() + m.location().url) && errors.push(m.text()));
+  x.on(
+    'console',
+    (m) => m.type() === 'error' && !/favicon|workers\.dev/.test(m.text() + m.location().url) && errors.push(m.text()),
+  );
 };
 watch(p);
 p.on('dialog', (d) => d.accept());
@@ -167,7 +196,10 @@ await p.reload();
 assert.equal(await p.getByLabel('Way-out word').inputValue(), 'dość tego');
 step('the draft survives a reload');
 await at(5);
+// The store is full, so there is the file and the way for people with their own copy
+storeWorks = false;
 await b('Make the link').click();
+await p.getByText('The online store is full for now').waitFor();
 await b('Make the file to send').waitFor();
 await p.getByText('I run my own copy').click();
 const name = await save('Make a link and a file to upload'),
@@ -175,6 +207,13 @@ const name = await save('Make a link and a file to upload'),
   sealed = readFileSync(`${tmp}/${name}`, 'utf8');
 step(await p.locator('#out').innerText());
 assert.ok(!sealed.includes('AAAA-BBBB') && !sealed.includes(link.split('.').pop()));
+storeWorks = true;
+await b('Make the link').click();
+await b('Take the gift back').waitFor();
+const online = await linkOf();
+assert.match(online, /#c=[\w-]{22}\.[\w-]{43}$/);
+assert.ok(![...shelf.values()].some((x) => String(x).includes(online.split('.').pop())));
+await shot('online');
 await save('Save my copy');
 await b('Try it').click();
 await b('Give me 100 points').click();
@@ -198,6 +237,24 @@ await b('Open').click();
 await p.getByText('Opens on').waitFor();
 assert.match(await p.locator('.big').innerText(), /\d+ days \d\d:\d\d:\d\d/);
 step('password and opening date');
+await visit(online);
+await p.locator('.game').first().waitFor();
+assert.equal(await p.locator('.game').count(), 34);
+step('a big gift from the online store');
+const [id, was] = [...shelf][0];
+shelf.clear();
+{
+  const later = await ctx.newPage();
+  watch(later);
+  await later.clock.install();
+  await later.goto(online);
+  await later.getByText('This gift isn’t here').waitFor();
+  shelf.set(id, was);
+  await later.clock.runFor(21000);
+  await later.locator('.game').first().waitFor();
+  await later.close();
+}
+step('a gift that comes later opens by itself');
 await visit(link);
 await p.locator('.game').first().waitFor();
 assert.equal(await p.locator('.game').count(), 34);
@@ -417,6 +474,7 @@ await p.getByText('Have fun!').waitFor();
 await p.goto(url + 'create.html');
 await p.getByLabel('What’s inside').first().fill('AAAA-BBBB-DDDD');
 await at(5);
+storeWorks = false;
 await b('Make the link').click();
 await p.getByText('I run my own copy').click();
 await save('Make a link and a file to upload');
