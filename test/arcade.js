@@ -11,6 +11,12 @@ import { solve as pouring } from '../src/player/pour-rules.js';
 import { board } from '../src/player/chess-rules.js';
 import { golfer } from './golfer.js';
 import { shift } from '../src/player/push.js';
+import { solve as dark } from '../src/player/lights-rules.js';
+import { finish } from '../src/player/stroke-shapes.js';
+import { fly, put, beside } from '../src/player/bubbles-rules.js';
+import { best } from '../src/player/four-rules.js';
+import { next } from '../src/player/hanoi-rules.js';
+import { SHAPES, down, fits, lay } from '../src/player/blocks-rules.js';
 import chess from '../data/chess.txt';
 import { outline } from '../src/player/map.js';
 import { sceneThemes } from '../src/shared/scene.js';
@@ -61,6 +67,26 @@ function way(cars) {
         }
     });
   }
+}
+// Where a falling shape does the least harm: few holes, a low and even pile, full rows
+function spot(g, piece) {
+  let top = null;
+  SHAPES[piece.kind].forEach((_, turn) => {
+    for (let x = 0; x < 9; x++) {
+      const p = { ...piece, turn, x };
+      if (!fits(g, p)) continue;
+      const r = lay(g, down(g, p)),
+        tall = r.g[0].map((_, c) => {
+          const y = r.g.findIndex((row) => row[c] !== null);
+          return y < 0 ? 0 : r.g.length - y;
+        }),
+        holes = tall.reduce((a, t, c) => a + r.g.slice(r.g.length - t).filter((row) => row[c] === null).length, 0),
+        rough = tall.slice(1).reduce((a, t, c) => a + Math.abs(t - tall[c]), 0),
+        v = r.full.length * 0.76 - holes * 0.72 - rough * 0.18 - tall.reduce((a, b) => a + b, 0) * 0.51;
+      if (!top || v > top.v) top = { v, turn, x };
+    }
+  });
+  return top;
 }
 const turn = (v) => ((v << 1) | (v >> 3)) & 15;
 
@@ -543,6 +569,105 @@ const ROBOTS = {
     const [a, b] = $$('.disc').map((d) => [...d.children]);
     if (!$('.disc .hit')) a.find((x) => b.some((y) => y.dataset.pic === x.dataset.pic)).click();
   },
+  lights: () => () => {
+    const on = $$('.lights button').map((b) => b.classList.contains('on')),
+      i = dark(on, Math.sqrt(on.length))[0];
+    if (i >= 0) $$('.lights button')[i].click();
+  },
+  stroke: () => () => {
+    const s = $('.stroke');
+    if (s.classList.contains('whole')) return;
+    for (const k of finish(s.figure, [], -1)) s.reach(k);
+  },
+  slide: () => () =>
+    $$('.fifteen button')
+      .find((b) => +b.dataset.t === $('.fifteen').next())
+      ?.click(),
+  beat: () => () =>
+    $('.beat')
+      .due()
+      .forEach((k) => $$('.pads4 button')[k].click()),
+  // Stands under the ball, a little to the side, so that it flies somewhere else each time
+  bricks: () => () => {
+    const s = $('.bricks').state();
+    if (!s.flying) return $('.bricks').launch();
+    $('.bricks').steer(s.x + Math.sin(s.x * 7 + s.px) * 6);
+  },
+  blocks: () => () => {
+    const pen = $('.blocks'),
+      { g, piece } = pen.look();
+    if (!piece) return;
+    const to = spot(g, piece);
+    if (!to) return pen.fall();
+    for (let k = 0; k < 4 && pen.look().piece.turn !== to.turn; k++) pen.turn();
+    for (let k = 0; k < 9; k++) {
+      const x = pen.look().piece.x;
+      if (x === to.x || !pen.go(Math.sign(to.x - x), 0)) break;
+    }
+    pen.fall();
+  },
+  bubbles: () => () => {
+    const { b, colour, busy } = $('.bubbles').look();
+    if (busy) return;
+    let top = { v: -1e9 };
+    for (let a = -1.3; a <= 1.3; a += 0.02) {
+      const f = fly(b, a);
+      if (!f.to) continue;
+      const r = put(b, f.to, colour),
+        next = beside(...f.to).filter(([y, x]) => b[y]?.[x] === colour).length,
+        v = r.burst.length * 2 + r.fall.length * 3 + next - (r.burst.length ? 0 : f.to[0]);
+      if (v > top.v) top = { v, a };
+    }
+    $('.bubbles').shoot(top.a);
+  },
+  maze: () => () => {
+    const w = $('.maze').way(),
+      key = w && (w[0] ? (w[0] > 0 ? 'Right' : 'Left') : w[1] > 0 ? 'Down' : 'Up');
+    if (w) dispatchEvent(new KeyboardEvent('keydown', { key: 'Arrow' + key }));
+  },
+  ships: () => () => {
+    const all = $$('.ships button');
+    all[
+      $('.ships')
+        .fleet.flat()
+        .find((i) => !all[i].disabled)
+    ]?.click();
+  },
+  four: () => () => {
+    const pen = $('.four');
+    if (pen.mine()) $$('.four button')[best(pen.board(), 0, 6)].click();
+  },
+  hanoi: () => () => {
+    const pegs = $$('.peg').map((p) => [...p.children].map((d) => +d.dataset.d));
+    next(pegs)?.forEach((i) => $$('.peg')[i].click());
+  },
+  riddle: () => () => {
+    const b = $('.things button:not(:disabled)');
+    if (!b) return;
+    const [k, i] = b.dataset.thing.split('-');
+    b.click();
+    $(`.street [data-k="${k}"][data-x="${$('.street').where[k][i]}"]`).click();
+  },
+  shade: () => () => {
+    if ($('.shade').classList.contains('met')) return;
+    $$('.mixer input').forEach((r, k) => {
+      r.value = $('.shade').goal[k];
+      r.dispatchEvent(new Event('input'));
+    });
+    button('That’s it').click();
+  },
+  tones: () => () => {
+    const shut = $$('.tones button:not(.hit)'),
+      up = shut.filter((b) => b.classList.contains('up'));
+    if (up.length < 2) (up[0] ? shut.find((b) => b !== up[0] && b.tone === up[0].tone) : shut[0])?.click();
+  },
+  cards: () => {
+    let k = 0;
+    return () => {
+      const i = $('.peaks').way[k++];
+      if (i !== undefined) (i < 0 ? $('.stock') : $$('.peaks button')[i]).click();
+    };
+  },
   pest: () => () =>
     $$('.pest button')
       .find((b) => b.k === 1)
@@ -597,7 +722,7 @@ window.T = {
         if (go) go.click();
         else if (!$('.card > div[inert]')) move();
       },
-      { crit: 16, snake: 60, simon: 50, pest: 120, tower: 16 }[id] || 250,
+      { crit: 16, snake: 60, simon: 50, pest: 120, tower: 16, beat: 16, bricks: 16, blocks: 120, maze: 80 }[id] || 250,
     );
   },
   // Looks that miss a part of theirs

@@ -2,15 +2,21 @@ import { cleanup } from './loop.js';
 import { calm } from './fx.js';
 // Swipes for games on a board. A finger rarely starts exactly on the board, so everything under the heading of the game
 // takes them, and once the game runs the whole page does. Meanwhile the page itself stays where it is.
-// `go` gets the direction: (1, 0) is right, (0, -1) is up. With `turns` one stroke can change direction on its way.
-export function swipes(body, go, { turns = false } = {}) {
+// `go` gets the direction: (1, 0) is right, (0, -1) is up. With `turns` one stroke can change direction on its way,
+// and with `buttons` it may start on a piece of the board that can be pressed.
+export function swipes(body, go, { turns = false, buttons = false } = {}) {
   const page = document.documentElement,
     card = body.closest('.card') || body,
     far = turns ? 16 : 20;
   let from = null;
   const down = (e) => {
       // A second finger doesn't count, and buttons are for pressing.
-      if (!e.isPrimary || e.target.closest?.('button, a, input') || card.classList.contains('asking')) return;
+      if (
+        !e.isPrimary ||
+        e.target.closest?.(buttons ? '.row, a' : 'button, a, input') ||
+        card.classList.contains('asking')
+      )
+        return;
       if (body.contains(e.target) || page.classList.contains('steady')) from = [e.clientX, e.clientY];
     },
     step = (e) => {

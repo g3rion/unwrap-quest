@@ -188,4 +188,79 @@ export const HOW = {
     'Sand slows the ball down, water costs a stroke, and arrows on the grass show where it slopes.',
     'Every hole has a par. Stay within it for full points. Each stroke more costs a little.',
   ],
+  lights: [
+    'Tap a window and its light changes. The windows above, below, left and right of it change as well.',
+    'Turn off every light in the house.',
+    'Pressing the same window twice changes nothing, and the order doesn’t matter.',
+  ],
+  stroke: [
+    'Put your finger or the mouse on a corner and follow the lines without letting go. Tapping one corner after another works, too.',
+    'Go along every line exactly once. You may cross a corner as often as you like.',
+    'Stuck? Corners where an odd number of lines meet are good places to start.',
+  ],
+  slide: [
+    'Tap a tile next to the gap and it slides over. You can move a whole row at once.',
+    'Put the numbers in order from the top left, with the gap at the end.',
+    'Finish the top row first, then the one below.',
+  ],
+  beat: [
+    'Notes fall down four lanes. Press a lane just when its note reaches the line.',
+    'On a keyboard these are the keys D, F, J and K, or the four arrows.',
+    'It works without sound as well. Pressing at nothing costs a little.',
+  ],
+  bricks: [
+    'Slide the bar with your finger, the mouse or the arrow keys, and tap to send the ball off.',
+    'The ball leaves the bar towards the side where it hit it, so you can aim.',
+    'Every brick gives points. You have three balls.',
+  ],
+  blocks: [
+    'Shapes fall one by one. Swipe to move them, tap to turn them, or use the buttons and arrow keys.',
+    'A row without a gap disappears.',
+    'Clear enough rows before the pile reaches the top.',
+  ],
+  bubbles: [
+    'Aim with your finger or the mouse and let go to shoot. The bubble can bounce off the walls.',
+    'Three or more of one colour next to each other pop.',
+    'Whatever hangs on nothing falls down with them, so aim high.',
+  ],
+  maze: [
+    'Your lamp shows only what is near. Walk with the arrows or by swiping.',
+    'Paths you have already seen stay faintly visible.',
+    'There is a present somewhere in each of the two mazes. The first few seconds are free, so take a look around.',
+  ],
+  ships: [
+    'Ships of different lengths hide under the water. Tap a square to look there.',
+    'When you hit one, try the squares next to it. Ships lie straight and never touch each other.',
+    'A number of misses is free. After that each one costs a little.',
+  ],
+  four: [
+    'You and the computer take turns to drop a disc into a column. You begin.',
+    'Four of your own in a row win: across, down or slanted.',
+    'Look at what the computer could do next, too.',
+  ],
+  hanoi: [
+    'Tap a peg to pick up its top disc, and another peg to put it down.',
+    'A larger disc never goes on a smaller one.',
+    'Move the whole tower to the last peg. To get the biggest disc over, everything else has to wait in the middle.',
+  ],
+  riddle: [
+    'Each house has one thing from every shelf. The clues tell you where they belong.',
+    'Tap a picture below, then its place in a house. Tap it in the house to take it back.',
+    'A clue turns green when it’s true and red when it isn’t.',
+  ],
+  shade: [
+    'The left half shows a colour. Mix the same one on the right with the sliders.',
+    'Begin with the kind of colour, then its strength and brightness.',
+    'It doesn’t have to be exact. What looks the same counts as the same.',
+  ],
+  tones: [
+    'Every card hides a sound. Tap two cards that sound the same.',
+    'Pairs you have found stay open, and you can listen to them again.',
+    'Can’t listen right now? The button below shows a sign for every sound.',
+  ],
+  cards: [
+    'Take any open card that is one higher or one lower than the card on the pile. Suits don’t matter, and an ace goes with a two and a king.',
+    'A card opens when nothing lies on it any more.',
+    'Nothing fits? Turn over a new card. There is always a way to clear the table, and you can undo as often as you like.',
+  ],
 };

@@ -2,6 +2,33 @@
 
 The number is in `package.json`, and the start page shows it.
 
+## 0.11
+
+Fifteen new games, so there are 58 now.
+
+### New
+
+- **Lights out:** a house in the evening. Every window you press turns its neighbours as well, and all of them have to go dark.
+- **One stroke:** draw four figures without lifting your finger and without going over a line twice.
+- **Sliding tiles:** the old puzzle with fifteen numbers and one gap. When the pace is relaxed there are eight.
+- **Keep the beat:** notes fall down four lanes, and you press each one in time with the drum. It works without sound too.
+- **Brick breaker:** a bar, a ball, 35 bricks and three lives.
+- **Falling blocks:** turn and move the shapes that fall, and fill whole rows. By swiping, with buttons or on the keyboard.
+- **Bubbles:** aim, shoot, and three of a colour pop. Every colour also has a sign of its own.
+- **Dark maze:** your lamp shows only a few steps. There is a present somewhere in each of the two mazes.
+- **Ships:** find a hidden fleet in as few shots as you can.
+- **Four in a row:** against the computer, which makes mistakes now and then.
+- **Tower of discs:** move the tower to the last peg, one disc at a time.
+- **Who lives where?** A few clues, houses, and pictures to put in them. There is always exactly one answer.
+- **Match the colour:** mix the colour you see with three sliders.
+- **Pairs by ear:** the cards look the same and sound different. If you can't listen, a button shows signs instead.
+- **Three peaks:** a short card game for one. Every deal can be cleared, and you can undo as often as you like.
+
+### Changed
+
+- **Drafts in the creator:** in a gift you have already started, the new games are off until you turn them on. Gifts you have sent don't change.
+- **Ready-made choices of games:** the new games are in the ones they fit, such as “Without words”, and in gifts for children.
+
 ## 0.10
 
 The creator got more comfortable, and one gift can go to many people.

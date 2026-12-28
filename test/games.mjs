@@ -43,7 +43,7 @@ async function page() {
   return { p, T, until, ids: await T(() => Object.keys(T.GAMES)) };
 }
 // Games of luck have no exact score to compare with
-const LUCK = { crit: 80, snake: 40, merge: 45, tower: 80 };
+const LUCK = { crit: 80, snake: 40, merge: 45, tower: 80, bricks: 60, blocks: 50, bubbles: 55, four: 12 };
 const fair = (id, r) => (LUCK[id] ? r.best[id] >= LUCK[id] : r.best[id] === r.expected);
 // 1. Perfect play, three times over, on every level
 async function perfect(level, lang = 'en') {
@@ -53,7 +53,7 @@ async function perfect(level, lang = 'en') {
   for (const id of ids) {
     const before = (await T(() => T.result())).best;
     await T((id) => T.robot(id), id);
-    const r = await until(id, 90000);
+    const r = await until(id, 300000);
     assert.ok(r.ended, `${id} never ended (${level}): ${r.card}`);
     assert.ok(fair(id, r), `${id}: ${r.best[id]}, expected ${r.expected}. ${r.text}`);
     score[id] = r.best[id];
@@ -120,7 +120,7 @@ async function topics(topic, ask) {
   for (const id of ids) {
     if (id === 'shell' && topic !== 'tech') continue;
     await T((id) => T.robot(id), id);
-    const r = await until(id, 90000);
+    const r = await until(id, 300000);
     assert.ok(r.ended && fair(id, r), `${topic}/${id}: ${r.best[id]}, expected ${r.expected}. ${r.text}`);
   }
   // 44 pages left open are too much memory for Safari's engine.

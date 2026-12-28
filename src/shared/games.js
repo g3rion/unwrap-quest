@@ -42,14 +42,39 @@ export const GAMES = {
   common: ['Shared picture', 'Two cards, one picture in common. Be quick.'],
   cross: ['Mini crossword', 'Seven words that cross each other.'],
   golf: ['Mini golf', 'Five holes, as few strokes as you can.'],
+  lights: ['Lights out', 'Get the whole house dark. Every window turns its neighbours, too.'],
+  stroke: ['One stroke', 'Draw the figure without lifting the pen.'],
+  slide: ['Sliding tiles', 'Put the numbers in order with the help of one gap.'],
+  beat: ['Keep the beat', 'Press the lanes in time with the drum.'],
+  bricks: ['Brick breaker', 'Keep the ball in the air until every brick is gone.'],
+  blocks: ['Falling blocks', 'Fill whole rows with the shapes that fall.'],
+  bubbles: ['Bubbles', 'Shoot at bubbles of the same colour, and they pop.'],
+  maze: ['Dark maze', 'You only see a few steps ahead. Find the present.'],
+  ships: ['Ships', 'Find the fleet that hides under the water.'],
+  four: ['Four in a row', 'Against the computer. Who gets four in a row first?'],
+  hanoi: ['Tower of discs', 'Move the tower, one disc at a time.'],
+  riddle: ['Who lives where?', 'A few clues, and everything finds its house.'],
+  shade: ['Match the colour', 'Mix the same colour with three sliders.'],
+  tones: ['Pairs by ear', 'Find the cards that sound the same.'],
+  cards: ['Three peaks', 'A short card game for one. Clear the table.'],
 };
 
 // On a page with many games they stand in groups. Every game is in exactly one.
 export const GROUPS = {
   words: ['Words', 'wordle groups scramble cipher search emoji typing cross'.split(' ')],
   facts: ['Knowledge', 'dive tunes flags shell ranks order clues pixel quick odd know place outline year'.split(' ')],
-  logic: ['Logic', 'code cable mines picross chess sudoku parking pour merge jigsaw'.split(' ')],
-  quick: ['Quick hands and memory', 'memory crit simon pairs sums snake spot pest tower common golf'.split(' ')],
+  logic: [
+    'Logic',
+    'code cable mines picross chess sudoku parking pour merge jigsaw lights stroke slide ships four hanoi riddle cards'.split(
+      ' ',
+    ),
+  ],
+  quick: [
+    'Quick hands and memory',
+    'memory crit simon pairs sums snake spot pest tower common golf beat bricks blocks bubbles maze shade tones'.split(
+      ' ',
+    ),
+  ],
 };
 export const groupOf = (id) => Object.keys(GROUPS).find((g) => GROUPS[g][1].includes(id));
 // The groups that have any of these games: [[group, name, games], ...]. A handful of games needs no headings.
@@ -126,6 +151,21 @@ const MINUTES = {
   common: 1.5,
   cross: 4,
   golf: 3,
+  lights: 2,
+  stroke: 2,
+  slide: 3,
+  beat: 1,
+  bricks: 2,
+  blocks: 4,
+  bubbles: 3,
+  maze: 2,
+  ships: 3,
+  four: 2,
+  hanoi: 2,
+  riddle: 3,
+  shade: 2,
+  tones: 2,
+  cards: 3,
 };
 const pace = (ids) => ids.reduce((a, id) => a + (MINUTES[id] || 2.5), 0) / (ids.length || 1) / 60;
 export const minutesOf = (ids, points) => points * pace(ids);
