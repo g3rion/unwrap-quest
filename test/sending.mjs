@@ -52,6 +52,8 @@ await giver.getByText('Not opened yet.').waitFor();
 const friend = await person();
 await friend.goto(await link());
 await friend.getByText('can see when you opened it').waitFor();
+// The player reads it while the word is still on its way to the giver.
+for (let k = 0; k < 100 && ![...shelf.keys()].some((x) => x.endsWith('/open')); k++) await giver.waitForTimeout(100);
 await b(giver, 'Look again').click();
 await giver.getByText('✓ Opened on').waitFor();
 step('the giver sees when it was opened, and the player is told');
