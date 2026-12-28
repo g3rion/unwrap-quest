@@ -7083,7 +7083,7 @@ dialog:has(.vault-sample) {
 .rays {
   display: none;
 }
-.sky .key,
+.sky .latch,
 .sky .rays {
   transform-origin: 100px 100px;
 }
@@ -7101,7 +7101,7 @@ body:has(.vault) .place .sky {
     opacity: 0.85;
   }
 }
-body:has(.vault) .place .key {
+body:has(.vault) .place .latch {
   rotate: calc(var(--notch, 0) * 5deg);
   transition: rotate 0.35s cubic-bezier(0.2, 1.8, 0.4, 1);
 }
@@ -7121,7 +7121,7 @@ body:has(.vault) .place .rays {
 body:has(.vault) .place :is(.disc, .hole) {
   transition: fill 0.5s 0.35s;
 }
-body:has(.vault.no) .place .key {
+body:has(.vault.no) .place .latch {
   animation: vault-no 0.45s ease-in-out;
 }
 body:has(.vault.yes) .place .sky {
@@ -7137,7 +7137,7 @@ body:has(.vault.yes) .place .sky {
     scale: 1.08;
   }
 }
-body:has(.vault.yes) .place .key {
+body:has(.vault.yes) .place .latch {
   rotate: 90deg;
   transition: rotate 0.6s 0.1s cubic-bezier(0.3, 1.5, 0.5, 1);
 }

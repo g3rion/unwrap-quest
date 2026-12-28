@@ -102,7 +102,7 @@ await friend.screenshot({ path: tmp + '/pin.png' });
 await friend.getByLabel('PIN').pressSequentially('2468');
 await friend.locator('.vault.yes').waitFor();
 // The moon behind the page is a lock too and opens with it.
-await friend.waitForFunction(() => getComputedStyle(document.querySelector('.place .key')).rotate === '90deg');
+await friend.waitForFunction(() => getComputedStyle(document.querySelector('.place .latch')).rotate === '90deg');
 await friend.locator('.game').first().waitFor();
 step('a PIN, digit by digit');
 assert.deepEqual(errors, []);

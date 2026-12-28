@@ -49,7 +49,7 @@ const KEYHOLE = o('hole', 100, 84, 19) + p('hole', 'M92 92h16l12 48H80z');
 const RAYS = Array.from({ length: 12 }, (_, i) => r('flare', 97, i % 2 ? -34 : -52, 6, i % 2 ? 22 : 40, 3)).map(
   (ray, i) => `<g transform="rotate(${i * 30} 100 100)">${ray}</g>`,
 );
-const MOON = act('spin', `<g class="rays">${RAYS.join('')}</g>${o('disc', 100, 100, 92)}<g class="key">${KEYHOLE}</g>`);
+const MOON = act('spin', `<g class="rays">${RAYS.join('')}</g>${o('disc', 100, 100, 92)}<g class="latch">${KEYHOLE}</g>`);
 const SCENES = {
   neutral: {
     sky: MOON,
