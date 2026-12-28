@@ -2,6 +2,15 @@
 
 The number is in `package.json`, and the start page shows it.
 
+## 0.9.1
+
+Swipes on a phone do what you mean.
+
+### Fixed
+
+- **Snake and Join the tiles on a phone:** a swipe works wherever your finger starts, not only on the board, and the page no longer scrolls instead. Snake follows your latest swipe when you turn twice in a row.
+- **The last page** names the game they played most often only when one game really leads.
+
 ## 0.9
 
 The games lie on a map now, three locks wait before the last reward, and you can play a finished gift before you make your own.
