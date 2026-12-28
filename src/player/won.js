@@ -90,6 +90,7 @@ export function page() {
 <main><header><h1>${safe(D.title)}</h1><p>${safe([D.who, today].filter(Boolean).join(' · '))}</p></header>
 ${D.finale || D.from ? `<section>${D.finale ? `<p>${safe(D.finale)}</p>` : ''}${D.from ? `<p><b>${safe(D.from)}</b></p>` : ''}</section>` : ''}
 ${won()
+  .filter(chosen)
   .map(
     (r) =>
       `<section><h2>${safe(r.name)}</h2>${inside(r)}${r.note ? `<p>${safe(r.note)}</p>` : ''}${r.until ? `<small>${safe(tr`Good until ${day(r.until)}`)}</small>` : ''}</section>`,
