@@ -4,6 +4,7 @@ import { h, btn } from '../shared/dom.js';
 import { every, leave, cleanup } from './loop.js';
 import { sceneOf } from './opening.js';
 import { D } from './state.js';
+import { backOf } from '../shared/own.js';
 import { fx, move, calm, confetti } from './fx.js';
 import { MIN, HOUR, DAY, CX, CY, STAGES, gone, line, splinters } from './glass.js';
 // The wait before an opening date. A wall of glass hides a scene from the gift's theme. The closer the date, the more of
@@ -112,7 +113,9 @@ export function countdown(app, left, done, extra) {
     // As long as the glass is whole, nobody could see it.
     if (g > 0 && !awake) {
       awake = true;
-      import('../start/index.js').then((m) => wall.isConnected && m.show({ ...place(m), home: wall, fresh: true }));
+      if (backOf(D)) wall.prepend(h('img', { className: 'mine', src: D.back, alt: '' }));
+      else
+        import('../start/index.js').then((m) => wall.isConnected && m.show({ ...place(m), home: wall, fresh: true }));
     }
     wall.classList.toggle('near', sec <= 10 * MIN);
     wall.classList.toggle('now', sec <= MIN);

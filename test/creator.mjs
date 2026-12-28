@@ -342,7 +342,7 @@ async function family() {
     await p.locator('.mine', { hasText: idea }).waitFor();
   }
   await p
-    .locator('input[type=file][accept="image/*"]')
+    .locator('input[type=file][accept="image/*"][multiple]')
     .first()
     .setInputFiles({
       name: 'us.png',

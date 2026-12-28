@@ -39,6 +39,20 @@ Nagrodę możesz zapakować. Do wyboru są: zdrapka, pudełko, koperta z pieczę
 
 Przy nagrodzie z kodem możesz zaznaczyć **Odsłaniaj kod znak po znaku**. Kod pojawia się wtedy po trochu w miarę zbierania punktów, a ostatni znak dopiero po otwarciu nagrody. Działa to dla kodów w jednej linii, do 60 znaków.
 
+## Własny kolor i tło
+
+W kroku **Wygląd** możesz wybrać własny kolor i wgrać zdjęcie zamiast krajobrazu. Zdjęcie jest lekko przyciemnione, żeby napisy dało się przeczytać. Widać je też za szybą przy odliczaniu.
+
+## Wygoda w kreatorze
+
+- **Cofanie:** Ctrl+Z albo strzałki u góry cofają każdą zmianę, a Ctrl+Y ją przywraca.
+- **Podgląd obok:** na szerokim ekranie prezent widać obok kroków i zmienia się podczas pisania.
+- **Wielkość tekstu:** dwie litery A u góry przełączają trzy wielkości. Dla osoby obdarowanej ustawisz ją w kroku z grami.
+
+## Jeden prezent dla wielu osób
+
+W kroku **Wysyłka** wpisz albo wklej listę: w każdym wierszu imię, a jeśli trzeba, także klucz dla tej osoby. Każda osoba dostanie własny link. Kreator ostrzeże Cię, gdy dwie osoby mają ten sam klucz.
+
 ## Mapa i finał
 
 W nowym prezencie gry leżą na mapie, przy ścieżce, a nagrody stoją tam, gdzie wystarczy na nie punktów. Pinezka pokazuje, jak daleko już się zaszło. W każdą grę można zagrać od razu, w dowolnej kolejności. W kroku „Gry” możesz wybrać zwykłe kafelki, a osoba, która gra, może w każdej chwili przełączyć widok.

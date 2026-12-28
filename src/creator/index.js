@@ -7,7 +7,8 @@ import { GAMES, GROUPS, face, restOf, clock } from '../shared/games.js';
 import { gameIcon, topicIcon } from '../shared/icons.js';
 import { scene } from '../shared/scene.js';
 import { FMT, HINTED } from '../shared/questions.js';
-import { THEMES, setTheme } from '../shared/theme.js';
+import { THEMES, setTheme, behind, paint } from '../shared/theme.js';
+import { sizeBtn } from '../shared/size.js';
 import { listsIn, ready as load, TOPICS, SUBS } from '../shared/content.js';
 import { manual, GIVER } from '../shared/manual.js';
 import { STORE, sendUp, takeBack, news as newsOf } from '../shared/online.js';
@@ -17,6 +18,8 @@ import * as gifts from './gifts.js';
 import { SETS } from './sets.js';
 import { FORMS } from './forms.js';
 import { drop, forget } from './undo.js';
+import { history } from './history.js';
+import { MOST, newPerson, fromList, givable, theirs, giftOf, twice } from './people.js';
 import { field, bind, check, tile, chooser } from './form.js';
 import {
   fresh,
@@ -47,7 +50,7 @@ import { share, FITS } from './card.js';
 import { report } from '../shared/report.js';
 import { minute } from './minute.js';
 import { speak, letGo } from './voice.js';
-import { songs, hush } from './songs.js';
+import { songs, hush, carry } from './songs.js';
 import { samples, like } from './samples.js';
 const app = document.getElementById('app');
 const BIG = 15e6;
@@ -59,6 +62,7 @@ let st,
   brief = false,
   // Back from a finished gift: the page it was started from
   back = false;
+const past = history(carry);
 const mark = h('span', { className: 'mut small mark', role: 'status' });
 
 // Every change is kept in this browser a moment later, so closing the tab loses nothing.
@@ -70,15 +74,24 @@ const keep = async () => {
   mark.classList.toggle('bad', !kept);
   mark.textContent = kept ? tr('Kept in this browser') : tr('This browser won’t keep your work. Save your copy.');
 };
+const TEXT = 'textarea, input:not([type=checkbox], [type=radio], [type=file])';
 const touch = () => {
+  const field = document.activeElement;
+  past.note(st, brief ? -1 : step, field?.matches(TEXT) ? field : null);
+  changed();
+};
+const changed = () => {
+  arrows();
   clearTimeout(timer);
   // Short, because a browser may not finish saving once the page is closing.
   timer = setTimeout(keep, 200);
   mark.classList.add('due');
   // A link made before this change would still bring the old gift.
   const link = document.getElementById('link');
-  if (link?.firstChild) {
-    empty(link);
+  const all = document.getElementById('links');
+  if (link?.firstChild || all?.firstChild) {
+    if (link.firstChild) empty(link);
+    if (all?.firstChild) empty(all);
     say(tr('You changed something, so make the link again.'));
   }
   demo();
@@ -170,6 +183,7 @@ export async function creator(play) {
   preview = play;
   const kept = await gifts.load();
   st = kept ? restored(kept) : fresh();
+  past.start(st);
   await loaded(askOf(st));
   // The manual comes first, once. A button brings it back.
   brief = !kept || back === 'brief';
@@ -207,7 +221,7 @@ const trying = () =>
   );
 function read() {
   setLang(st.lang);
-  setTheme(st.theme);
+  setTheme(st.theme, ownOf());
   document.title = tr('Make a gift') + ' · Unwrap Quest';
   screen(
     app,
@@ -261,45 +275,487 @@ async function open(next, quickly = false) {
   forget();
   flaws.forget();
   st = next;
+  past.start(st);
   brief = quickly;
   step = 0;
   render();
   scrollTo(0, 0);
 }
 
-// What the other person will see, in small. It follows the title, the message and the rewards as they are typed.
+// Undo and redo for everything in the gift
+const arrow = (label, path, f) =>
+  btn('', f, {
+    className: 'snd turn',
+    title: label,
+    ariaLabel: label,
+    innerHTML: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`,
+  });
+const turns = () => {
+  const box = h(
+    'span',
+    { className: 'turns' },
+    arrow(tr('Undo the last change'), 'M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3', () => turn('undo')),
+    arrow(tr('Redo'), 'm15 5 5 5-5 5M20 10H10a5 5 0 0 0 0 10h3', () => turn('redo')),
+  );
+  arrows(box);
+  return box;
+};
+function arrows(box = app.querySelector('.turns')) {
+  const can = past.can();
+  box?.querySelectorAll('button').forEach((b, i) => (b.disabled = !can[i]));
+}
+const values = () =>
+  [...app.querySelectorAll('input:not([type=file]), textarea, select')]
+    .filter((e) => !e.closest('[inert]'))
+    .map((e) => [e, e.type === 'checkbox' || e.type === 'radio' ? e.checked : e.value]);
+async function turn(way) {
+  const one = past[way](st);
+  if (!one) return arrows();
+  tune(st);
+  hush();
+  letGo();
+  forget();
+  keepLang(st.lang);
+  await loaded(askOf(st));
+  changed();
+  // The place where the change was made comes on screen, and what is different lights up for a moment.
+  if (!brief && one.step >= 0 && one.step !== step) {
+    step = one.step;
+    show();
+  }
+  const was = values().map(([, v]) => v);
+  render();
+  const now = values(),
+    at = now.length === was.length ? now.find(([e, v], i) => v !== was[i] && e.offsetParent)?.[0] : null,
+    e = at && (at.closest('.tile, .ck') || at);
+  if (!e) return;
+  e.scrollIntoView({ block: 'nearest' });
+  e.classList.add('flash');
+  setTimeout(() => e.classList.remove('flash'), 1400);
+}
+addEventListener('keydown', (e) => {
+  if (!(e.ctrlKey || e.metaKey) || e.altKey || !app.querySelector('.turns') || document.querySelector('dialog')) return;
+  const k = e.key.toLowerCase(),
+    way = k === 'z' ? (e.shiftKey ? 'redo' : 'undo') : k === 'y' && !e.shiftKey ? 'redo' : '';
+  // The password for the giver's own copy and a pasted list aren't in the gift, so the browser looks after them.
+  if (!way || e.target === secret || e.target.matches?.('[data-loose]')) return;
+  e.preventDefault();
+  turn(way);
+});
+
+// What the other person will see, in small. It follows everything as it is typed. On a wide screen it stands beside the
+// steps, otherwise in the step Look.
+const wide = matchMedia('(min-width:1240px)');
+let sight = 'start', // which part of the gift it shows: the start, a reward (by its id) or the end
+  inFrame = '';
+const ownOf = () => ({ tint: st.tint, back: st.back });
+const previewBox = () =>
+  h('div', { className: 'preview' }, h('div', { className: 'row' }), h('div', { id: 'demo', inert: true }));
+const beside = () => h('aside', { className: 'beside', ariaLabel: tr('Preview') }, wide.matches ? previewBox() : '');
+wide.addEventListener('change', () => app.querySelector('.beside') && render());
+const see = (what) => {
+  if (sight === what) return;
+  sight = what;
+  demo();
+};
+app.addEventListener('focusin', (e) => {
+  const at = e.target.closest?.('[data-see]')?.dataset.see;
+  if (at) see(at);
+});
+const seen = (what, e) => {
+  e.dataset.see = what;
+  return e;
+};
 function demo() {
   const box = document.getElementById('demo');
   if (!box) return;
+  const fill = (s) =>
+      s.replace(/,? *\{(name|imi[eę])\}/gi, (m) => (st.who.trim() ? m.replace(/\{.*\}/, st.who.trim()) : '')),
+    r = st.rewards.find((x) => x.id === sight) || (sight === 'reward' ? st.rewards[0] : null);
+  if (sight !== 'start' && sight !== 'end' && !r) sight = 'start';
   const bar = h('div', { className: 'bar' }, h('div'));
   bar.firstChild.style.transform = 'scaleX(.35)';
-  box.replaceChildren(
-    h('h1', { textContent: st.title.trim() || 'Unwrap Quest' }),
-    st.who.trim() ? h('p', { className: 'hello', textContent: tr`Hi ${st.who.trim()}!` }) : '',
-    h('p', { className: 'intro', textContent: st.intro }),
-    bar,
-    ...st.rewards
-      .slice(0, 3)
-      .map((r, i) =>
-        h(
-          'div',
-          { className: 'key' + (i ? '' : ' now') },
-          h('b', { textContent: r.name.trim() || tr`Reward ${i + 1}` }),
-          h('small', { textContent: tr` ${0} of ${r.need} points` }),
+  const start = () => [
+      h('h1', { textContent: fill(st.title).trim() || 'Unwrap Quest' }),
+      st.who.trim() ? h('p', { className: 'hello', textContent: tr`Hi ${st.who.trim()}!` }) : '',
+      h('p', { className: 'intro', textContent: fill(st.intro) }),
+      bar,
+      ...st.rewards
+        .slice(0, 3)
+        .map((r, i) =>
+          h(
+            'div',
+            { className: 'key' + (i ? '' : ' now') },
+            h('b', { textContent: r.name.trim() || tr`Reward ${i + 1}` }),
+            h('small', { textContent: tr` ${0} of ${r.need} points` }),
+          ),
         ),
-      ),
-    h(
-      'div',
-      { className: 'games' },
       h(
         'div',
-        { className: 'gamegrid' },
-        ...picked(st)
-          .slice(0, 3)
-          .map((id) => h('div', { className: 'game' }, gameIcon(id, st), h('b', { textContent: tr(face(id, st)[0]) }))),
+        { className: 'games' },
+        h(
+          'div',
+          { className: 'gamegrid' },
+          ...picked(st)
+            .slice(0, 3)
+            .map((id) =>
+              h('div', { className: 'game' }, gameIcon(id, st), h('b', { textContent: tr(face(id, st)[0]) })),
+            ),
+        ),
+      ),
+    ],
+    opened = () => [
+      h(
+        'div',
+        { className: 'key got' },
+        h('b', { textContent: r.name.trim() || tr`Reward ${st.rewards.indexOf(r) + 1}` }),
+        h('small', { textContent: tr(' Opened') }),
+        r.type === 'file' && /^image\/(png|jpe?g|gif|webp)$/.test(r.mime) && r.data
+          ? h('img', { className: 'gift-pic', src: `data:${r.mime};base64,${r.data}`, alt: '' })
+          : h('div', {
+              className: 'big',
+              textContent:
+                (r.type === 'link' ? r.url : r.type === 'file' ? r.file : r.type === 'voice' ? '' : r.text)?.trim() ||
+                '…',
+            }),
+        r.note?.trim() ? h('p', { className: 'note', textContent: fill(r.note) }) : '',
+      ),
+    ],
+    end = () => [
+      h('h2', { textContent: st.who.trim() ? tr`That’s everything, ${st.who.trim()}!` : tr('That’s everything!') }),
+      st.finale.trim() ? h('p', { className: 'letter', textContent: fill(st.finale) }) : '',
+      st.from.trim() ? h('p', { className: 'letter sign', textContent: st.from }) : '',
+    ];
+  const key = st.theme + st.tint + st.back.length + st.back.slice(-24);
+  let place = box.querySelector(':scope > .place');
+  if (!place || inFrame !== key) place = behind(st.theme, ownOf());
+  inFrame = key;
+  box.dataset.theme = st.theme;
+  paint(box, ownOf());
+  box.replaceChildren(place, ...(sight === 'end' ? end() : r ? opened() : start()));
+  const tab = (what, label, on) => {
+    const b = btn(label, () => see(what));
+    b.setAttribute('aria-pressed', on);
+    return b;
+  };
+  box.previousElementSibling.replaceChildren(
+    h('b', { textContent: tr('Preview') }),
+    tab('start', tr('The start'), sight === 'start'),
+    tab('reward', tr('A reward'), !!r),
+    tab('end', tr('The end'), sight === 'end'),
+  );
+}
+
+// A colour and a picture of the giver's own
+const DOTS = ['#ff6b6b', '#ff9f43', '#ffd93d', '#6bcb77', '#4dd0e1', '#74a9ff', '#b388ff', '#ff8fd0'];
+function ownLook() {
+  const wearing = () => {
+      touch();
+      setTheme(st.theme, ownOf());
+      draw();
+    },
+    box = h('div'),
+    dot = (c, name) => {
+      const b = btn('', () => ((st.tint = c), wearing()), { className: 'dot', ariaLabel: name, title: name });
+      b.style.setProperty('--dot', c || 'conic-gradient(var(--ink) 50%, var(--up) 0)');
+      b.setAttribute('aria-pressed', st.tint === c);
+      return b;
+    },
+    draw = () =>
+      box.replaceChildren(
+        h('h3', { textContent: tr('Your own colour'), style: 'margin:22px 0 10px' }),
+        h(
+          'div',
+          { className: 'own-look' },
+          dot('', tr('The colour of the look')),
+          ...DOTS.map((c, i) => dot(c, tr`Colour ${i + 1}`)),
+          h('input', {
+            type: 'color',
+            value: st.tint || '#ffb950',
+            ariaLabel: tr('Another colour'),
+            title: tr('Another colour'),
+            oninput: (e) => {
+              st.tint = e.target.value;
+              touch();
+              paint(document.body, ownOf());
+            },
+            onchange: wearing,
+          }),
+        ),
+        h('h3', { textContent: tr('Your own background'), style: 'margin:22px 0 6px' }),
+        h('p', {
+          className: 'mut small',
+          textContent: tr(
+            'A photo in place of the landscape, darkened just enough to keep the texts readable. A gift with a photo is kept online, sealed.',
+          ),
+        }),
+        h(
+          'div',
+          { className: 'own-look' },
+          st.back ? h('figure', {}, h('img', { src: st.back, alt: tr('Your background') })) : '',
+          chooser(
+            st.back ? tr('Choose another photo') : tr('Choose a photo'),
+            '',
+            async ([f]) => {
+              try {
+                st.back = await photo(f, 1600, 0.78);
+              } catch (e) {
+                return say(tr`Can’t read ${f.name}.`, 'bad');
+              }
+              wearing();
+            },
+            { accept: 'image/*' },
+          ),
+          st.back ? btn(tr('Back to the landscape'), () => ((st.back = ''), wearing()), { className: 'quiet' }) : '',
+        ),
+      );
+  draw();
+  return box;
+}
+
+// The same gift for many people: a list of names and keys, and a link for each
+function crowd() {
+  const box = h('div', { className: 'crowd' }),
+    out = h('div', { id: 'links' }),
+    status = (p) => {
+      const e = h('p', { className: 'mut small', role: 'status' });
+      e.dataset.of = p.id;
+      return e;
+    };
+  const back = btn(
+      tr('Take these gifts back'),
+      (e) =>
+        run(e.target, async () => {
+          for (const p of st.people)
+            if (st.sent[p.id] > Date.now()) {
+              await takeBack(p.pen);
+              delete st.sent[p.id];
+            }
+          keep();
+          empty(out);
+          online();
+          say(tr('Taken back. In a minute the links stop working.'), 'ok');
+        }),
+      { className: 'quiet' },
+    ),
+    online = () => (back.hidden = !st.people.some((p) => st.sent[p.id] > Date.now()));
+  const draw = () => {
+    online();
+    const doubles = twice(st.people),
+      one = theirs(st),
+      list = h('textarea', {
+        className: 'short',
+        ariaLabel: tr('A list to paste'),
+        placeholder: tr('Ann; ABCD-1234\nBen; EFGH-5678'),
+        spellcheck: false,
+      });
+    list.dataset.loose = '';
+    const add = () => {
+      const more = fromList(list.value);
+      if (!more.length) return list.focus();
+      if (st.people.length + more.length > MOST) return say(tr`The list holds up to ${MOST} people.`, 'bad');
+      st.people.push(...more);
+      touch();
+      refit(box, draw);
+    };
+    const warn = h('p', { className: 'msg bad', role: 'status' }),
+      doubled = () => {
+        const n = twice(st.people).size;
+        warn.textContent = n ? tr('Two people have the same key. Only one of them can use it.') : '';
+      };
+    box.replaceChildren(
+      ...(givable(st).length > 1 && st.people.length
+        ? [
+            field(
+              tr('Everybody gets their own'),
+              '',
+              choose(
+                {
+                  get peopleFor() {
+                    return one.id;
+                  },
+                  set peopleFor(v) {
+                    st.peopleFor = v;
+                  },
+                },
+                'peopleFor',
+                Object.fromEntries(
+                  givable(st).map((r) => [r.id, r.name.trim() || tr`Reward ${st.rewards.indexOf(r) + 1}`]),
+                ),
+              ),
+            ),
+          ]
+        : []),
+      ...st.people.map((p, i) => {
+        const e = h(
+          'div',
+          { className: 'person' },
+          bind(p, 'who', touch, { ariaLabel: tr`Name ${i + 1}`, placeholder: tr('Name') }),
+          one
+            ? bind(p, 'what', () => (touch(), doubled()), {
+                ariaLabel: tr`Key or link ${i + 1}`,
+                placeholder: tr('Their own key or link, optional'),
+                autocomplete: 'off',
+                spellcheck: false,
+              })
+            : h('span'),
+          btn('×', () => drop(st.people, i, p.who || tr`Person ${i + 1}`, () => (touch(), refit(box, draw))), {
+            ariaLabel: tr`Remove person ${i + 1}`,
+          }),
+        );
+        e.dataset.key = 'person-' + p.id;
+        return e;
+      }),
+      warn,
+      h(
+        'div',
+        { className: 'row' },
+        btn(tr('Add a person'), () => {
+          if (st.people.length >= MOST) return say(tr`The list holds up to ${MOST} people.`, 'bad');
+          st.people.push(newPerson());
+          touch();
+          refit(box, draw);
+          [...box.querySelectorAll('.person')].at(-1).querySelector('input').focus();
+        }),
+      ),
+      h(
+        'details',
+        { open: !st.people.length },
+        h('summary', { textContent: tr('Paste a whole list') }),
+        h('p', {
+          className: 'mut small',
+          textContent: tr(
+            'One person in a line: the name, a semicolon and their key. Cells copied from a spreadsheet work too.',
+          ),
+        }),
+        list,
+        h('p', { style: 'margin:8px 0 0' }, btn(tr('Add them to the list'), add)),
+      ),
+      st.people.length
+        ? h(
+            'div',
+            { className: 'row', style: 'margin-top:14px' },
+            btn(tr('Make a link for each'), (e) => run(e.target, () => toAll(out, status).finally(online)), {
+              className: 'main',
+            }),
+            back,
+          )
+        : '',
+      out,
+    );
+    if (doubles.size) doubled();
+  };
+  draw();
+  return box;
+}
+async function toAll(out, status) {
+  const web = /^https?:$/.test(location.protocol),
+    made = [];
+  // Everything is looked at before the first gift goes out.
+  const all = st.people.map((p, i) => {
+    const n = p.who.trim();
+    if (!n) throw Error(tr`Person ${i + 1} has no name yet.`);
+    try {
+      return [p, toGift(giftOf(st, p))];
+    } catch (e) {
+      // A flaw of the gift itself is shown at its field, one of this person here.
+      if (!e.flaws || basics(st).length + extras(st).length) throw e;
+      throw Error(`${n}: ${e.message}`);
+    }
+  });
+  out.replaceChildren();
+  const wait = (ms) => new Promise((f) => setTimeout(f, ms));
+  for (const [i, [p, gift]] of all.entries()) {
+    say(tr`Making link ${i + 1} of ${all.length}…`);
+    const hash = isBig(gift) ? '' : await toHash(gift, st.password.trim());
+    if (hash && hash.length <= LONGEST && !st.tell) {
+      made.push([p, hash]);
+      continue;
+    }
+    if (!STORE || !web)
+      throw Error(
+        tr('These gifts are too big for a link, and from here they can’t go online. Use the published page.'),
+      );
+    const text = await toFile(gift, p.key, st.password.trim());
+    for (let k = 0; ; k++)
+      try {
+        const sent = await sendUp(text, p.pen, st.openAt && +new Date(st.openAt), () => {});
+        st.sent[p.id] = sent.until;
+        made.push([p, `#c=${sent.id}.${p.key}`]);
+        break;
+      } catch (e) {
+        // The store takes ten gifts a minute, so a long list has to wait now and then.
+        if (e.status !== 429 || k > 6) throw (keep(), e);
+        say(tr`Making link ${i + 1} of ${all.length}… The online store needs a short break.`);
+        await wait(15000);
+      }
+  }
+  st.sentAt = st.openAt;
+  keep();
+  const base = new URL(document.body.dataset.play, location.href).href.split('#')[0],
+    lines = made.map(([p, hash]) => [p, base + hash]);
+  const copied = (b, text) => async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      b().textContent = tr('Copied');
+    } catch (e) {
+      say(tr('Copying isn’t allowed here. Mark the link and press Ctrl+C.'), 'bad');
+    }
+  };
+  let whole;
+  out.replaceChildren(
+    h(
+      'div',
+      { className: 'row', style: 'margin:16px 0 12px' },
+      (whole = btn(
+        tr('Copy all links'),
+        copied(() => whole, lines.map(([p, u]) => `${p.who.trim()}: ${u}`).join('\n')),
+      )),
+      btn(tr('Save the list as a file'), () =>
+        save(
+          fileName(st.title) + '-links.txt',
+          lines.map(([p, u]) => `${p.who.trim()}: ${u}`).join('\n\n'),
+          'text/plain',
+        ),
       ),
     ),
+    ...lines.map(([p, url]) => {
+      const inp = h('input', {
+          value: url,
+          readOnly: true,
+          ariaLabel: tr`Link for ${p.who.trim()}`,
+          onfocus: () => inp.select(),
+        }),
+        b = btn(
+          tr('Copy'),
+          copied(() => b, url),
+        );
+      return h(
+        'div',
+        { className: 'person' },
+        h('b', { textContent: p.who.trim() }),
+        h('span'),
+        h('span'),
+        h('div', { className: 'row' }, inp, b),
+        st.tell ? status(p) : '',
+      );
+    }),
   );
+  if (st.tell)
+    for (const [p] of lines)
+      newsOf(p.pen, p.key).then(
+        ({ open, thanks }) => {
+          const e = out.querySelector(`[data-of="${CSS.escape(p.id)}"]`);
+          if (e)
+            e.textContent =
+              (open
+                ? tr`✓ Opened on ${new Date(open).toLocaleString(getLang(), { dateStyle: 'long', timeStyle: 'short' })}`
+                : tr('Not opened yet.')) + (thanks ? ` “${thanks}”` : '');
+        },
+        () => {},
+      );
+  unfold(out);
+  say(tr`Ready. ${lines.length} ${lines.length === 1 ? 'link' : 'links'}, one for each person.`, 'ok');
 }
 
 // The kind of a reward and the field for what is in it
@@ -411,78 +867,81 @@ function content(r, show) {
 }
 function reward(r, i) {
   const [kind, what] = inside(r);
-  const item = h(
-    'div',
-    { className: 'item' },
+  const item = seen(
+    r.id,
     h(
       'div',
-      { className: 'three' },
-      field(tr('Name'), tr('they see this'), bind(r, 'name', touch, { placeholder: tr`Reward ${i + 1}` })),
-      field(tr('Kind'), '', kind),
-      spot(
-        'need-' + r.id,
+      { className: 'item' },
+      h(
+        'div',
+        { className: 'three' },
+        field(tr('Name'), tr('they see this'), bind(r, 'name', touch, { placeholder: tr`Reward ${i + 1}` })),
+        field(tr('Kind'), '', kind),
+        spot(
+          'need-' + r.id,
+          field(
+            tr('Points'),
+            '',
+            h('input', {
+              type: 'number',
+              className: 'need',
+              min: 10,
+              step: 10,
+              value: r.need,
+              oninput: (e) => {
+                r.need = +e.target.value;
+                r.own = r.need > 0; // an empty field goes back to the recommended number
+                tally();
+                touch();
+              },
+              onblur: () => setTimeout(tally),
+            }),
+          ),
+        ),
+      ),
+      what,
+      h(
+        'div',
+        { className: 'two' },
+        withWishes(
+          field(tr('Your message'), tr('optional, shown with the reward'), bind(r, 'note', touch)),
+          r,
+          'note',
+          () => st.theme,
+          touch,
+        ),
         field(
-          tr('Points'),
+          tr('Wrapping'),
           '',
-          h('input', {
-            type: 'number',
-            className: 'need',
-            min: 10,
-            step: 10,
-            value: r.need,
-            oninput: (e) => {
-              r.need = +e.target.value;
-              r.own = r.need > 0; // an empty field goes back to the recommended number
-              tally();
-              touch();
-            },
-            onblur: () => setTimeout(tally),
+          choose(r, 'wrap', {
+            '': tr('None'),
+            scratch: tr('Scratch card'),
+            box: tr('Box to unwrap'),
+            envelope: tr('Sealed envelope'),
+            balloon: tr('Balloon to burst'),
+            chest: tr('Chest with a lock'),
+            ice: tr('Block of ice'),
           }),
         ),
       ),
-    ),
-    what,
-    h(
-      'div',
-      { className: 'two' },
-      withWishes(
-        field(tr('Your message'), tr('optional, shown with the reward'), bind(r, 'note', touch)),
-        r,
-        'note',
-        () => st.theme,
-        touch,
-      ),
-      field(
-        tr('Wrapping'),
-        '',
-        choose(r, 'wrap', {
-          '': tr('None'),
-          scratch: tr('Scratch card'),
-          box: tr('Box to unwrap'),
-          envelope: tr('Sealed envelope'),
-          balloon: tr('Balloon to burst'),
-          chest: tr('Chest with a lock'),
-          ice: tr('Block of ice'),
-        }),
-      ),
-    ),
-    st.rewards.length > 1
-      ? h(
-          'div',
-          { className: 'row' },
-          btn('↑', () => swap(i, i - 1), { disabled: !i, ariaLabel: tr`Move ${tr`Reward ${i + 1}`} ${'up'}` }),
-          btn('↓', () => swap(i, i + 1), {
-            disabled: i === st.rewards.length - 1,
-            ariaLabel: tr`Move ${tr`Reward ${i + 1}`} ${'down'}`,
-          }),
-          btn(tr('Remove'), () =>
-            drop(st.rewards, i, r.name.trim() || tr`Reward ${i + 1}`, () => {
-              touch();
-              render();
+      st.rewards.length > 1
+        ? h(
+            'div',
+            { className: 'row' },
+            btn('↑', () => swap(i, i - 1), { disabled: !i, ariaLabel: tr`Move ${tr`Reward ${i + 1}`} ${'up'}` }),
+            btn('↓', () => swap(i, i + 1), {
+              disabled: i === st.rewards.length - 1,
+              ariaLabel: tr`Move ${tr`Reward ${i + 1}`} ${'down'}`,
             }),
-          ),
-        )
-      : null,
+            btn(tr('Remove'), () =>
+              drop(st.rewards, i, r.name.trim() || tr`Reward ${i + 1}`, () => {
+                touch();
+                render();
+              }),
+            ),
+          )
+        : null,
+    ),
   );
   item.dataset.key = 'reward-' + r.id;
   item.dataset.move = '';
@@ -588,12 +1047,12 @@ function wear(id) {
   render();
 }
 
-function choose(o, k, options) {
+function choose(o, k, options, as = String) {
   const s = h(
     'select',
     {
       onchange: () => {
-        o[k] = s.value;
+        o[k] = as(s.value);
         touch();
       },
     },
@@ -691,16 +1150,16 @@ function aboutUs() {
   return box;
 }
 // Whole photos, small enough to travel
-async function photo(f) {
+async function photo(f, longest = 1100, quality = 0.82) {
   const u = URL.createObjectURL(f),
     i = new Image();
   try {
     i.src = u;
     await i.decode();
-    const k = Math.min(1, 1100 / Math.max(i.naturalWidth, i.naturalHeight)),
+    const k = Math.min(1, longest / Math.max(i.naturalWidth, i.naturalHeight)),
       c = h('canvas', { width: Math.round(i.naturalWidth * k), height: Math.round(i.naturalHeight * k) });
     c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
-    return c.toDataURL('image/jpeg', 0.82);
+    return c.toDataURL('image/jpeg', quality);
   } finally {
     URL.revokeObjectURL(u);
   }
@@ -923,16 +1382,19 @@ function heard() {
   if (STORE && st.tell && st.online > Date.now()) look();
   return box;
 }
+const isBig = (gift) =>
+  gift.songs ||
+  gift.pics ||
+  gift.photos ||
+  gift.back ||
+  gift.rewards.some((r) => r.type === 'file' || r.type === 'voice');
 // `tiny` puts a gift online that would also fit into the link, so that the link gets short.
 async function deliver(own, tiny = st.tell) {
   const gift = toGift(st),
     box = document.getElementById('link'),
     web = /^https?:$/.test(location.protocol);
   box.replaceChildren();
-  let hash =
-      gift.songs || gift.pics || gift.photos || gift.rewards.some((r) => r.type === 'file' || r.type === 'voice')
-        ? ''
-        : await toHash(gift, st.password.trim()),
+  let hash = isBig(gift) ? '' : await toHash(gift, st.password.trim()),
     file = '';
   const small = hash;
   const big = !hash || hash.length > LONGEST || (tiny && STORE && web);
@@ -1072,7 +1534,7 @@ function quick() {
   hush();
   letGo();
   setLang(st.lang);
-  setTheme(st.theme);
+  setTheme(st.theme, ownOf());
   tune(st);
   document.title = tr('Make a gift') + ' · Unwrap Quest';
   const on = (at) => {
@@ -1086,7 +1548,9 @@ function quick() {
     app,
     'minute',
     0.5,
-    minute({
+    ...minute({
+      tools: [mark, turns(), sizeBtn()],
+      beside: beside(),
       samples: trying(),
       inside: st.rewards.flatMap((r, i) =>
         st.rewards.length > 1 ? [h('h3', { textContent: r.name || tr`Reward ${i + 1}` }), ...inside(r)] : inside(r),
@@ -1111,6 +1575,7 @@ function quick() {
       },
     }),
   );
+  demo();
   scrollTo(0, y);
   focus();
   flaws.paint();
@@ -1153,7 +1618,7 @@ function render() {
     ariaLabel: tr('Password for your copy'),
     placeholder: tr('Password, optional'),
   });
-  setTheme(st.theme);
+  setTheme(st.theme, ownOf());
   const section = (at, title, text, ...c) =>
     h(
       'section',
@@ -1228,6 +1693,7 @@ function render() {
     app,
     'creator',
     1,
+    beside(),
     h(
       'div',
       { className: 'top maker' },
@@ -1236,6 +1702,8 @@ function render() {
         'div',
         { className: 'row' },
         mark,
+        turns(),
+        sizeBtn(),
         btn(tr('Manual'), () => leave().then(read), { className: 'quiet' }),
         language(),
         h('a', { className: 'small', href: document.body.dataset.play || '#', textContent: tr('Start page') }),
@@ -1285,32 +1753,37 @@ function render() {
         { className: 'pick looks', role: 'radiogroup', ariaLabel: tr('Look') },
         ...Object.keys(THEMES).map(look),
       ),
-      field(tr('Title'), tr('{name} turns into their name, here and in every message'), bind(st, 'title', touch)),
+      ownLook(),
+      seen(
+        'start',
+        field(tr('Title'), tr('{name} turns into their name, here and in every message'), bind(st, 'title', touch)),
+      ),
       withWishes(
-        field(tr('Opening message'), tr('optional'), bind(st, 'intro', touch, { className: 'short' }, 'textarea')),
+        seen(
+          'start',
+          field(tr('Opening message'), tr('optional'), bind(st, 'intro', touch, { className: 'short' }, 'textarea')),
+        ),
         st,
         'intro',
         () => st.theme,
         touch,
       ),
       withWishes(
-        field(
-          tr('Last message'),
-          tr('optional, shown when everything is open'),
-          bind(st, 'finale', touch, { className: 'short' }, 'textarea'),
+        seen(
+          'end',
+          field(
+            tr('Last message'),
+            tr('optional, shown when everything is open'),
+            bind(st, 'finale', touch, { className: 'short' }, 'textarea'),
+          ),
         ),
         st,
         'finale',
         () => st.theme,
         touch,
       ),
-      field(tr('Signed'), tr('optional, under the last message'), bind(st, 'from', touch)),
-      h('p', {
-        className: 'mut small',
-        style: 'margin:18px 0 8px',
-        textContent: tr('This is how it will look:'),
-      }),
-      h('div', { id: 'demo', inert: true }),
+      seen('end', field(tr('Signed'), tr('optional, under the last message'), bind(st, 'from', touch))),
+      wide.matches ? '' : h('div', { style: 'margin-top:18px' }, previewBox()),
     ),
     section(
       4,
@@ -1472,6 +1945,11 @@ function render() {
           tr('they can switch it'),
           choose(st, 'view', { map: tr('On a map'), '': tr('In tiles') }),
         ),
+        field(
+          tr('Size of the text'),
+          tr('they can switch it'),
+          choose(st, 'text', { 0: tr('Normal'), 1: tr('Larger'), 2: tr('Largest') }, Number),
+        ),
       ),
       check(
         tr('A final challenge before the last reward: three locks, about a minute, can be skipped'),
@@ -1568,6 +2046,14 @@ function render() {
         : '',
       heard(),
       h('div', { id: 'online' }, ...online()),
+    ),
+    section(
+      5,
+      tr('One gift for many people'),
+      tr(
+        'For a team, a class or wedding guests. Write down the names, and everybody gets a link of their own, with their name in the gift. Each person can have their own key or link in it, too.',
+      ),
+      crowd(),
     ),
     section(
       5,

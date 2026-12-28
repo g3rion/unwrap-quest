@@ -24,6 +24,11 @@ const keyOf = (s) => {
   if (!keys.has(s)) keys.set(s, `song-${++count}`);
   return keys.get(s);
 };
+// A copy of a song for undo keeps its number and its full sound.
+export const carry = (from, to) => {
+  if (SOURCE.has(from)) SOURCE.set(to, SOURCE.get(from));
+  if (keys.has(from)) keys.set(to, keys.get(from));
+};
 export const hush = () => {
   playing?.c.close();
   if (playing) playing.b.textContent = '▶';

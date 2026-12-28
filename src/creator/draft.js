@@ -98,6 +98,12 @@ export const fresh = () => ({
   pics: [],
   ownPics: false,
   photos: [], // for the jigsaw
+  tint: '', // a colour and a picture of the giver's own
+  back: '',
+  text: 0, // the size of the text, see size.js
+  people: [], // the same gift for many, see people.js
+  peopleFor: '', // the reward that is different for each
+  sent: {}, // until when the gift of each of them is online
   view: 'map', // the games lie on a map, or in tiles
   final: true, // three locks before the last reward
   kids: false, // for a child, see forChild()
@@ -261,6 +267,8 @@ export const waitOnly = (st) => ({
   id: st.id,
   title: named(st)(st.title) || 'Unwrap Quest',
   theme: st.theme,
+  tint: st.tint,
+  back: st.back,
   topics: ['general'],
   games: ['odd'],
   rewards: [],
@@ -312,6 +320,9 @@ export function toGift(st) {
     ...(st.view === 'map' && { map: true }),
     ...(st.final && { final: true }),
     ...(st.kids && { kids: true }),
+    ...(st.tint && { tint: st.tint }),
+    ...(st.back && { back: st.back }),
+    ...(st.text && { text: st.text }),
     ...(st.rest && { rest: +st.rest }),
     topics: st.topics,
     ...(easy.length && { easy }),

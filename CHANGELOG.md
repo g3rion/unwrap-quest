@@ -2,6 +2,19 @@
 
 The number is in `package.json`, and the start page shows it.
 
+## 0.10
+
+The creator got more comfortable, and one gift can go to many people.
+
+### New
+
+- **Undo and redo:** Ctrl+Z, or the arrows at the top, take back any change in the creator, not only something you removed. Ctrl+Y brings it back. The creator goes to the place and shows what has changed.
+- **The preview beside:** on a wide screen the gift stands next to the steps and changes while you type. You can look at the start, a reward and the end.
+- **Your own colour:** pick one of eight or any other in the step Look. If letters would be hard to read in it, it gets a little lighter.
+- **Your own background:** a photo in place of the landscape, also behind the glass of the countdown. It's darkened just enough to keep the texts readable.
+- **One gift for many people:** write or paste a list of names and keys in the step Send, and everybody gets a link of their own. You're told if two people have the same key.
+- **Larger text:** the two letters A at the top switch between three sizes, for you and for the person who plays. You can also pick the size for them in the step Games.
+
 ## 0.9.1
 
 Swipes on a phone do what you mean.

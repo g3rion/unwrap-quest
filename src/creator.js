@@ -2,6 +2,7 @@
 import { tr } from './shared/i18n.js';
 import './style.css';
 import { setTheme } from './shared/theme.js';
+import { textSize } from './shared/size.js';
 import './shared/lively.js';
 import { leave } from './player/loop.js';
 import { enter, back } from './shared/nav.js';
@@ -10,12 +11,14 @@ import { refresh, outdated } from './shared/newest.js';
 import { h, btn } from './shared/dom.js';
 const make = async () => {
   leave();
+  textSize();
   await creator(tryOut);
 };
 const tryOut = async (gift, waiting) => {
   const { open, board, rehearse } = await import('./player/all.js');
   open(gift, { preview: true });
-  setTheme(gift.theme, gift.kids);
+  setTheme(gift.theme, gift);
+  textSize(gift.text);
   enter(make);
   if (waiting) return rehearse(document.getElementById('app'), back);
   board(back, true);

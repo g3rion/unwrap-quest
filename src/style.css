@@ -25,7 +25,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font:
-    17px/1.5 'Segoe UI',
+    calc(17px * var(--big, 1)) / 1.5 'Segoe UI',
     system-ui,
     sans-serif;
   overflow-x: clip;
@@ -43,10 +43,10 @@ h1 {
   font-size: clamp(30px, 6vw, 46px);
 }
 h2 {
-  font-size: 25px;
+  font-size: calc(25px * var(--big, 1));
 }
 h3 {
-  font-size: 19px;
+  font-size: calc(19px * var(--big, 1));
 }
 p {
   margin: 0 0 14px;
@@ -103,7 +103,7 @@ textarea {
   color: var(--mut);
 }
 .small {
-  font-size: 14px;
+  font-size: calc(14px * var(--big, 1));
 }
 .mono {
   font-family: Consolas, ui-monospace, monospace;
@@ -207,16 +207,16 @@ main {
   font-weight: 400;
 }
 .game .ic {
-  font-size: 40px;
+  font-size: calc(40px * var(--big, 1));
   line-height: 1.15;
 }
 .game b {
-  font-size: 18px;
+  font-size: calc(18px * var(--big, 1));
   line-height: 1.2;
   text-wrap: balance;
 }
 .game .d {
-  font-size: 14px;
+  font-size: calc(14px * var(--big, 1));
   color: var(--mut);
   line-height: 1.35;
   text-wrap: balance;
@@ -351,11 +351,11 @@ main {
   flex: 1 1 0;
   max-width: 44px;
   text-transform: uppercase;
-  font-size: 15px;
+  font-size: calc(15px * var(--big, 1));
 }
 .kb button.w {
   max-width: 76px;
-  font-size: 13px;
+  font-size: calc(13px * var(--big, 1));
 }
 .tiles {
   display: grid;
@@ -419,7 +419,7 @@ main {
 }
 .vs b {
   display: block;
-  font-size: 20px;
+  font-size: calc(20px * var(--big, 1));
   line-height: 1.25;
 }
 .vs em {
@@ -500,7 +500,7 @@ main {
 .mem button {
   aspect-ratio: 1;
   padding: 0;
-  font-size: 22px;
+  font-size: calc(22px * var(--big, 1));
 }
 .mem .no {
   visibility: hidden;
@@ -605,7 +605,7 @@ pre {
   border: 0;
   color: var(--mut);
   font-weight: 400;
-  font-size: 14px;
+  font-size: calc(14px * var(--big, 1));
   text-decoration: underline;
 }
 
@@ -613,16 +613,16 @@ pre {
   padding: 7px 10px;
   background: none;
   border-color: transparent;
-  font-size: 17px;
+  font-size: calc(17px * var(--big, 1));
 }
 .live {
   position: relative;
-  font-size: 15px;
+  font-size: calc(15px * var(--big, 1));
   color: var(--mut);
   white-space: nowrap;
 }
 .live b {
-  font-size: 21px;
+  font-size: calc(21px * var(--big, 1));
   color: var(--hot);
   font-variant-numeric: tabular-nums;
 }
@@ -775,7 +775,7 @@ button:active:not(:disabled) {
   position: absolute;
   left: 14px;
   top: 6%;
-  font-size: 28px;
+  font-size: calc(28px * var(--big, 1));
   line-height: 1;
   margin-top: -6px;
   transition: top 0.9s cubic-bezier(0.3, 0.1, 0.2, 1);
@@ -795,7 +795,7 @@ button:active:not(:disabled) {
 }
 .tier b {
   display: block;
-  font-size: 30px;
+  font-size: calc(30px * var(--big, 1));
   line-height: 1.2;
 }
 .tier.t0 {
@@ -1046,7 +1046,7 @@ section h2 {
 }
 label {
   display: block;
-  font-size: 14px;
+  font-size: calc(14px * var(--big, 1));
   font-weight: 600;
   margin: 0 0 14px;
 }
@@ -1059,7 +1059,7 @@ label textarea,
 label select {
   margin-top: 5px;
   font-weight: 400;
-  font-size: 16px;
+  font-size: calc(16px * var(--big, 1));
 }
 input,
 select,
@@ -1089,7 +1089,7 @@ input[type='range'] {
   gap: 10px;
   align-items: center;
   font-weight: 400;
-  font-size: 16px;
+  font-size: calc(16px * var(--big, 1));
   margin: 0;
 }
 textarea {
@@ -1479,7 +1479,7 @@ details > div {
 .picross button {
   aspect-ratio: 1;
   padding: 0;
-  font-size: 20px;
+  font-size: calc(20px * var(--big, 1));
   color: var(--mut);
   background: var(--deep);
 }
@@ -1497,7 +1497,7 @@ details > div {
   text-align: center;
 }
 .box {
-  font-size: 74px;
+  font-size: calc(74px * var(--big, 1));
   line-height: 1;
   background: none;
   border: 0;
@@ -1632,7 +1632,7 @@ details > div {
 }
 .sets button {
   padding: 8px 12px;
-  font-size: 14px;
+  font-size: calc(14px * var(--big, 1));
 }
 .walk {
   justify-content: space-between;
@@ -1647,7 +1647,7 @@ details > div {
   background: var(--bg);
 }
 #demo h1 {
-  font-size: 26px;
+  font-size: calc(26px * var(--big, 1));
 }
 .undo {
   position: fixed;
@@ -1751,7 +1751,7 @@ details > div {
   border-radius: 0;
   background: var(--deep);
   color: var(--hot);
-  font-size: 22px;
+  font-size: calc(22px * var(--big, 1));
 }
 .sudoku .right {
   border-right-width: 2px;
@@ -1815,7 +1815,7 @@ details > div {
   border-radius: 14px;
   background-clip: content-box;
   box-shadow: inset 0 0 0 3px var(--deep);
-  font-size: 24px;
+  font-size: calc(24px * var(--big, 1));
   touch-action: none;
   cursor: grab;
   will-change: translate;
@@ -1929,7 +1929,7 @@ details > div {
   border-radius: 8px;
   background: var(--deep);
   font-weight: 700;
-  font-size: 26px;
+  font-size: calc(26px * var(--big, 1));
 }
 .merge [class^='v'] {
   color: #1d1712;
@@ -2246,7 +2246,7 @@ details > div {
 }
 .hello {
   margin: 12px 0 -4px;
-  font-size: 21px;
+  font-size: calc(21px * var(--big, 1));
   font-weight: 700;
   color: var(--hot);
 }
@@ -2274,7 +2274,7 @@ details > div {
   border-radius: 50%;
   background: var(--hot);
   color: #231702;
-  font-size: 14px;
+  font-size: calc(14px * var(--big, 1));
   font-weight: 700;
 }
 .asking > :not(.top, .how) {
@@ -2304,7 +2304,7 @@ details > div {
   border-radius: 50%;
   background: var(--card);
   font-style: normal;
-  font-size: 14px;
+  font-size: calc(14px * var(--big, 1));
   line-height: 1;
 }
 .road .ready {
@@ -2337,7 +2337,7 @@ details > div {
   z-index: 6;
   pointer-events: none;
   font-weight: 800;
-  font-size: 26px;
+  font-size: calc(26px * var(--big, 1));
   color: var(--hot);
   text-shadow: 0 2px 8px var(--bg);
 }
@@ -2349,7 +2349,7 @@ details > div {
 .letter {
   max-width: 52ch;
   margin: 16px auto 0;
-  font-size: 19px;
+  font-size: calc(19px * var(--big, 1));
 }
 .sign {
   font-style: italic;
@@ -2368,12 +2368,12 @@ details > div {
 }
 .facts b {
   display: block;
-  font-size: 27px;
+  font-size: calc(27px * var(--big, 1));
   line-height: 1.2;
   color: var(--hot);
 }
 .facts span {
-  font-size: 14px;
+  font-size: calc(14px * var(--big, 1));
   color: var(--mut);
 }
 .veil {
@@ -2432,7 +2432,7 @@ details > div {
   top: 54%;
   opacity: 0;
   font-style: normal;
-  font-size: 36px;
+  font-size: calc(36px * var(--big, 1));
   line-height: 1;
 }
 .cable.garden .hot > svg path {
@@ -2586,7 +2586,7 @@ dialog::backdrop {
 }
 .rehearse button {
   padding: 6px 11px;
-  font-size: 14px;
+  font-size: calc(14px * var(--big, 1));
 }
 
 /* The place behind the page, see scene.js. a is the farthest row of land and c the nearest. */
@@ -2784,7 +2784,7 @@ button.main:active,
 .asking h2 .ic {
   display: block;
   margin-bottom: 8px;
-  font-size: 72px;
+  font-size: calc(72px * var(--big, 1));
   line-height: 1.1;
 }
 .how {
@@ -2880,13 +2880,13 @@ section[class*='step'] {
     padding: 16px 8px 14px;
   }
   .game .ic {
-    font-size: 34px;
+    font-size: calc(34px * var(--big, 1));
   }
   .game b {
-    font-size: 16px;
+    font-size: calc(16px * var(--big, 1));
   }
   .game .d {
-    font-size: 13px;
+    font-size: calc(13px * var(--big, 1));
   }
   .dots button {
     width: 14px;
@@ -2958,7 +2958,7 @@ section[class*='step'] {
 }
 /* The bright yellow is too pale for letters on paper. */
 [data-theme='paper'] :is(.hello, .pt, .live b, .facts b, .score, .sign, .fly) {
-  color: #946200;
+  color: var(--hot-ink, #946200);
 }
 
 .brand {
@@ -3257,7 +3257,7 @@ h2 .ic {
     translate 0.15s;
 }
 .tile .ic {
-  font-size: 32px;
+  font-size: calc(32px * var(--big, 1));
 }
 .tile > .ic,
 .tile > .name {
@@ -3266,7 +3266,7 @@ h2 .ic {
     scale 0.2s;
 }
 .tile .name {
-  font-size: 15px;
+  font-size: calc(15px * var(--big, 1));
   line-height: 1.2;
   text-wrap: balance;
 }
@@ -3369,7 +3369,7 @@ h2 .ic {
 .chips button:nth-child(n) {
   padding: 4px 12px;
   border-radius: 20px;
-  font-size: 14px;
+  font-size: calc(14px * var(--big, 1));
   font-weight: 400;
 }
 .chips [aria-pressed='true'] {
@@ -3438,11 +3438,11 @@ h2 .ic {
     padding: 0 0 10px;
   }
   .tile .name {
-    font-size: 13px;
+    font-size: calc(13px * var(--big, 1));
     hyphens: auto;
   }
   .tile .ic {
-    font-size: 28px;
+    font-size: calc(28px * var(--big, 1));
   }
 }
 
@@ -3713,7 +3713,7 @@ dialog .question {
   display: block;
   margin-top: 7px;
   color: var(--bad);
-  font-size: 14px;
+  font-size: calc(14px * var(--big, 1));
   font-weight: 500;
   line-height: 1.4;
   white-space: pre-wrap;
@@ -3778,7 +3778,7 @@ section:has([data-check].bad) {
 }
 .minute .ask h2 {
   margin: 0 0 12px;
-  font-size: 21px;
+  font-size: calc(21px * var(--big, 1));
 }
 .minute .ask > select {
   margin-bottom: 14px;
@@ -3795,7 +3795,7 @@ section:has([data-check].bad) {
   gap: 4px 12px;
 }
 .takes b {
-  font-size: 19px;
+  font-size: calc(19px * var(--big, 1));
 }
 .takes input {
   width: 100%;
@@ -3815,7 +3815,7 @@ section > .takes {
   margin-top: 4px;
   padding: 4px 2px;
   color: var(--hot);
-  font-size: 14px;
+  font-size: calc(14px * var(--big, 1));
 }
 .wishlist button {
   display: block;
@@ -3871,7 +3871,7 @@ details.lines {
 }
 .pad {
   color: rgb(0 0 0 / 0.6);
-  font-size: 40px;
+  font-size: calc(40px * var(--big, 1));
 }
 .key ~ .finale {
   margin-top: 16px;
@@ -3891,7 +3891,7 @@ details.lines {
     gap: 8px;
   }
   .maker h1 {
-    font-size: 22px;
+    font-size: calc(22px * var(--big, 1));
   }
   .maker .row {
     flex: none;
@@ -3909,7 +3909,7 @@ details.lines {
   }
   .maker a::before {
     content: '⌂';
-    font-size: 26px;
+    font-size: calc(26px * var(--big, 1));
     line-height: 1;
   }
   .maker .mark:not(.bad),
@@ -4328,27 +4328,27 @@ body[data-sky='day'] .ways {
 }
 /* Gifts for children: everything to press is bigger. */
 .kids .game b {
-  font-size: 21px;
+  font-size: calc(21px * var(--big, 1));
 }
 .kids .game .ic {
-  font-size: 52px;
+  font-size: calc(52px * var(--big, 1));
 }
 .kids .game .d {
-  font-size: 16px;
+  font-size: calc(16px * var(--big, 1));
 }
 .kids .card button:not(.snd, .jig button, .disc button, .scene button, .cable button, .search button) {
   min-height: 52px;
-  font-size: 19px;
+  font-size: calc(19px * var(--big, 1));
 }
 .kids .opts button {
   padding: 20px 14px;
-  font-size: 21px;
+  font-size: calc(21px * var(--big, 1));
 }
 .kids .card :is(h3, .mut, .msg, .how li) {
-  font-size: 20px;
+  font-size: calc(20px * var(--big, 1));
 }
 .kids .card input {
-  font-size: 22px;
+  font-size: calc(22px * var(--big, 1));
 }
 
 /* Speed typing: the field lies over the text, and the text shows what was typed. */
@@ -4369,7 +4369,7 @@ body[data-sky='day'] .ways {
 }
 .sheet .typing {
   margin: 0;
-  font-size: 22px;
+  font-size: calc(22px * var(--big, 1));
 }
 .sheet textarea {
   position: absolute;
@@ -4380,7 +4380,7 @@ body[data-sky='day'] .ways {
   padding: 0;
   border: 0;
   opacity: 0;
-  font-size: 16px;
+  font-size: calc(16px * var(--big, 1));
   resize: none;
   cursor: text;
 }
@@ -4555,14 +4555,14 @@ html.reach body {
 .coupon strong {
   display: block;
   margin: 6px 0 8px;
-  font-size: 25px;
+  font-size: calc(25px * var(--big, 1));
   line-height: 1.25;
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
 .coupon p {
   margin: 0;
-  font-size: 15px;
+  font-size: calc(15px * var(--big, 1));
 }
 .coupon.used > :not(.stamp) {
   opacity: 0.45;
@@ -4580,7 +4580,7 @@ html.reach body {
   border: 4px solid;
   border-radius: 10px;
   background: #fff6;
-  font-size: 26px;
+  font-size: calc(26px * var(--big, 1));
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -4767,7 +4767,7 @@ html.reach body {
   background: none;
   color: transparent;
   caret-color: transparent;
-  font-size: 16px;
+  font-size: calc(16px * var(--big, 1));
   opacity: 0;
   pointer-events: none;
 }
@@ -4783,7 +4783,7 @@ html.reach body {
 }
 .clues h3 {
   margin: 6px 0;
-  font-size: 16px;
+  font-size: calc(16px * var(--big, 1));
 }
 .clues .hinted {
   display: block;
@@ -4794,7 +4794,7 @@ html.reach body {
   background: none;
   box-shadow: none;
   font-weight: 400;
-  font-size: 15px;
+  font-size: calc(15px * var(--big, 1));
   text-align: left;
   white-space: normal;
 }
@@ -5049,7 +5049,7 @@ html.reach body {
   border-radius: 6px;
   background: #fff8e4;
   color: #2b2110;
-  font-size: 21px;
+  font-size: calc(21px * var(--big, 1));
   box-shadow: inset 0 0 0 1px #0002;
 }
 .chested .code {
@@ -5061,7 +5061,7 @@ html.reach body {
   border-radius: 4px;
   background: #f3e6cb;
   color: #3a2a12;
-  font-size: 20px;
+  font-size: calc(20px * var(--big, 1));
   rotate: -2deg;
 }
 .ice .pool {
@@ -5190,7 +5190,7 @@ html.reach body {
     linear-gradient(170deg, var(--up), var(--card)) padding-box,
     conic-gradient(var(--hot) calc(var(--p, 0) * 360deg), var(--line) 0) border-box;
   box-shadow: 0 5px 0 var(--edge);
-  font-size: 34px;
+  font-size: calc(34px * var(--big, 1));
   transition: transform 0.15s;
 }
 .trail .game .ic svg {
@@ -5204,7 +5204,7 @@ html.reach body {
   padding: 1px 8px;
   border-radius: 9px;
   background: color-mix(in srgb, var(--card) 88%, transparent);
-  font-size: 15px;
+  font-size: calc(15px * var(--big, 1));
   line-height: 1.25;
 }
 .trail .game .d,
@@ -5219,7 +5219,7 @@ html.reach body {
   border-radius: 12px;
   background: var(--hot);
   color: #231702;
-  font-size: 14px;
+  font-size: calc(14px * var(--big, 1));
 }
 .trail .game .pt:empty {
   display: none;
@@ -5257,7 +5257,7 @@ html.reach body {
   border: 3px solid var(--hot);
   background: var(--card);
   font-style: normal;
-  font-size: 38px;
+  font-size: calc(38px * var(--big, 1));
 }
 .trail .stop b {
   background: var(--hot);
@@ -5294,7 +5294,7 @@ html.reach body {
 }
 .pin b {
   rotate: 45deg;
-  font-size: 16px;
+  font-size: calc(16px * var(--big, 1));
   line-height: 1;
 }
 .any {
@@ -5311,7 +5311,7 @@ html.reach body {
   }
   .trail .game b,
   .trail .stop b {
-    font-size: 13px;
+    font-size: calc(13px * var(--big, 1));
     padding: 1px 5px;
   }
 }
@@ -5338,7 +5338,7 @@ html.reach body {
   border-radius: 6px;
   background: var(--deep);
   color: var(--ink);
-  font-size: 19px;
+  font-size: calc(19px * var(--big, 1));
   user-select: none;
 }
 .key .peek .hid {
@@ -5377,7 +5377,7 @@ html.reach body {
   margin: 14px 0 6px;
 }
 .locks i {
-  font-size: 40px;
+  font-size: calc(40px * var(--big, 1));
   font-style: normal;
   line-height: 1.1;
 }
@@ -5411,7 +5411,7 @@ html.reach body {
   background: radial-gradient(circle, color-mix(in srgb, var(--hot) 45%, transparent), transparent 68%);
   box-shadow: none;
   color: var(--hot);
-  font-size: 32px;
+  font-size: calc(32px * var(--big, 1));
   animation: call 0.7s ease-in-out infinite alternate;
 }
 .nine {
@@ -5422,7 +5422,7 @@ html.reach body {
 }
 .nine button {
   min-height: 78px;
-  font-size: 25px;
+  font-size: calc(25px * var(--big, 1));
 }
 .nine .got {
   background: color-mix(in srgb, var(--ok) 35%, var(--deep));
@@ -5460,7 +5460,7 @@ html.reach body {
   .key .peek span {
     width: 23px;
     height: 32px;
-    font-size: 17px;
+    font-size: calc(17px * var(--big, 1));
   }
   .key .peek .sep {
     width: 8px;
@@ -5525,7 +5525,7 @@ html.reach body {
 /* Finished gifts to play before making one */
 .try h2 {
   margin: 0 0 4px;
-  font-size: 21px;
+  font-size: calc(21px * var(--big, 1));
 }
 .try > p {
   margin: 0 0 14px;
@@ -5554,7 +5554,7 @@ html.reach body {
 .sample p {
   margin: 0;
   color: color-mix(in srgb, var(--ink) 75%, var(--mut));
-  font-size: 15px;
+  font-size: calc(15px * var(--big, 1));
   line-height: 1.4;
 }
 .sample button {
@@ -5617,4 +5617,270 @@ html.reach body {
 .steady body {
   user-select: none;
   -webkit-user-select: none;
+}
+
+/* Larger text, picked with the two letters A (see size.js). Boards of games are pictures, and their letters fit them. */
+[data-text='1'] {
+  --big: 1.18;
+}
+[data-text='2'] {
+  --big: 1.38;
+}
+.size {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 1px;
+  line-height: 1;
+}
+.size i {
+  font-style: normal;
+  font-size: 13px;
+}
+.size b {
+  font-size: 19px;
+}
+.size[data-on='1'] b {
+  font-size: 23px;
+}
+.size[data-on='2'] b {
+  font-size: 27px;
+}
+.size:not([data-on='0']) b {
+  color: var(--hot);
+}
+[data-theme='paper'] .size:not([data-on='0']) b {
+  color: var(--hot-ink, #946200);
+}
+
+/* The giver's own picture behind the page, with as much of the page's colour over it as the letters need. */
+.mine > img,
+img.mine {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.place.mine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--bg) var(--veil, 80%), transparent);
+}
+.wall > img.mine {
+  filter: brightness(calc(0.45 + var(--g) * 0.55));
+}
+
+/* The gift beside the creator, where the window is wide enough */
+.beside {
+  display: none;
+}
+.preview .row {
+  margin-bottom: 10px;
+  gap: 6px;
+}
+.preview .row b {
+  margin-right: auto;
+  font-size: calc(15px * var(--big, 1));
+}
+.preview .row button {
+  padding: 6px 12px;
+  font-size: calc(14px * var(--big, 1));
+}
+.preview [aria-pressed='true'] {
+  border-color: var(--hot);
+}
+.turns {
+  display: inline-flex;
+}
+.turn {
+  padding: 7px 8px;
+}
+.turn svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.turn:disabled {
+  opacity: 0.3;
+}
+#demo .sky {
+  opacity: 0.3;
+}
+#demo .gamegrid {
+  gap: 8px;
+}
+#demo .game {
+  padding: 12px 6px;
+}
+#demo .game b {
+  font-size: 13px;
+  hyphens: auto;
+}
+.own-look ~ .own-look {
+  margin-bottom: 18px;
+}
+.crowd > * + * {
+  margin-top: 12px;
+}
+.crowd > .person + .person {
+  margin-top: 0;
+}
+.crowd .msg:empty {
+  display: none;
+}
+#demo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+#demo > .place {
+  position: absolute;
+  height: 100%;
+}
+#demo > .place .land {
+  height: 40%;
+  min-height: 0;
+}
+#demo .facts {
+  margin-top: 14px;
+}
+@media (min-width: 1240px) {
+  #app:has(> .beside) {
+    max-width: 1320px;
+    padding-right: 418px;
+  }
+  #app:has(> .beside) .top h1 {
+    font-size: calc(34px * var(--big, 1));
+    white-space: nowrap;
+  }
+  #app:has(> .beside) .top .row {
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .beside {
+    display: block;
+    float: right;
+    position: sticky;
+    top: 20px;
+    width: 370px;
+    margin: 0 -400px 0 30px;
+  }
+  .beside #demo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 480px;
+    max-height: calc(100vh - 110px);
+  }
+}
+
+/* An own colour and picture, and the list of people */
+.own-look {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+}
+.own-look .dot {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--dot);
+}
+.own-look .dot[aria-pressed='true'] {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.own-look input[type='color'] {
+  width: 56px;
+  height: 40px;
+  padding: 4px;
+  cursor: pointer;
+}
+.own-look figure {
+  margin: 0;
+}
+.own-look figure img {
+  display: block;
+  width: 150px;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.person {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr auto;
+  gap: 8px;
+  align-items: start;
+  margin-bottom: 8px;
+}
+.person > p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.person .row {
+  grid-column: 1 / -1;
+  flex-wrap: nowrap;
+}
+@media (max-width: 560px) {
+  .person {
+    grid-template-columns: 1fr auto;
+  }
+  .person > input:nth-of-type(2) {
+    grid-column: 1;
+  }
+  .person > button {
+    grid-area: 1 / 2 / span 2;
+    height: 100%;
+  }
+}
+.flash {
+  animation: flash 1.4s;
+}
+@keyframes flash {
+  0%,
+  60% {
+    outline: 3px solid var(--hot);
+    outline-offset: 3px;
+  }
+  100% {
+    outline: 3px solid transparent;
+    outline-offset: 3px;
+  }
+}
+#demo * {
+  animation: none !important;
+}
+@media (max-width: 560px) {
+  .maker {
+    flex-wrap: wrap;
+  }
+  .maker h1 {
+    flex: 1 1 100%;
+  }
+  .maker .row {
+    flex: 1;
+    justify-content: space-between;
+  }
+}
+/* On a phone the line with the score, the sound and the way out has no room to grow. */
+@media (max-width: 560px) {
+  [data-text] .game-card > .top .row {
+    --big: 1;
+    font-size: 17px;
+  }
+}
+@media (max-width: 560px) {
+  .preview .row b {
+    flex: 1 1 100%;
+  }
 }

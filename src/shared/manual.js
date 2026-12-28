@@ -1,3 +1,4 @@
+import { sizeBtn } from './size.js';
 import { tr } from './i18n.js';
 import { h, btn } from './dom.js';
 import { icon } from './icons.js';
@@ -17,7 +18,7 @@ export const GIVER = [
   ],
   [
     '2. Look',
-    'Pick a theme, type their name, and write a message for the start and one for the end. {name} in a text turns into their name.',
+    'Pick a theme, type their name, and write a message for the start and one for the end. {name} in a text turns into their name. You can also take a colour and a background photo of your own. On a wide screen the preview stands beside, and it changes while you type.',
     'look',
   ],
   [
@@ -43,12 +44,12 @@ export const GIVER = [
   ],
   [
     '6. Send',
-    'Press Try it and play a round yourself. Then make a link, or a file they open on the start page, under Open a gift. Files, pictures and songs don’t fit into a link, so such a gift is sealed and kept online until 90 days after it can be opened. A short link comes with a QR code that you can print on a card. If you want to know when the gift is opened, tick that here: they are told, and they can write back. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well.',
+    'Press Try it and play a round yourself. Then make a link, or a file they open on the start page, under Open a gift. Files, pictures and songs don’t fit into a link, so such a gift is sealed and kept online until 90 days after it can be opened. A short link comes with a QR code that you can print on a card. If you want to know when the gift is opened, tick that here: they are told, and they can write back. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well. If many people should get the same gift, write a list of names: everybody gets a link of their own, and if you like, a key of their own.',
     'send',
   ],
   [
     'Good to know',
-    'Everything stays in this browser until you make the link. What goes online is sealed, and only the link opens it. Whoever has the link or the file and the password can open the gift. The questions and answers in the games follow the language of the gift, and you can pick another one in the step Questions and music.',
+    'Everything stays in this browser until you make the link. What goes online is sealed, and only the link opens it. Whoever has the link or the file and the password can open the gift. Every change can be undone with Ctrl+Z or the arrows at the top. The questions and answers in the games follow the language of the gift, and you can pick another one in the step Questions and music.',
     'key',
   ],
 ];
@@ -119,7 +120,7 @@ export const manual = (title, parts, start, go, extra) => {
         if (Math.abs(x) > 50 && Math.abs(x) > 2 * Math.abs(y)) show(at + (x < 0 ? 1 : -1));
       },
     },
-    h('div', { className: 'top' }, h('h1', { textContent: title }), skip),
+    h('div', { className: 'top' }, h('h1', { textContent: title }), h('div', { className: 'row' }, sizeBtn(), skip)),
     extra,
     h('div', { className: 'card slides' }, ...slides),
     h('div', { className: 'pager' }, prev, h('div', { className: 'dots' }, ...dots), next),
