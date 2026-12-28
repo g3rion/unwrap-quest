@@ -203,6 +203,24 @@ proxy ?? it goes there so you don't have to
 nmap ?? it knocks on every port
 debug ?? hunting insects in code
 crypt ?? a place for the dead, or the start of a secret
+[tech/ai]
+robot ?? a machine that may bring you coffee one day
+prompt ?? what you type to a chatbot
+model ?? it learns from data, or walks down a runway
+vector ?? an arrow with a length, or a list of numbers
+agent ?? it acts for you, or has a licence to kill
+learn ?? what machines do with data
+brain ?? neural networks were modelled on it
+neuron ?? a tiny part of a network
+chatbot ?? it answers at three in the morning
+[tech/ai+]
+layer ?? networks have many, and so do cakes
+epoch ?? one pass through all the data
+batch ?? a handful of examples, or of cookies
+tensor ?? a box of numbers with many dimensions
+gradient ?? it shows which way is downhill
+softmax ?? it turns scores into probabilities
+dropout ?? it switches neurons off, or leaves school
 [gym]
 squat ?? the reason stairs hurt tomorrow
 deadlift ?? pick it up, put it down

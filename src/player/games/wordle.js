@@ -1,15 +1,17 @@
 import { tr } from '../../shared/i18n.js';
 import { h, btn, rnd } from '../../shared/dom.js';
-import { P, known, draw, inPolish } from '../state.js';
+import { P, known, draw, fitting, inPolish } from '../state.js';
 import { was, start } from '../match.js';
 import { about } from '../category.js';
 import { plain, POLISH } from '../../shared/text.js';
 import { move, calm, fx } from '../fx.js';
 import { later, setKeys } from '../loop.js';
-const WG = [100, 100, 95, 85, 70, 50];
 
 export default function wordle(u) {
-  const it = draw('wordle', 1, ((l) => (l.length ? l : P.wordle))(P.wordle.filter((x) => x.w.length === 5)))[0],
+  const WG = u.by([100, 100, 100, 95, 85, 70, 50], [100, 100, 95, 85, 70, 50], [100, 95, 85, 70, 50, 30]),
+    five = (x) => x.w.length === 5,
+    long = (x) => [6, 7].includes(x.w.length),
+    it = draw('wordle', 1, fitting('wordle', 'wordle', 1, u.by(five, five, long)))[0],
     { w, hint } = it,
     n = w.length,
     rows = [],
@@ -23,7 +25,7 @@ export default function wordle(u) {
   const grid = h('div', { className: 'wgrid' }),
     kb = h('div', { className: 'kb' }),
     K = {};
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < WG.length; i++) {
     const row = h('div', { className: 'wrow' }, ...Array.from({ length: n }, () => h('span')));
     rows.push(row);
     grid.append(row);
@@ -34,7 +36,7 @@ export default function wordle(u) {
     if (cur.length > n) u.say(tr`“${cur}” is ${cur.length - n} too long. The word has ${n} letters.`, 'bad');
   };
   const key = (c) => {
-    if (u.over() || r > 5) return;
+    if (u.over() || r >= WG.length) return;
     u.say('');
     if (c === 'del') cur = cur.slice(0, -1);
     else if (c === 'enter') {
@@ -82,7 +84,7 @@ export default function wordle(u) {
         return u.end(WG[r] - cost, tr`The word was ${w.toUpperCase()}.`, n * 130 + 350);
       }
       cur = '';
-      if (++r > 5) return u.end(0, tr`The word was ${w.toUpperCase()}.`, n * 130 + 350);
+      if (++r >= WG.length) return u.end(0, tr`The word was ${w.toUpperCase()}.`, n * 130 + 350);
       u.set(WG[r] - cost);
       later(u.slip, calm ? 0 : n * 130 + 200);
     } else if (cur.length < n + 8) {
@@ -90,7 +92,7 @@ export default function wordle(u) {
       const t = rows[r].children[cur.length - 1];
       t && move(t, [{ transform: 'scale(1.18)' }, { transform: 'none' }], 110);
     }
-    if (r < 6) paint();
+    if (r < WG.length) paint();
   };
   for (const line of ['qwertyuiop', 'asdfghjkl', '>zxcvbnm<', ...(tails ? [POLISH] : [])])
     kb.append(

@@ -1,16 +1,16 @@
 import { art } from '../../shared/art.js';
 import { tr } from '../../shared/i18n.js';
-import { h, btn, rnd } from '../../shared/dom.js';
-import { D } from '../state.js';
+import { h, rnd } from '../../shared/dom.js';
 import { later, setKeys } from '../loop.js';
 import { swipes } from '../swipe.js';
+import { dpad, wayOf } from '../pad.js';
 import { move as animate, fx } from '../fx.js';
 const N = 13,
   GOAL = 12,
   FOOD = ['Apple', 'Strawberry', 'Cherries', 'Grapes', 'Orange'];
 
 export default function snake(u) {
-  const speed = { easy: 210, hard: 120 }[D.level] || 160;
+  const speed = { easy: 210, hard: 120 }[u.level] || 160;
   let body,
     dir,
     turns,
@@ -111,46 +111,14 @@ export default function snake(u) {
       later(tick, 60);
     } else turns.push([x, y]);
   };
-  const WAY = {
-    ArrowLeft: [-1, 0],
-    ArrowRight: [1, 0],
-    ArrowUp: [0, -1],
-    ArrowDown: [0, 1],
-    a: [-1, 0],
-    d: [1, 0],
-    w: [0, -1],
-    s: [0, 1],
-  };
   setKeys((e) => {
-    const w = WAY[e.key];
+    const w = wayOf(e);
     if (!w) return;
     e.preventDefault();
     steer(...w);
   });
   const hold = swipes(u.body, steer, { turns: true });
-  const pad = (t, name, x, y, area) => {
-    const b = btn(t, (e) => e.detail === 0 && steer(x, y), {
-      ariaLabel: name,
-      onpointerdown: (e) => {
-        e.preventDefault();
-        steer(x, y);
-      },
-    });
-    b.style.gridArea = area;
-    return b;
-  };
-  u.body.append(
-    info,
-    pen,
-    h(
-      'div',
-      { className: 'dpad' },
-      pad('▲', tr('Up'), 0, -1, 'u'),
-      pad('◀', tr('Left'), -1, 0, 'l'),
-      pad('▶', tr('Right'), 1, 0, 'r'),
-      pad('▼', tr('Down'), 0, 1, 'd'),
-    ),
-  );
+  u.body.append(info, pen, dpad(steer));
   document.activeElement?.blur();
   u.say(tr('Use the arrows, or swipe, to start.'));
   reset();

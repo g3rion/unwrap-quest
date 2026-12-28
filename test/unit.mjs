@@ -1,3 +1,11 @@
+import { press, solve as darken } from '../src/player/lights-rules.js';
+import { SHAPES as FIGURES, finish } from '../src/player/stroke-shapes.js';
+import { mixed, near, track, move as slip } from '../src/player/slide-rules.js';
+import { maze, steps } from '../src/player/maze-rules.js';
+import { fleet, ring } from '../src/player/ships-rules.js';
+import { riddle, solutions as answers } from '../src/player/riddle-rules.js';
+import { start as tower, next as onward, move as shifted } from '../src/player/hanoi-rules.js';
+import { deal as peaks } from '../src/player/peaks-rules.js';
 import { history } from '../src/creator/history.js';
 import { fromList, giftOf, twice } from '../src/creator/people.js';
 import { shades, light, tintOf, backOf } from '../src/shared/own.js';
@@ -26,6 +34,7 @@ import {
   readDraft,
   toGift,
   restored,
+  guardOf,
   forChild,
 } from '../src/creator/draft.js';
 import { tr, setLang } from '../src/shared/i18n.js';
@@ -48,7 +57,10 @@ import { push } from '../src/player/push.js';
 import { STAGES, gone } from '../src/player/glass.js';
 import { read, simpler, fix, follow, cmd } from '../src/player/match.js';
 import store, { idOf } from '../store/worker.js';
-import { sealText, openText } from '../src/shared/seal.js';
+import { shelfFor } from './shelf.mjs';
+import { same, markOf, proofOf } from '../src/shared/guard.js';
+import { sealText, openText, strongWord } from '../src/shared/seal.js';
+import { squeeze, unsqueeze } from '../src/shared/bytes.js';
 import { calendar } from '../src/shared/calendar.js';
 import { steam } from '../src/shared/steam.js';
 import {
@@ -70,6 +82,7 @@ import { deck } from '../src/player/deck.js';
 import { others } from '../src/player/countries.js';
 import { GIVER, PLAYER } from '../src/shared/manual.js';
 import { HOW } from '../src/shared/how.js';
+import { CHANGES } from '../src/shared/levels.js';
 import * as state from '../src/player/state.js';
 import { ICON } from '../src/shared/icons.js';
 import { GAMES, GROUPS, LOOKS } from '../src/shared/games.js';
@@ -257,22 +270,19 @@ assert.ok(read('golden key', ['Key'], []).ok && read('some keys', ['Key'], []).o
 assert.ok(read('Harry Potter and the Goblet of Fire', ['Harry Potter'], []).ok);
 assert.ok(!read('monkey', ['Key'], []).ok && !read('hot dog', ['Dog'], []).ok);
 assert.ok(!read('northern Ireland', ['Ireland'], [], false).ok);
+// A small file that unpacks into something huge is refused, and a suggested password is strong and always different.
+{
+  const zeros = await squeeze(new Uint8Array(3e6));
+  assert.equal((await unsqueeze(zeros)).length, 3e6);
+  await assert.rejects(unsqueeze(zeros, 1e6), /too big/);
+  const words = Array.from({ length: 50 }, strongWord);
+  assert.ok(words.every((w) => /^[a-hjkmnp-z2-9]{4}(-[a-hjkmnp-z2-9]{4}){2}$/.test(w)));
+  assert.equal(new Set(words).size, 50);
+}
 // The online store: only the giver can change a gift, only sealed gifts get in, and it can't be filled up
 {
-  const kept = new Map(),
-    env = {
-      SITES: 'https://here.example',
-      GIFTS: {
-        get: async (k) => kept.get(k)?.value ?? null,
-        getWithMetadata: async (k) => ({ value: kept.get(k)?.value ?? null, metadata: kept.get(k)?.metadata }),
-        put: async (k, value, o) => void kept.set(k, { value, ...o }),
-        delete: async (k) => void kept.delete(k),
-        list: async () => ({
-          keys: [...kept].map(([name, x]) => ({ name, metadata: x.metadata })),
-          list_complete: true,
-        }),
-      },
-    },
+  const shelf = shelfFor('https://here.example'),
+    { env } = shelf,
     pen = newKey(),
     id = await idOf(pen),
     key = newKey(),
@@ -314,11 +324,11 @@ assert.ok(!read('northern Ireland', ['Ireland'], [], false).ok);
   // The way back: opened once, a sealed answer, and only the giver can read them
   const back = (method, part, body, headers) => ask(method, body, headers, `/${id}/${part}`);
   const told = async () => (await back('GET', 'news')).json();
-  assert.deepEqual(await told(), { open: 0, thanks: '' });
+  assert.deepEqual(await told(), { open: 0, thanks: '', wrong: 0 });
   assert.equal((await back('POST', 'open')).status, 200);
   const { open } = await told();
   assert.ok(Math.abs(open - now) < 5);
-  kept.get(id + '/open').value = '5';
+  env.GIFT.open(id).storage.data.set('open', 5);
   await back('POST', 'open');
   assert.equal((await told()).open, 5, 'the first time counts');
   assert.equal((await back('PUT', 'thanks', 'Thank you!')).status, 415, 'only sealed');
@@ -329,14 +339,100 @@ assert.ok(!read('northern Ireland', ['Ireland'], [], false).ok);
   assert.equal((await back('POST', 'open', null, { origin: 'https://other.example' })).status, 403);
   assert.equal((await back('GET', 'thanks')).status, 405);
   assert.equal((await ask('POST', null, {}, `/${'a'.repeat(22)}/open`)).status, 404, 'no such gift');
-  kept.set('other', { metadata: { size: 260 * 1024 * 1024, at: now } });
-  assert.equal((await ask('PUT', text)).status, 507, 'too much in one day');
-  kept.set('other', { metadata: { size: 260 * 1024 * 1024, at: now - 2 * 86400 } });
+  const MB = 1024 * 1024;
+  // Bigger than one part, and then smaller again
+  const large = text.slice(0, -2) + 'A'.repeat(2.5 * MB) + text.slice(-2);
+  assert.equal((await ask('PUT', large)).status, 200);
+  assert.equal(await (await ask('GET')).text(), large);
   assert.equal((await ask('PUT', text)).status, 200);
+  assert.equal(await (await ask('GET')).text(), text);
+  assert.ok(!env.GIFT.open(id).storage.data.has('part1'), 'nothing is left of the bigger one');
+  shelf.fill(1000 * MB);
+  assert.equal((await ask('PUT', text)).status, 507, 'too much in one day');
+  shelf.fill(1000 * MB, { at: now - 2 * 86400 });
+  assert.equal((await ask('PUT', text)).status, 200);
+  shelf.fill(4500 * MB, { at: now - 2 * 86400 });
+  assert.equal((await ask('PUT', text)).status, 507, 'no room at all');
+  shelf.fill(4500 * MB, { until: now - 60 });
+  assert.equal((await ask('PUT', text)).status, 200, 'a gift past its last day takes no room');
+  const mine = [...env.SHELF.open('all').storage.data.values()].find((x) => x.who).who;
+  shelf.fill(300 * MB, { who: mine });
+  assert.equal((await ask('PUT', text)).status, 507, 'one connection fills the store');
+  assert.equal((await ask('PUT', text, { 'cf-connecting-ip': '1.2.3.4' })).status, 200, 'others still can');
+  assert.ok(!JSON.stringify([...env.SHELF.open('all').storage.data]).includes('1.2.3.4'), 'the address is kept');
+  shelf.empty();
   assert.equal((await ask('DELETE')).status, 200);
-  assert.ok(!kept.has(id + '/open') && !kept.has(id + '/thanks'), 'the answers go with the gift');
+  assert.equal(env.GIFT.open(id).storage.data.size, 0, 'the answers go with the gift');
+  assert.ok(!env.SHELF.open('all').storage.data.has(id));
   await assert.rejects(openHash(`#c=${id}.${key}`, load), (e) => e.stored && e.missing === id);
   assert.equal((await ask('OPTIONS')).headers.get('access-control-allow-origin'), env.SITES);
+  // A question first. The store gives nothing away without the right answer, and after ten wrong ones not even then.
+  {
+    const word = same('Żółta Łódź 12'),
+      guard = { 'x-mark': await markOf(key, word), 'x-ask': await sealText(key, '{"q":"Which boat?","pin":0}') },
+      locked = await toFile(gift, key, word),
+      read = async (url, headers) => {
+        const r = await store.fetch(new Request(url, { headers }), env);
+        if (!r.ok) throw Object.assign(Error(String(r.status)), { body: await r.text() });
+        return r.text();
+      },
+      link = `#c=${id}.${key}`,
+      seen = [],
+      says = (...words) => {
+        seen.length = 0;
+        return async (wrong, about) => (seen.push([wrong, about.q, about.left]), words.shift());
+      };
+    assert.equal(word, 'zoltalodz12');
+    assert.equal((await ask('PUT', locked, { ...guard, 'x-ask': 'Which boat?' })).status, 415, 'the store reads it');
+    assert.equal((await (await ask('PUT', locked, guard)).json()).guard, true);
+    assert.ok(!shelf.texts().some((t) => t.includes('boat') || t.includes(word)), 'the store knows the question');
+    const first = await ask('GET');
+    assert.equal(first.status, 401);
+    assert.ok(!(await first.text()).includes('keyhunt'), 'the gift got out');
+    assert.equal((await told()).wrong, 0, 'only looking is not a try');
+    assert.equal((await openHash(link, read, says('red', 'żółta łódź  12'))).rewards[0].text, 'SECRET-KEY');
+    assert.deepEqual(seen, [
+      [false, 'Which boat?', 10],
+      [true, 'Which boat?', 9],
+    ]);
+    assert.equal((await told()).wrong, 1);
+    // Many guesses at the same moment count one by one.
+    const many = await Promise.all(Array.from({ length: 30 }, () => ask('GET', null, { 'x-proof': 'guess' })));
+    assert.equal(many.filter((r) => r.status === 401).length, 8);
+    assert.equal((await told()).wrong, 10);
+    await assert.rejects(openHash(link, read, says('żółta łódź 12')), /has locked itself/);
+    const proof = { 'x-proof': await proofOf(key, word) };
+    assert.equal((await ask('GET', null, proof)).status, 423);
+    assert.equal((await ask('POST', null, { 'x-pen': newKey() }, `/${id}/again`)).status, 403);
+    assert.equal((await ask('POST', null, {}, `/${id}/again`)).status, 200);
+    assert.equal((await ask('GET', null, proof)).status, 200);
+    // Somebody with a wrong key can't even read the question.
+    await assert.rejects(openHash(`#c=${id}.${newKey()}`, read, says('x')), /don’t fit together/);
+    // Sent again without a question
+    await ask('PUT', text);
+    assert.equal((await ask('GET')).status, 200);
+  }
+  // On its last day a gift deletes itself.
+  await ask('PUT', text);
+  assert.equal(Math.round((env.GIFT.open(id).storage.at / 1000 - now) / 86400), 90);
+  await env.GIFT.open(id).alarm();
+  assert.equal((await ask('GET')).status, 404);
+  assert.deepEqual(shelf.ids(), []);
+  // A gift from before 0.11.1, when they were in Workers KV
+  const old = new Map([
+    [id, { value: new TextEncoder().encode(text).buffer, metadata: { until: Math.floor(now) + 40 * 86400 } }],
+    [id + '/open', { value: '7' }],
+  ]);
+  env.GIFTS = {
+    get: async (k) => old.get(k)?.value ?? null,
+    getWithMetadata: async (k) => ({ value: null, metadata: null, ...old.get(k) }),
+    delete: async (k) => void old.delete(k),
+  };
+  assert.equal(await (await ask('GET')).text(), text);
+  assert.equal(Math.round((env.GIFT.open(id).storage.at / 1000 - now) / 86400), 40, 'it keeps its last day');
+  assert.equal((await told()).open, 7);
+  assert.equal((await ask('DELETE')).status, 200);
+  assert.equal((await ask('GET')).status, 404);
 }
 // Typing: one letter too many is one mistake, and the rest still counts as right
 {
@@ -373,6 +469,7 @@ assert.ok(!read('northern Ireland', ['Ireland'], [], false).ok);
 // The player's manual keeps the secrets
 assert.doesNotMatch(JSON.stringify(PLAYER), /way out|double|secret|word|slowly/i);
 assert.deepEqual(Object.keys(HOW).sort(), Object.keys(GAMES).sort());
+assert.deepEqual(Object.keys(CHANGES).sort(), Object.keys(GAMES).sort());
 // Every game is in one group, and every game and topic has an icon
 assert.deepEqual(
   Object.values(GROUPS)
@@ -571,6 +668,9 @@ for (const f of readdirSync('test').filter((f) => f.startsWith('sent-'))) {
     state.open(g, { preview: true });
     assert.ok(state.P.quick.length >= 10 && state.rest() === 60 && g.topics.every((t) => t in TOPICS), f);
     assert.ok(g.games.length > 30, 'a game was renamed or removed');
+    // Gifts from before 0.12 have one level for everything, and their games stay as they were.
+    if (!g.levels) assert.equal(state.by('pairs', 1, 2, 3), 2, f);
+    else assert.deepEqual([state.by('pairs', 1, 2, 3), state.by('crit', 1, 2, 3)], [3, 1], f);
     // Gifts from before 0.6 keep their English questions.
     assert.equal(
       state.P.dive.some((d) => d.q.startsWith('Wymień')),
@@ -583,6 +683,22 @@ for (const f of readdirSync('test').filter((f) => f.startsWith('sent-'))) {
     assert.equal(toGift(st).rewards[0].text, 'AAAA-BBBB', f);
   }
 }
+// A level for each game: the gift holds one for all of them and the exceptions, and the hard questions follow it
+{
+  const st = fresh();
+  st.rewards[0].text = 'X';
+  Object.assign(st, {
+    level: 'hard',
+    levels: { crit: 'easy', mines: 'hard' },
+    topics: ['tech'],
+    subs: { tech: ['ai'] },
+  });
+  tune(st);
+  const g = toGift(st);
+  assert.deepEqual([g.level, g.levels], ['hard', { crit: 'easy' }]);
+  state.open(g, { preview: true });
+  assert.deepEqual([state.levelOf('crit'), state.levelOf('quick')], ['easy', 'hard']);
+}
 // The glass before the opening date only ever loses pieces
 {
   let was = -1;
@@ -592,24 +708,27 @@ for (const f of readdirSync('test').filter((f) => f.startsWith('sent-'))) {
   }
   assert.equal(gone(0), 1);
 }
-// Recommended points follow the number of games, for every number of games and up to six rewards
+// Recommended points follow the number of games, for every number of games and up to thirty rewards
 setLang('en');
 const ids = Object.keys(GAMES);
 for (let n = 1; n <= ids.length; n++)
-  for (let k = 1; k <= 6; k++) {
+  for (const k of [1, 2, 3, 4, 5, 6, 10, 12, 20, 30]) {
     const st = fresh();
     st.off = ids.slice(n);
     st.rewards = Array.from({ length: k }, () => ({ ...newReward(), text: 'x' }));
     tune(st);
     const need = st.rewards.map((r) => r.need);
     assert.deepEqual(basics(st), [], `${n} games, ${k} rewards: ${need}`);
-    assert.ok(need[0] >= 10 && need.at(-1) <= Math.max(k * 10, n * 55));
+    assert.ok(
+      need[0] >= 1 && need.at(-1) <= n * 55 && need.every((x, i) => !i || x > need[i - 1]),
+      `${n}, ${k}: ${need}`,
+    );
   }
 {
   const st = fresh();
   setLang('en');
   tune(st);
-  assert.equal(st.rewards[0].need, 1400);
+  assert.equal(st.rewards[0].need, 1900);
   st.off = ids.slice(20);
   setLang('en');
   tune(st);
@@ -671,6 +790,7 @@ for (const x of [
   ...Object.values(THEMES).flatMap((x) => [x.name, x.title, x.intro]),
   ...Object.values(LOOKS).flatMap((l) => Object.values(l).flat()),
   ...Object.values(HOW).flat(),
+  ...Object.values(CHANGES),
   ...[...GIVER, ...PLAYER].flatMap((x) => x.slice(0, 2)),
   ...Object.values(TOPICS),
   ...Object.values(SUBS).flatMap((x) => Object.values(x)),
@@ -696,8 +816,7 @@ for (const x of [
   all.add(x);
 for (const s of Object.values(SAMPLES))
   for (const x of [
-    s.name,
-    s.about,
+    ...(s.name ? [s.name, s.about] : []),
     s.title,
     s.intro,
     s.finale,
@@ -782,10 +901,29 @@ assert.equal(state.resting('wordle'), 0);
   assert.match(at()[what], /whole address/);
   st.rewards[0].url = 'https://example.com';
   assert.deepEqual(at(), {});
+  st.door = 'password';
   st.password = 'abc';
   assert.match(at().password, /at least six/);
   st.password = 'abcd';
   assert.equal(at().password, 'At least 6 characters, 2 more.');
+  st.password = '';
+  assert.match(at().password, /no password yet/);
+  st.door = 'ask';
+  assert.deepEqual(Object.keys(at()), ['question', 'answer']);
+  Object.assign(st, { question: 'What is our dog Rex called?', answer: ' REX ' });
+  assert.match(at().answer, /gives the answer away/);
+  st.question = 'What is our dog called?';
+  assert.deepEqual(at(), {});
+  assert.equal(guardOf(st).word, 'rex');
+  st.door = 'pin';
+  st.pin = '123';
+  assert.equal(at().pin, 'At least 4 characters, one more.');
+  st.pin = '1234';
+  assert.deepEqual(at(), {});
+  assert.equal(guardOf(st).pin, 4);
+  assert.equal(restored({ rewards: [], password: 'abcdef' }).door, 'password', 'older drafts keep their password');
+  assert.equal(restored({ rewards: [], password: '' }).door, '');
+  st.door = 'password';
   st.password = 'abcdef';
   st.packs = { emoji: 'one line' };
   assert.deepEqual(Object.keys(at()), ['pack-emoji']);
@@ -806,6 +944,20 @@ assert.equal(state.resting('wordle'), 0);
   const all = questionsOf(g).quick;
   assert.equal(all.at(-1).q, 'Where did we meet?');
   state.open(g, { preview: true });
+  // The same word stands under two topics, and Word search could never be finished with both of them.
+  for (let k = 0; k < 20; k++)
+    assert.equal(
+      new Set(
+        state
+          .draw(
+            'search',
+            3,
+            ['quest', 'sword', 'quest', 'lunar'].map((w) => ({ w })),
+          )
+          .map((x) => x.w),
+      ).size,
+      3,
+    );
   assert.ok(state.draw('quick', 10, state.P.quick).some((q) => q.mine));
   st.only = ['quick'];
   assert.throws(
@@ -927,7 +1079,18 @@ for (const l of ['en', 'pl'])
   delete old.had;
   old.off = ['snake'];
   const now = restored(JSON.parse(JSON.stringify(old)));
-  for (const id of ['place', 'outline', 'year', 'jigsaw', 'tower', 'common', 'know', 'cross', 'golf'])
+  for (const id of [
+    'place',
+    'outline',
+    'year',
+    'jigsaw',
+    'tower',
+    'common',
+    'know',
+    'cross',
+    'golf',
+    ...'lights stroke slide beat bricks blocks bubbles maze ships four hanoi riddle shade tones cards'.split(' '),
+  ])
     assert.ok(now.off.includes(id), id);
   assert.ok(now.off.includes('snake') && !now.off.includes('pest'));
   now.off = [];
@@ -1069,5 +1232,74 @@ for (const id of Object.keys(SAMPLES)) {
     SAMPLES[id].rewards.map((r) => r.type),
   );
   assert.ok(basics(bare).length, 'an empty one still has to be filled in');
+}
+// The rules of the games from 0.11: whatever is dealt can be done.
+for (const n of [4, 5])
+  for (let k = 0; k < 40; k++) {
+    let on = Array(n * n).fill(false);
+    for (let i = 0; i < 7; i++) on = press(on, Math.floor(Math.random() * n * n), n);
+    for (const i of darken(on, n)) on = press(on, i, n);
+    assert.ok(!on.some(Boolean), 'lights out');
+  }
+FIGURES.forEach((s, k) => {
+  const way = finish(s, [], -1);
+  assert.equal(way?.length, s.lines.length + 1, `figure ${k}`);
+  const all = s.lines.map((l) => [...l].sort().join('-'));
+  assert.equal(new Set(all).size, all.length, `figure ${k} has a line twice`);
+});
+for (const n of [3, 4])
+  for (let k = 0; k < 40; k++) {
+    let { g, trail, home } = mixed(n, 30);
+    while (trail.length) {
+      const i = g.indexOf(trail.at(-1));
+      assert.ok(near(g, n).includes(i));
+      trail = track(trail, g[i]);
+      g = slip(g, i);
+    }
+    assert.deepEqual(g, home);
+  }
+for (const n of [9, 11, 13, 15, 17])
+  for (let k = 0; k < 20; k++) {
+    const m = maze(n),
+      d = steps(m.open, n, m.start);
+    assert.equal(d[m.end], m.best);
+    assert.ok(
+      m.open.every((o, i) => !o || d[i] >= 0),
+      'every path can be reached',
+    );
+  }
+for (const [n, lengths] of [
+  [7, [3, 3, 2]],
+  [8, [4, 3, 2, 2]],
+  [9, [4, 3, 2, 2, 2]],
+])
+  for (let k = 0; k < 60; k++) {
+    const all = fleet(n, lengths);
+    assert.deepEqual(
+      all.map((s) => s.length),
+      lengths,
+    );
+    all.forEach((s, i) =>
+      all
+        .slice(i + 1)
+        .forEach((o) => assert.ok(!s.some((c) => o.includes(c) || ring(c, n).some((r) => o.includes(r))))),
+    );
+  }
+for (const [kinds, houses] of [
+  [3, 3],
+  [3, 4],
+  [4, 4],
+])
+  for (let k = 0; k < 15; k++) assert.equal(answers(kinds, houses, riddle(kinds, houses).clues, 3).length, 1);
+for (const n of [3, 4, 5]) {
+  let pegs = tower(n),
+    k = 0;
+  for (let m; (m = onward(pegs)); k++) pegs = shifted(pegs, ...m);
+  assert.deepEqual([k, pegs[2].length], [2 ** n - 1, n]);
+}
+for (let k = 0; k < 20; k++) {
+  const { cards, stock, way } = peaks();
+  assert.equal(new Set([...cards, ...stock]).size, 52);
+  assert.equal(way.filter((i) => i >= 0).length, 28);
 }
 console.log('unit tests passed');

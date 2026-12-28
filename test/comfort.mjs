@@ -97,7 +97,7 @@ await p.getByText('Ready. 3 links').waitFor({ timeout: 40000 });
 delete env.PACE;
 const links = await Promise.all(['Ann', 'Ben', 'Cleo'].map((n) => p.getByLabel('Link for ' + n).inputValue()));
 assert.equal(new Set(links).size, 3);
-assert.equal(shelf.size, 3);
+assert.equal(shelf.ids().length, 3);
 const opened = async (link, name) => {
   const q = await person({ viewport: { width: 390, height: 800 } });
   await q.goto(link);
@@ -123,7 +123,7 @@ step('larger text');
 
 await b(p, 'Take these gifts back').click();
 await p.getByText('the links stop working').waitFor();
-assert.equal(shelf.size, 0);
+assert.equal(shelf.ids().length, 0);
 // Without pictures everybody's gift fits into a link of their own, with their own key.
 await at(p, 1);
 await b(p, 'Back to the landscape').click();
@@ -131,7 +131,7 @@ await at(p, 5);
 await b(p, 'Make a link for each').click();
 await p.getByText('Ready. 3 links').waitFor();
 assert.match(await p.getByLabel('Link for Ann').inputValue(), /#g=/);
-assert.equal(shelf.size, 0);
+assert.equal(shelf.ids().length, 0);
 step('small gifts stay in their links');
 assert.deepEqual(errors, []);
 await browser.close();

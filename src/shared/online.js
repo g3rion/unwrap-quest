@@ -1,6 +1,7 @@
 import { tr } from './i18n.js';
 import { enc, toUrl } from './bytes.js';
 import { sealText, openText } from './seal.js';
+import { markOf } from './guard.js';
 // The store for gifts that are too big for a link (see store/worker.js). Without an address, big gifts go as files only.
 export const STORE = 'https://unwrap-quest-gifts.g3rion.workers.dev';
 // Where the app lives. Chats need the whole address for the picture they show next to a link.
@@ -10,15 +11,21 @@ export const FULL = 25 * 1024 * 1024;
 const idOf = async (pen) => toUrl(new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(pen)))).slice(0, 22);
 
 // Sends a sealed gift. `on` gets how much has gone, from 0 to 1. Gives its id and the day it will be deleted.
-export async function sendUp(text, pen, opens, on) {
+// `guard` is the question that the store asks before it gives the gift to anybody: { q, pin, word, key }.
+export async function sendUp(text, pen, opens, on, guard) {
   const id = await idOf(pen);
   if (new Blob([text]).size > FULL) throw Error(tr('This gift is over 25 MB, so it doesn’t fit in the online store.'));
+  const ask = guard && {
+    'x-mark': await markOf(guard.key, guard.word),
+    'x-ask': await sealText(guard.key, JSON.stringify({ q: guard.q, pin: guard.pin, lang: guard.lang })),
+  };
   // Not fetch, because only this one tells how far it is.
   const x = new XMLHttpRequest();
   await new Promise((ok, no) => {
     x.open('PUT', `${STORE}/${id}`);
     x.setRequestHeader('x-pen', pen);
     if (opens) x.setRequestHeader('x-opens', Math.floor(opens / 1000));
+    for (const k in ask) x.setRequestHeader(k, ask[k]);
     x.upload.onprogress = (e) => e.lengthComputable && on(e.loaded / e.total);
     x.onload = ok;
     x.onerror = () => no(Error(tr('The online store doesn’t answer. Check your connection.')));
@@ -35,7 +42,9 @@ export async function sendUp(text, pen, opens, on) {
       ),
       { status: x.status },
     );
-  return { id, until: JSON.parse(x.responseText).until * 1000 };
+  const sent = JSON.parse(x.responseText);
+  if (guard && !sent.guard) throw Error(tr('The online store can’t ask questions yet. Try again in a few minutes.'));
+  return { id, until: sent.until * 1000 };
 }
 export async function takeBack(pen) {
   let r;
@@ -70,6 +79,16 @@ export async function news(pen, key) {
     /* no connection */
   }
   if (!r?.ok) throw Error(tr('The online store doesn’t answer. Check your connection.'));
-  const { open, thanks } = await r.json();
-  return { open: open * 1000, thanks: thanks && (await openText(key, thanks).catch(() => '')) };
+  const { open, thanks, wrong = 0 } = await r.json();
+  return { open: open * 1000, thanks: thanks && (await openText(key, thanks).catch(() => '')), wrong };
+}
+// Ten more tries for a gift that locked itself
+export async function again(pen) {
+  let r;
+  try {
+    r = await fetch(`${STORE}/${await idOf(pen)}/again`, { method: 'POST', headers: { 'x-pen': pen } });
+  } catch (e) {
+    /* no connection */
+  }
+  if (!r?.ok) throw Error(tr('The online store doesn’t answer. Check your connection.'));
 }

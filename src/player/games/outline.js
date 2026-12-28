@@ -1,15 +1,17 @@
 import { tr, getLang } from '../../shared/i18n.js';
 import { h, btn } from '../../shared/dom.js';
-import { P, draw } from '../state.js';
+import { P, draw, fitting } from '../state.js';
 import { was, start } from '../match.js';
 import { country, local, localPart } from '../countries.js';
-import { land, outline as shape, middle, partOf, km, heading } from '../map.js';
+import { land, outline as shape, middle, partOf, km, heading, KNOWN } from '../map.js';
 import { later } from '../loop.js';
 import { move } from '../fx.js';
-const V = [20, 18, 16, 13, 10, 6];
 
 export default function outline(u) {
-  const all = draw('outline', 5, P.shapes, 0),
+  const seen = (s) => KNOWN.includes(s.n),
+    suits = u.by(seen, null, (s) => !seen(s)),
+    all = draw('outline', 5, suits ? fitting('outline', 'shapes', 5, suits) : P.shapes, 0),
+    V = u.by([20, 19, 17, 15, 12, 8], [20, 18, 16, 13, 10, 6], [20, 15, 11, 7, 4, 2]),
     names = (n) => P.flags.find((f) => f.n[0] === n)?.n || [n],
     WAYS = [
       tr('to the north'),

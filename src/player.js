@@ -12,6 +12,7 @@ import { flags } from './shared/flags.js';
 import { every, leave } from './player/loop.js';
 import { openHash, openFile } from './shared/gift.js';
 import { STORE } from './shared/online.js';
+import { vault } from './shared/vault.js';
 import { setTheme } from './shared/theme.js';
 import { sizeBtn, textSize } from './shared/size.js';
 import './shared/lively.js';
@@ -20,56 +21,41 @@ import { enter } from './shared/nav.js';
 import { report } from './shared/report.js';
 import { refresh, outdated } from './shared/newest.js';
 const app = document.getElementById('app');
-const load = async (path) => {
-  const r = await fetch(path, { cache: 'no-cache' });
-  if (!r.ok) throw Error(String(r.status));
+const load = async (path, headers) => {
+  const r = await fetch(path, { cache: 'no-cache', headers });
+  if (!r.ok) throw Object.assign(Error(String(r.status)), { body: await r.text() });
   return r.text();
 };
 
-// The password screen. The word that worked is kept in this browser, so a reload doesn't ask again.
+// The lock in front of a gift: a password, a question or a PIN. The word that worked is kept in this browser, so a reload
+// doesn't ask again.
 const passwords = (hash) => {
   let tried = false,
-    word;
+    lock,
+    word,
+    ok;
   return {
-    done: () => word && put('pass:' + hash, word),
-    ask: async (wrong) => {
+    async done() {
+      if (!lock) return;
+      put('pass:' + hash, word);
+      await lock.win();
+    },
+    async ask(wrong, about) {
       if (!tried) {
         tried = true;
         const kept = await get('pass:' + hash);
         if (kept) return kept;
-        wrong = false;
+      } else if (lock) lock.fail(about?.left);
+      // The word from last time doesn't fit any more, and trying it again would only use up tries.
+      else del('pass:' + hash);
+      if (!lock) {
+        setLang(about?.lang || keptLang());
+        setTheme('neutral');
+        lock = vault(about, (w) => ok((word = w)));
+        screen(app, 'password', 1, lock);
+        lock.inp.focus();
       }
-      return new Promise((ok) => {
-        const inp = h('input', {
-            type: 'password',
-            autocomplete: 'off',
-            ariaLabel: tr('Password'),
-          }),
-          go = btn(
-            tr('Open'),
-            () => {
-              if (!inp.value.trim()) return;
-              go.disabled = true;
-              go.textContent = tr('Checking…');
-              ok((word = inp.value));
-            },
-            { className: 'main' },
-          );
-        inp.onkeydown = (e) => e.key === 'Enter' && go.click();
-        screen(
-          app,
-          'password',
-          1,
-          h('h1', { textContent: tr('This gift has a password') }),
-          h('p', {
-            className: 'intro',
-            textContent: tr('The person who sent it knows it.'),
-          }),
-          h('div', { className: 'row', style: 'margin-top:20px' }, h('div', { style: 'flex:0 1 260px' }, inp), go),
-          h('p', { className: 'msg bad', role: 'status', textContent: wrong ? tr('That isn’t the password.') : '' }),
-        );
-        inp.focus();
-      });
+      return new Promise((f) => (ok = f));
     },
   };
 };
@@ -118,9 +104,9 @@ async function start(from = load) {
   );
   try {
     const pass = passwords(location.hash),
-      gift = await openHash(location.hash, from, (wrong) => (clearTimeout(slow), pass.ask(wrong)));
+      gift = await openHash(location.hash, from, (...a) => (clearTimeout(slow), pass.ask(...a)));
     clearTimeout(slow);
-    pass.done();
+    await pass.done();
     await begin(gift, { hash: location.hash });
   } catch (e) {
     clearTimeout(slow);
@@ -139,7 +125,10 @@ async function notYet(name, stored) {
         // An address of its own each time, or the site would repeat its old answer.
         await load(`${path}?${Date.now()}`);
         location.reload();
-      } catch (e) {}
+      } catch (e) {
+        // It is there, with a question in front of it.
+        if (e.message === '401') location.reload();
+      }
     };
   screen(
     app,
@@ -180,7 +169,7 @@ async function fromFile(text) {
   try {
     const pass = passwords('file:' + text.slice(-60)),
       gift = await openFile(text, pass.ask);
-    pass.done();
+    await pass.done();
     enter(() => home());
     await begin(gift, { file: text });
   } catch (e) {
@@ -210,7 +199,8 @@ async function home(problem) {
       keepLang(l);
       home().then(() => fade(app));
     });
-  const msg = h('p', { className: 'msg bad', role: 'status' }),
+  const create = document.body.dataset.create,
+    msg = h('p', { className: 'msg bad', role: 'status' }),
     link = h('input', {
       ariaLabel: tr('Link to the gift'),
       placeholder: tr('Paste the link here'),
@@ -269,10 +259,15 @@ async function home(problem) {
         'div',
         { className: 'doors' },
         h(
-          'a',
-          { className: 'door', href: document.body.dataset.create },
-          h('b', { textContent: tr('Make a gift') }),
-          icon('plus'),
+          'div',
+          { className: 'entry' },
+          h('a', { className: 'door', href: create }, h('b', { textContent: tr('Make a gift') }), icon('plus')),
+          // One file for everything has its pages behind #, and there the hash is already taken.
+          h('a', {
+            className: 'tryit',
+            href: create + (create[0] === '#' ? '-try' : '#try'),
+            textContent: tr('Try it'),
+          }),
         ),
         play,
       ),

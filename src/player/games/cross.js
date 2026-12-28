@@ -5,15 +5,16 @@ import { P, S, save } from '../state.js';
 import { crossing } from '../crossing.js';
 import { move, calm, fx } from '../fx.js';
 import { later, now } from '../loop.js';
-const WORDS = 7,
-  SIZE = 9,
-  mixed = (w) => {
-    let m = w;
-    for (let i = 0; i < 9 && m === w; i++) m = shuffle([...w]).join('');
-    return m.toUpperCase().split('').join(' ');
-  };
+const mixed = (w) => {
+  let m = w;
+  for (let i = 0; i < 9 && m === w; i++) m = shuffle([...w]).join('');
+  return m.toUpperCase().split('').join(' ');
+};
 
 export default function cross(u) {
+  const WORDS = u.by(5, 7, 9),
+    SIZE = u.by(9, 9, 10),
+    SLIP = u.by(0, 0, 3);
   // Words that haven't been in a crossword yet come first. Only some of them fit, so only those count as used.
   const all = P.wordle.map((e, i) => [e, i]),
     short = all.filter(([e]) => e.w.length <= SIZE),
@@ -26,7 +27,7 @@ export default function cross(u) {
       ...shuffle(ok),
     ]
       .filter((x, i, all) => all.findIndex((y) => y[1] === x[1]) === i)
-      .slice(0, 26),
+      .slice(0, u.by(26, 26, 34)),
     puzzle = crossing(
       pick.map(([e]) => e.w),
       WORDS,
@@ -113,6 +114,7 @@ export default function cross(u) {
     if (p.done || all.some((e) => !e.v)) return;
     if (!all.every((e) => plain(e.v) === plain(e.c))) {
       p.bad = true;
+      lost += SLIP;
       return u.say(tr`${p.no} ${p.down ? tr('down') : tr('across')} doesn’t fit yet.`, 'bad');
     }
     p.done = true;
@@ -174,7 +176,8 @@ export default function cross(u) {
   inp.oninput = () => {
     if (u.over()) return;
     if (!inp.value) back();
-    else for (const c of inp.value.toLowerCase().match(/\p{L}/gu) || []) type(c);
+    // A pasted text counts as far as the longest word goes. Thousands of letters would freeze the page.
+    else for (const c of (inp.value.slice(0, 200).toLowerCase().match(/\p{L}/gu) || []).slice(0, SIZE)) type(c);
     clear();
   };
   inp.onkeydown = (e) => {

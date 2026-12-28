@@ -72,6 +72,24 @@ robot ?? maszyna do zadań
 wirus ?? nie tylko w przedszkolu
 folder ?? w nim są pliki
 drukarka ?? wyczuwa pośpiech
+[tech/ai]
+robot ?? to słowo wymyślił czeski pisarz
+model ?? uczy się na danych albo chodzi po wybiegu
+token ?? kawałek słowa albo żeton
+agent ?? działa za ciebie albo ma licencję na zabijanie
+sieć ?? neuronowa albo rybacka
+czatbot ?? odpowiada nawet o trzeciej w nocy
+neuron ?? mała część mózgu i sieci
+mózg ?? na nim wzorowano sieci
+nauka ?? to robi maszyna z danymi
+[tech/ai+]
+epoka ?? jedno przejście przez wszystkie dane
+tensor ?? pudełko liczb w wielu wymiarach
+gradient ?? pokazuje, gdzie jest z górki
+warstwa ?? sieć ma ich wiele, tort też
+wektor ?? strzałka albo lista liczb
+funkcja ?? może być straty albo aktywacji
+macierz ?? tabela liczb do mnożenia
 [gym]
 ławka ?? leżysz na niej i wyciskasz
 masaż ?? ulga dla obolałych mięśni

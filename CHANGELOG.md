@@ -2,6 +2,82 @@
 
 The number is in `package.json`, and the start page shows it.
 
+## 0.12
+
+You decide how hard each game is, and hard now really means hard.
+
+### New
+
+- **A level for every game:** in the step Games you choose easy, medium or hard for all games, for a group or for a single game. Next to each game you see what the level changes in it.
+- **Hard questions:** about 300 new ones. Polish quick questions had no hard ones before, now almost every topic has some.
+- **Artificial intelligence:** a new part of the topic Computers and Linux, with easy questions for everybody and hard ones for people who call themselves experts.
+- **Try it:** a tab under **Make a gift** on the start page. One short game, one present to unwrap, and then you can make one like it.
+- **Any number of rewards:** one or thirty, with four games or with all of them. With more than six, the gift shows the one to play for and folds the others, and in the creator each reward is one line until you open it.
+- **A game that breaks down** ends only its own round. The points stay, the round doesn't count as a try, and you go on with that game or with another one.
+
+### Changed
+
+- **What a level does:** until now it mostly changed the time. Now every game has something of its own, for example longer words and fewer tries, more colours in the code, more cards, a smaller target, answers that are closer together, or mistakes that cost more. On easy it's the other way round.
+- **Gifts you have already sent** stay exactly as hard as they were.
+
+### Fixed
+
+- **Recommended points:** with many rewards and few games, some of them asked for the same number of points, or for more than the games give.
+- **The map with many rewards:** long names no longer cover each other, and the pin stays large enough to see.
+- **Mini crossword:** a very long text pasted into it froze the page.
+
+## 0.11.1
+
+A link that falls into the wrong hands no longer opens the gift, if you don't want it to. And five times as many gifts fit online.
+
+### New
+
+- **What opens the gift:** in the step Safety you choose between just the link, or the link and a password, a question or a PIN. The page asks before it shows anything. After ten wrong answers to a question or a PIN the gift locks itself, and only you can allow more.
+- **Wrong answers so far:** the step Send shows how many there were. If they weren't theirs, somebody else has the link.
+- **A padlock:** it shakes when the answer is wrong, one of ten lights goes out, and it springs open when the answer is right. The PIN goes into boxes, digit by digit. The moon in the background is a lock too: its keyhole turns with every digit, and when the gift opens, it rises and lights up. In the creator you can try all of it before you send the gift.
+- **Suggest a password:** twelve signs that are easy to read out over the phone and would take ages to guess.
+
+### Changed
+
+- **Gifts kept online:** there is now room for 4.5 GB instead of 0.9, still free. That is over 400 gifts of 3 MB every month, and small gifts stay in their links and take no room at all. Nobody can use up the whole day's room alone. Links you have already sent keep working.
+- **Just the link:** the step Send now says plainly that anybody who gets hold of the link or the file can open the gift.
+- **Short passwords:** from six characters on they are still fine, and the creator tells you that twelve are much safer.
+
+### Fixed
+
+- **Word search:** the same word could be in the grid's list twice, and then the sixth word was never found.
+- **Recording a song in Polish:** the button that starts it was called “Początek”, which means a beginning.
+- **Polish texts:** the size of the text, optional fields, the hint about too few characters and a few more fit what they describe now, and the same things have the same names everywhere.
+- **Files in gifts:** a file that isn't a picture can only be saved, whatever it says it is. A web page hidden in somebody's gift can't open as a part of this site.
+- **Damaged or malicious gift files:** a tiny file that unpacks into gigabytes is refused and no longer freezes the browser.
+
+## 0.11
+
+Fifteen new games, so there are 58 now.
+
+### New
+
+- **Lights out:** a house in the evening. Every window you press turns its neighbours as well, and all of them have to go dark.
+- **One stroke:** draw four figures without lifting your finger and without going over a line twice.
+- **Sliding tiles:** the old puzzle with fifteen numbers and one gap. When the pace is relaxed there are eight.
+- **Keep the beat:** notes fall down four lanes, and you press each one in time with the drum. It works without sound too.
+- **Brick breaker:** a bar, a ball, 35 bricks and three lives.
+- **Falling blocks:** turn and move the shapes that fall, and fill whole rows. By swiping, with buttons or on the keyboard.
+- **Bubbles:** aim, shoot, and three of a colour pop. Every colour also has a sign of its own.
+- **Dark maze:** your lamp shows only a few steps. There is a present somewhere in each of the two mazes.
+- **Ships:** find a hidden fleet in as few shots as you can.
+- **Four in a row:** against the computer, which makes mistakes now and then.
+- **Tower of discs:** move the tower to the last peg, one disc at a time.
+- **Who lives where?** A few clues, houses, and pictures to put in them. There is always exactly one answer.
+- **Match the colour:** mix the colour you see with three sliders.
+- **Pairs by ear:** the cards look the same and sound different. If you can't listen, a button shows signs instead.
+- **Three peaks:** a short card game for one. Every deal can be cleared, and you can undo as often as you like.
+
+### Changed
+
+- **Drafts in the creator:** in a gift you have already started, the new games are off until you turn them on. Gifts you have sent don't change.
+- **Ready-made choices of games:** the new games are in the ones they fit, such as “Without words”, and in gifts for children.
+
 ## 0.10
 
 The creator got more comfortable, and one gift can go to many people.

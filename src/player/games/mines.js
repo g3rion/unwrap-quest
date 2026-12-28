@@ -6,7 +6,7 @@ import { every, now } from '../loop.js';
 
 export default function mines(u) {
   const W = 8,
-    N = 9,
+    N = u.by(6, 9, 12),
     SAFE = W * W - N,
     open = new Set(),
     flags = new Set(),

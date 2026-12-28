@@ -6,7 +6,9 @@ import { later } from '../loop.js';
 
 export default function year(u) {
   const all = draw('year', 5, P.year),
-    now = new Date().getFullYear();
+    now = new Date().getFullYear(),
+    // The part of the line one may be off before the points run out
+    ROOM = u.by(3.5, 5, 9);
   let i = 0,
     sum = 0;
   const log = [];
@@ -45,7 +47,7 @@ export default function year(u) {
       const full = 100 / all.length,
         off = Math.abs(range.value - y),
         // Twenty-five years off is nothing in the 20th century, and further back it takes more to be that wrong.
-        v = touched ? Math.max(0, full * (1 - off / (wide / 5)) - cost) : 0;
+        v = touched ? Math.max(0, full * (1 - off / (wide / ROOM)) - cost) : 0;
       sum += v;
       u.add(v, full);
       dot.style.left = ((y - from) / wide) * 100 + '%';

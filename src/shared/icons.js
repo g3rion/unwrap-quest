@@ -11,6 +11,7 @@ export const ICON = {
   star: '<path d="M32 6l7.7 16.6 18.1 2.2-13.4 12.4 3.5 18L32 46.3 16.1 55.2l3.5-18L6.2 24.8l18.1-2.2z"/>',
   look: '<path d="M32 7C17 7 6 18 6 32s11 25 24 25c5 0 7-3 6-7-2-5 1-9 6-9h7c6 0 9-4 9-10C58 17 47 7 32 7z"/><g class="dots"><circle cx="18" cy="30" r="4"/><circle cx="26" cy="19" r="4"/><circle cx="39" cy="18" r="4"/><circle cx="48" cy="27" r="4"/></g>',
   note: '<path d="M24 12l30-6v36a8.5 7 0 1 1-6-6.7V19l-18 3.6V48a8.5 7 0 1 1-6-6.7z"/>',
+  pin: '<rect x="9" y="5" width="46" height="54" rx="8"/><g class="dots"><circle cx="21" cy="18" r="4"/><circle cx="32" cy="18" r="4"/><circle cx="43" cy="18" r="4"/><circle cx="21" cy="31" r="4"/><circle cx="32" cy="31" r="4"/><circle cx="43" cy="31" r="4"/><circle cx="32" cy="45" r="4"/></g>',
   lock: '<path d="M18 28v-7a14 14 0 0 1 28 0v7h-7v-7a7 7 0 0 0-14 0v7z"/><rect x="11" y="27" width="42" height="30" rx="6"/><g class="dots"><circle cx="32" cy="39" r="4.5"/><path d="M30 41h4l2 9h-8z"/></g>',
   date: '<path d="M14 11h36a6 6 0 0 1 6 6v34a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V17a6 6 0 0 1 6-6z"/><rect x="17" y="5" width="6" height="12" rx="3"/><rect x="41" y="5" width="6" height="12" rx="3"/><path class="cut" d="M8 23h48M32 31v9l7 5"/>',
   door: '<path d="M14 6h36a3 3 0 0 1 3 3v49H11V9a3 3 0 0 1 3-3z"/><path class="dots" d="M18 13h28v45H18z"/><path d="M18 13l20 7v43l-20-5z"/><circle class="dots" cx="33" cy="40" r="2.5"/>',
@@ -92,6 +93,33 @@ export const ICON = {
     '<circle class="soft" cx="22" cy="32" r="19"/><circle class="soft" cx="42" cy="32" r="19"/><path d="M32 16a19 19 0 0 1 0 32 19 19 0 0 1 0-32z"/><circle class="dots" cx="32" cy="32" r="4.5"/>',
   cross:
     '<path d="M6 24h52v16H6z"/><path class="soft" d="M14 6h16v52H14zM42 24h16v34H42z"/><path class="cut" d="M14 24v16M30 24v16M42 24v16M14 24h16M14 40h16M42 40h16"/>',
+  lights:
+    '<path d="M32 3l27 17v41H5V20z"/><g class="dots"><rect x="15" y="25" width="13" height="12" rx="2"/><rect x="36" y="43" width="13" height="12" rx="2"/></g><path class="cut" d="M37 26h11v10H37zM16 44h11v10H16z"/>',
+  stroke:
+    '<path class="line" style="stroke-width:5" d="M10 54h44V26H10zl44-28M10 26l22-19 22 19"/><circle cx="10" cy="54" r="6"/><circle cx="54" cy="54" r="6"/><circle cx="32" cy="7" r="6"/>',
+  slide:
+    '<g><rect x="4" y="4" width="26" height="26" rx="5"/><rect x="34" y="4" width="26" height="26" rx="5"/><rect x="4" y="34" width="26" height="26" rx="5"/></g><path class="cut" d="M14 12l4-3v16M41 13c1-6 12-5 11 1-1 5-9 6-11 11h12M12 40h10l-6 7c9-2 9 9 1 9-3 0-5-1-6-3"/><path class="line" style="stroke-width:4.5" d="M54 47H38M44 40l-7 7 7 7"/>',
+  beat: '<g class="soft"><rect x="4" y="4" width="12" height="56" rx="4"/><rect x="19" y="4" width="12" height="56" rx="4"/><rect x="34" y="4" width="12" height="56" rx="4"/><rect x="49" y="4" width="12" height="56" rx="4"/></g><rect x="4" y="12" width="12" height="9" rx="3"/><rect x="19" y="28" width="12" height="9" rx="3"/><rect x="34" y="6" width="12" height="9" rx="3"/><rect x="49" y="22" width="12" height="9" rx="3"/><rect x="2" y="47" width="60" height="6" rx="3"/>',
+  bricks:
+    '<g><rect x="4" y="5" width="17" height="9" rx="2"/><rect x="24" y="5" width="17" height="9" rx="2"/><rect x="44" y="5" width="16" height="9" rx="2"/><rect x="4" y="17" width="17" height="9" rx="2"/><rect x="44" y="17" width="16" height="9" rx="2"/></g><rect class="soft" x="24" y="17" width="17" height="9" rx="2"/><circle cx="34" cy="38" r="5.5"/><rect x="16" y="52" width="32" height="8" rx="4"/>',
+  blocks:
+    '<path d="M23 3h12v12h12v12H35V15H23z"/><path class="soft" d="M4 48h12v12H4zM16 36h12v24H16zM28 48h12v12H28zM52 24h9v36h-9z"/>',
+  bubbles:
+    '<circle cx="13" cy="13" r="10"/><circle class="soft" cx="34" cy="13" r="10"/><circle cx="54" cy="13" r="8"/><circle cx="24" cy="31" r="10"/><path class="line" style="stroke-width:3.5;stroke-dasharray:1 7" d="M32 52L43 32"/><circle cx="31" cy="55" r="8"/>',
+  maze: '<path class="line" style="stroke-width:5" d="M5 14V5h54v54H5V26M18 5v22h14M18 40v19M31 14h15v13M31 40h15v19M59 27H46M31 40V27"/><circle class="soft" cx="11" cy="20" r="4.5"/>',
+  ships:
+    '<path d="M6 36h52l-7 15H13z"/><path class="soft" d="M18 22h22v11H18zM26 9h7v10h-7z"/><path class="line" style="stroke-width:4" d="M4 58q7-5 14 0t14 0 14 0 14 0"/>',
+  four: '<rect x="3" y="8" width="58" height="48" rx="7"/><g class="dots"><circle cx="16" cy="22" r="5"/><circle cx="32" cy="22" r="5"/><circle cx="48" cy="22" r="5"/><circle cx="48" cy="42" r="5"/></g><g class="soft"><circle cx="16" cy="42" r="5"/></g><path class="cut" d="M29 39l6 6M35 39l-6 6"/>',
+  hanoi:
+    '<rect x="29" y="5" width="6" height="50" rx="3"/><rect class="soft" x="20" y="20" width="24" height="9" rx="4.5"/><rect x="13" y="31" width="38" height="9" rx="4.5"/><rect class="soft" x="7" y="42" width="50" height="9" rx="4.5"/><rect x="2" y="54" width="60" height="6" rx="3"/>',
+  riddle:
+    '<path d="M16 10l13 12v14H3V22zM48 10l13 12v14H35V22z"/><path class="dots" d="M12 25h8v11h-8z"/><path class="cut" d="M44 25c0-5 8-5 8 0 0 3-4 3-4 6M48 34.500v.5"/><g class="soft"><rect x="4" y="43" width="56" height="6" rx="3"/><rect x="4" y="54" width="38" height="6" rx="3"/></g>',
+  shade:
+    '<path d="M31 4v36A18 18 0 0 1 31 4z"/><path class="soft" d="M34 4a18 18 0 0 1 0 36z"/><path class="line" style="stroke-width:4" d="M6 47h52M6 58h52"/><circle cx="43" cy="47" r="5.500"/><circle cx="19" cy="58" r="5.500"/>',
+  tones:
+    '<rect x="3" y="12" width="27" height="40" rx="5"/><rect class="soft" x="34" y="12" width="27" height="40" rx="5"/><path class="cut" d="M10 28v8M16.500 23v18M23 28v8M41 28v8M47.500 23v18M54 28v8"/>',
+  cards:
+    '<rect class="soft" x="22" y="4" width="20" height="28" rx="4"/><rect x="9" y="16" width="20" height="28" rx="4"/><rect x="35" y="16" width="20" height="28" rx="4"/><path class="cut" d="M32 30h0"/><rect class="soft" x="22" y="40" width="20" height="20" rx="4"/>',
   golf: '<path class="soft" d="M4 50c8-10 48-10 56 0-8 12-48 12-56 0z"/><path class="line" d="M34 50V8"/><path d="M34 6l22 9-22 9z"/><circle class="dots" cx="17" cy="48" r="6"/>',
   // The topics.
   't-world':

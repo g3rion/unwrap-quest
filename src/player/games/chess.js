@@ -2,7 +2,7 @@ import { tr } from '../../shared/i18n.js';
 import { h, btn } from '../../shared/dom.js';
 import PIECES from '../../../data/chess-pieces.json';
 import puzzles from '../../../data/chess.txt';
-import { D, draw } from '../state.js';
+import { draw } from '../state.js';
 import { board, square, white, after, moves, mate } from '../chess-rules.js';
 import { later } from '../loop.js';
 import { move as animate, fx } from '../fx.js';
@@ -23,7 +23,7 @@ const man = (p) => {
 };
 
 export default function chess(u) {
-  const twos = { easy: 0, hard: 2 }[D.level] ?? 1,
+  const twos = { easy: 0, hard: 2 }[u.level] ?? 1,
     list = [...draw('chess1', 3 - twos, ONE, 0), ...(twos ? draw('chess2', twos, TWO, 0) : [])],
     NAMES = {
       k: tr('king'),

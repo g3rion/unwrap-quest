@@ -1,6 +1,6 @@
 import { tr } from '../../shared/i18n.js';
 import { h, rnd } from '../../shared/dom.js';
-import { P, draw } from '../state.js';
+import { draw, fitting } from '../state.js';
 import { fix, simpler, was } from '../match.js';
 import { calm, fx, count } from '../fx.js';
 import { later } from '../loop.js';
@@ -8,10 +8,11 @@ import { art } from '../../shared/art.js';
 import { norm } from '../../shared/text.js';
 
 export default function dive(u) {
-  const ps = draw('dive', 5, P.dive),
+  const ps = draw('dive', 5, fitting('dive', 'dive', 5)),
     PT = [10, 30, 60, 85, 100],
     // What each answer is worth to the score out of 100. Chosen so that no answer pays less than under the old 8/14/20 scale.
-    WORTH = [40, 55, 75, 100, 120],
+    // An easy gift is kinder to obvious answers, and a hard one wants the rare ones.
+    WORTH = u.by([55, 75, 95, 110, 120], [40, 55, 75, 100, 120], [15, 35, 60, 90, 110]),
     TN = [tr('Shallow'), tr('Reef'), tr('Deep'), tr('Abyss'), tr('Pearl')];
   let i = 0,
     sum = 0,

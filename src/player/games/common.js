@@ -1,7 +1,6 @@
 import { art } from '../../shared/art.js';
 import { tr } from '../../shared/i18n.js';
 import { h, rnd, shuffle } from '../../shared/dom.js';
-import { D } from '../state.js';
 import { fx, move } from '../fx.js';
 import { later } from '../loop.js';
 import { deck } from '../deck.js';
@@ -26,7 +25,7 @@ const seats = (k) => {
 
 export default function common(u) {
   const N = 12,
-    n = { easy: 3, hard: 7 }[D.level] || 5,
+    n = { easy: 3, hard: 7 }[u.level] || 5,
     pics = shuffle(PICS),
     cards = shuffle(deck(n));
   let i = 0,

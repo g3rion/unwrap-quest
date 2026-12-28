@@ -6,7 +6,9 @@ import { later } from '../loop.js';
 // Questions the giver wrote about the two of them. There is a second chance, and what the giver wants to add.
 export default function know(u) {
   const all = draw('know', Math.min(10, P.know.length), P.know, 0),
-    full = 100 / all.length;
+    full = 100 / all.length,
+    // What the first answer is worth, the second and so on
+    PAY = u.by([1, 0.7, 0.4], [1, 0.4], [1]);
   let i = 0,
     sum = 0,
     first = 0;
@@ -25,9 +27,9 @@ export default function know(u) {
             bs[j].disabled = true;
             bs[j].className = 'w';
             // With one answer left there is nothing to choose.
-            if (++miss < Math.min(2, o.length - 1)) return u.say(tr('Not quite. Try once more.'), 'bad');
+            if (++miss < Math.min(PAY.length, o.length - 1)) return u.say(tr('Not quite. Try once more.'), 'bad');
           }
-          finish(x.ok ? (miss ? 0.4 : 1) : 0);
+          finish(x.ok ? PAY[miss] : 0);
         }),
       ),
       after = h('div', { className: 'after' });

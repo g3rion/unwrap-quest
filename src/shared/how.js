@@ -8,7 +8,7 @@ export const HOW = {
   dive: [
     'You get a question with many right answers. Type one and press Enter.',
     'An obvious answer gives few points. A rare one that hardly anybody thinks of gives a lot.',
-    'There are five questions with thirty seconds each. All your answers add up.',
+    'There are five questions, each with its own clock. All your answers add up.',
   ],
   tunes: [
     'Press play and listen to a tiny piece of a song.',
@@ -33,10 +33,10 @@ export const HOW = {
   ],
   ranks: [
     'Two things, one question: is the second one higher or lower than the first?',
-    'Pick your answer. Eight rounds, and each right one gives points.',
+    'Pick your answer. The more right ones, the more each of them gives.',
   ],
   order: [
-    'Put the six things in the order the question asks for.',
+    'Put the things in the order the question asks for.',
     'Move them up and down with the arrows, then press Check.',
     'What is already right stays marked, so you can fix the rest.',
   ],
@@ -50,19 +50,19 @@ export const HOW = {
   ],
   scramble: [
     'The letters of a word are mixed up. Put them back in order and type the word.',
-    'Four words, and the clock is running. Skip one if you are stuck.',
+    'A few words, and the clock is running. Skip one if you are stuck.',
   ],
   pixel: [
     'The picture is made of big blocks. Every miss makes it sharper, and so does the button.',
     'Type what it shows as soon as you know. There is no clock, but every step costs points.',
   ],
   quick: [
-    'Ten questions, four answers each, ten seconds to choose.',
-    'A wrong answer gives nothing, so a guess never hurts.',
+    'Every question has its own short clock. Pick an answer before it runs out.',
+    'A wrong answer gives nothing. On the hard level it also takes away half a question.',
   ],
   code: [
-    'Four colours are hidden in a row. No colour appears twice.',
-    'Choose four colours and check them. You learn how many are in the right place, and how many are right but in another place.',
+    'A few colours are hidden in a row. No colour appears twice.',
+    'Fill the row and check it. You learn how many colours are in the right place, and how many are right but in another place.',
     'Use that for the next try until you have the whole row.',
   ],
   memory: [
@@ -146,7 +146,7 @@ export const HOW = {
   pest: ['Tap the monsters as soon as they pop up.', 'Leave the presents alone, they cost you points.'],
   know: [
     'These questions come from the person who made this gift, and they are about the two of you.',
-    'Pick an answer. When it’s wrong, you get one more try for fewer points.',
+    'Pick an answer. The first one counts most, and another try, if there is one, gives fewer points.',
   ],
   place: [
     'You get the name of a city or a country, and a map.',
@@ -187,5 +187,80 @@ export const HOW = {
     'Pull back from the ball like with a slingshot and let go. The longer the arrow, the harder the shot.',
     'Sand slows the ball down, water costs a stroke, and arrows on the grass show where it slopes.',
     'Every hole has a par. Stay within it for full points. Each stroke more costs a little.',
+  ],
+  lights: [
+    'Tap a window and its light changes. The windows above, below, left and right of it change as well.',
+    'Turn off every light in the house.',
+    'Pressing the same window twice changes nothing, and the order doesn’t matter.',
+  ],
+  stroke: [
+    'Put your finger or the mouse on a corner and follow the lines without letting go. Tapping one corner after another works, too.',
+    'Go along every line exactly once. You may cross a corner as often as you like.',
+    'Stuck? Corners where an odd number of lines meet are good places to start.',
+  ],
+  slide: [
+    'Tap a tile next to the gap and it slides over. You can move a whole row at once.',
+    'Put the numbers in order from the top left, with the gap at the end.',
+    'Finish the top row first, then the one below.',
+  ],
+  beat: [
+    'Notes fall down four lanes. Press a lane just when its note reaches the line.',
+    'On a keyboard these are the keys D, F, J and K, or the four arrows.',
+    'It works without sound as well. Pressing at nothing costs a little.',
+  ],
+  bricks: [
+    'Slide the bar with your finger, the mouse or the arrow keys, and tap to send the ball off.',
+    'The ball leaves the bar towards the side where it hit it, so you can aim.',
+    'Every brick gives points. You have three balls.',
+  ],
+  blocks: [
+    'Shapes fall one by one. Swipe to move them, tap to turn them, or use the buttons and arrow keys.',
+    'A row without a gap disappears.',
+    'Clear enough rows before the pile reaches the top.',
+  ],
+  bubbles: [
+    'Aim with your finger or the mouse and let go to shoot. The bubble can bounce off the walls.',
+    'Three or more of one colour next to each other pop.',
+    'Whatever hangs on nothing falls down with them, so aim high.',
+  ],
+  maze: [
+    'Your lamp shows only what is near. Walk with the arrows or by swiping.',
+    'Paths you have already seen stay faintly visible.',
+    'There is a present somewhere in each of the two mazes. The first few seconds are free, so take a look around.',
+  ],
+  ships: [
+    'Ships of different lengths hide under the water. Tap a square to look there.',
+    'When you hit one, try the squares next to it. Ships lie straight and never touch each other.',
+    'A number of misses is free. After that each one costs a little.',
+  ],
+  four: [
+    'You and the computer take turns to drop a disc into a column. You begin.',
+    'Four of your own in a row win: across, down or slanted.',
+    'Look at what the computer could do next, too.',
+  ],
+  hanoi: [
+    'Tap a peg to pick up its top disc, and another peg to put it down.',
+    'A larger disc never goes on a smaller one.',
+    'Move the whole tower to the last peg. To get the biggest disc over, everything else has to wait in the middle.',
+  ],
+  riddle: [
+    'Each house has one thing from every shelf. The clues tell you where they belong.',
+    'Tap a picture below, then its place in a house. Tap it in the house to take it back.',
+    'A clue turns green when it’s true and red when it isn’t.',
+  ],
+  shade: [
+    'The left half shows a colour. Mix the same one on the right with the sliders.',
+    'Begin with the kind of colour, then its strength and brightness.',
+    'It doesn’t have to be exact. What looks the same counts as the same.',
+  ],
+  tones: [
+    'Every card hides a sound. Tap two cards that sound the same.',
+    'Pairs you have found stay open, and you can listen to them again.',
+    'Can’t listen right now? The button below shows a sign for every sound.',
+  ],
+  cards: [
+    'Take any open card that is one higher or one lower than the card on the pile. Suits don’t matter, and an ace goes with a two and a king.',
+    'A card opens when nothing lies on it any more.',
+    'Nothing fits? Turn over a new card. There is always a way to clear the table, and you can undo moves.',
   ],
 };

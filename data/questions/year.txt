@@ -46,6 +46,16 @@ The first Raspberry Pi goes on sale = 2012
 Android runs on its first phone in the shops = 2008
 ChatGPT opens to everyone = 2022
 The first computer mouse is shown to an audience by Douglas Engelbart = 1968
+[tech/ai]
+Deep Blue beats Garry Kasparov in a match = 1997
+AlphaGo beats Lee Sedol = 2016
+Siri arrives on the iPhone = 2011
+A computer first holds a conversation as ELIZA = 1966
+[tech/ai+]
+Alan Turing describes his test = 1950
+The Dartmouth workshop gives artificial intelligence its name = 1956
+AlexNet wins ImageNet = 2012
+The transformer is introduced = 2017
 [gym]
 The first modern Olympic Games take place in Athens = 1896
 Arnold Schwarzenegger wins Mr. Olympia for the first time = 1970

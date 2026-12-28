@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { browser } from './open.mjs';
 import { skip, maker } from './skip.js';
+import { JUNK } from './junk.js';
 const file = 'file://' + process.cwd() + '/unwrap-quest-try.html',
   errors = [];
 const start = async () => {
@@ -182,7 +183,7 @@ async function player() {
   await b('Make the link').waitFor();
   await b('Make the link').click();
   const link = await p.getByLabel('Link to send').inputValue(),
-    game = (q, n) => q.locator('.game', { has: q.locator('b', { hasText: n }) }).click(),
+    game = (q, n) => q.locator('.game', { has: q.locator('b').getByText(n, { exact: true }) }).click(),
     sum = async (q) => {
       const [x, o, y] = (await q.locator('.big').innerText()).split(' ');
       await q.getByLabel('Answer').fill(String({ '+': +x + +y, '−': x - y, '×': x * y, '÷': x / y }[o]));
@@ -234,6 +235,7 @@ async function mistakes() {
   const said = (t) => p.locator('.flaw', { hasText: t }).filter({ visible: true }).waitFor(),
     red = () => p.locator('.steps button').evaluateAll((l) => l.map((e) => +e.classList.contains('bad')).join(''));
   await at(4);
+  await p.getByLabel('Link and password').check();
   const word = p.getByLabel('Password to open it');
   await word.pressSequentially('abc');
   await p.waitForTimeout(500);
@@ -378,13 +380,111 @@ async function family() {
   await p.locator('.card').waitFor();
   step('questions about the giver, a photo and a random game');
 }
+// How hard: for all games, for a group and for one game, and it stays after a reload
+async function hard() {
+  const ctx = await browser.newContext({ locale: 'en-US', viewport: { width: 1100, height: 900 } }),
+    p = (await skip(ctx), await ctx.newPage()),
+    level = (where, name) => where.locator('.trio button', { hasText: name }),
+    row = (name) => p.locator('.level', { hasText: name }).first(),
+    on = (where, name) => assert.doesNotReject(level(where, name).and(p.locator('[aria-pressed=true]')).waitFor());
+  p.setDefaultTimeout(8000);
+  p.on('pageerror', (e) => errors.push(e.message));
+  await p.goto(file + '#create');
+  await maker(p);
+  await p.locator('.steps button').nth(2).click();
+  await level(row('All games'), 'Hard').click();
+  const group = p.locator('.level.group', { hasText: 'Knowledge' });
+  await on(group, 'Hard');
+  await level(group, 'Easy').click();
+  await on(group, 'Easy');
+  assert.equal(await row('All games').locator('[aria-pressed=true]').count(), 0);
+  await p.waitForTimeout(900);
+  await p.reload();
+  await maker(p);
+  await p.locator('.steps button').nth(2).click();
+  await on(p.locator('.level.group', { hasText: 'Knowledge' }), 'Easy');
+  await on(p.locator('.level.group', { hasText: 'Logic' }), 'Hard');
+  step('a level for all games, a group and one game');
+  await p.close();
+}
+// Junk in every field of every step: no error, nothing runs, and the draft still opens after a reload. Then a gift whose
+// texts are code: they show as text.
+async function junk() {
+  const page = async () => {
+    const ctx = await browser.newContext({ locale: 'en-US', viewport: { width: 390, height: 800 } });
+    await skip(ctx);
+    const p = await ctx.newPage();
+    p.setDefaultTimeout(8000);
+    p.on('pageerror', (e) => errors.push(e.message));
+    p.on('dialog', (d) => d.accept());
+    await p.goto(file + '#create');
+    await maker(p);
+    return p;
+  };
+  let p = await page();
+  const at = (i) => p.locator('.steps button').nth(i).click();
+  const fill = (texts) =>
+    p.evaluate(async (texts) => {
+      const kinds = ':is(input:not([type]), input[type=text], input[type=number], input[type=password], textarea)';
+      let n = 0;
+      for (const text of texts) {
+        for (const e of document.querySelectorAll(`#app ${kinds}`)) {
+          if (!e.isConnected || e.disabled || !e.offsetParent || e.closest('.ghost, [inert]')) continue;
+          n++;
+          e.focus();
+          e.value = e.maxLength > 0 ? text.slice(0, e.maxLength) : text;
+          for (const kind of ['input', 'change']) e.dispatchEvent(new Event(kind, { bubbles: true }));
+        }
+        await new Promise((r) => setTimeout(r, 30));
+      }
+      const wide = document.documentElement.scrollWidth - innerWidth;
+      return { n, wide, bad: !!window.pwned || !!document.querySelector('img[src=x]') };
+    }, texts);
+  let filled = 0;
+  for (let i = 0; i < 6; i++) {
+    await at(i);
+    await p.waitForTimeout(350);
+    // A value that slipped in as a text
+    assert.doesNotMatch(await p.locator('#app').innerText(), /\b(false|true|undefined|null|NaN)\b/, `step ${i + 1}`);
+    const { n, ...rest } = await fill(JUNK);
+    assert.deepEqual(rest, { wide: 0, bad: false }, `step ${i + 1}`);
+    filled += n;
+  }
+  assert.ok(filled > 200, String(filled));
+  assert.deepEqual(errors, []);
+  await p.waitForTimeout(700);
+  await p.reload();
+  await p.locator('.steps').waitFor();
+  await p.context().close();
+  // What can't work is pointed at, as everywhere, so the gift itself is a new one.
+  p = await page();
+  const code = '<img src=x onerror="window.pwned=1">';
+  await at(1);
+  await p.getByLabel(/^Title/).fill(code);
+  await at(0);
+  await p.getByLabel('What’s inside').fill(code);
+  await p.locator('.need').fill('-50');
+  await at(4);
+  await p.getByLabel('Just the link').check();
+  await at(5);
+  await p.getByRole('button', { name: 'Try it', exact: true }).click();
+  await p.locator('.games').waitFor();
+  assert.equal(await p.locator('h1').first().textContent(), code);
+  assert.equal(await p.evaluate(() => !!window.pwned || !!document.querySelector('img[src=x]')), false);
+  step('junk in every field');
+  await p.context().close();
+}
 const b2 = async (q, name) => {
   await q.getByRole('button', { name, exact: true }).click();
   await q.getByRole('button', { name: 'Back to the games' }).click();
 };
 // Firefox gives the keyboard to one page at a time, and WebKit without a graphics card draws so slowly that a living
 // picture on one page holds up the others. There they take turns.
-const parts = [creator, player, mistakes, minute, family];
+const all = { creator, player, mistakes, minute, family, hard, junk },
+  // Some of them by name, or all
+  parts = Object.entries(all)
+    .filter(([name]) => process.argv.length < 3 || process.argv.includes(name))
+    .map((x) => x[1]);
 if (['firefox', 'webkit'].includes(process.env.BROWSER)) for (const f of parts) await f();
 else await Promise.all(parts.map((f) => f()));
 assert.deepEqual(errors, []);

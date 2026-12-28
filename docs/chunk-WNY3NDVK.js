@@ -1,4 +1,4 @@
-import{J as D,V as H,f as d,h as m,k as C,sa as L}from"./chunk-QQ4CXEDV.js";var G=`[general]
+import{J as D,V as H,f as u,h as m,k as C,xa as L}from"./chunk-2ZIAPQPJ.js";var G=`[general]
 Name a sport that has been part of the Summer Olympics: Swimming | Swim | Freestyle swimming | Butterfly | Backstroke | Breaststroke, Athletics | Track and field | Running | Track | Sprinting | Sprint | 100 metres | Relay | Relay race, Football | Soccer, Basketball / Tennis, Boxing, Gymnastics | Artistic gymnastics / Volleyball, Judo, Cycling | Track cycling | Road cycling, Rowing | Row, Weightlifting | Olympic weightlifting, Wrestling | Greco-Roman wrestling | Freestyle wrestling, Fencing | Foil | Epee | Sabre, Table tennis | Ping pong, Archery, Handball, Golf, Skateboarding, Surfing, Diving | Platform diving | Springboard diving, Badminton, Taekwondo, Shooting | Sport shooting, Sailing | Yachting | Windsurfing | Kitesurfing | Kiteboarding, Rugby | Rugby sevens, Karate / Equestrian | Horse riding | Show jumping | Dressage | Eventing | Horse jumping | Horse racing, Modern pentathlon | Pentathlon, Triathlon, Water polo, Canoeing | Kayaking | Canoe | Kayak, Sport climbing | Climbing, Trampoline | Trampolining, Artistic swimming | Synchronised swimming | Synchronized swimming, Breaking | Breakdancing, Beach volleyball, Field hockey | Hockey, Softball, Baseball, BMX | BMX racing, Squash, Marathon swimming | Open water swimming, 3x3 basketball | 3x3, Mountain biking | Mountain bike, Pole vault, High jump, Long jump, Javelin | Javelin throw, Discus | Discus throw, Shot put, Hammer throw, Hurdles, Marathon, Race walking, Decathlon, Heptathlon, Rhythmic gymnastics, Canoe slalom, Cricket, Polo, Lacrosse, Croquet, Rackets, Jeu de paume | Real tennis, Pelota | Basque pelota, Roque, Motor boating, Flag football / Tug of war | Tug-o-war | Rope pulling
 Name a feature film made by Pixar: Toy Story, Finding Nemo, Cars / The Incredibles | Incredibles, Up, Inside Out, WALL-E | Wall E, Ratatouille, Monsters Inc | Monsters Incorporated, Coco / Finding Dory, Brave, Toy Story 2, Toy Story 3, Toy Story 4, Soul, Luca, Turning Red, Inside Out 2, Incredibles 2, Monsters University, Cars 2, Cars 3 / Elemental, Onward, Lightyear, Elio / A Bug's Life | Bug's Life
 Greek mythology - name a god, goddess or Titan: Zeus | Jupiter | Jove, Poseidon | Neptune, Hades | Pluto / Athena | Athene | Minerva | Pallas Athena, Aphrodite | Venus, Apollo | Phoebus, Ares | Mars, Hermes | Mercury, Hera | Juno, Artemis | Diana / Dionysus | Dionysos | Bacchus, Hephaestus | Hephaistos | Vulcan, Demeter | Ceres, Persephone | Kore | Proserpina, Eros | Cupid, Cronus | Kronos | Saturn, Atlas | Atlas the Titan, Nike | Victoria, Gaia | Gaea, Pan, Prometheus / Hestia | Vesta, Helios, Nyx, Selene, Eris, Hypnos, Thanatos, Hecate | Hekate, Rhea, Uranus | Ouranos, Nemesis, Morpheus, Tyche, Iris, Eos, Oceanus, Hyperion, Themis, Asclepius, Janus, Achelous, Aeolus, Aether, Amphitrite, Ananke, Ate, Atropos, Bia, Boreas, Calliope, Calypso, Castor, Chaos, Charon, Circe, Clio, Clotho, Coeus, Crius, Deimos, Dione, Enyo, Erato, Erebus, Euterpe, Galatea, Ganymede, Hebe, Hemera, Hercules | Heracles, Hygieia, Hymen, Iapetus, Lachesis, Lethe, Leto, Maia, Melpomene, Metis, Momus, Nereus, Notus, Pallas, Perses, Phobos, Phoebe, Plutus, Polyhymnia, Pontus, Priapus, Proteus, Psyche, Silenus, Styx, Tartarus, Terpsichore, Tethys, Thalia, Theia, Thetis, Triton, Urania, Zephyrus | Zephyr, Epimetheus, Pandora, Epione, Eileithyia, Harmonia, Menoetius, Asteria, Horae | Hours, The Fates | Fates | Moirai, The Muses | Muses | Muse, The Graces, The Furies | Furies | Erinyes, Astraea / Mnemosyne
@@ -62,6 +62,11 @@ Name a programming language that people have really used: Python | Python 3 | Cy
 Name a web browser, alive or long gone: Chrome | Google Chrome, Firefox | Mozilla | Mozilla Firefox, Edge | Microsoft Edge / Safari | Apple Safari, Opera | Opera browser / Brave | Brave Browser, Internet Explorer | IE | Explorer, Tor Browser | Tor, Opera GX, Chromium, Vivaldi, DuckDuckGo | Duck Duck Go browser / Netscape | Netscape Navigator, Lynx, Arc | Arc browser, Waterfox, LibreWolf, Samsung Internet | Samsung browser, Zen | Zen browser, Pale Moon, Links, Falkon, Avast Secure Browser, Avant Browser, Basilisk, Camino, Chrome Canary, Comet, Comodo Dragon, Cyberfox, Dillo, Dia, Dolphin, Ecosia, ELinks, Epic | Epic Privacy Browser, Epiphany | GNOME Web, Firefox Focus, Flock, Floorp, Galeon, HotJava, iCab, IceCat, IceWeasel, K-Meleon, Kiwi, Ladybird, Maxthon, Midori, Min, Mosaic | NCSA Mosaic, Mullvad Browser, NetPositive, NetSurf, Nexus | WorldWideWeb, OmniWeb, Orion, Phoenix, Puffin, qutebrowser, QQ Browser, SeaMonkey, Servo, Sidekick, Silk | Amazon Silk, Sleipnir, SRWare Iron | Iron, Thorium, Torch, UC Browser, Ungoogled Chromium, w3m, Whale | Naver Whale, Yandex | Yandex Browser, Atlas | ChatGPT Atlas, AOL Explorer, Helium, Safari Technology Preview, Mi Browser, Aloha / Konqueror | KDE Konqueror
 Name a tool that hackers and security testers use: Wireshark | Ethereal, Nmap | Zenmap / Metasploit | Msfconsole | Metasploit Framework / Burp Suite | Burp, John the Ripper | John | JtR, Hydra | THC Hydra, Hashcat, Aircrack-ng | Aircrack, Flipper Zero | Flipper, sqlmap, Shodan / Nikto, Gobuster, Ghidra, Bettercap, Nessus | Tenable Nessus, Netcat | nc | ncat, Maltego, Mimikatz, BloodHound, Snort, Autopsy, OpenVAS | Greenbone, Responder, theHarvester, Dirb | Dirbuster, ffuf, Kismet, Wifite, Radare2, Volatility, Suricata, Acunetix, AFL, Amass, Angry IP Scanner, Apktool, Arachni, arp-scan, arpspoof | dsniff, BeEF | Browser Exploitation Framework, Binary Ninja, Binwalk, Bash Bunny, Cain and Abel | Cain & Abel, Censys, CeWL, Chisel, Cobalt Strike, CrackMapExec | NetExec, Crunch, CyberChef, dnSpy, dnsenum, Empire | PowerShell Empire, enum4linux, Evil-WinRM, Evilginx, ExifTool, feroxbuster, Fiddler, Fierce, Frida, FTK Imager, GDB, Gophish, Havoc, hping3 | hping, IDA | IDA Pro, Immunity Debugger, Impacket, Kali Linux | Kali, King Phisher, LaZagne, LinPEAS, Lynis, Masscan, Medusa, Mitmproxy, Mobsf, msfvenom, Ncrack, Nexpose, Nuclei, objdump, OllyDbg, Ophcrack, OWASP ZAP | ZAP, O.MG cable, Paros, Parrot OS, Postman, pspy, PowerSploit | PowerView, Pwntools, pwncat, RainbowCrack, Reaver, Recon-ng, Rubber Ducky | USB Rubber Ducky, Rubeus, SearchSploit | Exploit-DB, SET | Social-Engineer Toolkit, SharpHound, Sherlock, Sliver, Sn1per, socat, SpiderFoot, SSLStrip, sslscan, strings, Sublist3r, tcpdump, tshark, VirusTotal, w3af, Wfuzz, WhatWeb, WiFi Pineapple, WPScan, x64dbg, YARA, Yersinia, Zeek, Zmap, Telnet, Proxychains, Proxmark | Proxmark3, HackRF, Tor, curl, Splunk, Velociraptor / Ettercap
 Name an HTTP status code, just the three digits: 404 | 404 Not Found | Not Found, 200 | 200 OK | OK / 500 | Internal Server Error, 403 | Forbidden / 301 | Moved Permanently, 400 | Bad Request, 401 | Unauthorized, 502 | Bad Gateway, 503 | Service Unavailable, 302, 418 | I'm a teapot | Teapot, 429 | Too Many Requests, 504 | Gateway Timeout / 100, 101, 201 | Created, 202, 204 | No Content, 206, 300, 303, 304, 307, 308, 402, 405, 406, 408, 409, 410, 413, 415, 422, 501, 505, 511 / 451 | Unavailable For Legal Reasons
+[tech/ai]
+Name an AI chatbot or language model: ChatGPT | GPT | GPT-4 | GPT-5 | Chat GPT, Gemini | Bard | Google Gemini, Claude / Copilot | Microsoft Copilot | Bing, Grok, Siri, Alexa / Llama | Meta AI, DeepSeek, Perplexity, Mistral | Le Chat, Character.AI | Character AI, Replika / Qwen, BERT, Bielik, Gemma, Phi, Falcon, Kimi, Cohere | Command R, Pi, Cleverbot, Tay, Google Assistant, Cortana, Bixby, Vicuna, PaLM, LaMDA, Mixtral, BLOOM, T5, Ernie | Ernie Bot, Nova, GLM | ChatGLM, Alpaca, SmarterChild, ALICE / ELIZA
+Name something AI can do for people today: Write texts | Write | Writing | Write essays | Write emails, Answer questions | Chat | Talk, Make pictures | Draw | Generate images | Images | Art / Translate | Translation, Write code | Code | Coding | Programming, Summarise | Summarize | Summaries, Drive a car | Drive | Self-driving | Drive cars / Recognise faces | Face recognition, Recommend films | Recommendations | Recommend music, Make music | Compose music | Write songs, Make videos | Video, Play chess | Play games | Games, Recognise speech | Transcribe | Transcription | Voice recognition, Filter spam | Spam filter / Diagnose illnesses | Diagnosis | Read X-rays | Medicine | Find tumours, Detect fraud | Fraud detection, Predict the weather | Weather | Weather forecast, Search | Search the web, Teach | Tutoring | Homework | Do homework, Plan trips | Plan a trip | Planning, Proofread | Correct grammar | Grammar, Do maths | Maths | Math, Control robots | Robots, Imitate voices | Voice cloning, Read handwriting | OCR, Recognise plants | Identify plants | Recognise animals, Trade shares | Trading, Navigate | Navigation, Remove backgrounds | Edit photos | Photo editing, Vacuum | Vacuum floors | Clean, Find bugs, Write jokes | Tell jokes, Make presentations | Slides, Design drugs | Discover drugs | Find new medicines / Predict protein shapes | Fold proteins | Protein folding | Predict protein structures
+[tech/ai+]
+Name a term from machine learning: Neural network | Neural networks | Network, Training | Train | Training data, Data | Dataset | Data set, Model / Overfitting | Overfit, Layer | Layers, Neuron | Neurons, Deep learning, Prompt | Prompts, Token | Tokens / Gradient descent | Gradient, Backpropagation | Backprop, Transformer | Transformers, Attention | Self-attention, Loss | Loss function, Epoch | Epochs, Parameter | Parameters | Weights | Weight, Fine-tuning | Finetuning, Embedding | Embeddings / Softmax, ReLU, Sigmoid, Learning rate, Batch | Batch size | Batch normalisation, Dropout, Regularisation | Regularization, Bias, Underfitting, Classification | Classifier, Regression | Linear regression | Logistic regression, Clustering | K-means, Decision tree | Random forest | Trees, Reinforcement learning | RL | RLHF, Convolution | CNN | Convolutional network, RNN | LSTM | Recurrent network, GAN | GANs, Diffusion | Diffusion model, Autoencoder | VAE, Supervised learning | Unsupervised learning, Transfer learning, Hyperparameter | Hyperparameters, Activation function | Activation, Optimiser | Optimizer | Adam | SGD, Momentum, Inference, Cross-validation | Validation, Test set, Feature | Features, Label | Labels, Tokeniser | Tokenizer | Tokenization, LoRA, RAG, Quantisation | Quantization, Distillation, Temperature, Perplexity, Hallucination | Hallucinations, Context window | Context, Pruning, Precision, Recall, F1 | F1 score, Confusion matrix, Perceptron, SVM | Support vector machine, Kernel, Residual connection, Layer norm, Beam search, Zero-shot | Few-shot, Chain of thought, Mixture of experts | MoE, PCA, Naive Bayes, KNN | Nearest neighbours, Boosting | XGBoost, Bagging, Ensemble, Latent space, Agent | Agents / Grokking
 [gym]
 Name a strength exercise you could see in a gym: Squat | Squats | Back squat | Barbell squat | Low bar squat | High bar squat, Bench press | Bench | Barbell bench press, Deadlift | Deadlifts / Pull-up | Pullup | Pull ups | Weighted pull-up | Wide grip pull-up, Push-up | Pushup | Push ups | Press up / Bicep curl | Biceps curl | Curl | Dumbbell curl | Barbell curl | Cable curl, Overhead press | Shoulder press | Military press | OHP | Dumbbell shoulder press | Standing press, Lat pulldown | Pulldown, Leg press, Plank | Planks | Forearm plank, Dip | Dips, Chin-up | Chin ups, Lunge | Lunges | Walking lunges | Reverse lunge, Barbell row | Row | Bent over row, Leg extension, Leg curl, Crunch | Crunches, Lateral raise | Side raise | Lat raise, Calf raise | Calf raises / Hip thrust | Hip thrusts, Romanian deadlift | RDL, Face pull, Skull crusher | Skullcrusher, Hammer curl | Hammer curls, Preacher curl, Bulgarian split squat | Split squat | Bulgarians, Farmer's walk | Farmers carry, Shrug | Shrugs, Hack squat, Front squat, Goblet squat, Cable fly | Chest fly, Pec deck, Tricep pushdown | Triceps pushdown | Rope pushdown | Cable pushdown, Arnold press, Clean and jerk | Clean & jerk, Snatch, Muscle-up | Muscle ups, Incline bench press | Incline press | Incline bench, Pistol squat, Russian twist, T-bar row, Kettlebell swing | KB swing, Burpee | Burpees, Sumo deadlift, Trap bar deadlift | Hex bar deadlift, Rack pull, Close-grip bench press | Close grip bench, Decline bench press | Decline press, Dumbbell press | Dumbbell bench press, Dumbbell row, Pendlay row, Cable row | Seated row, Inverted row | Australian pull-up, Renegade row, Upright row, Pullover | Dumbbell pullover, Rear delt fly | Reverse fly, Front raise, Machine press | Chest press, Push press, Thruster | Thrusters, Wall ball, Box jump | Box jumps, Step-up | Step ups, Wall sit, Sissy squat, Zercher squat, Overhead squat, Box squat, Jump squat, Air squat, Glute bridge, Hip abduction, Hip adduction, Glute kickback | Kickback | Cable kickback, Nordic curl, Hyperextension | Back extension, Superman, Sit-up | Situps, Leg raise | Leg raises | Hanging leg raise, Toes to bar, Ab wheel | Ab rollout, Side plank, Mountain climber | Mountain climbers, Hollow hold, L-sit, Dead bug, Bird dog, Woodchopper | Woodchop, Pallof press, Cable crunch, Bicycle crunch, V-up, Turkish get-up, Power clean, Clean, Clean and press, High pull, Sled push | Prowler, Tyre flip | Tire flip, Atlas stone | Atlas stones, Battle ropes, Rope climb, Dead hang, Concentration curl, Spider curl, Reverse curl, Wrist curl, EZ bar curl, Tricep extension | Triceps extension | Overhead extension, French press, Diamond push-up, Handstand push-up, Pike push-up, Tricep dip | Bench dip, Landmine press, Z press, Jumping jacks, Medicine ball slam | Ball slam, Smith machine squat, Belt squat, Deficit deadlift, Suitcase carry, Planche, Front lever, Human flag, Chest dip / Good morning | Good mornings
 Name a muscle in the human body, everyday or Latin name: Biceps | Bicep | Biceps brachii, Triceps | Tricep | Triceps brachii, Abs | Abdominals | Rectus abdominis | Six pack | Stomach muscles | Core muscles / Quads | Quadriceps | Quad | Quadriceps femoris, Pecs | Pectorals | Pectoralis major | Chest | Chest muscles, Glutes | Gluteus maximus | Glute | Butt | Buttocks | Gluteus / Lats | Latissimus dorsi | Lat | Back | Back muscles, Traps | Trapezius | Trap, Delts | Deltoid | Deltoids | Shoulder | Shoulders | Rear delts | Front delt, Calves | Gastrocnemius | Calf | Calf muscle | Gastroc, Hamstrings | Hamstring, Obliques | Oblique | External obliques | Internal obliques, Heart | Cardiac muscle | Myocardium, Tongue / Soleus, Rhomboids | Rhomboid, Serratus anterior | Serratus, Brachialis, Brachioradialis, Gracilis, Psoas | Psoas major | Iliopsoas | Hip flexor, Diaphragm, Masseter | Jaw muscle, Infraspinatus, Supraspinatus, Subscapularis, Teres major, Teres minor, Erector spinae | Spinal erectors, Tibialis anterior | Tibialis, Gluteus medius, Rectus femoris, Biceps femoris, Vastus lateralis, Vastus medialis, Piriformis, Vastus intermedius, Quadratus lumborum | QL, Quadratus femoris, Transverse abdominis | Transversus abdominis | TVA, Pectoralis minor, Levator scapulae, Splenius capitis, Sternocleidomastoid | SCM, Scalenes, Platysma, Temporalis, Buccinator, Orbicularis oris, Orbicularis oculi, Zygomaticus | Zygomaticus major, Frontalis, Risorius, Semitendinosus, Semimembranosus, Adductor longus, Adductor magnus | Adductors | Adductor, Pectineus, Tensor fasciae latae | TFL, Gluteus minimus, Popliteus, Plantaris, Peroneus longus | Fibularis longus, Extensor digitorum longus, Flexor hallucis longus, Supinator, Pronator teres, Anconeus, Coracobrachialis, Palmaris longus, Flexor carpi radialis, Flexor carpi ulnaris, Extensor carpi ulnaris, Intercostals | Intercostal, Pelvic floor | Kegel muscles, Sphincter, Stapedius, Forearm muscles | Forearms | Forearm, Rotator cuff, Multifidus, Longissimus, Iliacus, Obturator internus, Abductor pollicis brevis | Thumb muscle, Detrusor, Uterus | Womb, Neck muscles | Neck, Eyelid muscle, Lumbricals, Core, Thigh, Lower back / Sartorius
@@ -389,6 +394,24 @@ proxy ?? it goes there so you don't have to
 nmap ?? it knocks on every port
 debug ?? hunting insects in code
 crypt ?? a place for the dead, or the start of a secret
+[tech/ai]
+robot ?? a machine that may bring you coffee one day
+prompt ?? what you type to a chatbot
+model ?? it learns from data, or walks down a runway
+vector ?? an arrow with a length, or a list of numbers
+agent ?? it acts for you, or has a licence to kill
+learn ?? what machines do with data
+brain ?? neural networks were modelled on it
+neuron ?? a tiny part of a network
+chatbot ?? it answers at three in the morning
+[tech/ai+]
+layer ?? networks have many, and so do cakes
+epoch ?? one pass through all the data
+batch ?? a handful of examples, or of cookies
+tensor ?? a box of numbers with many dimensions
+gradient ?? it shows which way is downhill
+softmax ?? it turns scores into probabilities
+dropout ?? it switches neurons off, or leaves school
 [gym]
 squat ?? the reason stairs hurt tomorrow
 deadlift ?? pick it up, put it down
@@ -1110,6 +1133,16 @@ Programming languages: Python, Java, Ruby, Rust
 Text editors: Vim, Nano, Emacs, Notepad++
 Folders in the Linux root: /etc, /home, /var, /usr
 Script and program files: .sh, .exe, .py, .bat
+[tech/ai]
+AI chatbots: ChatGPT, Gemini, Claude, Grok
+Voice assistants: Siri, Alexa, Cortana, Bixby
+AIs from films: Skynet, HAL 9000, Jarvis, Samantha
+[tech/ai+]
+Activation functions: ReLU, Sigmoid, Tanh, Softplus
+Image generators: Midjourney, DALL-E, Stable Diffusion, Imagen
+AI researchers: Hinton, LeCun, Bengio, Hassabis
+Optimisers: Adam, SGD, RMSprop, Adagrad
+Python libraries for AI: PyTorch, TensorFlow, Keras, scikit-learn
 [gym]
 Gym exercises: Squat, Deadlift, Bench press, Lunge
 Muscles: Lats, Quads, Glutes, Triceps
@@ -1475,7 +1508,7 @@ Weather: Rain, Snow, Wind, Fog
 Vegetables: Carrot, Potato, Cucumber, Beetroot
 Things in the bathroom: Soap, Towel, Bath, Toothbrush
 Musical instruments: Drum, Piano, Guitar, Flute
-`;var E=`[general]
+`;var N=`[general]
 # When did the film come out? ; later ; earlier ; Sort by release year, oldest first
 Snow White and the Seven Dwarfs = 1937
 Star Wars = 1977
@@ -1824,7 +1857,7 @@ Dog = 4
 Bee = 6
 Spider = 8
 Crab, claws counted in = 10
-`;var N=`[general]
+`;var E=`[general]
 ⛄👑❄️👭 = Frozen ?? let it go
 🦁👑 = The Lion King | Lion King ?? he just can't wait
 🕷️🧑 = Spider-Man | Spiderman ?? friendly, and from the neighbourhood
@@ -1919,6 +1952,13 @@ Crab, claws counted in = 10
 ☕💻 = Java ?? a programming language that keeps you awake
 🦈📡 = Wireshark ?? a program that listens to networks
 🚪🔙 = Backdoor ?? a secret way in
+[tech/ai]
+🤖💬 = Chatbot | Chat bot | ChatGPT | Bot ?? it always has an answer
+🚗🤖 = Self-driving car | Driverless car | Autonomous car | Self driving car | Robotaxi ?? nobody holds the wheel
+🎭🎥🤥 = Deepfake | Deep fake ?? they never said that
+[tech/ai+]
+🧠🕸️ = Neural network | Neural net | Neural networks ?? neurons in layers
+🍄🌈🤖 = Hallucination | Hallucinations | AI hallucination ?? it sounds sure, and it's made up
 [gym]
 🏋️💀 = Deadlift ?? the lift that sounds fatal
 🦵📅 = Leg day | Leg workout ?? the workout people skip
@@ -2277,6 +2317,15 @@ Root = It's on every Linux system | Its user ID is 0 | You borrow its power with
 Mimikatz = It's a program | It runs on Windows | Its name includes a cat, in French slang | It pulls passwords out of memory
 Honeypot = It's used in security | It's fake on purpose | It wants to be attacked | It's named after a sweet trap
 Docker = It's software | Its logo carries boxes | It came out in 2013 | It runs apps in containers
+[tech/ai]
+ChatGPT | Chat GPT | GPT = I came out in November 2022 | A million people tried me within days | Teachers learned to spot my essays | You type a prompt and I write back
+Deepfake | Deep fake = Half my name is a kind of learning | I put words into mouths that never said them | Look at the hands and the blinking | I'm a fake video of a real person
+Chatbot | Bot | Chat bot = My first famous kind played a therapist in the 1960s | I never sleep | Shops put me in the corner of the page | You ask, I answer, and nobody is there
+[tech/ai+]
+AlphaGo | Alpha Go = My move 37 made experts gasp | I was built by DeepMind | I beat Lee Sedol in 2016 | I play a board game with black and white stones
+Geoffrey Hinton | Hinton = My great-great-grandfather gave his name to a kind of algebra | I left Google in 2023 to speak more freely | I won the Nobel Prize in Physics in 2024 | I'm often called the godfather of AI
+Transformer | Transformers | The transformer = I was first shown in 2017, for translation | I don't read in order, I look at everything at once | Attention is all I need | I'm the T in GPT
+Turing test | The Turing test | Imitation game | The imitation game = I was first described as a party game | I'm from a paper of 1950 | A judge asks questions without seeing who answers | A machine passes me if you take it for a person
 [gym]
 Bench press | Bench | Benching = It's an exercise | It's one of the three powerlifting lifts | You need a spotter for a heavy one | You do it lying down
 Pull-up | Pullup = It's an exercise | It needs almost no equipment | It trains the back | You hang from a bar and go up
@@ -2557,6 +2606,16 @@ Which month has the fewest days? = February | April | June | November
 How many colours are there in a rainbow? = Seven | Five | Six | Nine
 What do you call a baby cat? = Kitten | Puppy | Cub | Calf
 How many continents are there, as usually taught in English? = Seven | Five | Six | Eight
+[general+]
+What is the only number with as many letters as its value in English? = Four | Six | Three | Ten
+Which letter does not appear in the name of any US state? = Q | X | Z | J
+What is the dot over an i called? = Tittle | Tilde | Serif | Caret
+What is a collection of maps called? = Atlas | Almanac | Lexicon | Glossary
+How many squares of all sizes are on a chessboard? = 204 | 64 | 128 | 256
+What does an oenologist study? = Wine | Eggs | Ears | Bees
+What is the plastic tip of a shoelace called? = Aglet | Grommet | Ferrule | Toggle
+Which year came right after 1 BC? = AD 1 | AD 0 | Year zero | AD 2
+What is the fear of long words jokingly called? = Hippopotomonstrosesquippedaliophobia | Arachnophobia | Logophobia | Triskaidekaphobia
 [world]
 Which country's flag is not a rectangle or square? = Nepal | Bhutan | Switzerland | Qatar
 Which flag has a cedar tree on it? = Lebanon | Cyprus | Canada | Belize
@@ -2574,6 +2633,17 @@ Which country gave the Statue of Liberty to the USA? = France | United Kingdom |
 Which desert is the largest hot desert? = Sahara | Gobi | Kalahari | Atacama
 Which country has the longest coastline? = Canada | Australia | Russia | Indonesia
 In which city is the Colosseum? = Rome | Athens | Naples | Istanbul
+[world+]
+What is the capital of Bhutan? = Thimphu | Kathmandu | Dhaka | Colombo
+What is the capital of Kazakhstan? = Astana | Almaty | Tashkent | Bishkek
+Which country has the most time zones, counting its territories? = France | Russia | USA | China
+Which country lies entirely inside South Africa? = Lesotho | Eswatini | Botswana | Malawi
+Which is the largest country without a coast? = Kazakhstan | Mongolia | Chad | Bolivia
+What is the capital of Burkina Faso? = Ouagadougou | Bamako | Niamey | Lomé
+Which two countries are doubly landlocked? = Liechtenstein and Uzbekistan | Switzerland and Austria | Laos and Nepal | Chad and Niger
+Which strait separates Asia from North America? = Bering Strait | Strait of Malacca | Bass Strait | Cook Strait
+What is the capital of Myanmar? = Naypyidaw | Yangon | Mandalay | Vientiane
+Which country's flag has different pictures on its two sides? = Paraguay | Peru | Ecuador | Bolivia
 [gaming]
 What is a "noob"? = A beginner | A boss | A cheater | A map
 How many players start a normal round of Fortnite? = 100 | 50 | 64 | 200
@@ -2728,6 +2798,38 @@ What is 11111111 in decimal? = 255 | 256 | 128 | 111
 What is 0xFF in decimal? = 255 | 15 | 256 | 100
 Which subnet mask matches /24? = 255.255.255.0 | 255.255.0.0 | 255.0.0.0 | 255.255.255.128
 Which transport protocol uses a three-way handshake? = TCP | UDP | ICMP | ARP
+[tech/ai]
+What does "AI" stand for? = Artificial intelligence | Automatic internet | Advanced interface | Applied informatics
+What does the "GPT" in ChatGPT stand for? = Generative pre-trained transformer | General purpose technology | Global prediction tool | Graphical processing text
+Which game did AlphaGo beat a world-class player at in 2016? = Go | Chess | Poker | StarCraft
+Which chess champion lost to Deep Blue in 1997? = Garry Kasparov | Magnus Carlsen | Bobby Fischer | Anatoly Karpov
+What is a prompt? = What you tell the model to do | The model's answer | A kind of chip | A training error
+What is it called when a model makes things up? = Hallucination | Daydreaming | Overclocking | Buffering
+What kind of chip are most AI models trained on? = Graphics processors | Sound cards | Hard drives | Modems
+What does a chatbot's context window limit? = How much text it can take in at once | How fast you can type | How many users it has | How loud it speaks
+Who asked in 1950 whether machines can think? = Alan Turing | Isaac Newton | Steve Jobs | Nikola Tesla
+What do you call a picture or video of a real person faked with AI? = Deepfake | Screenshot | Hologram | Avatar
+[tech/ai+]
+Which 2017 paper introduced the transformer? = Attention Is All You Need | Deep Residual Learning | Playing Atari with Deep RL | ImageNet Classification
+What do the Q, K and V in attention stand for? = Query, key, value | Quantity, kernel, vector | Queue, kind, variance | Quality, knowledge, volume
+Which network won ImageNet in 2012 by a wide margin? = AlexNet | ResNet | VGG | LeNet
+What does LoRA do to a big model? = Tunes it with small added matrices | Removes half of its layers | Speeds up its tokenizer | Encrypts its weights
+What does RLHF stand for? = Reinforcement learning from human feedback | Recursive layers with hidden features | Random linear hashing function | Regularised loss for heavy fitting
+Which function turns scores into probabilities that add up to one? = Softmax | ReLU | Tanh | Dropout
+What does dropout do during training? = Switches off random neurons | Deletes bad data | Lowers the learning rate | Stops training early
+Which problem do residual connections mainly ease? = Vanishing gradients | Overfitting | Data leakage | Tokenisation
+Which optimiser combines momentum with a step size for each parameter? = Adam | SGD | Newton's method | Simulated annealing
+What is the harmonic mean of precision and recall? = F1 score | AUC | Accuracy | Perplexity
+What does perplexity measure? = How surprised a language model is by a text | How long a text is | How many layers a model has | How fast it answers
+What kind of tokenisation merges the most frequent pairs? = Byte pair encoding | One-hot encoding | Huffman coding | Run-length encoding
+Who shared the 2018 Turing Award with Hinton and LeCun? = Yoshua Bengio | Andrew Ng | Ilya Sutskever | Demis Hassabis
+What do diffusion models learn to do? = Remove noise step by step | Sort pictures by size | Draw one pixel per layer | Compress text
+What does temperature change when a model writes? = How random the next word is | How warm the chip gets | How long the answer is | How many languages it knows
+What does RAG add to a language model? = Documents it looks up before answering | A second, smaller model | More training steps | A voice
+What does the "bias" in the bias-variance trade-off lead to when it is high? = Underfitting | Overfitting | Data leakage | Exploding gradients
+Which book by Minsky and Papert showed the limits of a single-layer network in 1969? = Perceptrons | Cybernetics | The Emotion Machine | Gödel, Escher, Bach
+What is quantisation of a model? = Storing its numbers with fewer bits | Splitting it over many computers | Counting its parameters | Training it on numbers only
+What does a mixture-of-experts model do with each token? = Sends it through only some of its parts | Asks a human expert | Translates it first | Repeats it several times
 [gym]
 Which muscle does a bicep curl train? = The front of the upper arm | The back of the upper arm | The forearm only | The shoulder
 What does protein mainly help with after training? = Repairing muscle | Making you taller | Drinking less water | Sleeping less
@@ -2746,6 +2848,10 @@ Which lift is not part of powerlifting? = Overhead press | Squat | Bench press |
 Which muscle do pull-ups mainly train? = Lats | Quads | Chest | Calves
 Which three lifts make up powerlifting? = Squat, bench, deadlift | Snatch, clean, jerk | Squat, row, press | Curl, dip, pull-up
 What does progressive overload mean? = Adding a little more over time | Training every day | Lifting until you fall | Skipping warm-ups
+Which energy system powers a one-rep max? = Phosphocreatine | Aerobic | Lactic fermentation only | Ketosis
+What does a women's Olympic barbell weigh? = 15 kg | 20 kg | 12 kg | 10 kg
+Which muscle is the strongest hip extensor? = Gluteus maximus | Psoas | Rectus femoris | Tibialis anterior
+Which lift was dropped from Olympic weightlifting after 1972? = The press | The snatch | The deadlift | The curl
 [films]
 What is the name of the snowman in Frozen? = Olaf | Sven | Kristoff | Hans
 Which actor plays Captain Jack Sparrow? = Johnny Depp | Orlando Bloom | Brad Pitt | Tom Cruise
@@ -2973,6 +3079,12 @@ What is umami? = The savoury taste | A Japanese knife | A kind of seaweed | A co
 Which cut gives you a T-bone steak? = Short loin | Rump | Brisket | Shank
 What is the base of a béchamel sauce? = Butter, flour and milk | Eggs and oil | Stock and cream | Wine and cheese
 What does julienne mean? = Cut into thin strips | Fry in deep oil | Boil for a second | Cover with sugar
+Which chemical makes chillies hot? = Capsaicin | Piperine | Allicin | Menthol
+What is the scale for the heat of chillies called? = Scoville | Richter | Brix | Beaufort
+Which fish is in a classic Worcestershire sauce? = Anchovy | Tuna | Cod | Salmon
+Which grape is Chablis made from? = Chardonnay | Riesling | Sauvignon Blanc | Pinot Gris
+What is ghee? = Clarified butter | Rice vinegar | Chickpea flour | Palm sugar
+Which mother sauce is made of egg yolk and butter? = Hollandaise | Velouté | Espagnole | Béchamel
 [nature]
 How many legs does a spider have? = Eight | Six | Ten | Twelve
 What do pandas mostly eat? = Bamboo | Fish | Honey | Leaves
@@ -2991,6 +3103,11 @@ What is a group of crows called? = A murder | A parliament | A gaggle | A swarm
 What are baby eels called? = Elvers | Fry | Kits | Leverets
 Which plant catches flies? = Venus flytrap | Foxglove | Nettle | Thistle
 What does a botanist study? = Plants | Rocks | Birds | Insects
+Which bird has the longest wingspan alive today? = Wandering albatross | Andean condor | Golden eagle | Marabou stork
+What is the only big cat that can't roar? = Snow leopard | Lion | Jaguar | Tiger
+Which animal has fingerprints almost like ours? = Koala | Raccoon | Sloth | Otter
+How many hearts does a cuttlefish have? = Three | One | Two | Five
+What is the study of fungi called? = Mycology | Phycology | Ecology | Virology
 [sport]
 How often are the Summer Olympics held? = Every four years | Every two years | Every five years | Every year
 How long is a marathon? = About 42 km | About 21 km | About 50 km | About 36 km
@@ -3154,6 +3271,13 @@ What is the chemical symbol of gold? = Au | Ag | Go | Gd
 Which particle has a negative charge? = Electron | Proton | Neutron | Photon
 Which planet spins on its side? = Uranus | Mars | Jupiter | Mercury
 How many chromosomes does a human cell usually have? = 46 | 23 | 48 | 64
+Which element has the symbol W? = Tungsten | Vanadium | Zirconium | Tin
+What is the most common element in the Universe? = Hydrogen | Helium | Oxygen | Carbon
+Which planet has the shortest day? = Jupiter | Mercury | Earth | Mars
+What is absolute zero in Celsius? = -273.15 | -100 | -459.67 | -180
+Which particle carries the electromagnetic force? = Photon | Gluon | Boson W | Graviton
+Which moon has lakes of liquid methane? = Titan | Europa | Io | Ganymede
+What does the "p" in pH stand for a power of? = Hydrogen | Heat | Pressure | Phosphorus
 [history]
 Who was the first president of the USA? = George Washington | Abraham Lincoln | Thomas Jefferson | John Adams
 Which ship sank in April 1912? = Titanic | Lusitania | Bismarck | Mary Rose
@@ -3238,6 +3362,12 @@ Which city is on two continents? = Istanbul | Cairo | Moscow | Athens
 Which country is Angkor Wat in? = Cambodia | Thailand | Vietnam | Laos
 What is the busiest airport in the USA by passengers? = Atlanta | JFK | Los Angeles | Chicago O'Hare
 Which country is Petra in? = Jordan | Egypt | Israel | Syria
+Which airport has the code CDG? = Paris Charles de Gaulle | Copenhagen | Cape Town | Cologne
+In which country is the Trolltunga cliff? = Norway | Iceland | Sweden | Scotland
+Which city was once called Constantinople? = Istanbul | Athens | Alexandria | Sofia
+Which railway runs from Moscow to Vladivostok? = Trans-Siberian | Orient Express | Blue Train | Ghan
+On which island is Borobudur? = Java | Bali | Sumatra | Borneo
+Which country are the Plitvice Lakes in? = Croatia | Slovenia | Montenegro | Italy
 [cars]
 Which car maker has a prancing horse in its logo? = Ferrari | Porsche | Ford | Jaguar
 Which pedal is on the right? = Accelerator | Brake | Clutch | Horn
@@ -3256,6 +3386,12 @@ What does "torque" describe? = Turning force | Top speed | Fuel use | Weight
 Which engine has no spark plugs? = Diesel | Petrol | Wankel | Two-stroke petrol
 Where is the engine in a classic Porsche 911? = Behind the rear axle | In front | In the middle | Under the seats
 Which race lasts 24 hours in France? = Le Mans | Monza | Spa | Daytona
+What does ABS keep the wheels from doing? = Locking | Spinning up | Overheating | Leaking air
+Which company made the first three-point seat belt standard? = Volvo | Mercedes-Benz | Ford | Saab
+Which car maker built the Miura? = Lamborghini | Ferrari | Maserati | Alfa Romeo
+What does a differential let the driven wheels do? = Turn at different speeds | Brake one by one | Lift in corners | Change size
+What drives a turbocharger? = Exhaust gas | A belt | The battery | Coolant
+Who made the 1886 Patent-Motorwagen? = Carl Benz | Henry Ford | Gottlieb Daimler | Rudolf Diesel
 [home]
 What do you use to hang a picture? = A nail | A sponge | A rake | A whisk
 Which appliance keeps food cold? = Fridge | Oven | Kettle | Toaster
@@ -3274,6 +3410,11 @@ What is grouting used for? = Filling gaps between tiles | Painting doors | Oilin
 Which soil do rhododendrons and blueberries like? = Acidic | Alkaline | Salty | Sandy and dry
 What does "perennial" mean? = It comes back every year | It lives one year | It never flowers | It needs shade
 What does a joiner work with? = Wood | Pipes | Wires | Glass
+What joint holds a classic drawer together at the corners? = Dovetail | Butt | Mitre | Lap
+What does "deadheading" mean in the garden? = Cutting off faded flowers | Digging up roots | Mowing very short | Planting in rows
+Which nutrient does the N on fertiliser stand for? = Nitrogen | Nickel | Sodium | Neon
+What does an RCD protect you from? = Electric shock | Water leaks | Burglars | Mould
+Which plant turns blue or pink with the soil? = Hydrangea | Rose | Tulip | Lavender
 [fashion]
 What are jeans usually made of? = Denim | Silk | Wool | Leather
 What does SPF on a cream protect you from? = The sun | The cold | Wrinkles | Water
@@ -3292,6 +3433,11 @@ Who designed the "New Look" in 1947? = Christian Dior | Coco Chanel | Yves Saint
 What is a toile in sewing? = A test version of a garment | A kind of button | A type of iron | A hat pin
 Which fragrance note do you smell last? = Base note | Top note | Heart note | Head note
 Which fabric is woven with a diagonal line? = Twill | Satin | Jersey | Felt
+Which fabric is made from flax? = Linen | Cotton | Silk | Viscose
+Which house is known for the Birkin bag? = Hermès | Chanel | Prada | Gucci
+What is a jabot? = A frill at the neck | A kind of glove | A short boot | A belt buckle
+Who made the wrap dress famous in the 1970s? = Diane von Furstenberg | Vera Wang | Donna Karan | Mary Quant
+What is the name of a pattern of broken zigzags like fish bones? = Herringbone | Paisley | Argyle | Gingham
 [cartoons]
 What does Cinderella lose at the ball? = A glass slipper | A ring | A crown | Her gloves
 Who lives in a pineapple under the sea? = SpongeBob | Patrick | Nemo | Squidward
@@ -3310,6 +3456,11 @@ Which studio made Spirited Away? = Studio Ghibli | Pixar | DreamWorks | Toei
 What was Disney's first full-length animated film? = Snow White and the Seven Dwarfs | Pinocchio | Fantasia | Bambi
 Which country do the Moomins come from? = Finland | Sweden | Norway | Denmark
 Who voices the Genie in the 1992 film Aladdin? = Robin Williams | Eddie Murphy | Billy Crystal | Tom Hanks
+Which was the first feature film made only with computer animation? = Toy Story | Shrek | Antz | A Bug's Life
+What is the name of the boy in Up? = Russell | Andy | Miguel | Carl
+Who wrote The Little Mermaid? = Hans Christian Andersen | The Brothers Grimm | Charles Perrault | Carlo Collodi
+What was Mickey Mouse's first released film with sound? = Steamboat Willie | Plane Crazy | Fantasia | The Skeleton Dance
+Which country does Hayao Miyazaki come from? = Japan | China | South Korea | Vietnam
 [myths]
 From whom did Robin Hood steal? = The rich | The poor | The dragons | The monks
 [myths/greek]
@@ -3412,6 +3563,11 @@ What do you do under the mistletoe? = Kiss | Sing | Sleep | Dance
 Which date is Christmas Eve? = 24 December | 25 December | 26 December | 31 December
 Where do people say Santa lives? = The North Pole | The Moon | Iceland's volcanoes | Bethlehem
 What are you supposed to find in your stocking if you were bad? = Coal | An orange | A sock | A carrot
+[christmas+]
+Which country gives London the tree in Trafalgar Square? = Norway | Sweden | Finland | Germany
+Which reindeer's name means thunder in German? = Donner | Blitzen | Comet | Vixen
+In which town was Silent Night first sung? = Oberndorf | Salzburg | Innsbruck | Nuremberg
+Which plant came to the USA with ambassador Joel Poinsett? = Poinsettia | Mistletoe | Holly | Amaryllis
 [kids]
 How many legs does a spider have? = 8 | 6 | 4 | 10
 What do bees make? = Honey | Milk | Jam | Butter
@@ -3536,7 +3692,7 @@ Quit vim without saving = :q! | ZQ | :qa! ?? a colon, a letter and an exclamatio
 Stop the program that runs in front of you (as a shortcut) = Ctrl+C | Ctrl C | Ctrl-C | ^C ?? the same keys that copy elsewhere
 List the USB devices = lsusb ?? list, and what you want listed
 List the disks and partitions = lsblk | fdisk -l | sudo fdisk -l | df ?? list block devices
-`;var O=`[general]
+`;var z=`[general]
 🎮 = Controller | Gamepad | Game controller | Joypad | Pad | Console ?? it belongs to a console
 🎁 = Present | Gift | Box | Gift box | Parcel ?? you want what's inside
 🍄 = Mushroom | Fungus | Toadstool | Fly agaric ?? grows in the forest
@@ -3793,7 +3949,7 @@ List the disks and partitions = lsblk | fdisk -l | sudo fdisk -l | df ?? list bl
 🧌 = Troll ?? under a bridge
 👹 = Ogre | Demon | Monster | Oni ?? big, red and angry
 🌙 = Moon | Crescent | Crescent moon ?? werewolves wait for it
-`;var z=`[general]
+`;var O=`[general]
 The first person walks on the Moon = 1969
 The Berlin Wall falls = 1989
 The Titanic sinks = 1912
@@ -3841,6 +3997,16 @@ The first Raspberry Pi goes on sale = 2012
 Android runs on its first phone in the shops = 2008
 ChatGPT opens to everyone = 2022
 The first computer mouse is shown to an audience by Douglas Engelbart = 1968
+[tech/ai]
+Deep Blue beats Garry Kasparov in a match = 1997
+AlphaGo beats Lee Sedol = 2016
+Siri arrives on the iPhone = 2011
+A computer first holds a conversation as ELIZA = 1966
+[tech/ai+]
+Alan Turing describes his test = 1950
+The Dartmouth workshop gives artificial intelligence its name = 1956
+AlexNet wins ImageNet = 2012
+The transformer is introduced = 2017
 [gym]
 The first modern Olympic Games take place in Athens = 1896
 Arnold Schwarzenegger wins Mr. Olympia for the first time = 1970
@@ -4000,5 +4166,5 @@ Ride of the Valkyries | Valkyries = 130 | B3:.75 F#3:.25 B3:.5 D4:1.5 B3:1.5 D4:
 [christmas]
 God Rest Ye Merry Gentlemen = 170 | E4 E4 B4 B4 A4 G4 F#4 E4 D4 E4 F#4 G4 A4 B4:3 E4 E4 B4 B4 A4 G4 F#4 E4 D4 E4 F#4 G4 A4 B4:3 ?? relax, gentlemen
 Carol of the Bells = 170 | Bb4 A4:.5 Bb4:.5 G4 Bb4 A4:.5 Bb4:.5 G4 Bb4 A4:.5 Bb4:.5 G4 Bb4 A4:.5 Bb4:.5 G4 Bb4 A4:.5 Bb4:.5 G4 D5 C5:.5 D5:.5 Bb4 ?? Ukrainian, and it rings
-`;var Be=e=>e.replace(/\+\+/g,"pp").replace(/(?<=\w)#/g,"sharp").normalize("NFKD").toLowerCase().replace(/ł/g,"l").replace(/[^\p{L}\p{N}]/gu,""),P={ą:"a",ć:"c",ę:"e",ł:"l",ń:"n",ó:"o",ś:"s",ź:"z",ż:"z"},Me=Object.keys(P).join(""),Pe=e=>e.replace(/[ąćęłńóśźż]/gi,a=>P[a]??P[a.toLowerCase()].toUpperCase()),T=(e,a)=>e.split(a).map(o=>o.trim()).filter(Boolean);var S=e=>T(e,"|"),ie={C:0,D:2,E:4,F:5,G:7,A:9,B:11},ne=e=>{let a=/^([A-G])([#b]?)(\d)(?::(\d*\.?\d+))?$/.exec(e);if(!a)throw 0;return[440*2**((ie[a[1]]+(a[2]==="#"?1:a[2]==="b"?-1:0)+12*(+a[3]+1)-69)/12),+(a[4]||1)]},v=e=>{let a=e.indexOf("=");if(a<1||!e.slice(a+1).trim())throw 0;return[e.slice(0,a).trim(),e.slice(a+1).trim()]},te=e=>{let a=e.lastIndexOf("??");return a<0?[e,""]:[e.slice(0,a).trim(),e.slice(a+2).trim()]},se=["wordle","emoji","pixel","tunes","shell"],b=e=>{if(!e)throw 0},A={wordle:["Words for Word guess, Unscramble and Decrypt","One word per line, 4 to 10 letters. Word guess only uses the 5-letter ones.",10,e=>{let a=e.toLowerCase();return b(/^[a-ząćęłńóśźż]{4,10}$/.test(a)),{w:a}}],dive:["Deep dive prompts","Prompt: 10-point answers / 30 / 60 / 85 / the one 100-point answer. Commas between answers, | between spellings.",5,e=>{let a=e.search(/:\s/);b(a>0);let o=e.slice(a+1).split(" / ").map(i=>T(i,",").map(S));return b(o.length===5&&o[4].length===1&&o.every(i=>i.length)),{q:e.slice(0,a).trim(),t:o}}],groups:["Four groups","Group name: four, things, that, fit. The game mixes four random groups.",8,e=>{let a=e.indexOf(":");b(a>0);let o=T(e.slice(a+1),",");return b(o.length===4),{n:e.slice(0,a).trim(),t:o}}],ranks:["Higher or lower, and In order","Start a set with # question ; word for higher ; word for lower ; sorting instruction. Then one Name = number per line, at least six different numbers.",1,null],emoji:["Emoji talk","Emojis = answer | other accepted answer",5,e=>{let[a,o]=v(e);return{q:a,n:S(o)}}],clues:["Who or what am I","Answer | other spelling = hardest clue | easier | easier | giveaway",2,e=>{let[a,o]=v(e),i=S(o);return b(i.length>1),{n:S(a),c:i}}],quick:["Quickfire","Question = right answer | wrong | wrong | wrong",10,e=>{let[a,o]=v(e),i=S(o);return b(i.length>1),{q:a,a:i}}],shell:["Shell shock","Task = command | other accepted command",5,e=>{let[a,o]=v(e);return{q:a,a:S(o)}}],pixel:["Pixelated","Emoji = answer | other accepted answer. You can add your own pictures below.",1,e=>{let[a,o]=v(e);return{e:a,n:S(o)}}],year:["Which year","Event = year. The years can go back as far as you like.",5,e=>{let a=e.lastIndexOf("="),o=e.slice(a+1).trim();return b(a>0&&/^\d{1,4}$/.test(o)),{q:e.slice(0,a).trim(),y:+o}}],tunes:["Name that tune","Title | other title = speed | notes",1,e=>{let[a,o]=v(e),i=S(o);return b(i.length===2&&+i[0]>0),{n:S(a),bpm:+i[0],notes:T(i[1]," ").map(ne)}}]};function j(e,a){let[o,,i,p]=A[e],l=d(o),u=[],h=[],c,y="general",s={};return a.split(`
-`).map(n=>n.trim()).forEach((n,g)=>{if(!n)return;let k=/^\[(\w+)(?:\/(\w+))?(\+?)\]$/.exec(n);if(k){y=k[1],s={...k[2]&&{sub:k[2]},...k[3]&&{hard:!0}};return}try{if(e==="ranks"){if(n[0]==="#"){let w=T(n.slice(1),";");b(w.length===4),u.push(c={topic:y,...s,q:w[0],hi:w[1],lo:w[2],o:w[3],e:[]})}else{let w=n.lastIndexOf("="),M=n.slice(w+1).trim();b(c&&w>0&&M!==""&&isFinite(M)),c.e.push({n:n.slice(0,w).trim(),v:+M})}return}let[r,t]=se.includes(e)?te(n):[n,""],f=p(r);t&&(f.hint=t),u.push({...f,topic:y,...s})}catch{h.push(d`${l}, line ${g+1}: can’t read “${n.slice(0,50)}”.`)}}),e==="ranks"&&u.filter(n=>new Set(n.e.map(g=>g.v)).size<6).forEach(n=>h.push(d`${l}: “${n.q}” needs six different numbers.`)),u.length<i&&h.push(d`${l}: needs at least ${i} entries.`),{entries:u,errors:h}}var q=Object.fromEntries(Object.entries({wordle:R,dive:G,groups:F,ranks:E,emoji:N,clues:x,quick:K,shell:J,pixel:O,year:z,tunes:V}).map(([e,a])=>[e,a.trim()])),W={};async function je(e){if(e!=="pl"||W.pl)return;let{questions:a,typing:o}=(await import("./polish-NXZQ6YR3.js").catch(()=>{throw Error(d("The Polish questions didn’t load. Check your connection and try again."))})).default;W.pl={...q,...Object.fromEntries(Object.entries(a).map(([i,p])=>[i,p.trim()])),typing:o}}var le=e=>W[e]||q,qe={general:"A bit of everything",world:"Countries and flags",gaming:"Video games",tech:"Computers and Linux",gym:"Gym and training",films:"Films",series:"Series",music:"Music",food:"Food and cooking",nature:"Animals and nature",sport:"Sport",books:"Books",science:"Science and space",history:"History",travel:"Travel",cars:"Cars and motorbikes",home:"Home and garden",fashion:"Fashion and beauty",cartoons:"Cartoons and fairy tales",myths:"Myths and legends",christmas:"Christmas",kids:"For children"},Ue={gaming:{nintendo:"Mario, Zelda and Pokémon",minecraft:"Minecraft",lol:"League of Legends",skyrim:"Skyrim",hollow:"Hollow Knight",ror:"Risk of Rain 2"},films:{starwars:"Star Wars",marvel:"Marvel",bond:"James Bond",eighties:"Hits of the 80s and 90s"},series:{friends:"Friends",breaking:"Breaking Bad",thrones:"Game of Thrones",stranger:"Stranger Things",office:"The Office"},music:{rock:"Rock",pop:"Pop",hiphop:"Hip-hop",classical:"Classical music"},sport:{football:"Football",basketball:"Basketball",tennis:"Tennis",winter:"Winter sports",racing:"Motor racing"},books:{potter:"Harry Potter",tolkien:"The Lord of the Rings",crime:"Crime stories",classics:"The classics"},history:{ancient:"The ancient world",medieval:"The Middle Ages",wars:"The 20th century and its wars",poland:"History of Poland"},myths:{greek:"Greek and Roman",norse:"Norse",slavic:"Slavic",chinese:"Chinese",egypt:"Egyptian",arthur:"King Arthur"}},he={wordle:20,dive:10,groups:12,ranks:2,emoji:10,clues:6,quick:20,shell:5,pixel:5,tunes:4,year:15},de=(e,a)=>a>=e.length?e:Array.from({length:a},(o,i)=>e[Math.floor(i*e.length/a)]);function ue(e,a={},o=[],i={},p){let l={},u={};for(let h of Object.keys(A)){let c=j(h,a[h]??le(p)[h]),y=c.entries.filter(r=>e.includes(r.topic)),s=r=>!(r.hard&&o.includes(r.topic)),n=r=>!i[r.topic]?.length||i[r.topic].includes(r.sub),g=y.filter(r=>s(r)&&n(r)),k=a[h]!==void 0&&!/^\s*\[\w+(\/\w+)?\+?\]\s*$/m.test(a[h]);if(!k)for(let r of[y.filter(t=>n(t)&&i[t.topic]?.length),y.filter(t=>s(t)&&!t.sub),y.filter(s),c.entries.filter(t=>t.topic==="general"&&!t.hard)]){let t=r.filter(f=>!g.includes(f));g.push(...de(t,Math.max(0,he[h]-g.length)))}l[h]=k?c.entries:g,u[h]=c.errors}return{questions:l,errors:u}}var ce=(e,a,{more:o,only:i})=>{let p=(o?.[e]||[]).map(l=>({...l,topic:"general",mine:!0}));return p.length&&i?.includes(e)?p:[...a,...p]};function Ye(e){let{questions:a}=ue(e.topics,e.packs,e.easy,e.subs,e.ask);for(let o in e.more)a[o]&&(a[o]=ce(o,a[o],e));return a.know=e.more?.know||[],e.songs?.length&&(a.tunes=e.ownSongs?e.songs:[...e.songs,...a.tunes]),e.pics?.length&&(a.pixel=e.ownPics?e.pics:[...e.pics,...a.pixel]),a}var ea=[["What this is","You hide something digital, such as a game key, a voucher, a letter, a link or a file, behind small games. The other person plays, collects points and opens your rewards. Four questions are enough for a gift, and you can change everything afterwards.","info"],["1. Rewards","Add one reward or several: a code, a letter, a link, a file, your own voice or a coupon for something you do for them. Set how many points each one needs. The slider sets how long it should take, and the points follow it. A reward can carry a message, and it can be wrapped: under a scratch card, in a sealed envelope, in a chest with a lock and more. A code can also show itself sign by sign while the points come in.","gift"],["2. Look","Pick a theme, type their name, and write a message for the start and one for the end. {name} in a text turns into their name. You can also take a colour and a background photo of your own. On a wide screen the preview stands beside, and it changes while you type.","look"],["3. Games","Take a ready-made set or tick the games yourself. Then choose what they like and how well they know it, so nobody gets questions about things they have never heard of. Some topics can be narrowed down, for example to one mythology or one series. If the gift is for a child, tick that at the top, and the games, the questions and the time follow. The games lie on a map or in tiles, and three quick locks can wait before the last reward.","pad"],["4. Questions and music","You can skip this step. Name that tune needs your songs: record them from another tab or add files. Your own questions make it personal: type them into the fields, and they come up first. How well do you know me? is a game about the two of you, and your photos can become a jigsaw.","note"],["5. Safety: a password","A password locks the gift for real, in the link and in the file.","lock"],["5. Safety: an opening date","You can also set an opening date, for example their birthday. Then you can send the gift early: until that moment they can’t play and only see a countdown behind a wall of glass, which breaks more and more as the time comes closer. After it the games open by themselves. See the countdown shows you every stage. Without a date they can play at once.","date"],["5. Safety: the hidden way out","There is also a hidden way out in case they have had enough: they double-click or double-tap an empty spot on the page with the games, type your secret word and press Enter, and everything opens. The game never mentions it, so only you can tell them.","door"],["6. Send","Press Try it and play a round yourself. Then make a link, or a file they open on the start page, under Open a gift. Files, pictures and songs don’t fit into a link, so such a gift is sealed and kept online until 90 days after it can be opened. A short link comes with a QR code that you can print on a card. If you want to know when the gift is opened, tick that here: they are told, and they can write back. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well. If many people should get the same gift, write a list of names: everybody gets a link of their own, and if you like, a key of their own.","send"],["Good to know","Everything stays in this browser until you make the link. What goes online is sealed, and only the link opens it. Whoever has the link or the file and the password can open the gift. Every change can be undone with Ctrl+Z or the arrows at the top. The questions and answers in the games follow the language of the gift, and you can pick another one in the step Questions and music.","key"]],aa=[["What this is","Somebody hid something here for you. Play small games, collect points and open it.","gift"],["How points work","Every game gives up to 100 points. Only your best try counts, so playing again can never cost you anything.","star"],["Opening rewards","The bar at the top shows how far you are, and every present on it is a reward. When you reach one, press Open. Points are never used up, they count towards the next reward too.","key"],["Choosing games","Play whatever you like, in any order. You don’t need all the games. After a try, a game rests for a few minutes and shows how long, so take another one meanwhile. There is always something open.","pad"],["If you don’t know a game","A few short steps come up before your first try. The question mark brings them back, and the clock stops while you read. Most games also have a hint.","ask"],["Taking a break","Your points are kept in this browser. Come back on the same device, and you carry on where you stopped.","cup"]],oa=(e,a,o,i,p)=>{let l=0,u=a.map(([r,t,f])=>m("div",{className:"slide"},D(f),m("h2",{textContent:d(r)}),m("p",{textContent:d(t)}))),h=a.map(([r],t)=>C("",()=>n(t),{ariaLabel:d(r),title:d(r)})),c=C(d("Previous"),()=>n(l-1),{className:"quiet"}),y=C("",()=>l===a.length-1?i():n(l+1),{className:"main"}),s=C(d("Skip"),i,{className:"quiet skip"}),n=r=>{a[r]&&(l=r,u.forEach((t,f)=>{t.className="slide"+(f<r?" past":f===r?" on":""),t.inert=f!==r}),h.forEach((t,f)=>t.setAttribute("aria-current",f===r)),c.style.visibility=r?"":"hidden",y.textContent=r===a.length-1?o:d("Next"))};n(0);let g,k=m("div",{className:"manual",onkeydown:r=>{r.key==="ArrowRight"&&n(l+1),r.key==="ArrowLeft"&&n(l-1)},ontouchstart:r=>g=r.touches[0],ontouchend:r=>{let t=r.changedTouches[0].clientX-g.clientX,f=r.changedTouches[0].clientY-g.clientY;Math.abs(t)>50&&Math.abs(t)>2*Math.abs(f)&&n(l+(t<0?1:-1))}},m("div",{className:"top"},m("h1",{textContent:e}),m("div",{className:"row"},L(),s)),p,m("div",{className:"card slides"},...u),m("div",{className:"pager"},c,m("div",{className:"dots"},...h),y));return setTimeout(()=>y.focus({preventScroll:!0})),k};var B,me=()=>B?.(),I=e=>`${Math.floor(e/60)}:${String(Math.floor(e%60)).padStart(2,"0")}`;function sa(e,a){let o,i,p=m("div",{className:"bar"},m("div")),l=m("small",{textContent:I(a)}),u=C("▶",()=>o?c():y(),{className:"main",ariaLabel:d("Play the message")}),h=s=>p.firstChild.style.transform=`scaleX(${s})`,c=()=>{clearInterval(i),o?.close(),o=null,B===c&&(B=null),u.textContent="▶",u.ariaLabel=d("Play the message"),l.textContent=I(a),h(0)},y=async()=>{me(),B=c;let s=o=new(window.AudioContext||webkitAudioContext);u.textContent="■",u.ariaLabel=d("Stop");try{await s.resume();let n=await s.decodeAudioData(H(e).buffer);if(o!==s)return;let g=Object.assign(s.createBufferSource(),{buffer:n,onended:()=>o===s&&c()}),k=s.currentTime;g.connect(s.destination),g.start(),i=setInterval(()=>{if(!u.isConnected)return c();let r=s.currentTime-k;l.textContent=I(Math.max(0,n.duration-r)),h(Math.min(1,r/n.duration))},100)}catch{o===s&&c()}};return h(0),m("div",{className:"voice"},u,p,l)}export{Be as a,Me as b,Pe as c,T as d,te as e,se as f,A as g,je as h,le as i,qe as j,Ue as k,ue as l,ce as m,Ye as n,ea as o,aa as p,oa as q,me as r,I as s,sa as t};
+`;var Be=e=>e.replace(/\+\+/g,"pp").replace(/(?<=\w)#/g,"sharp").normalize("NFKD").toLowerCase().replace(/ł/g,"l").replace(/[^\p{L}\p{N}]/gu,""),A={ą:"a",ć:"c",ę:"e",ł:"l",ń:"n",ó:"o",ś:"s",ź:"z",ż:"z"},Me=Object.keys(A).join(""),Ae=e=>e.replace(/[ąćęłńóśźż]/gi,a=>A[a]??A[a.toLowerCase()].toUpperCase()),T=(e,a)=>e.split(a).map(o=>o.trim()).filter(Boolean);var S=e=>T(e,"|"),ie={C:0,D:2,E:4,F:5,G:7,A:9,B:11},te=e=>{let a=/^([A-G])([#b]?)(\d)(?::(\d*\.?\d+))?$/.exec(e);if(!a)throw 0;return[440*2**((ie[a[1]]+(a[2]==="#"?1:a[2]==="b"?-1:0)+12*(+a[3]+1)-69)/12),+(a[4]||1)]},v=e=>{let a=e.indexOf("=");if(a<1||!e.slice(a+1).trim())throw 0;return[e.slice(0,a).trim(),e.slice(a+1).trim()]},ne=e=>{let a=e.lastIndexOf("??");return a<0?[e,""]:[e.slice(0,a).trim(),e.slice(a+2).trim()]},se=["wordle","emoji","pixel","tunes","shell"],b=e=>{if(!e)throw 0},P={wordle:["Words for Word guess, Unscramble and Decrypt","One word per line, 4 to 10 letters. Word guess only uses the 5-letter ones.",10,e=>{let a=e.toLowerCase();return b(/^[a-ząćęłńóśźż]{4,10}$/.test(a)),{w:a}}],dive:["Deep dive prompts","Prompt: 10-point answers / 30 / 60 / 85 / the one 100-point answer. Commas between answers, | between spellings.",5,e=>{let a=e.search(/:\s/);b(a>0);let o=e.slice(a+1).split(" / ").map(r=>T(r,",").map(S));return b(o.length===5&&o[4].length===1&&o.every(r=>r.length)),{q:e.slice(0,a).trim(),t:o}}],groups:["Four groups","Group name: four, things, that, fit. The game mixes four random groups.",8,e=>{let a=e.indexOf(":");b(a>0);let o=T(e.slice(a+1),",");return b(o.length===4),{n:e.slice(0,a).trim(),t:o}}],ranks:["Higher or lower, and In order","Start a set with # question ; word for higher ; word for lower ; sorting instruction. Then one Name = number per line, at least six different numbers.",1,null],emoji:["Emoji talk","Emojis = answer | other accepted answer",5,e=>{let[a,o]=v(e);return{q:a,n:S(o)}}],clues:["Who or what am I","Answer | other spelling = hardest clue | easier | easier | giveaway",2,e=>{let[a,o]=v(e),r=S(o);return b(r.length>1),{n:S(a),c:r}}],quick:["Quickfire","Question = right answer | wrong | wrong | wrong",10,e=>{let[a,o]=v(e),r=S(o);return b(r.length>1),{q:a,a:r}}],shell:["Shell shock","Task = command | other accepted command",5,e=>{let[a,o]=v(e);return{q:a,a:S(o)}}],pixel:["Pixelated","Emoji = answer | other accepted answer. You can add your own pictures below.",1,e=>{let[a,o]=v(e);return{e:a,n:S(o)}}],year:["Which year","Event = year. The years can go back as far as you like.",5,e=>{let a=e.lastIndexOf("="),o=e.slice(a+1).trim();return b(a>0&&/^\d{1,4}$/.test(o)),{q:e.slice(0,a).trim(),y:+o}}],tunes:["Name that tune","Title | other title = speed | notes",1,e=>{let[a,o]=v(e),r=S(o);return b(r.length===2&&+r[0]>0),{n:S(a),bpm:+r[0],notes:T(r[1]," ").map(te)}}]};function j(e,a){let[o,,r,p]=P[e],d=u(o),c=[],y=[],s,f="general",l={};return a.split(`
+`).map(i=>i.trim()).forEach((i,k)=>{if(!i)return;let g=/^\[(\w+)(?:\/(\w+))?(\+?)\]$/.exec(i);if(g){f=g[1],l={...g[2]&&{sub:g[2]},...g[3]&&{hard:!0}};return}try{if(e==="ranks"){if(i[0]==="#"){let w=T(i.slice(1),";");b(w.length===4),c.push(s={topic:f,...l,q:w[0],hi:w[1],lo:w[2],o:w[3],e:[]})}else{let w=i.lastIndexOf("="),M=i.slice(w+1).trim();b(s&&w>0&&M!==""&&isFinite(M)),s.e.push({n:i.slice(0,w).trim(),v:+M})}return}let[n,t]=se.includes(e)?ne(i):[i,""],h=p(n);t&&(h.hint=t),c.push({...h,topic:f,...l})}catch{y.push(u`${d}, line ${k+1}: can’t read “${i.slice(0,50)}”.`)}}),e==="ranks"&&c.filter(i=>new Set(i.e.map(k=>k.v)).size<6).forEach(i=>y.push(u`${d}: “${i.q}” needs six different numbers.`)),c.length<r&&y.push(u`${d}: needs at least ${r} entries.`),{entries:c,errors:y}}var U=Object.fromEntries(Object.entries({wordle:R,dive:G,groups:F,ranks:N,emoji:E,clues:x,quick:K,shell:J,pixel:z,year:O,tunes:V}).map(([e,a])=>[e,a.trim()])),W={};async function je(e){if(e!=="pl"||W.pl)return;let{questions:a,typing:o}=(await import("./polish-XKPEAOKU.js").catch(()=>{throw Error(u("The Polish questions didn’t load. Check your connection and try again."))})).default;W.pl={...U,...Object.fromEntries(Object.entries(a).map(([r,p])=>[r,p.trim()])),typing:o}}var le=e=>W[e]||U,Ue={general:"A bit of everything",world:"Countries and flags",gaming:"Video games",tech:"Computers and Linux",gym:"Gym and training",films:"Films",series:"Series",music:"Music",food:"Food and cooking",nature:"Animals and nature",sport:"Sport",books:"Books",science:"Science and space",history:"History",travel:"Travel",cars:"Cars and motorbikes",home:"Home and garden",fashion:"Fashion and beauty",cartoons:"Cartoons and fairy tales",myths:"Myths and legends",christmas:"Christmas",kids:"For children"},qe={tech:{ai:"Artificial intelligence"},gaming:{nintendo:"Mario, Zelda and Pokémon",minecraft:"Minecraft",lol:"League of Legends",skyrim:"Skyrim",hollow:"Hollow Knight",ror:"Risk of Rain 2"},films:{starwars:"Star Wars",marvel:"Marvel",bond:"James Bond",eighties:"Hits of the 80s and 90s"},series:{friends:"Friends",breaking:"Breaking Bad",thrones:"Game of Thrones",stranger:"Stranger Things",office:"The Office"},music:{rock:"Rock",pop:"Pop",hiphop:"Hip-hop",classical:"Classical music"},sport:{football:"Football",basketball:"Basketball",tennis:"Tennis",winter:"Winter sports",racing:"Motor racing"},books:{potter:"Harry Potter",tolkien:"The Lord of the Rings",crime:"Crime stories",classics:"The classics"},history:{ancient:"The ancient world",medieval:"The Middle Ages",wars:"The 20th century and its wars",poland:"History of Poland"},myths:{greek:"Greek and Roman",norse:"Norse",slavic:"Slavic",chinese:"Chinese",egypt:"Egyptian",arthur:"King Arthur"}},he={wordle:20,dive:10,groups:12,ranks:2,emoji:10,clues:6,quick:20,shell:5,pixel:5,tunes:4,year:15},de=(e,a)=>a>=e.length?e:Array.from({length:a},(o,r)=>e[Math.floor(r*e.length/a)]);function ue(e,a={},o=[],r={},p){let d={},c={},y={};for(let s of Object.keys(P)){let f=j(s,a[s]??le(p)[s]),l=f.entries.filter(t=>e.includes(t.topic)),i=t=>!(t.hard&&o.includes(t.topic)),k=t=>!r[t.topic]?.length||r[t.topic].includes(t.sub),g=l.filter(t=>i(t)&&k(t)),n=a[s]!==void 0&&!/^\s*\[\w+(\/\w+)?\+?\]\s*$/m.test(a[s]);if(!n)for(let t of[l.filter(h=>k(h)&&r[h.topic]?.length),l.filter(h=>i(h)&&!h.sub),l.filter(i),f.entries.filter(h=>h.topic==="general"&&!h.hard)]){let h=t.filter(w=>!g.includes(w));g.push(...de(h,Math.max(0,he[s]-g.length)))}d[s]=n?f.entries:g,c[s]=n?[]:l.filter(t=>t.hard&&k(t)&&!g.includes(t)),y[s]=f.errors}return{questions:d,deep:c,errors:y}}var ce=(e,a,{more:o,only:r})=>{let p=(o?.[e]||[]).map(d=>({...d,topic:"general",mine:!0}));return p.length&&r?.includes(e)?p:[...a,...p]};function Ye(e){let{questions:a,deep:o}=ue(e.topics,e.packs,e.easy,e.subs,e.ask);for(let r in e.more)a[r]&&(a[r]=ce(r,a[r],e));return a.deep=o,a.know=e.more?.know||[],e.songs?.length&&(a.tunes=e.ownSongs?e.songs:[...e.songs,...a.tunes]),e.pics?.length&&(a.pixel=e.ownPics?e.pics:[...e.pics,...a.pixel]),a}var ea=[["What this is","You hide something digital, such as a game key, a voucher, a letter, a link or a file, behind small games. The other person plays, collects points and opens your rewards. Four questions are enough for a gift, and you can change everything afterwards.","info"],["1. Rewards","Add one reward or several: a code, a letter, a link, a file, your own voice or a coupon for something you do for them. Set how many points each one needs. The slider sets how long it should take, and the points follow it. A reward can carry a message, and it can be wrapped: under a scratch card, in a sealed envelope, in a chest with a lock and more. A code can also show itself sign by sign while the points come in.","gift"],["2. Look","Pick a theme, type their name, and write a message for the start and one for the end. {name} in a text turns into their name. You can also take a colour and a background photo of your own. On a wide screen the preview stands beside, and it changes while you type.","look"],["3. Games","Take a ready-made set or tick the games yourself. Then choose what they like and how well they know it, so nobody gets questions about things they have never heard of. Some topics can be narrowed down, for example to one mythology or one series. How hard it is you set for all games, for a group or for each game, and next to a game you see what the level changes. If the gift is for a child, tick that at the top, and the games, the questions and the time follow. The games lie on a map or in tiles, and three quick locks can wait before the last reward.","pad"],["4. Questions and music","You can skip this step. Name that tune needs your songs: record them from another tab or add files. Your own questions make it personal: type them into the fields, and they come up first. How well do you know me? is a game about the two of you, and your photos can become a jigsaw.","note"],["5. Safety: what opens the gift","Whoever has the link can open the gift. If it could fall into the wrong hands, choose something they also need: a password, a question only they can answer, or a PIN. After ten wrong answers to a question or a PIN the gift locks itself. You see the wrong answers in the step Send and can let them try again there. A password also works in a file.","lock"],["5. Safety: an opening date","You can also set an opening date, for example their birthday. Then you can send the gift early: until that moment they can’t play and only see a countdown behind a wall of glass, which breaks more and more as the time comes closer. After it the games open by themselves. See the countdown shows you every stage. Without a date they can play at once.","date"],["5. Safety: the hidden way out","There is also a hidden way out in case they have had enough: they double-click or double-tap an empty spot on the page with the games, type your secret word and press Enter, and everything opens. The game never mentions it, so only you can tell them.","door"],["6. Send","Press Try it and play a round yourself. Then make a link, or a file they open on the start page, under Open a gift. Files, pictures and songs don’t fit into a link, so such a gift is sealed and kept online until 90 days after it can be opened. A short link comes with a QR code that you can print on a card. If you want to know when the gift is opened, tick that here: they are told, and they can write back. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well. If many people should get the same gift, write a list of names: everybody gets a link of their own, and if you like, a key of their own.","send"],["Good to know","Everything stays in this browser until you make the link. What goes online is sealed, and only the link opens it. Whoever has the link or the file and the password can open the gift. Every change can be undone with Ctrl+Z or the arrows at the top. The questions and answers in the games follow the language of the gift, and you can pick another one in the step Questions and music.","key"]],aa=[["What this is","Somebody hid something here for you. Play small games, collect points and open it.","gift"],["How points work","Every game gives up to 100 points. Only your best try counts, so playing again can never cost you anything.","star"],["Opening rewards","The bar at the top shows how far you are, and every present on it is a reward. When you reach one, press Open. Points are never used up, they count towards the next reward too.","key"],["Choosing games","Play whatever you like, in any order. You don’t need all the games. After a try, a game rests for a few minutes and shows how long, so take another one meanwhile. There is always something open.","pad"],["If you don’t know a game","A few short steps come up before your first try. The question mark brings them back, and the clock stops while you read. Most games also have a hint.","ask"],["Taking a break","Your points are kept in this browser. Come back on the same device, and you carry on where you stopped.","cup"]],oa=(e,a,o,r,p)=>{let d=0,c=a.map(([n,t,h])=>m("div",{className:"slide"},D(h),m("h2",{textContent:u(n)}),m("p",{textContent:u(t)}))),y=a.map(([n],t)=>C("",()=>i(t),{ariaLabel:u(n),title:u(n)})),s=C(u("Previous"),()=>i(d-1),{className:"quiet"}),f=C("",()=>d===a.length-1?r():i(d+1),{className:"main"}),l=C(u("Skip"),r,{className:"quiet skip"}),i=n=>{a[n]&&(d=n,c.forEach((t,h)=>{t.className="slide"+(h<n?" past":h===n?" on":""),t.inert=h!==n}),y.forEach((t,h)=>t.setAttribute("aria-current",h===n)),s.style.visibility=n?"":"hidden",f.textContent=n===a.length-1?o:u("Next"))};i(0);let k,g=m("div",{className:"manual",onkeydown:n=>{n.key==="ArrowRight"&&i(d+1),n.key==="ArrowLeft"&&i(d-1)},ontouchstart:n=>k=n.touches[0],ontouchend:n=>{let t=n.changedTouches[0].clientX-k.clientX,h=n.changedTouches[0].clientY-k.clientY;Math.abs(t)>50&&Math.abs(t)>2*Math.abs(h)&&i(d+(t<0?1:-1))}},m("div",{className:"top"},m("h1",{textContent:e}),m("div",{className:"row"},L(),l)),p,m("div",{className:"card slides"},...c),m("div",{className:"pager"},s,m("div",{className:"dots"},...y),f));return setTimeout(()=>f.focus({preventScroll:!0})),g};var B,me=()=>B?.(),I=e=>`${Math.floor(e/60)}:${String(Math.floor(e%60)).padStart(2,"0")}`;function sa(e,a){let o,r,p=m("div",{className:"bar"},m("div")),d=m("small",{textContent:I(a)}),c=C("▶",()=>o?s():f(),{className:"main",ariaLabel:u("Play the message")}),y=l=>p.firstChild.style.transform=`scaleX(${l})`,s=()=>{clearInterval(r),o?.close(),o=null,B===s&&(B=null),c.textContent="▶",c.ariaLabel=u("Play the message"),d.textContent=I(a),y(0)},f=async()=>{me(),B=s;let l=o=new(window.AudioContext||webkitAudioContext);c.textContent="■",c.ariaLabel=u("Stop");try{await l.resume();let i=await l.decodeAudioData(H(e).buffer);if(o!==l)return;let k=Object.assign(l.createBufferSource(),{buffer:i,onended:()=>o===l&&s()}),g=l.currentTime;k.connect(l.destination),k.start(),r=setInterval(()=>{if(!c.isConnected)return s();let n=l.currentTime-g;d.textContent=I(Math.max(0,i.duration-n)),y(Math.min(1,n/i.duration))},100)}catch{o===l&&s()}};return y(0),m("div",{className:"voice"},c,p,d)}export{Be as a,Me as b,Ae as c,T as d,ne as e,se as f,P as g,je as h,le as i,Ue as j,qe as k,ue as l,ce as m,Ye as n,ea as o,aa as p,oa as q,me as r,I as s,sa as t};

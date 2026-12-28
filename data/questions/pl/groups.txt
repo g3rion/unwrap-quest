@@ -33,6 +33,16 @@ Części komputera: Procesor, Płyta główna, Dysk, Zasilacz
 Klawisze: Enter, Shift, Escape, Tabulator
 Wersje Linuksa: Ubuntu, Debian, Fedora, Mint
 Firmy z laptopami: Dell, Lenovo, Asus, Acer
+[tech/ai]
+Czatboty: ChatGPT, Gemini, Claude, Grok
+Asystenci głosowi: Siri, Alexa, Cortana, Bixby
+Sztuczne inteligencje z filmów: Skynet, HAL 9000, Jarvis, Samantha
+[tech/ai+]
+Funkcje aktywacji: ReLU, Sigmoid, Tanh, Softplus
+Generatory obrazów: Midjourney, DALL-E, Stable Diffusion, Imagen
+Badacze AI: Hinton, LeCun, Bengio, Hassabis
+Optymalizatory: Adam, SGD, RMSprop, Adagrad
+Biblioteki Pythona do AI: PyTorch, TensorFlow, Keras, scikit-learn
 [gym]
 Ćwiczenia na nogi: Przysiad, Wykrok, Wspięcia na palce, Suwnica
 Mięśnie: Biceps, Triceps, Łydka, Czworoboczny

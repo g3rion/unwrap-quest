@@ -45,7 +45,14 @@ const balloon = (x, y, s, c) =>
     ),
   );
 const KEYHOLE = o('hole', 100, 84, 19) + p('hole', 'M92 92h16l12 48H80z');
-const MOON = act('spin', o('disc', 100, 100, 92) + KEYHOLE);
+// The rays show only behind a gift that is locked. There the moon is a lock too, and opens together with the one on the page.
+const RAYS = Array.from({ length: 12 }, (_, i) => r('flare', 97, i % 2 ? -34 : -52, 6, i % 2 ? 22 : 40, 3)).map(
+  (ray, i) => `<g transform="rotate(${i * 30} 100 100)">${ray}</g>`,
+);
+const MOON = act(
+  'spin',
+  `<g class="rays">${RAYS.join('')}</g>${o('disc', 100, 100, 92)}<g class="latch">${KEYHOLE}</g>`,
+);
 const SCENES = {
   neutral: {
     sky: MOON,

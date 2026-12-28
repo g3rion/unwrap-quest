@@ -1,14 +1,18 @@
 import { tr } from '../../shared/i18n.js';
 import { h, btn, rnd, shuffle } from '../../shared/dom.js';
-import { P, S, draw } from '../state.js';
+import { S, draw, fitting } from '../state.js';
 import { move, glide } from '../fx.js';
 import { norm } from '../../shared/text.js';
 
 export default function groups(u) {
+  // Mistakes to spare, and what each one costs
+  const LIVES = u.by(6, 4, 3),
+    COST = u.by(7, 12, 18),
+    pool = fitting('groups', 'groups', 4);
   let gs;
   for (let k = 0; k < 50; k++) {
     const b = S.used.groups;
-    gs = draw('groups', 4, P.groups);
+    gs = draw('groups', 4, pool);
     if (k < 49 && new Set(gs.flatMap((g) => g.t.map(norm))).size < 16) {
       S.used.groups = b || [];
       continue;
@@ -17,7 +21,7 @@ export default function groups(u) {
   }
   let tiles = shuffle(gs.flatMap((g, i) => g.t.map((t) => ({ t, i })))),
     sel = [],
-    lives = 4,
+    lives = LIVES,
     solved = [],
     cost = 0;
   const hb = u.hint(
@@ -34,7 +38,7 @@ export default function groups(u) {
     },
     () => {
       cost = 10;
-      u.set(90 - 12 * (4 - lives));
+      u.set(90 - COST * (LIVES - lives));
     },
   );
   const COL = ['#ffd27f', '#8ee0ae', '#8fd6de', '#f0a0ac'];
@@ -80,10 +84,10 @@ export default function groups(u) {
             ],
             380,
           );
-          if (solved.length === 4) u.end(100 - 12 * (4 - lives) - cost, all(), 450);
+          if (solved.length === 4) u.end(100 - COST * (LIVES - lives) - cost, all(), 450);
         } else {
           lives--;
-          u.set(100 - 12 * (4 - lives) - cost);
+          u.set(100 - COST * (LIVES - lives) - cost);
           u.say(
             (c === 3 ? tr('One away. ') : tr('No. ')) + tr`${lives} ${lives === 1 ? 'mistake' : 'mistakes'} left.`,
             'bad',

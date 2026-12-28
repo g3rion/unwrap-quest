@@ -114,6 +114,16 @@ Programming languages: Python, Java, Ruby, Rust
 Text editors: Vim, Nano, Emacs, Notepad++
 Folders in the Linux root: /etc, /home, /var, /usr
 Script and program files: .sh, .exe, .py, .bat
+[tech/ai]
+AI chatbots: ChatGPT, Gemini, Claude, Grok
+Voice assistants: Siri, Alexa, Cortana, Bixby
+AIs from films: Skynet, HAL 9000, Jarvis, Samantha
+[tech/ai+]
+Activation functions: ReLU, Sigmoid, Tanh, Softplus
+Image generators: Midjourney, DALL-E, Stable Diffusion, Imagen
+AI researchers: Hinton, LeCun, Bengio, Hassabis
+Optimisers: Adam, SGD, RMSprop, Adagrad
+Python libraries for AI: PyTorch, TensorFlow, Keras, scikit-learn
 [gym]
 Gym exercises: Squat, Deadlift, Bench press, Lunge
 Muscles: Lats, Quads, Glutes, Triceps

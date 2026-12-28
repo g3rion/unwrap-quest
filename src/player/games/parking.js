@@ -2,7 +2,7 @@ import { art } from '../../shared/art.js';
 import { tr } from '../../shared/i18n.js';
 import { h, btn } from '../../shared/dom.js';
 import levels from '../../../data/parking.txt';
-import { D, draw } from '../state.js';
+import { draw } from '../state.js';
 import { fx, move } from '../fx.js';
 const N = 6,
   ALL = levels
@@ -25,7 +25,7 @@ const N = 6,
   ];
 
 export default function parking(u) {
-  const [lo, hi] = { easy: [0, 6], hard: [11, 99] }[D.level] || [7, 10],
+  const [lo, hi] = { easy: [0, 6], hard: [11, 99] }[u.level] || [7, 10],
     [map, least] = draw(
       'park' + lo,
       1,

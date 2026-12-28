@@ -1,14 +1,15 @@
 import { tr } from './i18n.js';
 import { b64, un, enc, dec, toUrl, fromUrl, squeeze, unsqueeze } from './bytes.js';
-import { rand, seal, unseal } from './seal.js';
+import { rand, seal, unseal, openText } from './seal.js';
 import { STORE } from './online.js';
+import { same, proofOf } from './guard.js';
 import { GAMES } from './games.js';
 // A gift travels in one of two ways, and the player only ever clicks a link:
 //   #g=<data>        a small gift is the link itself, compressed.
 //   #p=<data>        the same, locked with a password.
 //   #f=<name>.<key>  a big one (songs, pictures, files) is gifts/<name>.keyhunt on the site, sealed with AES-GCM.
 //                    The key is only in the link, so the file is safe to keep in a public repository.
-//   #c=<id>.<key>    the same, but in the online store (see online.js).
+//   #c=<id>.<key>    the same, but in the online store (see online.js), which can ask a question first (see guard.js).
 // The part after # never reaches a server. Whoever has the link has the rewards, though: someone technical can skip the games.
 export const newId = () => toUrl(rand(9));
 export const newKey = () => toUrl(rand(32));
@@ -97,6 +98,32 @@ export async function openFile(text, ask) {
   }
   return read(await unlock(bytes, ask));
 }
+// Fetches a gift. If the store asks a question first, `ask` gets it with the number of tries left, and the answer is given back
+// too, because it also opens the gift itself.
+async function fetched(url, key, load, ask) {
+  for (let proof, word; ;) {
+    try {
+      return { text: await load(url, proof && { 'x-proof': proof }), word };
+    } catch (e) {
+      if (e.message === '423')
+        throw Object.assign(
+          Error(
+            tr('This gift has locked itself after ten wrong answers. The person who sent it can let you try again.'),
+          ),
+          { said: true },
+        );
+      if (e.message !== '401') throw e;
+      const { ask: box, left } = JSON.parse(e.body),
+        about = await openText(key, box).then(JSON.parse, () => {
+          throw Object.assign(Error(tr('This link and its gift don’t fit together. Ask for the link again.')), {
+            said: true,
+          });
+        });
+      word = same(await ask(!!proof, { ...about, left }));
+      proof = await proofOf(key, word);
+    }
+  }
+}
 // Opens a link. `load` fetches a file from the site and gives its text, `ask` gets a password from the player.
 export async function openHash(hash, load, ask) {
   const small = /^#([gp])=([\w-]+)$/.exec(hash),
@@ -115,10 +142,11 @@ export async function openHash(hash, load, ask) {
     if (bytes.length < 60) throw Error(broken);
     return read(await unlock(bytes, ask));
   }
-  let text, bytes, f;
+  let text, word, bytes, f;
   try {
-    text = await load(stored ? `${STORE}/${big[1]}` : `gifts/${big[1]}.keyhunt`);
+    ({ text, word } = await fetched(stored ? `${STORE}/${big[1]}` : `gifts/${big[1]}.keyhunt`, big[2], load, ask));
   } catch (e) {
+    if (e.said) throw e;
     // 404 means that the file isn't there. Anything else is the connection.
     if (e.message !== '404') throw Error(tr('The site doesn’t answer. Check your connection and open the link again.'));
     throw Object.assign(Error(tr('This gift isn’t online yet')), { missing: big[1], stored });
@@ -130,7 +158,17 @@ export async function openHash(hash, load, ask) {
   } catch (e) {
     throw Error(tr('This link and its gift don’t fit together. Ask for the link again.'));
   }
-  return read(await unlock(bytes, ask));
+  return read(
+    await unlock(
+      bytes,
+      word === undefined
+        ? ask
+        : async (wrong) => {
+            if (wrong) throw Error(tr('This link and its gift don’t fit together. Ask for the link again.'));
+            return word;
+          },
+    ),
+  );
 }
 // Links come from somebody else, so only web addresses are ever made clickable.
 export const safeUrl = (s) => {

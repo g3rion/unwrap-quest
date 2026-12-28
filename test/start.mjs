@@ -126,7 +126,7 @@ await b('Do kreatora').click();
 await p.getByRole('heading', { name: 'Prezent w minutę' }).waitFor();
 step('start page, language, the manual before the creator');
 await b('Prezent gotowy').click();
-await p.getByText('Tu jest jeszcze pusto. Wpisz, co dostaną.').first().waitFor();
+await p.getByText('Tu jest jeszcze pusto. Wpisz, co ta osoba dostanie.').first().waitFor();
 await b('Ustawię wszystko po swojemu').click();
 await p.locator('.steps').waitFor();
 await p.locator('.ghost').waitFor({ state: 'detached' });
@@ -161,6 +161,40 @@ await p.locator('.ghost').waitFor({ state: 'detached' });
   step('finished gifts to play before making one');
   await s.close();
 }
+{
+  // "Try it" under the tile: one game, one present, and then a gift of the same shape
+  const s = await open();
+  await b('Polski', s).click();
+  await s.locator('.tryit').click();
+  await s.getByText('Ktoś schował dla Ciebie prezent.').waitFor();
+  await b('Gramy', s).click();
+  const cards = s.locator('.pairs button'),
+    seen = {};
+  assert.equal(await cards.count(), 12);
+  for (let i = 0; i < 12; i += 2) {
+    for (const k of [i, i + 1]) {
+      await cards.nth(k).click();
+      (seen[await cards.nth(k).getAttribute('data-pic')] ||= []).push(k);
+    }
+    await s.waitForFunction(() => document.querySelectorAll('.pairs button.up:not(.hit)').length === 0);
+  }
+  for (const pair of Object.values(seen)) {
+    if (await cards.nth(pair[0]).evaluate((e) => e.classList.contains('hit'))) continue;
+    for (const k of pair) await cards.nth(k).click();
+  }
+  await b('Dalej', s).click();
+  await b('Wróć do gier', s).click();
+  assert.equal(await s.locator('.games').count(), 0);
+  await b('Otwórz: Coś ode mnie', s).click();
+  await s.getByText('To już wszystko!').waitFor();
+  await s.locator('.veil').waitFor({ state: 'detached' });
+  await b('Zrób podobny', s).click();
+  await s.getByRole('heading', { name: 'Prezent w minutę' }).waitFor();
+  await s.goBack();
+  await s.locator('.tryit').waitFor();
+  step('a present to try from the start page');
+  await s.close();
+}
 // A named gift with a password, as a file
 await p.getByLabel('Co jest w środku').fill('AAAA-BBBB');
 await p.getByLabel('Twoja wiadomość').fill('To dla ciebie, {imię}');
@@ -171,6 +205,7 @@ await p.getByLabel(/^Tytuł/).fill('Niespodzianka, {imię}!');
 await p.getByLabel(/^Wiadomość na koniec/).fill('Dobrej zabawy, {imię}.');
 await p.getByLabel(/^Podpis/).fill('Marta');
 await at(4);
+await p.getByLabel('Link i hasło').check();
 await p.getByLabel('Hasło do otwarcia').fill('sezamie');
 await at(5);
 await p.getByText('zamknięte Twoim hasłem').waitFor();

@@ -29,7 +29,8 @@ export function open(gift, { preview = false } = {}) {
   D = gift;
   const q = questionsOf(gift),
     // Whoever knows the world well gets all of it, others the countries that most people have seen.
-    far = gift.level !== 'easy' && gift.topics.includes('world') && !gift.easy?.includes('world');
+    far =
+      (gift.levels?.place || gift.level) !== 'easy' && gift.topics.includes('world') && !gift.easy?.includes('world');
   P = {
     ...q,
     flags,
@@ -56,6 +57,7 @@ function dictionary() {
   const all = new Set(words.split('\n'));
   if (inPolish()) for (const w of polish.split('\n')) all.add(w);
   JSON.stringify([
+    P.deep,
     P.wordle,
     P.dive,
     P.groups,
@@ -123,10 +125,12 @@ export function resting(id) {
     first = [...D.games].sort((a, b) => left(a) - left(b)).slice(0, open);
   return next() && !first.includes(id) ? left(id) : 0;
 }
-export const needs = (r) =>
-  D.mercy
-    ? Math.ceil((r.need * Math.max(0.7, 1 - 0.02 * Math.max(0, tries() - (S.mark || 0) - 20))) / 10) * 10
-    : r.need;
+export const needs = (r) => {
+  if (!D.mercy) return r.need;
+  const step = r.need % 10 ? 1 : 10,
+    part = Math.max(0.7, 1 - 0.02 * Math.max(0, tries() - (S.mark || 0) - 20));
+  return Math.ceil((r.need * part) / step) * step;
+};
 export const opened = (rewards) => {
   rewards.forEach((r) => (S.found[r.id] = true));
   S.mark = tries();
@@ -140,6 +144,28 @@ export const known = (w) => W.has(norm(w));
 export const sensible = (g) =>
   g.split(/[^\p{L}\p{N}]+/u).some((w) => norm(w).length > (inPolish() ? 10 : 12) || known(w));
 
+// How hard one game is: as the giver chose for it, or like the whole gift.
+export const levelOf = (id) => D.levels?.[id] || D.level || 'normal';
+// One of three things, for the level of a game. In gifts from before 0.12 the level meant less, and somebody may be in the
+// middle of one, so there most games stay as they were.
+export const by = (id, easy, normal, hard) =>
+  !D.levels ? normal : { easy, hard }[levelOf(id)] === undefined ? normal : { easy, hard }[levelOf(id)];
+// The questions that suit the level. The easy ones leave out what only connoisseurs know, the hard ones are only that.
+// When there are too few for `n` in two tries, the others follow, and draw() takes them last.
+export function fitting(id, block, n, suits) {
+  const all = P[block],
+    level = D.levels ? levelOf(id) : 'normal';
+  if (level === 'normal' && !suits) return all;
+  const hard = [...all, ...(level === 'hard' ? P.deep?.[block] || [] : [])],
+    good = hard.filter((e) => e.mine || (suits ? suits(e) : level === 'easy' ? !e.hard : e.hard));
+  // Of the words that suit, the ones for connoisseurs come first as well.
+  if (level === 'hard' && suits) good.sort((a, b) => !!b.hard - !!a.hard);
+  if (good.length >= 2 * n) return good;
+  return Object.assign([...good, ...hard.filter((e) => !good.includes(e))], { first: good.length });
+}
+// What draw() gave each game last, for the robots in test/arcade.js
+export const drawn = {};
+
 // Mostly new puzzles. `again` seen ones are mixed in so a second try is easier; pass 0 for none while new ones are left.
 export function draw(id, n, pool, again) {
   const u = (S.used[id] || []).filter((i) => i < pool.length),
@@ -148,13 +174,26 @@ export function draw(id, n, pool, again) {
   const old = shuffle(seen.filter((i) => !last.has(i))),
     free = shuffle(pool.map((_, i) => i).filter((i) => !seen.includes(i)));
   // What the giver wrote comes first.
-  free.sort((a, b) => !!pool[b].mine - !!pool[a].mine);
+  const rank = (i) => (pool[i].mine ? 2 : i < pool.first ? 1 : 0);
+  free.sort((a, b) => rank(b) - rank(a));
   const mix = again ?? (n >= 8 ? 2 : n >= 4 ? 1 : old.length >= 3 && rnd(4) === 0 ? 1 : 0);
-  const out = old.splice(0, Math.min(mix, n));
-  out.push(...free.splice(0, n - out.length));
-  out.push(...old.splice(0, n - out.length));
-  out.push(...shuffle([...last]).slice(0, n - out.length));
+  // Some words belong to more than one topic. One of them is enough, or there would be nothing left to find for the other.
+  const out = [],
+    words = new Set();
+  for (const [from, most] of [
+    [old, Math.min(mix, n)],
+    [free, n],
+    [old, n],
+    [shuffle([...last]), n],
+  ])
+    for (const i of from) {
+      if (out.length >= most) break;
+      const { w } = pool[i];
+      if (out.includes(i) || (w && words.has(w))) continue;
+      if (w) words.add(w);
+      out.push(i);
+    }
   S.used[id] = [...u, ...out].slice(-600);
   save();
-  return shuffle(out).map((i) => pool[i]);
+  return (drawn[id] = shuffle(out).map((i) => pool[i]));
 }

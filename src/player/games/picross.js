@@ -5,8 +5,9 @@ import { every, now } from '../loop.js';
 import { puzzle, runs, same } from '../picross-puzzle.js';
 
 export default function picross(u) {
-  const { g, rows, cols } = puzzle(),
-    on = g.map((r) => r.map(() => 0)),
+  const { g, rows, cols } = puzzle(u.by(5, 5, 6)),
+    // On the easy level every other row begins with one square done.
+    on = g.map((r, y) => r.map((v, x) => (u.by(true, false, false) && x === (y * 2 + 1) % r.length ? (v ? 1 : 2) : 0))),
     t0 = now();
   let cost = 0;
   // 0 empty, 1 filled, 2 crossed out as a note
@@ -34,7 +35,11 @@ export default function picross(u) {
     ),
   );
   const top = cols.map((c) => h('span', { textContent: c.join('\n') })),
-    side = rows.map((r) => h('span', { textContent: r.join(' ') }));
+    side = rows.map((r) => {
+      const e = h('span', { textContent: r.join(' ') });
+      e.dataset.side = '';
+      return e;
+    });
   const paint = () => {
     const f = on.map((r) => r.map((v) => +(v === 1)));
     cells.forEach((r, y) =>
@@ -58,7 +63,13 @@ export default function picross(u) {
         'The numbers say how many squares in a row are filled, with a gap between groups. Click once to fill, twice to cross out.',
       ),
     }),
-    h('div', { className: 'picross' }, h('i'), ...top, ...cells.flatMap((r, y) => [side[y], ...r])),
+    h(
+      'div',
+      { className: 'picross', style: `--n:${g.length}` },
+      h('i'),
+      ...top,
+      ...cells.flatMap((r, y) => [side[y], ...r]),
+    ),
     u.hint(
       10,
       () => {

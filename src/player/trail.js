@@ -57,7 +57,8 @@ export function trail(tiles, rewards, who, was, pts) {
     wide = 0;
   const set = (l) => {
     const [x, y] = along(way, l);
-    pin.style.left = x + 'px';
+    // At the very start it would stand half outside.
+    pin.style.left = Math.max(17, x) + 'px';
     // Next to a game it stands on the way, and at a game above it.
     const near = Math.min(...way.at.map(([a, b]) => Math.hypot(a - x, b - y)));
     pin.style.top = y - 38 * Math.max(0, Math.min(1, (62 - near) / 30)) + 'px';

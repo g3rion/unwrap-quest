@@ -2,9 +2,16 @@ import { tr } from '../../shared/i18n.js';
 import { h, rnd } from '../../shared/dom.js';
 import { fx } from '../fx.js';
 import { later } from '../loop.js';
-const SCORE = [0, 0, 0, 20, 35, 50, 65, 80, 90, 100];
 
 export default function simon(u) {
+  // What so many lights are worth. The last one ends the game.
+  const SCORE = u.by(
+      [0, 0, 20, 40, 60, 80, 100],
+      [0, 0, 0, 20, 35, 50, 65, 80, 90, 100],
+      [0, 0, 0, 0, 10, 20, 31, 43, 57, 71, 85, 100],
+    ),
+    LAST = SCORE.length - 1,
+    PACE = u.by(1.25, 1, 0.78);
   const NAMES = [tr('Red'), tr('Green'), tr('Blue'), tr('Yellow')],
     pads = NAMES.map((n, i) =>
       h('button', {
@@ -19,7 +26,7 @@ export default function simon(u) {
   const info = h('p', { className: 'mut' });
   let seq = [],
     at = 0,
-    lives = 2,
+    lives = u.by(3, 2, 1),
     open = false,
     best = 0;
   const flash = (i, ms) => {
@@ -31,7 +38,7 @@ export default function simon(u) {
     open = false;
     at = 0;
     info.textContent = tr`Watch. ${seq.length} lights, ${lives} ${lives === 1 ? 'life' : 'lives'} left.`;
-    const gap = Math.max(330, 640 - seq.length * 35);
+    const gap = Math.max(330, 640 - seq.length * 35) * PACE;
     seq.forEach((s, k) => later(() => flash(s, gap * 0.6), 600 + k * gap));
     later(
       () => {
@@ -55,12 +62,12 @@ export default function simon(u) {
     open = false;
     best = seq.length;
     u.set(SCORE[best], 'Score ');
-    if (best >= 9) return u.end(100, tr('Nine in a row. Perfect.'), 600);
+    if (best >= LAST) return u.end(100, tr`${LAST} in a row. Perfect.`, 600);
     u.say(tr('Right. One more.'), 'ok');
     seq.push(rnd(4));
     later(show, 700);
   };
-  seq = [rnd(4), rnd(4), rnd(4)];
+  seq = Array.from({ length: u.by(2, 3, 4) }, () => rnd(4));
   u.body.append(info, h('div', { className: 'simon' }, ...pads));
   later(show, 400);
 }

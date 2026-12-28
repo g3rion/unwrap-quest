@@ -47,6 +47,16 @@ Startuje komunikator Gadu-Gadu = 2000
 Do sklepów trafia pierwszy Macintosh = 1984
 ChatGPT otwiera się dla wszystkich = 2022
 Do sklepów trafia pierwsze Raspberry Pi = 2012
+[tech/ai]
+Deep Blue wygrywa mecz z Garrim Kasparowem = 1997
+AlphaGo pokonuje Lee Sedola = 2016
+Siri trafia do iPhone'a = 2011
+Powstaje ELIZA, pierwszy znany czatbot = 1966
+[tech/ai+]
+Alan Turing opisuje swój test = 1950
+Warsztaty w Dartmouth nadają nazwę sztucznej inteligencji = 1956
+AlexNet wygrywa ImageNet = 2012
+Powstaje architektura transformer = 2017
 [gym]
 W Atenach odbywają się pierwsze nowożytne igrzyska olimpijskie = 1896
 Arnold Schwarzenegger pierwszy raz wygrywa Mr. Olympia = 1970

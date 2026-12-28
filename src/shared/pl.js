@@ -100,6 +100,7 @@ export default {
   File: 'Plik',
   'Kind of reward': 'Rodzaj nagrody',
   'What’s inside': 'Co jest w środku',
+  'still empty': 'jeszcze pusto',
   'a game key, voucher code, password, letter…': 'klucz do gry, kod z bonu, hasło, list…',
   'an e-ticket, album, video, gift page…': 'e-bilet, album, film, strona z prezentem…',
   '{0} is {1}. Files can be up to 15 MB, so put it online and use a link instead.':
@@ -119,7 +120,7 @@ export default {
   Look: 'Wygląd',
   Title: 'Tytuł',
   'Opening message': 'Wiadomość na start',
-  optional: 'opcjonalna',
+  optional: 'opcjonalnie',
   'The hidden way out': 'Ukryte wyjście',
   'A gift shouldn’t be a chore. When they’ve had enough, tell them how: double-click or double-tap an empty spot on the page with the games, type this word and press Enter. Everything opens at once. The game never mentions it. Leave it empty to switch it off.':
     'Prezent nie ma być przykrym obowiązkiem. Gdy ta osoba będzie miała dość, powiedz jej, co zrobić: kliknąć lub stuknąć dwa razy w puste miejsce na stronie z grami, wpisać to słowo i nacisnąć Enter. Wszystko otworzy się od razu. Gra nigdzie o tym nie wspomina. Zostaw puste, żeby to wyłączyć.',
@@ -127,18 +128,78 @@ export default {
   'Another word': 'Inne słowo',
   'Quiet help: after 20 tries without a reward, the points they need slowly drop, down to 70%':
     'Cicha pomoc: po 20 próbach bez nagrody próg powoli spada, najniżej do 70%',
-  Lock: 'Zabezpieczenia',
-  'Both are optional. The password is real protection. The date is for a surprise you send early: until that day and time they only see a countdown and can’t play, then the games open by themselves. It goes by the clock on their device.':
-    'Oba są opcjonalne. Hasło naprawdę chroni prezent. Data przydaje się, gdy wysyłasz niespodziankę wcześniej: do wybranego dnia i godziny ta osoba widzi tylko odliczanie i nie może grać, a potem gry otwierają się same. Liczy się zegar na jej urządzeniu.',
+  Lock: 'Kłódka',
+  'Just the link': 'Sam link',
+  'Link and password': 'Link i hasło',
+  'Link and question': 'Link i pytanie',
+  'Link and PIN': 'Link i PIN',
+  'What opens the gift': 'Co otwiera prezent',
+  'The link alone is enough. Whoever gets hold of it on the way can open the gift, so send it only to them.':
+    'Wystarczy sam link. Kto go po drodze przejmie, ten otworzy prezent, więc wyślij go tylko tej osobie.',
+  'It locks the link and the file. Tell them the password some other way than the link, for example by phone.':
+    'Zamyka i link, i plik. Podaj hasło inną drogą niż link, na przykład przez telefon.',
+  'Your question': 'Twoje pytanie',
+  'something only they know': 'o coś, co wie tylko ta osoba',
+  'Where did we first meet?': 'Gdzie się poznaliśmy?',
+  'The right answer': 'Dobra odpowiedź',
+  'one or two words': 'jedno lub dwa słowa',
+  'Capital letters, accents and spaces don’t matter. Everything else has to match, so ask for something with one clear answer.':
+    'Wielkie litery, polskie znaki i odstępy nie mają znaczenia. Reszta musi się zgadzać, więc zapytaj o coś, na co jest jedna jasna odpowiedź.',
+  'PIN to open it': 'PIN do otwarcia',
+  'Another PIN': 'Inny PIN',
+  'Four to eight digits. Tell them the PIN some other way than the link, for example by phone.':
+    'Od czterech do ośmiu cyfr. Podaj PIN inną drogą niż link, na przykład przez telefon.',
+  'See what they will see': 'Zobacz, jak to wygląda',
+  'After {0} wrong answers the gift locks itself, and only you can let them try again. It goes online, sealed, because only there can the tries be counted.':
+    'Po {0} błędnych odpowiedziach prezent się blokuje i tylko Ty możesz dać kolejne próby. Zaszyfrowany trafia do sieci, bo tylko tam da się policzyć próby.',
+  'There is no password yet.': 'Nie ma jeszcze hasła.',
+  'The question is empty.': 'Brakuje pytania.',
+  'The answer needs at least three letters or digits.': 'Odpowiedź musi mieć co najmniej trzy litery lub cyfry.',
+  'The answer is empty.': 'Brakuje odpowiedzi.',
+  'The question gives the answer away.': 'Pytanie zdradza odpowiedź.',
+  'The PIN needs at least four digits.': 'PIN musi mieć co najmniej cztery cyfry.',
+  'A file can’t count wrong answers. Send the link, or choose a password in the step Safety.':
+    'Plik nie policzy błędnych odpowiedzi. Wyślij link albo wybierz hasło w kroku „Zabezpieczenia”.',
+  'A question or a PIN needs the online store. You can also choose a password in the step Safety.':
+    'Pytanie i PIN działają tylko ze schowkiem w sieci. Możesz też wybrać hasło w kroku „Zabezpieczenia”.',
+  'No wrong answers so far.': 'Na razie nie było błędnych odpowiedzi.',
+  'Locked after ten wrong answers. If they weren’t theirs, somebody else has the link.':
+    'Zablokowany po dziesięciu błędnych odpowiedziach. Jeśli to nie pomyłki tej osoby, link ma ktoś jeszcze.',
+  'Wrong answers so far: {0}. If they weren’t theirs, somebody else has the link.':
+    'Błędne odpowiedzi do tej pory: {0}. Jeśli to nie pomyłki tej osoby, link ma ktoś jeszcze.',
+  'Let them try again': 'Daj kolejne próby',
+  'Tell them the PIN some other way than the link.': 'PIN przekaż inną drogą niż link.',
+  'Before anything else the page asks your question.': 'Strona najpierw zada Twoje pytanie.',
+  'Here you choose whether the link is enough, or they also need to know something.':
+    'Tu wybierasz, czy do otwarcia prezentu wystarczy link, czy trzeba znać coś jeszcze.',
+  'For a surprise you send early: until that day and time they only see a countdown and can’t play, then the games open by themselves. It goes by the clock on their device.':
+    'Przydaje się, gdy wysyłasz niespodziankę wcześniej: do wybranego dnia i godziny widać tylko odliczanie i nie można grać, a potem gry otwierają się same. Liczy się zegar na urządzeniu tej osoby.',
+  'The link asks your question first. After ten wrong answers the gift locks itself.':
+    'Link najpierw zadaje Twoje pytanie. Po dziesięciu błędnych odpowiedziach prezent się blokuje.',
+  'The link asks for your PIN first. Send it some other way. After ten wrong tries the gift locks itself.':
+    'Link najpierw pyta o PIN. Przekaż go inną drogą. Po dziesięciu błędnych próbach prezent się blokuje.',
+  'Anybody who gets hold of the link or the file can open the gift. In the step Safety you can add a password, a question or a PIN.':
+    'Prezent otworzy każdy, do kogo trafi link albo plik. W kroku „Zabezpieczenia” możesz dodać hasło, pytanie albo PIN.',
+  'This gift has locked itself after ten wrong answers. The person who sent it can let you try again.':
+    'Prezent zablokował się po dziesięciu błędnych odpowiedziach. Kolejne próby może dać osoba, która go wysłała.',
+  'The online store can’t ask questions yet. Try again in a few minutes.':
+    'Schowek w sieci nie umie jeszcze zadawać pytań. Spróbuj za kilka minut.',
+  PIN: 'PIN',
+  'This is the last try.': 'To ostatnia próba.',
+  '{0} tries left': 'Pozostało prób: {0}',
+  'Type the PIN': 'Wpisz PIN',
+  'You got it from the person who sent the gift.': 'Zna go osoba, która wysłała prezent.',
+  'The person who sent the gift thinks you know this one.': 'Osoba, która wysłała prezent, wie, że znasz odpowiedź.',
+  'That isn’t the PIN.': 'To nie ten PIN.',
+  'That isn’t the answer.': 'To nie ta odpowiedź.',
+  '5. Safety: what opens the gift': '5. Zabezpieczenia: co otwiera prezent',
+  'Whoever has the link can open the gift. If it could fall into the wrong hands, choose something they also need: a password, a question only they can answer, or a PIN. After ten wrong answers to a question or a PIN the gift locks itself. You see the wrong answers in the step Send and can let them try again there. A password also works in a file.':
+    'Prezent otworzy każdy, kto ma link. Jeśli mógłby trafić w niepowołane ręce, wybierz, co jeszcze trzeba znać: hasło, odpowiedź na pytanie, które rozumie tylko ta osoba, albo PIN. Po dziesięciu błędnych odpowiedziach na pytanie lub PIN prezent się blokuje. Liczbę błędów widzisz w kroku „Wysyłka” i tam możesz dać kolejne próby. Hasło działa też w pliku.',
   'Password to open it': 'Hasło do otwarcia',
   'six characters or more': 'co najmniej sześć znaków',
   'Opening date': 'Data otwarcia',
   Games: 'Gry',
   Difficulty: 'Trudność',
-  Pace: 'Tempo',
-  'Relaxed: longer timers': 'Spokojne: więcej czasu',
-  Normal: 'Zwykłe',
-  'Tough: shorter timers': 'Ostre: mniej czasu',
   Hints: 'Podpowiedzi',
   Free: 'Za darmo',
   'Cost points': 'Kosztują punkty',
@@ -182,9 +243,10 @@ export default {
   Duplicate: 'Powiel',
   'one more': 'brakuje jednego',
   '{0} more': 'brakuje {0}',
-  'At least {0} characters, {1}.': 'Co najmniej {0} znaków, {1}.',
+  'At least {0} characters, {1}.': (n, more) => `Co najmniej ${chars(n)}, ${more}.`,
   '✓ Long enough': '✓ Wystarczająco długie',
-  'It’s still empty. Write what they get.': 'Tu jest jeszcze pusto. Wpisz, co dostaną.',
+  '✓ Long enough. Twelve characters are much safer.': '✓ Wystarczy, ale dwanaście znaków jest dużo bezpieczniejsze.',
+  'It’s still empty. Write what they get.': 'Tu jest jeszcze pusto. Wpisz, co ta osoba dostanie.',
   'Paste the whole address. It starts with https://.': 'Wklej cały adres. Zaczyna się od https://.',
   'There is no file yet.': 'Nie ma jeszcze pliku.',
   'Set the points.': 'Ustaw punkty.',
@@ -282,7 +344,7 @@ export default {
     'Wesołych Świąt! Odpoczynku, dobrego jedzenia i miłego czasu razem.',
   'All the best for Christmas and the New Year.': 'Wszystkiego dobrego na Święta i Nowy Rok.',
   'That was the last present. Leave some gingerbread for me!': 'To był ostatni prezent. Zostaw mi trochę pierników!',
-  'Something is rattling behind this door. Do you dare?': 'Coś szeleści za tymi drzwiami. Starczy Ci odwagi?',
+  'Something is rattling behind this door. Do you dare?': 'Coś hałasuje za tymi drzwiami. Starczy Ci odwagi?',
   'No tricks. Well, maybe a few.': 'Żadnych psikusów. No, może kilka.',
   'You made it out alive. Here is your treat.': 'Udało się wyjść cało. Oto cukierek.',
   'The ghosts are impressed. Happy Halloween!': 'Duchy są pod wrażeniem. Wesołego Halloween!',
@@ -433,7 +495,7 @@ export default {
   Midnight: 'Północ',
   'Something is hidden here': 'Coś się tu ukrywa',
   'Play small games, collect points and open what’s inside.':
-    'Graj w mini-gry, zbieraj punkty i otwórz to, co jest w środku.',
+    'Graj w minigry, zbieraj punkty i otwórz to, co jest w środku.',
   'Paper, light': 'Papier, jasny',
   Arcade: 'Salon gier',
   'Insert coin': 'Wrzuć monetę',
@@ -467,7 +529,6 @@ export default {
   // Opening a gift
   Password: 'Hasło',
   Open: 'Otwórz',
-  'Checking…': 'Sprawdzam…',
   'This gift has a password': 'Ten prezent ma hasło',
   'The person who sent it knows it.': 'Zna je osoba, która go wysłała.',
   'That isn’t the password.': 'To nie to hasło.',
@@ -496,6 +557,11 @@ export default {
   'Open ': 'Otwórz: ',
   'You’re trying it out. Points aren’t kept. ': 'To tylko próba. Punkty się nie zapisują. ',
   'Give me 100 points': 'Daj mi 100 punktów',
+  'Opened already: {0}': 'Już otwarte: {0}',
+  'More rewards: {0}': 'Kolejne nagrody: {0}',
+  'This game has tripped over something. That’s our fault, not yours.':
+    'Ta gra się o coś potknęła. To nasza wina, nie Twoja.',
+  'Your points are safe, and this try doesn’t count.': 'Punkty są bezpieczne, a ta próba się nie liczy.',
   'Pick a game': 'Wybierz grę',
   'Play on, just for fun': 'Graj dalej dla zabawy',
   'Each game gives up to 100 points, and only your best score counts. Points carry over to the next reward.':
@@ -515,7 +581,7 @@ export default {
 
   // Names and descriptions of the games
   'Word guess': 'Zgadnij słowo',
-  'Six tries at a word. Like Wordle.': 'Sześć prób na jedno słowo. Jak Wordle.',
+  'A few tries at a word. Like Wordle.': 'Kilka prób na jedno słowo. Jak Wordle.',
   'Deep dive': 'Głębokie nurkowanie',
   'Name the most obscure answer you can. Like Krillion.': 'Podaj jak najrzadszą odpowiedź. Jak Krillion.',
   'Name that tune': 'Co to za piosenka',
@@ -529,21 +595,21 @@ export default {
   Decrypt: 'Szyfry',
   'Work out what the scrambled word says.': 'Odczytaj zaszyfrowane słowo.',
   'Higher or lower': 'Wyżej czy niżej',
-  'Eight calls. Keep the streak going.': 'Osiem pytań. Więcej czy mniej?',
+  'More or less? Keep the streak going.': 'Więcej czy mniej? Trafiaj raz za razem.',
   'In order': 'Po kolei',
-  'Put six things in the right order.': 'Ustaw sześć rzeczy we właściwej kolejności.',
+  'Put things in the right order.': 'Ustaw rzeczy we właściwej kolejności.',
   'Emoji talk': 'Mowa emoji',
   'What do these emojis stand for?': 'Co znaczą te emoji?',
   'Who or what am I': 'Kim lub czym jestem',
   'Fewer clues, more points.': 'Im mniej wskazówek, tym więcej punktów.',
   Unscramble: 'Rozsypanka',
-  'Four jumbled words, 90 seconds.': 'Cztery pomieszane słowa, 90 sekund.',
+  'Jumbled words, and the clock is running.': 'Pomieszane słowa, a czas płynie.',
   Pixelated: 'Piksele',
   'Name the picture before it gets sharp.': 'Poznaj obrazek, zanim się wyostrzy.',
   Quickfire: 'Szybkie pytania',
-  'Ten questions, ten seconds each.': 'Dziesięć pytań, po dziesięć sekund.',
+  'Quick questions, a few seconds each.': 'Szybkie pytania, po kilka sekund.',
   'Colour code': 'Kod kolorów',
-  'Crack the four-colour code. Like Mastermind.': 'Złam kod z czterech kolorów. Jak Mastermind.',
+  'Crack the code of colours. Like Mastermind.': 'Złam kod z kolorów. Jak Mastermind.',
   'Memory grid': 'Siatka pamięci',
   'Click the numbers in order, once they vanish.': 'Klikaj liczby po kolei, gdy już znikną.',
   'Crit check': 'Trafienie krytyczne',
@@ -555,7 +621,7 @@ export default {
   'Repeat after me': 'Powtórz za mną',
   'Watch the lights, then play them back.': 'Zapamiętaj światła i powtórz je.',
   Pairs: 'Pary',
-  'Find eight pairs in as few turns as you can.': 'Znajdź osiem par w jak najmniejszej liczbie ruchów.',
+  'Find the pairs in as few turns as you can.': 'Znajdź pary w jak najmniejszej liczbie ruchów.',
   Minefield: 'Pole minowe',
   'Clear the field without stepping on a mine.': 'Oczyść pole i nie wejdź na minę.',
   'Word search': 'Wykreślanka',
@@ -599,6 +665,7 @@ export default {
   Skip: 'Pomiń',
   Check: 'Sprawdź',
   Undo: 'Cofnij',
+  'Undo ({0})': 'Cofnij ({0})',
   'Correct.': 'Dobrze.',
   'Correct. One more.': 'Dobrze. Jeszcze jeden.',
   'Right.': 'Dobrze.',
@@ -634,8 +701,8 @@ export default {
   'The network is back up.': 'Sieć znowu działa.',
   'Tile {0}, {1}{2}': (x, y, what) =>
     `Pole ${x}, ${y}${{ ', router': ', router', ', computer': ', komputer' }[what] || ''}`,
-  'Click tiles to turn the cables until every computer reaches the router. Full points in the first minute.':
-    'Klikaj pola, żeby obracać kable, aż każdy komputer połączy się z routerem. W pierwszej minucie dostajesz komplet punktów.',
+  'Click tiles to turn the cables until every computer reaches the router.':
+    'Klikaj pola i obracaj kable, aż każdy komputer połączy się z routerem.',
   // Decrypt
   'Caesar shift': 'Szyfr Cezara',
   'Hexadecimal ASCII': 'ASCII szesnastkowo',
@@ -647,7 +714,7 @@ export default {
   'Name the cipher (costs 10)': 'Pokaż nazwę szyfru (−10 pkt)',
   'Message {0} of {1}. Each hides one word.': 'Wiadomość {0} z {1}. W każdej kryje się jedno słowo.',
   'Decrypted word': 'Odszyfrowane słowo',
-  'No. Wrong guesses cost 3.': 'Nie. Zła odpowiedź kosztuje 3.',
+  'No. Wrong guesses cost {0}.': 'Nie. Zła odpowiedź kosztuje {0}.',
   // Who or what am I
   'Mystery {0} of {1}': 'Zagadka {0} z {1}',
   'Your guess': 'Twój typ',
@@ -666,7 +733,11 @@ export default {
   Yellow: 'Żółty',
   White: 'Biały',
   Purple: 'Fioletowy',
-  'Four different colours, no repeats. You get eight tries.': 'Cztery różne kolory, bez powtórek. Masz osiem prób.',
+  O: 'P',
+  T: 'M',
+  Teal: 'Morski',
+  '{0} different colours, no repeats. You get {1} tries.': (n, t) =>
+    `Różne kolory w kodzie: ${n}, bez powtórek. Masz ${t} ${many(t, 'próbę', 'próby', 'prób')}.`,
   '{0} in place, {1} misplaced': 'na miejscu: {0}, nie na miejscu: {1}',
   'The code was ': 'Kod to ',
   // Crit check
@@ -747,9 +818,9 @@ export default {
   'Card {0}, face down': 'Karta {0}, zakryta',
   'Card {0}, {1}': 'Karta {0}, {1}',
   '{0} {1}': (n) => `${n} ${many(n, 'ruch', 'ruchy', 'ruchów')}`,
-  'All eight pairs in {0} turns.': (n) => `Osiem par, ${n} ${many(n, 'ruch', 'ruchy', 'ruchów')}.`,
+  'All {0} pairs in {1} turns.': (p, n) => `Wszystkie pary (${p}), ${n} ${many(n, 'ruch', 'ruchy', 'ruchów')}.`,
   'Turn over two cards at a time.': 'Odkrywaj po dwie karty.',
-  'Out of time, with {0} of 8 pairs.': 'Koniec czasu. Znalezione pary: {0} z 8.',
+  'Out of time, with {0} of {1} pairs.': 'Koniec czasu. Znalezione pary: {0} z {1}.',
   // Pest control
   'Hole ': 'Dziura ',
   'Hit the monsters as they pop up. Leave the presents alone.':
@@ -783,11 +854,11 @@ export default {
     'Przeciągnij po słowie albo kliknij jego pierwszą i ostatnią literę.',
   'Out of time. Missing: {0}.': 'Koniec czasu. Zabrakło: {0}.',
   // Shell shock
-  'Task {0} of {1}. Two tries each. Capitals and spaces count here.':
-    'Zadanie {0} z {1}. Po dwie próby. Wielkość liter i spacje mają znaczenie.',
+  'Task {0} of {1}. Tries for each: {2}. Capitals and spaces count here.':
+    'Zadanie {0} z {1}. Próby na każde: {2}. Wielkość liter i spacje mają znaczenie.',
   Command: 'Komenda',
   'bash: {0}: command not found. That was free.': 'bash: {0}: nie ma takiej komendy. Ta próba nic nie kosztuje.',
-  'bash: {0}: not what I wanted. One more try.': 'bash: {0}: nie o to chodziło. Jeszcze jedna próba.',
+  'bash: {0}: not what I wanted. Try again.': 'bash: {0}: nie o to chodziło. Spróbuj jeszcze raz.',
   '“{0}” is the whole command. Take the rest off.': '„{0}” to cała komenda. Usuń resztę.',
   '“{0}” is right so far. The next part starts with {1}.': '„{0}” się zgadza. Dalsza część zaczyna się na {1}.',
   // Repeat after me
@@ -796,7 +867,7 @@ export default {
   'Wrong light.': 'Nie to światło.',
   'You repeated {0} lights.': 'Powtórzone światła: {0}.',
   'You didn’t finish a round.': 'Tym razem bez zaliczonej rundy.',
-  'Nine in a row. Perfect.': 'Dziewięć z rzędu. Bezbłędnie.',
+  '{0} in a row. Perfect.': '{0} z rzędu. Bezbłędnie.',
   // Quick sums
   '{0} isn’t {1}.': '{0} to nie {1}.',
   'All {0}, with time to spare.': 'Komplet {0} działań przed czasem.',
@@ -864,7 +935,7 @@ export default {
     'Obrazki różnią się w {0} miejscach. Stuknij je. Pomyłka kosztuje 5 punktów.',
   'Out of time, with {0} of {1} found.': 'Koniec czasu. Znalezione: {0} z {1}.',
   // Name that tune
-  '▶ Play {0} {1}': (n) => `▶ Odtwórz ${n} ${many(n, 'sekundę', 'sekundy', 'sekund')}`,
+  '▶ Play {0} {1}': (n) => `▶ Odtwórz ${+n < 1 ? 'pół sekundy' : `${n} ${many(n, 'sekundę', 'sekundy', 'sekund')}`}`,
   'Turn your sound on. Every wrong guess or skip makes the clip longer and worth less.':
     'Włącz dźwięk. Każda zła odpowiedź i każde pominięcie wydłuża fragment i zmniejsza nagrodę.',
   'Here’s a bit more.': 'Teraz trochę dłużej.',
@@ -898,7 +969,7 @@ export default {
   'That isn’t a link to a gift.': 'To nie jest link do prezentu.',
   Welcome: 'Witaj',
   'Hide something digital behind small games, or play for what somebody hid for you.':
-    'Ukryj coś cyfrowego za mini-grami albo zagraj o to, co ktoś ukrył dla Ciebie.',
+    'Ukryj coś cyfrowego za minigrami albo zagraj o to, co ktoś ukrył dla Ciebie.',
   'Open a gift': 'Otwórz prezent',
   or: 'albo',
   'Choose the file with the gift': 'Wybierz plik z prezentem',
@@ -939,13 +1010,13 @@ export default {
   'Played most often: {0}.': 'Najczęściej grane: {0}.',
   'Back to the game': 'Wróć do gry',
   // Other looks of games
-  'Click tiles to turn the pipes until water reaches every flower. Full points in the first minute.':
-    'Klikaj pola, żeby obracać rury, aż woda dotrze do każdego kwiatka. Komplet punktów w pierwszej minucie.',
+  'Click tiles to turn the pipes until water reaches every flower.':
+    'Klikaj pola i obracaj rury, aż woda dotrze do każdego kwiatka.',
   'The garden is in bloom.': 'Ogród kwitnie.',
   'Every flower has water.': 'Każdy kwiatek ma wodę.',
   'Water runs through {0} of {1} tiles': 'Woda płynie przez {0} z {1} pól',
-  'Click tiles to turn the wires until every bulb is lit. Full points in the first minute.':
-    'Klikaj pola, żeby obracać przewody, aż zaświecą się wszystkie lampki. Komplet punktów w pierwszej minucie.',
+  'Click tiles to turn the wires until every bulb is lit.':
+    'Klikaj pola i obracaj przewody, aż zaświeci się każda żarówka.',
   'The tree is glowing.': 'Choinka świeci.',
   'Every bulb is on.': 'Wszystkie lampki świecą.',
   'Power reaches {0} of {1} tiles': 'Prąd dociera do {0} z {1} pól',
@@ -980,8 +1051,8 @@ export default {
     'Pojawia się pytanie, na które jest wiele dobrych odpowiedzi. Wpisz jedną i naciśnij Enter.',
   'An obvious answer gives few points. A rare one that hardly anybody thinks of gives a lot.':
     'Oczywista odpowiedź daje mało punktów. Rzadka, o której mało kto pomyśli, daje dużo.',
-  'There are five questions with thirty seconds each. All your answers add up.':
-    'Jest pięć pytań, na każde masz trzydzieści sekund. Punkty z odpowiedzi się sumują.',
+  'There are five questions, each with its own clock. All your answers add up.':
+    'Jest pięć pytań, każde ma własny zegar. Punkty z odpowiedzi się sumują.',
   'Press play and listen to a tiny piece of a song.': 'Włącz i posłuchaj krótkiego kawałka piosenki.',
   'Know it? Type the title. If not, let it play a bit longer. The longer the piece, the fewer the points.':
     'Znasz ją? Wpisz tytuł. Jeśli nie, posłuchaj trochę dłużej. Im dłuższy kawałek, tym mniej punktów.',
@@ -1002,9 +1073,9 @@ export default {
     'Odczytuj litera po literze, możesz użyć kartki. Zawsze możesz wziąć podpowiedź albo pominąć słowo.',
   'Two things, one question: is the second one higher or lower than the first?':
     'Dwie rzeczy i jedno pytanie: czy druga ma więcej, czy mniej niż pierwsza?',
-  'Pick your answer. Eight rounds, and each right one gives points.':
-    'Wybierz odpowiedź. Jest osiem rund, a każda trafiona daje punkty.',
-  'Put the six things in the order the question asks for.': 'Ułóż sześć rzeczy w kolejności, o którą prosi polecenie.',
+  'Pick your answer. The more right ones, the more each of them gives.':
+    'Wybierz odpowiedź. Im więcej trafisz, tym więcej daje każda kolejna.',
+  'Put the things in the order the question asks for.': 'Ułóż rzeczy w kolejności, o którą prosi polecenie.',
   'Move them up and down with the arrows, then press Check.':
     'Przesuwaj je strzałkami w górę i w dół, a potem sprawdź.',
   'What is already right stays marked, so you can fix the rest.':
@@ -1018,20 +1089,20 @@ export default {
     'Wpisz odpowiedź albo weź kolejną wskazówkę. Im mniej wskazówek, tym więcej punktów.',
   'The letters of a word are mixed up. Put them back in order and type the word.':
     'Litery słowa są pomieszane. Ułóż je i wpisz całe słowo.',
-  'Four words, and the clock is running. Skip one if you are stuck.':
-    'Są cztery słowa, a czas płynie. Gdy utkniesz, pomiń słowo.',
+  'A few words, and the clock is running. Skip one if you are stuck.':
+    'Słów jest kilka, a czas płynie. Gdy utkniesz, pomiń słowo.',
   'The picture is made of big blocks. Every miss makes it sharper, and so does the button.':
     'Obrazek składa się z dużych klocków. Wyostrza go każda pomyłka, a także przycisk.',
   'Type what it shows as soon as you know. There is no clock, but every step costs points.':
     'Wpisz, co na nim jest. Nie ma limitu czasu, ale każde wyostrzenie kosztuje punkty.',
-  'Ten questions, four answers each, ten seconds to choose.':
-    'Dziesięć pytań, po cztery odpowiedzi, dziesięć sekund na wybór.',
-  'A wrong answer gives nothing, so a guess never hurts.':
-    'Zła odpowiedź niczego nie odbiera, więc zawsze warto strzelać.',
-  'Four colours are hidden in a row. No colour appears twice.':
-    'W rzędzie ukryte są cztery kolory. Żaden się nie powtarza.',
-  'Choose four colours and check them. You learn how many are in the right place, and how many are right but in another place.':
-    'Wybierz cztery kolory i je sprawdź. Dowiesz się, ile stoi na dobrym miejscu, a ile jest dobrych, ale gdzie indziej.',
+  'Every question has its own short clock. Pick an answer before it runs out.':
+    'Każde pytanie ma własny krótki zegar. Wybierz odpowiedź, zanim czas minie.',
+  'A wrong answer gives nothing. On the hard level it also takes away half a question.':
+    'Zła odpowiedź nic nie daje. Na trudnym poziomie zabiera też pół pytania.',
+  'A few colours are hidden in a row. No colour appears twice.':
+    'W rzędzie ukrytych jest kilka kolorów. Żaden się nie powtarza.',
+  'Fill the row and check it. You learn how many colours are in the right place, and how many are right but in another place.':
+    'Wypełnij rząd i go sprawdź. Dowiesz się, ile kolorów stoi na dobrym miejscu, a ile jest dobrych, ale gdzie indziej.',
   'Use that for the next try until you have the whole row.': 'Wykorzystaj to w kolejnej próbie, aż ułożysz cały rząd.',
   'Numbers appear on the grid. Look where they are.': 'Na planszy pojawiają się liczby. Zapamiętaj, gdzie są.',
   'Tap the squares in order: 1, 2, 3 and so on. The numbers disappear after your first tap.':
@@ -1144,7 +1215,7 @@ export default {
   'To the games': 'Do gier',
   'What this is': 'Co to jest',
   'You hide something digital, such as a game key, a voucher, a letter, a link or a file, behind small games. The other person plays, collects points and opens your rewards. Four questions are enough for a gift, and you can change everything afterwards.':
-    'Chowasz coś cyfrowego za mini-grami: klucz do gry, bon, list, link albo plik. Druga osoba gra, zbiera punkty i otwiera Twoje nagrody. Na prezent wystarczą cztery pytania, a potem możesz wszystko zmienić.',
+    'Chowasz coś cyfrowego za minigrami: klucz do gry, bon, list, link albo plik. Druga osoba gra, zbiera punkty i otwiera Twoje nagrody. Na prezent wystarczą cztery pytania, a potem możesz wszystko zmienić.',
   '1. Rewards': '1. Nagrody',
   'Add one reward or several: a code, a letter, a link, a file, your own voice or a coupon for something you do for them. Set how many points each one needs. The slider sets how long it should take, and the points follow it. A reward can carry a message, and it can be wrapped: under a scratch card, in a sealed envelope, in a chest with a lock and more. A code can also show itself sign by sign while the points come in.':
     'Dodaj jedną nagrodę lub kilka: kod, list, link, plik, nagranie Twojego głosu albo kupon na coś, co zrobisz dla tej osoby. Ustaw, ile punktów potrzeba na każdą. Suwakiem wybierasz, ile ma trwać granie, a punkty dopasują się same. Do nagrody możesz dołączyć wiadomość, a samą nagrodę zapakować: pod zdrapkę, do zapieczętowanej koperty, do skrzyni z zamkiem i nie tylko. Kod może się też odsłaniać znak po znaku w miarę zbierania punktów.',
@@ -1152,12 +1223,9 @@ export default {
   'Pick a theme, type their name, and write a message for the start and one for the end. {name} in a text turns into their name. You can also take a colour and a background photo of your own. On a wide screen the preview stands beside, and it changes while you type.':
     'Wybierz motyw, wpisz imię tej osoby i napisz wiadomość na start oraz na koniec. Wpisane w tekście {imię} zamieni się w jej imię. Możesz też wybrać własny kolor i własne zdjęcie w tle. Na szerokim ekranie podgląd stoi obok i zmienia się w trakcie pisania.',
   '3. Games': '3. Gry',
-  'Take a ready-made set or tick the games yourself. Then choose what they like and how well they know it, so nobody gets questions about things they have never heard of. Some topics can be narrowed down, for example to one mythology or one series. If the gift is for a child, tick that at the top, and the games, the questions and the time follow. The games lie on a map or in tiles, and three quick locks can wait before the last reward.':
-    'Weź gotowy zestaw albo zaznacz gry samodzielnie. Potem wybierz, co ta osoba lubi i jak dobrze się na tym zna, żeby nie dostała pytań o rzeczy, o których nigdy nie słyszała. Niektóre tematy możesz zawęzić, na przykład do jednej mitologii albo jednego serialu. Jeśli prezent jest dla dziecka, zaznacz to na górze, a gry, pytania i czas się dopasują. Gry leżą na mapie albo w kafelkach, a przed ostatnią nagrodą mogą czekać trzy szybkie zamki.',
+  'Take a ready-made set or tick the games yourself. Then choose what they like and how well they know it, so nobody gets questions about things they have never heard of. Some topics can be narrowed down, for example to one mythology or one series. How hard it is you set for all games, for a group or for each game, and next to a game you see what the level changes. If the gift is for a child, tick that at the top, and the games, the questions and the time follow. The games lie on a map or in tiles, and three quick locks can wait before the last reward.':
+    'Weź gotowy zestaw albo zaznacz gry samodzielnie. Potem wybierz, co ta osoba lubi i jak dobrze się na tym zna, żeby nie dostała pytań o rzeczy, o których nigdy nie słyszała. Niektóre tematy możesz zawęzić, na przykład do jednej mitologii albo jednego serialu. Jak trudno ma być, ustawiasz dla wszystkich gier, dla grupy albo dla każdej gry, a obok widać, co poziom w niej zmienia. Jeśli prezent jest dla dziecka, zaznacz to na górze, a gry, pytania i czas się dopasują. Gry leżą na mapie albo w kafelkach, a przed ostatnią nagrodą mogą czekać trzy szybkie zamki.',
   '4. Questions and music': '4. Pytania i muzyka',
-  '5. Safety: a password': '5. Zabezpieczenia: hasło',
-  'A password locks the gift for real, in the link and in the file.':
-    'Hasło naprawdę zamyka prezent, zarówno w linku, jak i w pliku.',
   '5. Safety: an opening date': '5. Zabezpieczenia: data otwarcia',
   'You can also set an opening date, for example their birthday. Then you can send the gift early: until that moment they can’t play and only see a countdown behind a wall of glass, which breaks more and more as the time comes closer. After it the games open by themselves. See the countdown shows you every stage. Without a date they can play at once.':
     'Możesz też ustawić datę otwarcia, na przykład dzień urodzin. Wtedy prezent da się wysłać wcześniej: do tej chwili ta osoba nie może grać i widzi tylko odliczanie oraz szybę, która pęka coraz bardziej, im bliżej otwarcia. Potem gry otwierają się same. Każdy etap obejrzysz pod „Zobacz odliczanie”. Bez daty można grać od razu.',
@@ -1167,7 +1235,7 @@ export default {
   '6. Send': '6. Wysyłka',
   'Good to know': 'Warto wiedzieć',
   'Somebody hid something here for you. Play small games, collect points and open it.':
-    'Ktoś coś tu dla Ciebie ukrył. Graj w mini-gry, zbieraj punkty i otwórz to.',
+    'Ktoś coś tu dla Ciebie ukrył. Graj w minigry, zbieraj punkty i otwórz to.',
   'How points work': 'Jak działają punkty',
   'Every game gives up to 100 points. Only your best try counts, so playing again can never cost you anything.':
     'Każda gra daje najwyżej 100 punktów. Liczy się tylko najlepsza próba, więc kolejna nigdy niczego nie odbierze.',
@@ -1194,7 +1262,7 @@ export default {
     'Zapisane i zamknięte. Bez hasła nikt tego nie otworzy, nawet Ty.',
   'The link and the file are locked with your password. Send it some other way.':
     'Link i plik są zamknięte Twoim hasłem. Przekaż je inną drogą.',
-  'Without a password. You can set one in the step Safety.': 'Bez hasła. Możesz je ustawić w kroku „Zabezpieczenia”.',
+  'Suggest a password': 'Podpowiedz hasło',
   'leave it empty and they can play at once': 'puste pole oznacza, że można grać od razu',
   'Break before the same game again': 'Przerwa przed kolejną próbą w tej samej grze',
   'a few other games are always open': 'kilka innych gier jest zawsze otwartych',
@@ -1206,6 +1274,7 @@ export default {
   '15 minutes': '15 minut',
   Films: 'Filmy',
   Series: 'Seriale',
+  'Artificial intelligence': 'Sztuczna inteligencja',
   'Mario, Zelda and Pokémon': 'Mario, Zelda i Pokémony',
   Minecraft: 'Minecraft',
   'League of Legends': 'League of Legends',
@@ -1289,7 +1358,7 @@ export default {
   'Make the file to send': 'Zrób plik do wysłania',
   'I run my own copy of this site': 'Mam własną kopię tej strony',
   'You get a sealed file and a link. The link works only after you upload the file to the folder docs/gifts in your repository.':
-    'Dostaniesz zapieczętowany plik i link. Link zadziała dopiero, gdy wgrasz ten plik do folderu docs/gifts w swoim repozytorium.',
+    'Dostaniesz zaszyfrowany plik i link. Link zadziała dopiero, gdy wgrasz ten plik do folderu docs/gifts w swoim repozytorium.',
   'Make a link and a file to upload': 'Zrób link i plik do wgrania',
   'The Polish questions didn’t load. Check your connection and try again.':
     'Polskie pytania się nie wczytały. Sprawdź połączenie i spróbuj jeszcze raz.',
@@ -1322,7 +1391,7 @@ export default {
     'Możesz wysłać ten prezent jako jeden plik. Ta osoba otworzy go na stronie startowej pod „Otwórz prezent”.',
   'Sending {0}… {1}%': 'Wysyłam {0}… {1}%',
   'Ready. The gift is online, sealed, and this link opens it.':
-    'Gotowe. Zapieczętowany prezent jest w sieci, a ten link go otwiera.',
+    'Gotowe. Zaszyfrowany prezent jest w sieci, a ten link go otwiera.',
   'This gift is online until {0}. Then it is deleted and the link stops working.':
     'Ten prezent jest w sieci do {0}. Potem zostanie usunięty, a link przestanie działać.',
   'Take the gift back': 'Wycofaj prezent',
@@ -1334,18 +1403,18 @@ export default {
   'Hide something digital behind small games. You get a link or a file to send. Nothing leaves this page before you press “Make the link”.':
     'Schowaj coś cyfrowego za małymi grami. Dostaniesz link albo plik do wysłania. Nic nie opuszcza tej strony, dopóki nie klikniesz „Zrób link”.',
   'Send a link, and they start playing right away, or send a file they open on the start page. A small gift is in the link itself. One with songs, pictures or files is sealed first and kept online until 90 days after it can be opened. After a change, make the link again: the points they already have stay.':
-    'Wyślij link, a ta osoba od razu zacznie grać, albo plik, który otworzy na stronie startowej. Mały prezent mieści się w samym linku. Prezent z piosenkami, obrazkami lub plikami zostaje najpierw zapieczętowany i leży w sieci do 90 dni po tym, jak można go otworzyć. Po zmianie zrób link jeszcze raz. Zdobyte punkty zostają.',
+    'Wyślij link, a ta osoba od razu zacznie grać, albo plik, który otworzy na stronie startowej. Mały prezent mieści się w samym linku. Prezent z piosenkami, obrazkami lub plikami zostaje najpierw zaszyfrowany i leży w sieci do 90 dni po tym, jak można go otworzyć. Po zmianie zrób link jeszcze raz. Zdobyte punkty zostają.',
   'Press Try it and play a round yourself. Then make a link, or a file they open on the start page, under Open a gift. Files, pictures and songs don’t fit into a link, so such a gift is sealed and kept online until 90 days after it can be opened. A short link comes with a QR code that you can print on a card. If you want to know when the gift is opened, tick that here: they are told, and they can write back. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well. If many people should get the same gift, write a list of names: everybody gets a link of their own, and if you like, a key of their own.':
-    'Naciśnij „Wypróbuj” i zagraj rundę na próbę. Potem zrób link albo plik, który otwiera się na stronie startowej pod „Otwórz prezent”. Pliki, obrazki i piosenki nie mieszczą się w linku, więc taki prezent zostaje zapieczętowany i leży w sieci do 90 dni po tym, jak można go otworzyć. Przy krótkim linku jest kod QR, który możesz wydrukować na kartce. Jeśli chcesz wiedzieć, kiedy prezent zostanie otwarty, zaznacz to tutaj. Osoba obdarowana dowie się o tym i będzie mogła odpisać. Hasło wyślij osobno. Zapisz też swoją kopię, bo tylko dzięki niej zmienisz prezent na innym komputerze. Kopia też może mieć hasło. Jeśli ten sam prezent ma dostać wiele osób, wpisz listę imion: każdy dostanie własny link, a jeśli chcesz, także własny klucz.',
+    'Naciśnij „Wypróbuj” i zagraj rundę na próbę. Potem zrób link albo plik, który otwiera się na stronie startowej pod „Otwórz prezent”. Pliki, obrazki i piosenki nie mieszczą się w linku, więc taki prezent zostaje zaszyfrowany i leży w sieci do 90 dni po tym, jak można go otworzyć. Przy krótkim linku jest kod QR, który możesz wydrukować na kartce. Jeśli chcesz wiedzieć, kiedy prezent zostanie otwarty, zaznacz to tutaj. Osoba obdarowana dowie się o tym i będzie mogła odpisać. Hasło wyślij osobno. Zapisz też swoją kopię, bo tylko dzięki niej zmienisz prezent na innym komputerze. Kopia też może mieć hasło. Jeśli ten sam prezent ma dostać wiele osób, wpisz listę imion: każdy dostanie własny link, a jeśli chcesz, także własny klucz.',
   'Everything stays in this browser until you make the link. What goes online is sealed, and only the link opens it. Whoever has the link or the file and the password can open the gift. Every change can be undone with Ctrl+Z or the arrows at the top. The questions and answers in the games follow the language of the gift, and you can pick another one in the step Questions and music.':
-    'Wszystko zostaje w tej przeglądarce, dopóki nie zrobisz linku. Do sieci trafia tylko zapieczętowany prezent, a otwiera go sam link. Prezent otworzy każdy, kto ma link lub plik, a jeśli ustawisz hasło, musi znać także hasło. Każdą zmianę cofniesz przez Ctrl+Z albo strzałkami na górze. Pytania i odpowiedzi w grach są w języku prezentu, a inny wybierzesz w kroku „Pytania i muzyka”.',
+    'Wszystko zostaje w tej przeglądarce, dopóki nie zrobisz linku. Do sieci trafia tylko zaszyfrowany prezent, a otwiera go sam link. Prezent otworzy każdy, kto ma link lub plik, a jeśli ustawisz hasło, musi znać także hasło. Każdą zmianę cofniesz przez Ctrl+Z albo strzałkami na górze. Pytania i odpowiedzi w grach są w języku prezentu, a inny wybierzesz w kroku „Pytania i muzyka”.',
   // Version 0.5
   Close: 'Zamknij',
   'Title | other title = speed | notes': 'Tytuł | inny tytuł = tempo | nuty',
   'Open the song in another tab': 'Otwórz piosenkę w innej karcie',
   'Any player will do. Stop it just before the part you want.':
     'Może być dowolny odtwarzacz. Zatrzymaj ją tuż przed fragmentem, który chcesz.',
-  'Press Start here and pick that tab': 'Kliknij tutaj Start i wskaż tę kartę',
+  'Press “Start recording” and pick that tab': 'Kliknij „Zacznij nagrywać” i wskaż tę kartę',
   'Your browser asks what to share. Choose the tab with the song and leave “Also share tab audio” on.':
     'Przeglądarka zapyta, co udostępnić. Wybierz kartę z piosenką i zostaw włączone udostępnianie dźwięku z karty.',
   'Press play': 'Puść piosenkę',
@@ -1432,9 +1501,9 @@ export default {
   '{0} of {1} boxes stand.': 'Stojące pudełka: {0} z {1}.',
   'It fell off.': 'Spadło.',
   'Exactly on top!': 'Idealnie na środku!',
-  'Mini crossword': 'Mini krzyżówka',
+  'Mini crossword': 'Minikrzyżówka',
   'Seven words that cross each other.': 'Siedem haseł, które się krzyżują.',
-  'Mini golf': 'Mini golf',
+  'Mini golf': 'Minigolf',
   'Five holes, as few strokes as you can.': 'Pięć dołków w jak najmniej uderzeń.',
   'Pick a square or a clue and type the word. Tap a square again to switch between across and down.':
     'Wybierz pole albo podpowiedź i wpisz hasło. Ponowne dotknięcie pola zmienia kierunek: poziomo albo pionowo.',
@@ -1542,8 +1611,8 @@ export default {
     'Kartony mogą chwilę poczekać. Zagraj, a znajdzie się coś do nowego domu.',
   'These questions come from the person who made this gift, and they are about the two of you.':
     'Te pytania napisała osoba, od której masz ten prezent. Są o Was dwojgu.',
-  'Pick an answer. When it’s wrong, you get one more try for fewer points.':
-    'Wybierz odpowiedź. Jeśli jest zła, masz jeszcze jedną próbę za mniej punktów.',
+  'Pick an answer. The first one counts most, and another try, if there is one, gives fewer points.':
+    'Wybierz odpowiedź. Najwięcej daje pierwsza, a kolejna próba, jeśli jest, daje mniej punktów.',
   'You get the name of a city or a country, and a map.': 'Dostajesz nazwę miasta albo kraju i mapę.',
   'Tap where you think it is. You can move the pin until you press Here!':
     'Dotknij miejsca, w którym to leży. Pinezkę możesz przesuwać, dopóki nie naciśniesz „Tutaj!”.',
@@ -1646,6 +1715,8 @@ export default {
   'Play it': 'Zagraj',
   'Play again': 'Zagraj jeszcze raz',
   'Make one like it': 'Zrób podobny',
+  'Somebody hid a present for you. Win some points in this game, and it opens.':
+    'Ktoś schował dla Ciebie prezent. Zdobądź parę punktów w tej grze, a się otworzy.',
   // The names of the pictures in art.js
   Apple: 'Jabłko',
   Tomato: 'Pomidor',
@@ -1760,7 +1831,7 @@ export default {
   'Another colour': 'Inny kolor',
   'Your own background': 'Własne tło',
   'A photo in place of the landscape, darkened just enough to keep the texts readable. A gift with a photo is kept online, sealed.':
-    'Zdjęcie zamiast krajobrazu, przygaszone tylko tyle, żeby dało się czytać teksty. Prezent ze zdjęciem leży w sieci, zapieczętowany.',
+    'Zdjęcie zamiast krajobrazu, przygaszone tylko tyle, żeby dało się czytać teksty. Prezent ze zdjęciem leży w sieci, zaszyfrowany.',
   'Your background': 'Twoje tło',
   'Choose another photo': 'Wybierz inne zdjęcie',
   'Choose a photo': 'Wybierz zdjęcie',
@@ -1796,6 +1867,7 @@ export default {
   'Save the list as a file': 'Zapisz listę do pliku',
   'Link for {0}': 'Link dla: {0}',
   'Size of the text': 'Wielkość tekstu',
+  'Normal text': 'Zwykły',
   Larger: 'Większy',
   Largest: 'Największy',
   'One gift for many people': 'Jeden prezent dla wielu osób',
@@ -1806,4 +1878,333 @@ export default {
   'Text size: largest': 'Wielkość tekstu: największa',
   'Ready. {0} {1}, one for each person.': (n) =>
     `Gotowe. ${n} ${many(n, 'link', 'linki', 'linków')}, po jednym dla każdej osoby.`,
+  // Lights out
+  'Lights out': 'Zgaś światła',
+  'Get the whole house dark. Every window turns its neighbours, too.':
+    'Zgaś światło w całym domu. Każde okno przełącza też sąsiednie.',
+  'Tap a window and its light changes. The windows above, below, left and right of it change as well.':
+    'Dotknij okna, a światło się w nim przełączy. Razem z nim przełączą się okna nad nim, pod nim i po bokach.',
+  'Turn off every light in the house.': 'Zgaś wszystkie światła w domu.',
+  'Pressing the same window twice changes nothing, and the order doesn’t matter.':
+    'Dwa naciśnięcia tego samego okna nic nie zmieniają, a kolejność nie ma znaczenia.',
+  'All dark after {0} {1}. Good night!': (n) =>
+    `Wszędzie ciemno po ${n} ${n === 1 ? 'naciśnięciu' : 'naciśnięciach'}. Dobranoc!`,
+  'Window {0}, light': 'Okno {0}, światło zapalone',
+  'Window {0}, dark': 'Okno {0}, ciemno',
+  'Lights still on: {0}': 'Zapalone okna: {0}',
+  'Press the window in row {0}, place {1}.': 'Naciśnij okno w rzędzie {0}, miejsce {1}.',
+  // One stroke
+  'One stroke': 'Jedną linią',
+  'Draw the figure without lifting the pen.': 'Narysuj figurę bez odrywania ołówka.',
+  'Put your finger or the mouse on a corner and follow the lines without letting go. Tapping one corner after another works, too.':
+    'Zacznij palcem albo myszą w rogu figury i prowadź po liniach bez puszczania. Możesz też dotykać rogów po kolei.',
+  'Go along every line exactly once. You may cross a corner as often as you like.':
+    'Każdą linią przejdź dokładnie raz. Przez rogi możesz przechodzić dowolnie często.',
+  'Stuck? Corners where an odd number of lines meet are good places to start.':
+    'Nie wychodzi? Dobrze zacząć w rogu, w którym schodzi się nieparzysta liczba linii.',
+  'The figure': 'Figura',
+  'Corner {0}': 'Róg {0}',
+  'Figure {0} of {1}. Lines left: {2}': 'Figura {0} z {1}. Pozostałe linie: {2}',
+  'Stuck. Nothing leads on from here, so start this figure again.':
+    'Ślepy zaułek. Stąd nic już nie prowadzi, więc zacznij tę figurę od nowa.',
+  'From here it can’t be finished. Start this figure again.':
+    'Stąd nie da się już skończyć. Zacznij tę figurę od nowa.',
+  'Start at the corner that lights up.': 'Zacznij w rogu, który się świeci.',
+  'Go to the corner that lights up.': 'Idź do rogu, który się świeci.',
+  'That was the last figure.': 'To była ostatnia figura.',
+  // Sliding tiles
+  'Sliding tiles': 'Przesuwanka',
+  'Put the numbers in order with the help of one gap.': 'Ułóż liczby po kolei, mając jedno wolne miejsce.',
+  'Tap a tile next to the gap and it slides over. You can move a whole row at once.':
+    'Dotknij płytki obok wolnego miejsca, a przesunie się tam. Możesz też przesunąć cały rząd naraz.',
+  'Put the numbers in order from the top left, with the gap at the end.':
+    'Ułóż liczby po kolei od lewego górnego rogu, z wolnym miejscem na końcu.',
+  'Finish the top row first, then the one below.': 'Najpierw ułóż górny rząd, potem następny.',
+  'In order after {0} {1}.': (n) => `Ułożone po ${n} ${n === 1 ? 'ruchu' : 'ruchach'}.`,
+  'Move the tile {0}.': 'Przesuń płytkę {0}.',
+  // Keep the beat
+  'Keep the beat': 'Trzymaj rytm',
+  'Press the lanes in time with the drum.': 'Naciskaj tory w rytm bębna.',
+  'Notes fall down four lanes. Press a lane just when its note reaches the line.':
+    'Nuty spadają czterema torami. Naciśnij tor dokładnie wtedy, gdy nuta dotrze do linii.',
+  'On a keyboard these are the keys D, F, J and K, or the four arrows.':
+    'Na klawiaturze służą do tego klawisze D, F, J i K albo cztery strzałki.',
+  'It works without sound as well. Pressing at nothing costs a little.':
+    'Bez dźwięku też się da. Naciskanie, gdy nie ma nuty, trochę kosztuje.',
+  'Lane {0}': 'Tor {0}',
+  'Get ready. Press a lane when its note reaches the line.': 'Przygotuj się. Naciśnij tor, gdy nuta dotrze do linii.',
+  Perfect: 'Idealnie',
+  Good: 'Dobrze',
+  '{0} in a row': '{0} z rzędu',
+  '{0} of {1} notes, and {2} in a row.': 'Trafione nuty: {0} z {1}, najwięcej z rzędu: {2}.',
+  // Brick breaker
+  'Brick breaker': 'Rozbij cegły',
+  'Keep the ball in the air until every brick is gone.': 'Odbijaj piłkę, aż znikną wszystkie cegły.',
+  'Slide the bar with your finger, the mouse or the arrow keys, and tap to send the ball off.':
+    'Przesuwaj belkę palcem, myszą albo strzałkami, a dotknięciem wypuść piłkę.',
+  'The ball leaves the bar towards the side where it hit it, so you can aim.':
+    'Piłka odbija się w tę stronę, po której trafi w belkę, więc da się celować.',
+  'Every brick gives points. You have three balls.': 'Każda cegła daje punkty. Masz trzy piłki.',
+  'Bricks to break': 'Cegły do rozbicia',
+  'Bricks left: {0}. Lives: {1}.': 'Pozostałe cegły: {0}. Życia: {1}.',
+  'Not one brick is left.': 'Nie została ani jedna cegła.',
+  'You broke {0} of {1} bricks.': 'Rozbite cegły: {0} z {1}.',
+  'Missed. {0} {1} left. Tap to go on.': (n) => `Pudło. ${lives(n)} Dotknij, żeby grać dalej.`,
+  'Slide your finger, the mouse or use the arrows. Tap or press space to start.':
+    'Przesuwaj palcem, myszą albo strzałkami. Zacznij dotknięciem lub spacją.',
+  // Falling blocks
+  'Falling blocks': 'Spadające klocki',
+  'Fill whole rows with the shapes that fall.': 'Zapełniaj całe rzędy spadającymi klockami.',
+  'Shapes fall one by one. Swipe to move them, tap to turn them, or use the buttons and arrow keys.':
+    'Klocki spadają jeden po drugim. Przesuwaj je palcem i obracaj dotknięciem albo użyj przycisków lub strzałek.',
+  'A row without a gap disappears.': 'Rząd bez dziur znika.',
+  'Clear enough rows before the pile reaches the top.': 'Usuń wymaganą liczbę rzędów, zanim stos sięgnie samej góry.',
+  'The next shape': 'Następny klocek',
+  'Rows: {0} of {1}': 'Rzędy: {0} z {1}',
+  'Full to the top, with {0} of {1} rows.': 'Pełno po samą górę. Usunięte rzędy: {0} z {1}.',
+  '{0} rows at once!': (n) => `${n} ${many(n, 'rząd', 'rzędy', 'rzędów')} naraz!`,
+  Turn: 'Obróć',
+  '{0} rows with {1} shapes.': 'Usunięte rzędy: {0}. Użyte klocki: {1}.',
+  'Out of time, with {0} of {1} rows.': 'Koniec czasu. Usunięte rzędy: {0} z {1}.',
+  // Bubbles
+  Bubbles: 'Bąbelki',
+  'Shoot at bubbles of the same colour, and they pop.': 'Strzelaj w bąbelki tego samego koloru, a pękną.',
+  'Aim with your finger or the mouse and let go to shoot. The bubble can bounce off the walls.':
+    'Celuj palcem albo myszą i puść, żeby strzelić. Bąbelek może odbić się od ściany.',
+  'Three or more of one colour next to each other pop.': 'Trzy lub więcej bąbelków jednego koloru obok siebie pęka.',
+  'Whatever hangs on nothing falls down with them, so aim high.':
+    'Spada też wszystko, co nie ma się już czego trzymać, więc celuj wysoko.',
+  'Shots left: {0}. Bubbles: {1}.': 'Pozostałe strzały: {0}. Bąbelki: {1}.',
+  '{0} at once!': '{0} naraz!',
+  'All gone, with {0} shots to spare.': 'Nie ma już ani jednego. Niewykorzystane strzały: {0}.',
+  'The bubbles have reached the bottom.': 'Bąbelki dotarły na sam dół.',
+  'Out of shots. {0} bubbles are left.': 'Koniec strzałów. Pozostałe bąbelki: {0}.',
+  'No group of three is within reach. Put it next to its own colour.':
+    'Żadnej trójki nie da się teraz trafić. Dołóż bąbelek do jego koloru.',
+  'The line shows a good shot now.': 'Linia pokazuje teraz dobry strzał.',
+  // Dark maze
+  'Dark maze': 'Ciemny labirynt',
+  'You only see a few steps ahead. Find the present.': 'Widać tylko na kilka kroków. Znajdź prezent.',
+  'Your lamp shows only what is near. Walk with the arrows or by swiping.':
+    'Lampa oświetla tylko najbliższą okolicę. Chodzisz strzałkami albo przesuwając palcem.',
+  'Paths you have already seen stay faintly visible.': 'Ścieżki, które już było widać, zostają słabo widoczne.',
+  'There is a present somewhere in each of the two mazes. The first few seconds are free, so take a look around.':
+    'W każdym z dwóch labiryntów jest gdzieś prezent. Pierwsze sekundy nic nie kosztują, więc rozejrzyj się spokojnie.',
+  'A dark maze': 'Ciemny labirynt',
+  'Maze {0} of {1}. Somewhere in the dark there is a present.': 'Labirynt {0} z {1}. Gdzieś w ciemności jest prezent.',
+  'The present is far to the right.': 'Prezent jest dalej w prawo.',
+  'The present is far to the left.': 'Prezent jest dalej w lewo.',
+  'The present is far down.': 'Prezent jest dalej w dół.',
+  'The present is far up.': 'Prezent jest dalej w górę.',
+  'Out of time. The present was here.': 'Koniec czasu. Prezent był tutaj.',
+  'Out of the dark again.': 'I znów jest jasno.',
+  // Ships
+  Ships: 'Statki',
+  'Find the fleet that hides under the water.': 'Znajdź flotę ukrytą pod wodą.',
+  'Ships of different lengths hide under the water. Tap a square to look there.':
+    'Pod wodą kryją się statki różnej długości. Dotknij pola, żeby tam zajrzeć.',
+  'When you hit one, try the squares next to it. Ships lie straight and never touch each other.':
+    'Po trafieniu sprawdź pola obok. Statki leżą prosto i nigdy się nie stykają.',
+  'A number of misses is free. After that each one costs a little.':
+    'Część pudeł jest za darmo. Każde następne trochę kosztuje.',
+  'Row {0}, place {1}': 'Rząd {0}, miejsce {1}',
+  'Ships still afloat: {0}': 'Niezatopione statki: {0}',
+  'Misses: {0}, {1} are free.': 'Pudła: {0}, za darmo: {1}.',
+  water: 'woda',
+  hit: 'trafiony',
+  'Hit!': 'Trafiony!',
+  'Sunk! That was a ship of {0}.': 'Zatopiony! Długość statku: {0}.',
+  'Out of shots. You sank {0} of {1} ships.': 'Koniec strzałów. Zatopione statki: {0} z {1}.',
+  'The whole fleet is down, with {0} misses.': (n) =>
+    `Cała flota zatopiona, ${n} ${many(n, 'pudło', 'pudła', 'pudeł')}.`,
+  'There is a ship in row {0}.': 'Statek jest w rzędzie {0}.',
+  // Four in a row
+  'Four in a row': 'Cztery w rzędzie',
+  'Against the computer. Who gets four in a row first?': 'Gra z komputerem. Kto pierwszy ułoży cztery w rzędzie?',
+  'You and the computer take turns to drop a disc into a column. You begin.':
+    'Wrzucacie z komputerem krążki do kolumn, na zmianę. Pierwszy ruch jest Twój.',
+  'Four of your own in a row win: across, down or slanted.':
+    'Wygrywają cztery własne krążki w rzędzie: poziomo, pionowo albo na ukos.',
+  'Look at what the computer could do next, too.': 'Patrz też, co komputer może zrobić w następnym ruchu.',
+  'Column {0}: ': 'Kolumna {0}: ',
+  theirs: 'komputer',
+  yours: 'Ty',
+  'Four in a row, but not yours. Try again!': 'Cztery w rzędzie, ale nie Twoje. Spróbuj jeszcze raz!',
+  'Four in a row. You win!': 'Cztery w rzędzie. Wygrana!',
+  'The board is full. A draw.': 'Plansza jest pełna. Remis.',
+  'The computer is thinking…': 'Komputer myśli…',
+  'Your turn. Pick a column.': 'Twój ruch. Wybierz kolumnę.',
+  'Column {0} looks good.': 'Kolumna {0} wygląda dobrze.',
+  'Wait for your turn.': 'Poczekaj na swój ruch.',
+  // Tower of discs
+  'Tower of discs': 'Wieża z krążków',
+  'Move the tower, one disc at a time.': 'Przenieś wieżę, po jednym krążku naraz.',
+  'Tap a peg to pick up its top disc, and another peg to put it down.':
+    'Dotknij słupka, żeby podnieść z niego górny krążek, a potem drugiego, żeby go odłożyć.',
+  'A larger disc never goes on a smaller one.': 'Większy krążek nigdy nie leży na mniejszym.',
+  'Move the whole tower to the last peg. To get the biggest disc over, everything else has to wait in the middle.':
+    'Przenieś całą wieżę na ostatni słupek. Żeby przełożyć największy krążek, reszta musi poczekać na środkowym.',
+  'Peg {0}: ': 'Słupek {0}: ',
+  '{0} {1}, {2} are enough.': (n, _, best) => `${n} ${many(n, 'ruch', 'ruchy', 'ruchów')}, wystarczy ${best}.`,
+  'A larger disc can’t lie on a smaller one.': 'Większy krążek nie może leżeć na mniejszym.',
+  'The tower stands on the last peg after {0} moves.': 'Wieża stoi na ostatnim słupku po {0} ruchach.',
+  'Move the whole tower to the last peg.': 'Przenieś całą wieżę na ostatni słupek.',
+  'Move the top disc from peg {0} to peg {1}.': 'Przenieś górny krążek ze słupka {0} na słupek {1}.',
+  // Who lives where?
+  'Who lives where?': 'Kto gdzie mieszka?',
+  'A few clues, and everything finds its house.': 'Kilka wskazówek i wszystko trafia do swojego domu.',
+  'Each house has one thing from every shelf. The clues tell you where they belong.':
+    'W każdym domu jest po jednej rzeczy z każdej półki. Wskazówki mówią, co gdzie pasuje.',
+  'Tap a picture below, then its place in a house. Tap it in the house to take it back.':
+    'Dotknij obrazka na dole, a potem miejsca w domu. Dotknij go w domu, żeby go zabrać.',
+  'A clue turns green when it’s true and red when it isn’t.':
+    'Spełniona wskazówka robi się zielona, a niespełniona czerwona.',
+  ' is in the same house as ': ' jest w tym samym domu co ',
+  ' isn’t in the same house as ': ' nie jest w tym samym domu co ',
+  ' is right next to ': ' jest w domu obok: ',
+  ' is somewhere to the left of ': ' jest gdzieś na lewo od: ',
+  ' is in house {0}': ' jest w domu {0}',
+  'House {0}, shelf {1}: ': 'Dom {0}, półka {1}: ',
+  'Pick a picture for this shelf first, from the row below.': 'Najpierw wybierz obrazek na tę półkę, z rzędu na dole.',
+  'Everybody is at home. Solved!': 'Wszystko na swoim miejscu. Rozwiązane!',
+  'Something doesn’t fit yet. The clues it breaks are marked.':
+    'Coś jeszcze nie pasuje. Niespełnione wskazówki są zaznaczone.',
+  'Everything here lives in one of the houses. Use the clues to put it in.':
+    'Wszystko z dołu mieszka w którymś z domów. Rozmieść to według wskazówek.',
+  '{0}: house {1}. It’s there now.': '{0}: dom {1}. Już tam jest.',
+  // Match the colour
+  'Match the colour': 'Dobierz kolor',
+  'Mix the same colour with three sliders.': 'Ustaw taki sam kolor trzema suwakami.',
+  'The left half shows a colour. Mix the same one on the right with the sliders.':
+    'Lewa połowa pokazuje kolor. Ustaw suwakami taki sam po prawej.',
+  'Begin with the kind of colour, then its strength and brightness.':
+    'Zacznij od barwy, potem ustaw nasycenie i jasność.',
+  'It doesn’t have to be exact. What looks the same counts as the same.':
+    'Nie musi być co do joty. Liczy się to, co wygląda tak samo.',
+  'Colour {0} of {1}. Make the right half like the left one.': 'Kolor {0} z {1}. Zrób prawą połowę taką jak lewą.',
+  Colour: 'Barwa',
+  Strength: 'Nasycenie',
+  Brightness: 'Jasność',
+  'Nobody could tell them apart.': 'Nikt by ich nie odróżnił.',
+  'Very close.': 'Bardzo blisko.',
+  'Not far off.': 'Całkiem niedaleko.',
+  'That’s another colour.': 'To już inny kolor.',
+  'That’s it': 'Gotowe, sprawdź',
+  'The first slider is right now.': 'Pierwszy suwak stoi teraz dobrze.',
+  'A good eye pays off.': 'Dobre oko się opłaca.',
+  // Pairs by ear
+  'Pairs by ear': 'Pary na słuch',
+  'Find the cards that sound the same.': 'Znajdź karty, które brzmią tak samo.',
+  'Every card hides a sound. Tap two cards that sound the same.':
+    'Każda karta kryje dźwięk. Dotknij dwóch, które brzmią tak samo.',
+  'Pairs you have found stay open, and you can listen to them again.':
+    'Znalezione pary zostają odkryte i można ich znowu posłuchać.',
+  'Can’t listen right now? The button below shows a sign for every sound.':
+    'Nie możesz teraz słuchać? Przycisk pod kartami pokazuje znak dla każdego dźwięku.',
+  'Tap two cards that sound the same.': 'Dotknij dwóch kart, które brzmią tak samo.',
+  'Card {0}': 'Karta {0}',
+  'The sound is off, and this game needs it.': 'Dźwięk jest wyłączony, a ta gra go potrzebuje.',
+  'Show signs for the sounds': 'Pokazuj znaki zamiast dźwięków',
+  // Three peaks
+  'Three peaks': 'Trzy szczyty',
+  'A short card game for one. Clear the table.': 'Krótki pasjans. Zbierz wszystkie karty ze stołu.',
+  'Take any open card that is one higher or one lower than the card on the pile. Suits don’t matter, and an ace goes with a two and a king.':
+    'Zbieraj odkryte karty o jeden wyższe albo niższe od tej na stosie. Kolor nie ma znaczenia, a as pasuje do dwójki i do króla.',
+  'A card opens when nothing lies on it any more.': 'Karta odkrywa się, gdy nic już na niej nie leży.',
+  'Nothing fits? Turn over a new card. There is always a way to clear the table, and you can undo moves.':
+    'Nic nie pasuje? Weź nową kartę. Stół zawsze da się wyczyścić, a ruchy możesz cofać.',
+  A: 'A',
+  J: 'W',
+  Q: 'D',
+  K: 'K',
+  'Face down': 'Karta zakryta',
+  'On the pile: {0}': 'Na stosie: {0}',
+  'New card, {0} left': 'Nowa karta, zostało: {0}',
+  '{0} cards to clear.': 'Karty do zebrania: {0}.',
+  'All three peaks are cleared!': 'Wszystkie trzy szczyty zebrane!',
+  'No card fits any more. Undo a few moves, or stop here.':
+    'Żadna karta już nie pasuje. Cofnij kilka ruchów albo zakończ.',
+  'It has to be one higher or one lower than the card on the pile.':
+    'Karta musi być o jeden wyższa albo niższa od tej na stosie.',
+  '{0} in a row!': '{0} z rzędu!',
+  'Stop here': 'Zakończ',
+  '{0} of {1} cards cleared.': 'Zebrane karty: {0} z {1}.',
+  'Nothing fits. Take a new card.': 'Nic nie pasuje. Weź nową kartę.',
+  '{0} fits.': 'Pasuje {0}.',
+  'Out of time, with {0} of {1} cards cleared.': 'Koniec czasu. Zebrane karty: {0} z {1}.',
+  // What the level changes in each game
+  'How long the word is, how many tries there are and how fast the points go':
+    'Długość słowa, liczba prób i to, jak szybko ubywa punktów',
+  'How rare an answer has to be, and the questions': 'Jak rzadka musi być odpowiedź, a także pytania',
+  'How much of the song they hear, and what a miss costs': 'Długość fragmentu piosenki i cena pomyłki',
+  'How many mistakes they have and what each one costs, and the groups': 'Liczba i cena pomyłek, a także same grupy',
+  'Well-known countries or the rare ones, and what each piece costs':
+    'Znane kraje albo te rzadsze i cena każdego kawałka',
+  'How many tries each command has': 'Liczba prób na komendę',
+  'The length of the words, and whether the key is given away': 'Długość słów i to, czy klucz jest podany',
+  'How close the two things are to each other, and how many rounds there are':
+    'Jak blisko siebie są porównywane rzeczy i ile jest rund',
+  'How many things there are to sort, and how many checks': 'Liczba rzeczy do ułożenia i liczba sprawdzeń',
+  'How many riddles there are, and what a wrong answer costs': 'Liczba zagadek i cena złej odpowiedzi',
+  'How many clues they begin with, and what each further one costs': 'Liczba wskazówek na start i cena każdej kolejnej',
+  'How many words there are and how long': 'Liczba i długość słów',
+  'How blurred the picture is, and what each step costs': 'Jak niewyraźny jest obrazek i ile kosztuje każdy krok',
+  'The questions, how many answers to pick from, and a penalty for wrong ones':
+    'Pytania, liczba odpowiedzi do wyboru i kara za złe',
+  'How long the code is, and how many colours it uses': 'Długość kodu i liczba kolorów',
+  'How many numbers they need for full points, and how many lives':
+    'Ile liczb trzeba zapamiętać na komplet punktów i ile jest żyć',
+  'The speed of the marker and the width of the target': 'Prędkość znacznika i szerokość celu',
+  'How much alike the four things are, and a penalty for wrong answers':
+    'Jak podobne są cztery rzeczy i kara za złe odpowiedzi',
+  'The size of the network': 'Wielkość sieci',
+  'How many lights in a row, how fast, and how many lives': 'Ile świateł z rzędu, jak szybko i ile jest żyć',
+  'How many pairs there are, and what an extra turn costs': 'Liczba par i cena dodatkowego ruchu',
+  'How many mines there are': 'Liczba min',
+  'Which way the words run': 'Kierunki, w których ukryte są słowa',
+  'How fast they have to type': 'Tempo pisania',
+  'How big the numbers are': 'Wielkość liczb',
+  'The size of the picture, and a few squares done at the start': 'Wielkość obrazka i kilka gotowych pól na start',
+  'Mate in one or in two moves': 'Mat w jednym albo w dwóch ruchach',
+  'How many numbers are there at the start': 'Ile liczb jest na start',
+  'How many moves the way out takes': 'Ile ruchów wymaga wyjazd',
+  'How many colours there are': 'Liczba kolorów',
+  'How fast it runs': 'Prędkość węża',
+  'The number to reach': 'Liczba, do której trzeba dojść',
+  'How full the pictures are': 'Jak gęsto jest na obrazkach',
+  'How fast the monsters hide': 'Jak szybko chowają się potwory',
+  'How many tries each question has': 'Liczba prób na pytanie',
+  'Which places come up, and a map of a continent or of the world':
+    'Jakie to miejsca i czy na mapie jest kontynent, czy cały świat',
+  'Well-known countries or the rare ones, and what a miss costs': 'Znane kraje albo te rzadsze i cena pomyłki',
+  'How close the year has to be': 'Jak blisko trzeba trafić',
+  'How many pieces there are': 'Liczba kawałków',
+  'How fast the box slides': 'Prędkość skrzynki',
+  'How many pictures are on each card': 'Liczba obrazków na karcie',
+  'How many words there are, and a penalty for wrong ones': 'Liczba słów i kara za złe',
+  'What each stroke over par costs': 'Cena każdego uderzenia ponad normę',
+  'The size of the house, and how many windows were pressed': 'Wielkość domu i liczba przełączonych okien',
+  'How tangled the figures are': 'Jak zawiłe są figury',
+  'How many tiles there are and how mixed up': 'Liczba klocków i to, jak bardzo są pomieszane',
+  'The tempo and the number of lanes': 'Tempo i liczba ścieżek',
+  'The speed of the ball and the width of the bar': 'Prędkość piłki i szerokość deski',
+  'The speed, and how many rows to clear': 'Prędkość i liczba rzędów do ułożenia',
+  'How many rows and colours there are': 'Liczba rzędów i kolorów',
+  'The size of the maze': 'Wielkość labiryntu',
+  'The size of the sea and the fleet': 'Wielkość morza i floty',
+  'How well the computer plays': 'Jak dobrze gra komputer',
+  'How many discs there are': 'Liczba krążków',
+  'How many houses and shelves there are': 'Liczba domów i półek',
+  'How close the colour has to be': 'Jak blisko trzeba trafić z kolorem',
+  'How many pairs of sounds there are': 'Liczba par dźwięków',
+  'How long they have, and how many moves can be undone': 'Czas i liczba ruchów, które można cofnąć',
+  Easy: 'Łatwe',
+  Medium: 'Średnie',
+  Hard: 'Trudne',
+  'All games': 'Wszystkie gry',
+  'For all of them, for a group, or for each game. On hard, the questions are for connoisseurs, there is less time and mistakes cost more.':
+    'Dla wszystkich, dla grupy albo dla każdej gry z osobna. Na trudnym poziomie pytania są dla znawców, czasu jest mniej, a błędy kosztują więcej.',
+  '{0}: how hard': '{0}: jak trudne',
+  '{0}, game by game': '{0}, gra po grze',
+  mixed: 'różnie',
 };

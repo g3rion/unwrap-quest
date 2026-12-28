@@ -5,12 +5,12 @@ import { move } from '../fx.js';
 
 export default function sums(u) {
   // Children only add and take away, up to twenty.
-  const GOAL = D.kids ? 8 : 16;
+  const GOAL = D.kids ? 8 : u.by(12, 16, 16);
   let done = 0,
     a,
     text;
   const next = () => {
-    const k = D.kids ? 0 : Math.min(3, Math.floor(done / 4)),
+    const k = D.kids ? 0 : u.by(Math.min(1, done >> 3), Math.min(3, done >> 2), Math.min(4, 1 + (done >> 2))),
       n = (lo, hi) => lo + rnd(hi - lo + 1),
       kind = rnd(k < 1 ? 2 : 4);
     if (kind === 0) {

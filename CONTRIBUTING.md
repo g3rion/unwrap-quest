@@ -8,7 +8,7 @@ You need this only if you want to change the app or keep big gifts in a store of
 2. Go to **Settings → Pages**, choose **Deploy from a branch**, then `main` and `/docs`. GitHub Pages is free for public repositories.
 3. After a minute or two the app is at `https://YOUR-NAME.github.io/unwrap-quest/`.
 4. Big gifts need a store, because the one of this site doesn't take gifts from other sites. The folder `store` has one for [Cloudflare Workers](https://developers.cloudflare.com/workers/), and the free plan is enough:
-   - In `store/wrangler.jsonc` put the address of your site into `SITES` and remove the `id` of the place for gifts.
+   - In `store/wrangler.jsonc` put the address of your site into `SITES` and take out the line with `kv_namespaces`.
    - In the Cloudflare dashboard, create a Worker from your repository with `store` as the root directory.
    - Put the address of the Worker into `src/shared/online.js`, run `npm run build` and commit `docs/`.
 
@@ -26,6 +26,7 @@ npm run build         # docs/ and unwrap-quest-try.html, the whole app in one fi
 npm run test:unit
 npm run test:games    # robots play every game
 npm run test:browser  # from the creator to the reward, in both languages
+npm run pictures      # the pictures in README.md
 ```
 
 The last two need Playwright installed globally. They run in Chromium, or in the browser you name: `BROWSER=firefox npm run test:browser`, `BROWSER=webkit` for the engine of Safari. Pull requests run all three. Commit `docs/` together with your change, because the site is served from there.

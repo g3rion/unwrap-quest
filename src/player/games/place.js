@@ -1,6 +1,6 @@
 import { tr, getLang } from '../../shared/i18n.js';
 import { h, btn, rnd } from '../../shared/dom.js';
-import { D, P, draw, inPolish } from '../state.js';
+import { P, draw, inPolish } from '../state.js';
 import { local, localPart } from '../countries.js';
 import { view, drawn, partOf, isIn, nearest, heart, km } from '../map.js';
 import { fx, move } from '../fx.js';
@@ -39,7 +39,7 @@ export default function place(u) {
       name = s.whole ? local(s.n) : (inPolish() && s.pl) || s.n,
       goal = s.at || heart(s.n),
       close = view(partOf(s.country)),
-      v = D.level === 'hard' || !close.has(goal) ? view('World') : close,
+      v = u.level === 'hard' || !close.has(goal) ? view('World') : close,
       mine = pin('guess'),
       right = pin('truth'),
       way = svg('path', { class: 'way' }),

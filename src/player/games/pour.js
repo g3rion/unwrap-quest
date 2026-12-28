@@ -1,6 +1,5 @@
 import { tr } from '../../shared/i18n.js';
 import { h, btn } from '../../shared/dom.js';
-import { D } from '../state.js';
 import { every, now } from '../loop.js';
 import { fx, move as animate } from '../fx.js';
 import { deal, fits, pour as move, done, solve } from '../pour-rules.js';
@@ -16,7 +15,7 @@ export default function pour(u) {
     ['#c79bf2', tr('Purple')],
     ['#ff9f5a', tr('Orange')],
   ];
-  const first = deal({ easy: 4, hard: 6 }[D.level] || 5),
+  const first = deal({ easy: 4, hard: 6 }[u.level] || 5),
     past = [],
     t0 = now();
   let t = first,
