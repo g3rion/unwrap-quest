@@ -1,7 +1,7 @@
 // Ctrl+Z for the whole gift. Every change leaves a copy of how things were before it. Texts, pictures and sounds are long
 // strings, which the copies share, so a copy costs next to nothing.
 // What belongs to the sending stays as it is: a link that went out must keep working.
-const KEEP = ['id', 'key', 'pen', 'online', 'sentAt', 'sent', 'at', 'had'];
+const KEEP = ['id', 'key', 'pen', 'online', 'sentAt', 'sent', 'at', 'had', 'tried'];
 const LONG = 100;
 const plain = (v) => v && typeof v === 'object';
 // `carry` takes over what the page knows about a thing besides what is in it, such as the full sound of a song.

@@ -55,6 +55,7 @@ import { dialog, sure } from '../shared/dialog.js';
 import { checks, spot } from './checks.js';
 import { withWishes } from './suggest.js';
 import { timer as playtime, inWords } from './time.js';
+import { overview } from './overview.js';
 import { ownQuestions, hasForm } from './own.js';
 import { share, FITS } from './card.js';
 import { report } from '../shared/report.js';
@@ -122,6 +123,7 @@ const tally = () => {
   if (askless) toggle(askless, !st.off.includes('know') && !st.more.know?.length);
   app.querySelectorAll('.item.slim').forEach((e) => e.paint());
   app.querySelector('.levels')?.paint();
+  app.querySelector('.overview')?.paint();
   const auto = app.querySelector('select.rest option');
   if (auto) auto.textContent = automatic();
   app.querySelectorAll('.takes').forEach((e) => e.paint());
@@ -199,6 +201,7 @@ export async function creator(play, shape) {
   st = kept ? restored(kept) : fresh();
   past.start(st);
   await loaded(askOf(st));
+  if (shape?.theme) return reply(shape);
   if (shape) return take(shape);
   // The manual comes first, once. A button brings it back.
   brief = !kept || back === 'brief';
@@ -232,6 +235,27 @@ function take(id) {
   scrollTo(0, 0);
   say(tr('Your gift has the same shape now. Put your own things inside.'), 'ok');
   app.querySelector('.minute .ask:not(.try)')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+// "Give something back" at the end of a gift: a new one in the same look, from the one who got it. What they were working on
+// stays on the shelf.
+async function reply({ theme, tint, lang, who, from }) {
+  setLang(lang);
+  st = fresh();
+  Object.assign(st, {
+    theme: Object.hasOwn(THEMES, theme) ? theme : 'neutral',
+    tint: /^#[\da-f]{6}$/i.test(tint) ? tint : '',
+    who: String(who || '').slice(0, 80),
+    from: String(from || '').slice(0, 80),
+  });
+  st.title = tr(THEMES[st.theme].title);
+  st.intro = tr(THEMES[st.theme].intro);
+  past.start(st);
+  await loaded(askOf(st));
+  brief = true;
+  touch();
+  render();
+  scrollTo(0, 0);
+  say(tr('A new gift in the same look, this time from you.'), 'ok');
 }
 // "Try it" on the start page leads here: one short game with a present behind it. Afterwards `play` comes back with the
 // gift to make, or goes to the start page.
@@ -1177,6 +1201,48 @@ function topic(id) {
   return [e, strip];
 }
 // A look is a small picture of its place, in its own colours.
+function letters() {
+  const box = h('div', { className: 'crates' });
+  const draw = () =>
+    box.replaceChildren(
+      ...st.notes.map((text, i) =>
+        h(
+          'div',
+          { className: 'crate one' },
+          art('Letter'),
+          h('input', {
+            value: text,
+            maxLength: 200,
+            ariaLabel: tr`Note ${i + 1}`,
+            placeholder: [tr('You’re doing great!'), tr('Remember our trip?'), tr('Almost there…')][i % 3],
+            oninput: (e) => {
+              st.notes[i] = e.target.value;
+              touch();
+            },
+          }),
+          btn(
+            '×',
+            () => {
+              st.notes.splice(i, 1);
+              touch();
+              draw();
+            },
+            { className: 'quiet', ariaLabel: tr`Remove: ${tr`Note ${i + 1}`}` },
+          ),
+        ),
+      ),
+      st.notes.length < 5
+        ? btn(tr('Add a note'), () => {
+            st.notes.push('');
+            touch();
+            draw();
+            box.querySelectorAll('input')[st.notes.length - 1].focus();
+          })
+        : '',
+    );
+  draw();
+  return box;
+}
 function look(id) {
   const small = h('span', { className: 'mini' }, scene(id));
   small.dataset.theme = id;
@@ -1436,6 +1502,14 @@ function questions(id) {
     ),
   );
   return d;
+}
+// The gift as they will get it, without keeping the points
+async function attempt() {
+  const g = toGift(st);
+  st.tried = true;
+  await keep();
+  await leave();
+  preview(g);
 }
 async function run(b, f) {
   b.disabled = true;
@@ -1977,6 +2051,12 @@ function render() {
       wide.matches ? '' : h('div', { style: 'margin-top:18px' }, previewBox()),
     ),
     section(
+      1,
+      tr('Notes on the way'),
+      tr('A few words that lie between the games. They find one after another as the points come in, up to five.'),
+      letters(),
+    ),
+    section(
       4,
       tr('The hidden way out'),
       tr(
@@ -2200,18 +2280,13 @@ function render() {
         'Send a link, and they start playing right away, or send a file they open on the start page. A small gift is in the link itself. One with songs, pictures or files is sealed first and kept online until 90 days after it can be opened. After a change, make the link again: the points they already have stay.',
       ),
       h('p', { className: 'tip sum' }),
+      overview(st, { go, fix: () => flaws.refuse(), play: (e) => run(e.target, attempt) }),
       h(
         'div',
         { className: 'row', style: 'margin-top:14px' },
         btn(tr('Make the link'), (e) => run(e.target, () => deliver()), { className: 'main' }),
         btn(tr('Make a file'), (e) => run(e.target, asFile), { className: 'main' }),
-        btn(tr('Try it'), (e) =>
-          run(e.target, async () => {
-            const g = toGift(st);
-            await leave();
-            preview(g);
-          }),
-        ),
+        btn(tr('Try it'), (e) => run(e.target, attempt)),
       ),
       h('p', {
         className: 'mut small',

@@ -89,8 +89,8 @@ export const PLAYER = [
 // `extra` stands above the parts.
 export const manual = (title, parts, start, go, extra) => {
   let at = 0;
-  const slides = parts.map(([a, b, i]) =>
-      h('div', { className: 'slide' }, icon(i), h('h2', { textContent: tr(a) }), h('p', { textContent: tr(b) })),
+  const slides = parts.map(([a, b, i, more]) =>
+      h('div', { className: 'slide' }, icon(i), h('h2', { textContent: tr(a) }), h('p', { textContent: tr(b) }), more),
     ),
     dots = parts.map(([a], i) => btn('', () => show(i), { ariaLabel: tr(a), title: tr(a) })),
     prev = btn(tr('Previous'), () => show(at - 1), { className: 'quiet' }),

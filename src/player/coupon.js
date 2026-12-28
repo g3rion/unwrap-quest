@@ -4,7 +4,7 @@ import { sure } from '../shared/dialog.js';
 import { D, S, save } from './state.js';
 import { fx, move } from './fx.js';
 // A coupon is something the giver promises: { text, until }. The day is theirs, so it's read without a time zone.
-const day = (s) => {
+export const day = (s) => {
   const [y, m, d] = s.split('-').map(Number);
   return new Date(y, m - 1, d).toLocaleDateString(getLang(), { dateStyle: 'long' });
 };
