@@ -22,7 +22,9 @@ import { drop, forget } from './undo.js';
 import { history } from './history.js';
 import { MOST, newPerson, fromList, givable, theirs, giftOf, twice } from './people.js';
 import { field, bind, check, tile, chooser } from './form.js';
+import { art } from '../shared/art.js';
 import { door } from './door.js';
+import { taskName } from '../shared/tasks.js';
 import { TRIES } from '../shared/guard.js';
 import {
   fresh,
@@ -44,6 +46,9 @@ import {
   PASSWORD,
   wordOf,
   guardOf,
+  inLine,
+  boxesOf,
+  filled,
 } from './draft.js';
 import { watch, held, unfold, toggle, trade, empty, refit, tell } from '../shared/unfold.js';
 import { dialog, sure } from '../shared/dialog.js';
@@ -110,7 +115,7 @@ const tally = () => {
     best = advice(st),
     text = tr`${n} ${n === 1 ? 'game gives' : 'games give'} up to ${n * 100} points. Recommended: ${best.length > 6 ? [best[0], best[1], '…', best.at(-1)].join(', ') : best.join(', ')}.`;
   app.querySelectorAll('.tally').forEach((e) => (e.textContent = text));
-  app.querySelectorAll('.need').forEach((e, i) => e !== document.activeElement && (e.value = st.rewards[i].need));
+  app.querySelectorAll('.need').forEach((e, i) => e !== document.activeElement && (e.value = inLine(st)[i].need));
   const songless = app.querySelector('.songless'),
     askless = app.querySelector('.askless');
   if (songless) toggle(songless, !st.kids && !st.off.includes('tunes') && !ready(st).length);
@@ -403,16 +408,18 @@ function demo() {
       st.who.trim() ? h('p', { className: 'hello', textContent: tr`Hi ${st.who.trim()}!` }) : '',
       h('p', { className: 'intro', textContent: fill(st.intro) }),
       bar,
-      ...st.rewards
-        .slice(0, 3)
-        .map((r, i) =>
-          h(
-            'div',
-            { className: 'key' + (i ? '' : ' now') },
-            h('b', { textContent: r.name.trim() || tr`Reward ${i + 1}` }),
-            h('small', { textContent: tr` ${0} of ${r.need} points` }),
-          ),
+      ...st.rewards.slice(0, 3).map((r, i) =>
+        h(
+          'div',
+          { className: 'key' + (i ? '' : ' now') },
+          h('b', { textContent: r.name.trim() || tr`Reward ${i + 1}` }),
+          h('small', {
+            textContent: r.task
+              ? ' ' + taskName({ task: { what: r.task, n: r.times } })
+              : tr` ${0} of ${r.need} points`,
+          }),
         ),
+      ),
       h(
         'div',
         { className: 'games' },
@@ -438,8 +445,16 @@ function demo() {
           : h('div', {
               className: 'big',
               textContent:
-                (r.type === 'link' ? r.url : r.type === 'file' ? r.file : r.type === 'voice' ? '' : r.text)?.trim() ||
-                '…',
+                (r.type === 'pick'
+                  ? boxesOf(r)[0]?.text
+                  : r.type === 'link'
+                    ? r.url
+                    : r.type === 'file'
+                      ? r.file
+                      : r.type === 'voice'
+                        ? ''
+                        : r.text
+                )?.trim() || '…',
             }),
         r.note?.trim() ? h('p', { className: 'note', textContent: fill(r.note) }) : '',
       ),
@@ -800,6 +815,7 @@ function inside(r) {
     file: tr('File'),
     voice: tr('Voice message'),
     coupon: tr('Coupon from you'),
+    pick: tr('One of several boxes'),
   };
   const kind = h(
     'select',
@@ -843,6 +859,7 @@ function content(r, show) {
       }),
     );
   else if (r.type === 'voice') what = speak(r, show);
+  else if (r.type === 'pick') what = several(r);
   else if (r.type === 'coupon')
     what = h(
       'div',
@@ -899,12 +916,65 @@ function content(r, show) {
   }
   return spot('what-' + r.id, what);
 }
+// The boxes of which they open one: two at least, six at most
+function several(r) {
+  if (!r.boxes?.length) r.boxes = Array.from({ length: 3 }, () => ({ name: '', text: '' }));
+  const all = h('div', { className: 'crates' });
+  const draw = () => {
+    all.replaceChildren(
+      ...r.boxes.map((b, i) =>
+        h(
+          'div',
+          { className: 'crate' },
+          art('Present'),
+          field(
+            tr('On the box'),
+            tr('or leave it a surprise'),
+            bind(b, 'name', touch, { placeholder: tr`Box ${i + 1}`, maxLength: 60 }),
+          ),
+          field(
+            tr('What’s inside'),
+            tr('a code, a link or a few words'),
+            bind(b, 'text', touch, { autocomplete: 'off', spellcheck: false }),
+          ),
+          r.boxes.length > 2
+            ? btn(
+                '×',
+                () => {
+                  r.boxes.splice(i, 1);
+                  touch();
+                  draw();
+                },
+                { className: 'quiet', ariaLabel: tr`Remove: ${tr`Box ${i + 1}`}` },
+              )
+            : '',
+        ),
+      ),
+      r.boxes.length < 6
+        ? btn(tr('Add a box'), () => {
+            r.boxes.push({ name: '', text: '' });
+            touch();
+            draw();
+            all.querySelectorAll('.crate:last-of-type input')[0]?.focus();
+          })
+        : '',
+    );
+  };
+  draw();
+  return h(
+    'div',
+    {},
+    h('p', { className: 'mut', textContent: tr('They open one of the boxes, and the others stay closed for good.') }),
+    all,
+  );
+}
 const FEW = 6,
   unfolded = new Set();
 function reward(r, i) {
   const [kind, what] = inside(r);
   // With many of them each is one line, and the one to work on opens.
   const slim = st.rewards.length > FEW,
+    many = st.rewards.length > 1 || r.task,
     line = slim ? h('summary', {}) : null;
   const item = seen(
     r.id,
@@ -914,29 +984,54 @@ function reward(r, i) {
       line,
       h(
         'div',
-        { className: 'three' },
+        { className: 'three' + (many ? ' quad' : '') },
         field(tr('Name'), tr('they see this'), bind(r, 'name', touch, { placeholder: tr`Reward ${i + 1}` })),
         field(tr('Kind'), '', kind),
+        many
+          ? field(
+              tr('Opens for'),
+              '',
+              choose(
+                r,
+                'task',
+                {
+                  '': tr('Points'),
+                  games: tr('Different games played'),
+                  stars: tr('Games with three stars'),
+                  full: tr('Games with all 100 points'),
+                },
+                (v) => {
+                  // As many as suit the games there are
+                  if (v && !r.times)
+                    r.times = Math.max(1, Math.min(v === 'games' ? 5 : 3, Math.floor(picked(st).length / 2)));
+                  setTimeout(render);
+                  return v;
+                },
+              ),
+            )
+          : '',
         spot(
           'need-' + r.id,
-          field(
-            tr('Points'),
-            '',
-            h('input', {
-              type: 'number',
-              className: 'need',
-              min: 0,
-              step: r.need < 50 ? 1 : 10,
-              value: r.need,
-              oninput: (e) => {
-                r.need = +e.target.value;
-                r.own = r.need > 0; // an empty field goes back to the recommended number
-                tally();
-                touch();
-              },
-              onblur: () => setTimeout(tally),
-            }),
-          ),
+          r.task
+            ? field(tr('How many'), '', bind(r, 'times', touch, { type: 'number', min: 1 }))
+            : field(
+                tr('Points'),
+                '',
+                h('input', {
+                  type: 'number',
+                  className: 'need',
+                  min: 0,
+                  step: r.need < 50 ? 1 : 10,
+                  value: r.need,
+                  oninput: (e) => {
+                    r.need = +e.target.value;
+                    r.own = r.need > 0; // an empty field goes back to the recommended number
+                    tally();
+                    touch();
+                  },
+                  onblur: () => setTimeout(tally),
+                }),
+              ),
         ),
       ),
       what,
@@ -990,11 +1085,11 @@ function reward(r, i) {
     item.addEventListener('toggle', () => unfolded[item.open ? 'add' : 'delete'](r.id));
     item.addEventListener('input', () => item.paint());
     item.paint = () => {
-      const full = r.text.trim() || r.url.trim() || r.data || r.voice;
+      const full = filled(r);
       line.replaceChildren(
         h('b', { textContent: r.name.trim() || tr`Reward ${i + 1}` }),
         h('small', {
-          textContent: ` ${kind.selectedOptions[0].textContent}, ${tr`${r.need} points`}`,
+          textContent: ` ${kind.selectedOptions[0].textContent}, ${r.task ? taskName({ task: { what: r.task, n: r.times } }) : tr`${r.need} points`}`,
         }),
         full ? '' : h('small', { className: 'empty', textContent: ' ' + tr('still empty') }),
       );
@@ -1009,8 +1104,10 @@ function swap(i, j) {
   const [a, b] = [st.rewards[i], st.rewards[j]],
     points = ({ need, own }) => ({ need, own }),
     [pa, pb] = [points(a), points(b)];
-  st.rewards[i] = Object.assign(b, pa);
-  st.rewards[j] = Object.assign(a, pb);
+  // One that opens for a task has no place in the line of points.
+  const plain = !a.task && !b.task;
+  st.rewards[i] = plain ? Object.assign(b, pa) : b;
+  st.rewards[j] = plain ? Object.assign(a, pb) : a;
   touch();
   render();
 }
@@ -2039,6 +2136,14 @@ function render() {
         st.final,
         (v) => {
           st.final = v;
+          touch();
+        },
+      ),
+      check(
+        tr('A wheel of fortune: a spin for every few games, with a few extra points, a free hint or no waiting'),
+        st.wheel,
+        (v) => {
+          st.wheel = v;
           touch();
         },
       ),

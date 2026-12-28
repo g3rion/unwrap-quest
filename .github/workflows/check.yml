@@ -59,3 +59,5 @@ jobs:
       - run: node test/comfort.mjs
       - run: node test/lock.mjs
         if: always()
+      - run: node test/treats.mjs
+        if: always()

@@ -13,7 +13,7 @@ export const GIVER = [
   ],
   [
     '1. Rewards',
-    'Add one reward or several: a code, a letter, a link, a file, your own voice or a coupon for something you do for them. Set how many points each one needs. The slider sets how long it should take, and the points follow it. A reward can carry a message, and it can be wrapped: under a scratch card, in a sealed envelope, in a chest with a lock and more. A code can also show itself sign by sign while the points come in.',
+    'Add one reward or several: a code, a letter, a link, a file, your own voice, a coupon for something you do for them, or a few boxes of which they can open only one. Set how many points each one needs. The slider sets how long it should take, and the points follow it. A reward can carry a message, and it can be wrapped: under a scratch card, in a sealed envelope, in a chest with a lock and more. A code can also show itself sign by sign while the points come in. If there are more rewards, some of them can open for a task instead of points, for example for five different games.',
     'gift',
   ],
   [
@@ -23,7 +23,7 @@ export const GIVER = [
   ],
   [
     '3. Games',
-    'Take a ready-made set or tick the games yourself. Then choose what they like and how well they know it, so nobody gets questions about things they have never heard of. Some topics can be narrowed down, for example to one mythology or one series. How hard it is you set for all games, for a group or for each game, and next to a game you see what the level changes. If the gift is for a child, tick that at the top, and the games, the questions and the time follow. The games lie on a map or in tiles, and three quick locks can wait before the last reward.',
+    'Take a ready-made set or tick the games yourself. Then choose what they like and how well they know it, so nobody gets questions about things they have never heard of. Some topics can be narrowed down, for example to one mythology or one series. How hard it is you set for all games, for a group or for each game, and next to a game you see what the level changes. If the gift is for a child, tick that at the top, and the games, the questions and the time follow. The games lie on a map or in tiles, and three quick locks can wait before the last reward. A wheel of fortune gives a small extra every few games, unless you turn it off.',
     'pad',
   ],
   [
@@ -66,7 +66,7 @@ export const PLAYER = [
   ],
   [
     'Opening rewards',
-    'The bar at the top shows how far you are, and every present on it is a reward. When you reach one, press Open. Points are never used up, they count towards the next reward too.',
+    'The bar at the top shows how far you are, and every present on it is a reward. When you reach one, press Open. Points are never used up, they count towards the next reward too. A present with a stamp card opens for a task instead of points. And every few games there may be a spin of the wheel of fortune.',
     'key',
   ],
   [

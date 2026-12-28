@@ -90,8 +90,11 @@ const merge = () => {
   }
   for (const k of ['best', 'plays', 'wait']) S[k] = both(S[k], o[k], Math.max);
   for (const k of ['found', 'seen', 'torn']) S[k] = { ...o[k], ...S[k] };
+  // Whoever chose first has chosen.
+  if (o.picked) S.picked = { ...S.picked, ...o.picked };
   S.used = both(S.used, o.used, (a, b) => (a.length < b.length ? b : a));
-  S.mark = Math.max(S.mark || 0, o.mark || 0);
+  // What the wheel gave: turns taken, points, free hints and the ones used up, and when the games were woken
+  for (const k of ['mark', 'spun', 'extra', 'hints', 'hinted', 'awake']) S[k] = Math.max(S[k] || 0, o[k] || 0);
 };
 export function sync() {
   try {
@@ -112,25 +115,39 @@ export const reset = () => {
   S = { ...fresh(), mute: S.mute, read: S.read, guide: S.guide };
   save(true);
 };
-export const total = () => D.games.reduce((a, g) => a + (S.best[g] || 0), 0);
-export const next = () => D.rewards.find((r) => !S.found[r.id]);
+export const total = () => D.games.reduce((a, g) => a + (S.best[g] || 0), S.extra || 0);
+// The rewards that open for points, in their order. The others open for a task and stand beside.
+export const line = () => D.rewards.filter((r) => !r.task);
+export const next = () => line().find((r) => !S.found[r.id]);
+// Whether anything is still closed, also a reward for a task after the last one for points
+export const left = () => D.rewards.some((r) => !S.found[r.id]);
+// What counts for a task, the games played last at the end
+const WORTH = { games: 1, stars: 80, full: 100 };
+export const doneFor = (r) => {
+  const all = D.games.filter((id) => (S.best[id] || 0) >= WORTH[r.task.what]),
+    when = (id) => S.wait[id] || 0;
+  return all.sort((a, b) => when(a) - when(b));
+};
 // The quiet helping hand: after 20 tries without opening anything, the target sinks a little with every try, down to 70%.
 const tries = () => Object.values(S.plays).reduce((a, b) => a + b, 0);
 export const rest = () => restOf(D.games.length, D.rest);
 // Seconds until a game opens again. A few games are always open: when too many rest, the ones that are ready soonest open
 // early, except the one played last. Once every reward is open, nothing rests.
 export function resting(id) {
-  const left = (g) => Math.max(0, Math.ceil(((S.wait[g] || 0) - Date.now()) / 1000)),
+  const woken = (g) => (S.wait[g] || 0) - rest() * 1000 <= (S.awake || 0),
+    left = (g) => (woken(g) ? 0 : Math.max(0, Math.ceil(((S.wait[g] || 0) - Date.now()) / 1000))),
     open = Math.max(1, Math.min(3, D.games.length - 1)),
     first = [...D.games].sort((a, b) => left(a) - left(b)).slice(0, open);
   return next() && !first.includes(id) ? left(id) : 0;
 }
+const part = () => Math.max(0.7, 1 - 0.02 * Math.max(0, tries() - (S.mark || 0) - 20));
 export const needs = (r) => {
   if (!D.mercy) return r.need;
-  const step = r.need % 10 ? 1 : 10,
-    part = Math.max(0.7, 1 - 0.02 * Math.max(0, tries() - (S.mark || 0) - 20));
-  return Math.ceil((r.need * part) / step) * step;
+  const step = r.need % 10 ? 1 : 10;
+  return Math.ceil((r.need * part()) / step) * step;
 };
+export const goal = (r) => Math.min(D.games.length, D.mercy ? Math.ceil(r.task.n * part()) : r.task.n);
+export const ready = (r) => !S.found[r.id] && (r.task ? doneFor(r).length >= goal(r) : total() >= needs(r));
 export const opened = (rewards) => {
   rewards.forEach((r) => (S.found[r.id] = true));
   S.mark = tries();

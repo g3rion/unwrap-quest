@@ -45,7 +45,7 @@ If something is wrong, like a password that's too short, you see it at the field
 
 ## What you can put in
 
-- **Rewards:** a code or a letter, a link, a file, a voice message, or a coupon for something you do yourself, like breakfast in bed. Each has its own points and a message from you.
+- **Rewards:** a code or a letter, a link, a file, a voice message, a coupon for something you do yourself, like breakfast in bed, or a few boxes of which they can open only one. Each has its own points and a message from you. A reward can also open for a task, such as five different games.
 - **A code sign by sign:** a game key can show itself bit by bit while the points come in. The last sign waits until the end.
 - **What they like:** 22 topics, from films and food to myths and Linux. You set how well they know each one, and some can be narrowed down, for example to one series or one mythology.
 - **How hard:** easy, medium or hard, for all games, for a group or for a single one. So a self-proclaimed AI guru can get questions that hurt, and a very forgiving Crit check.
@@ -53,6 +53,7 @@ If something is wrong, like a password that's too short, you see it at the field
 - **Your own questions and songs:** type the questions into simple fields. Record a piece of a song from another browser tab (Chrome and Edge on a computer) or add music files, and they have to name that tune.
 - **15 looks:** birthday, wedding, new baby, new home, Christmas, love and more. Each has its own landscape and opening animation, and the things in it react when you click them. A colour and a background photo can be your own.
 - **Playing time:** a slider from 10 minutes to 3 hours sets the points for you.
+- **A wheel of fortune:** a spin for every few games, with a few extra points, a free hint or no more waiting.
 - **A final challenge:** three quick locks before the last reward. Nobody can lose there, and it can be skipped.
 - **Opening date:** send the gift early. Until that day they see a countdown behind a wall of glass that slowly falls apart.
 - **Gifts for children:** one tick picks easy games and questions, more time and bigger buttons.

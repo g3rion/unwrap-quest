@@ -3,7 +3,7 @@ import { h, btn } from '../shared/dom.js';
 import { art, artUrl } from '../shared/art.js';
 import { GAMES } from '../shared/games.js';
 import { b64 } from '../shared/bytes.js';
-import { fresh, newReward } from './draft.js';
+import { fresh, newReward, filled } from './draft.js';
 // Three finished gifts to play before making one. Whoever likes one can start from the same shape, with their own things
 // inside. `rewards` holds the shape, and `inside` what is only in the sample.
 export const SAMPLES = {
@@ -110,13 +110,14 @@ export async function sample(id) {
     off: off(s.plays || s.games),
     levels: s.levels || {},
     final: s.final ?? true,
+    wheel: s.final ?? true,
     rewards,
   };
 }
 // Turns the draft into one like the sample. What the giver has already put in stays.
 export function like(st, id) {
   const s = SAMPLES[id],
-    full = st.rewards.filter((r) => r.text.trim() || r.url.trim() || r.data || r.voice);
+    full = st.rewards.filter(filled);
   Object.assign(st, texts(s), { off: off(s.games), minutes: 0, final: true, view: 'map' });
   const rest = s.rewards.filter((r) => {
     const f = full.find((f) => f.type === r.type);

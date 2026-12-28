@@ -1217,14 +1217,14 @@ export default {
   'You hide something digital, such as a game key, a voucher, a letter, a link or a file, behind small games. The other person plays, collects points and opens your rewards. Four questions are enough for a gift, and you can change everything afterwards.':
     'Chowasz coś cyfrowego za minigrami: klucz do gry, bon, list, link albo plik. Druga osoba gra, zbiera punkty i otwiera Twoje nagrody. Na prezent wystarczą cztery pytania, a potem możesz wszystko zmienić.',
   '1. Rewards': '1. Nagrody',
-  'Add one reward or several: a code, a letter, a link, a file, your own voice or a coupon for something you do for them. Set how many points each one needs. The slider sets how long it should take, and the points follow it. A reward can carry a message, and it can be wrapped: under a scratch card, in a sealed envelope, in a chest with a lock and more. A code can also show itself sign by sign while the points come in.':
-    'Dodaj jedną nagrodę lub kilka: kod, list, link, plik, nagranie Twojego głosu albo kupon na coś, co zrobisz dla tej osoby. Ustaw, ile punktów potrzeba na każdą. Suwakiem wybierasz, ile ma trwać granie, a punkty dopasują się same. Do nagrody możesz dołączyć wiadomość, a samą nagrodę zapakować: pod zdrapkę, do zapieczętowanej koperty, do skrzyni z zamkiem i nie tylko. Kod może się też odsłaniać znak po znaku w miarę zbierania punktów.',
+  'Add one reward or several: a code, a letter, a link, a file, your own voice, a coupon for something you do for them, or a few boxes of which they can open only one. Set how many points each one needs. The slider sets how long it should take, and the points follow it. A reward can carry a message, and it can be wrapped: under a scratch card, in a sealed envelope, in a chest with a lock and more. A code can also show itself sign by sign while the points come in. If there are more rewards, some of them can open for a task instead of points, for example for five different games.':
+    'Dodaj jedną nagrodę lub kilka: kod, list, link, plik, nagranie Twojego głosu, kupon na coś, co zrobisz dla tej osoby, albo kilka pudełek, z których da się otworzyć tylko jedno. Ustaw, ile punktów potrzeba na każdą. Suwakiem wybierasz, ile ma trwać granie, a punkty dopasują się same. Do nagrody możesz dołączyć wiadomość, a samą nagrodę zapakować: pod zdrapkę, do zapieczętowanej koperty, do skrzyni z zamkiem i nie tylko. Kod może się też odsłaniać znak po znaku w miarę zbierania punktów. Gdy nagród jest więcej, część z nich może otwierać się za zadanie zamiast za punkty, na przykład za pięć różnych gier.',
   '2. Look': '2. Wygląd',
   'Pick a theme, type their name, and write a message for the start and one for the end. {name} in a text turns into their name. You can also take a colour and a background photo of your own. On a wide screen the preview stands beside, and it changes while you type.':
     'Wybierz motyw, wpisz imię tej osoby i napisz wiadomość na start oraz na koniec. Wpisane w tekście {imię} zamieni się w jej imię. Możesz też wybrać własny kolor i własne zdjęcie w tle. Na szerokim ekranie podgląd stoi obok i zmienia się w trakcie pisania.',
   '3. Games': '3. Gry',
-  'Take a ready-made set or tick the games yourself. Then choose what they like and how well they know it, so nobody gets questions about things they have never heard of. Some topics can be narrowed down, for example to one mythology or one series. How hard it is you set for all games, for a group or for each game, and next to a game you see what the level changes. If the gift is for a child, tick that at the top, and the games, the questions and the time follow. The games lie on a map or in tiles, and three quick locks can wait before the last reward.':
-    'Weź gotowy zestaw albo zaznacz gry samodzielnie. Potem wybierz, co ta osoba lubi i jak dobrze się na tym zna, żeby nie dostała pytań o rzeczy, o których nigdy nie słyszała. Niektóre tematy możesz zawęzić, na przykład do jednej mitologii albo jednego serialu. Jak trudno ma być, ustawiasz dla wszystkich gier, dla grupy albo dla każdej gry, a obok widać, co poziom w niej zmienia. Jeśli prezent jest dla dziecka, zaznacz to na górze, a gry, pytania i czas się dopasują. Gry leżą na mapie albo w kafelkach, a przed ostatnią nagrodą mogą czekać trzy szybkie zamki.',
+  'Take a ready-made set or tick the games yourself. Then choose what they like and how well they know it, so nobody gets questions about things they have never heard of. Some topics can be narrowed down, for example to one mythology or one series. How hard it is you set for all games, for a group or for each game, and next to a game you see what the level changes. If the gift is for a child, tick that at the top, and the games, the questions and the time follow. The games lie on a map or in tiles, and three quick locks can wait before the last reward. A wheel of fortune gives a small extra every few games, unless you turn it off.':
+    'Weź gotowy zestaw albo zaznacz gry samodzielnie. Potem wybierz, co ta osoba lubi i jak dobrze się na tym zna, żeby nie dostała pytań o rzeczy, o których nigdy nie słyszała. Niektóre tematy możesz zawęzić, na przykład do jednej mitologii albo jednego serialu. Jak trudno ma być, ustawiasz dla wszystkich gier, dla grupy albo dla każdej gry, a obok widać, co poziom w niej zmienia. Jeśli prezent jest dla dziecka, zaznacz to na górze, a gry, pytania i czas się dopasują. Gry leżą na mapie albo w kafelkach, a przed ostatnią nagrodą mogą czekać trzy szybkie zamki. Koło fortuny co kilka gier daje mały dodatek, chyba że je wyłączysz.',
   '4. Questions and music': '4. Pytania i muzyka',
   '5. Safety: an opening date': '5. Zabezpieczenia: data otwarcia',
   'You can also set an opening date, for example their birthday. Then you can send the gift early: until that moment they can’t play and only see a countdown behind a wall of glass, which breaks more and more as the time comes closer. After it the games open by themselves. See the countdown shows you every stage. Without a date they can play at once.':
@@ -1240,8 +1240,8 @@ export default {
   'Every game gives up to 100 points. Only your best try counts, so playing again can never cost you anything.':
     'Każda gra daje najwyżej 100 punktów. Liczy się tylko najlepsza próba, więc kolejna nigdy niczego nie odbierze.',
   'Opening rewards': 'Otwieranie nagród',
-  'The bar at the top shows how far you are, and every present on it is a reward. When you reach one, press Open. Points are never used up, they count towards the next reward too.':
-    'Pasek u góry pokazuje Twój postęp, a każdy prezent na nim to nagroda. Gdy do niej dotrzesz, naciśnij „Otwórz”. Punkty się nie zużywają, liczą się też do kolejnej nagrody.',
+  'The bar at the top shows how far you are, and every present on it is a reward. When you reach one, press Open. Points are never used up, they count towards the next reward too. A present with a stamp card opens for a task instead of points. And every few games there may be a spin of the wheel of fortune.':
+    'Pasek u góry pokazuje Twój postęp, a każdy prezent na nim to nagroda. Gdy do niej dotrzesz, naciśnij „Otwórz”. Punkty się nie zużywają, liczą się też do kolejnej nagrody. Prezent z kartą na stempelki otwiera się za zadanie, a nie za punkty. Co kilka gier może się też trafić obrót kołem fortuny.',
   'Choosing games': 'Wybór gier',
   'Play whatever you like, in any order. You don’t need all the games. After a try, a game rests for a few minutes and shows how long, so take another one meanwhile. There is always something open.':
     'Graj, w co chcesz i w dowolnej kolejności. Nie musisz przejść wszystkich gier. Po każdej próbie gra odpoczywa kilka minut i pokazuje, ile jeszcze, więc w tym czasie wybierz inną. Zawsze jakaś jest otwarta.',
@@ -2207,4 +2207,56 @@ export default {
   '{0}: how hard': '{0}: jak trudne',
   '{0}, game by game': '{0}, gra po grze',
   mixed: 'różnie',
+  'At least one reward has to open for points.': 'Przynajmniej jedna nagroda musi otwierać się za punkty.',
+  '{0}: fill in at least two boxes.': '{0}: wypełnij co najmniej dwa pudełka.',
+  'Fill in at least two boxes.': 'Wypełnij co najmniej dwa pudełka.',
+  '{0}: set in how many games.': '{0}: ustaw, w ilu grach.',
+  'Set in how many games.': 'Ustaw, w ilu grach.',
+  '{0}: the task needs more games than there are.': '{0}: zadanie wymaga więcej gier, niż jest w prezencie.',
+  'One of several boxes': 'Jedno pudełko z kilku',
+  'On the box': 'Napis na pudełku',
+  'or leave it a surprise': 'albo zostaw niespodziankę',
+  'Box {0}': 'Pudełko {0}',
+  'a code, a link or a few words': 'kod, link albo kilka słów',
+  'Remove: {0}': 'Usuń: {0}',
+  'Add a box': 'Dodaj pudełko',
+  'They open one of the boxes, and the others stay closed for good.':
+    'Do otwarcia jest jedno z pudełek, a reszta zostaje zamknięta na zawsze.',
+  'Opens for': 'Otwiera się za',
+  'Different games played': 'Różne gry z punktami',
+  'Games with three stars': 'Gry na trzy gwiazdki',
+  'Games with all 100 points': 'Gry na 100 punktów',
+  'How many': 'Ile gier',
+  'Choose one': 'Wybierz jedno',
+  'Open: {0}': 'Otwórz: {0}',
+  'Only one opens. The others stay closed for good.': 'Otworzy się tylko jedno. Reszta zostanie zamknięta na zawsze.',
+  'You chose: {0}': 'Twój wybór: {0}',
+  '{0} stays closed': '{0}: zostaje zamknięte',
+  'stays closed': 'zostaje zamknięte',
+  'Choose one. You can open only one of them.': 'Wybierz jedno. Tylko jedno z nich da się otworzyć.',
+  'Task done! You can open: {0}.': 'Zadanie wykonane! Możesz otworzyć: {0}.',
+  'Score points in one game': 'Zdobądź punkty w jednej grze',
+  'Score points in {0} different games': 'Zdobądź punkty w {0} różnych grach',
+  'Get three stars in one game (80 points)': 'Zdobądź trzy gwiazdki w jednej grze (80 punktów)',
+  'Get three stars in {0} games (80 points in each)': 'Zdobądź trzy gwiazdki w {0} grach (po 80 punktów)',
+  'Get all 100 points in one game': 'Zdobądź 100 punktów w jednej grze',
+  'Get all 100 points in {0} games': 'Zdobądź po 100 punktów w {0} grach',
+  'One more point!': 'Jeden punkt więcej!',
+  '{0} more points!': 'Punkty więcej: {0}!',
+  'Your next hint is free.': 'Następna podpowiedź jest za darmo.',
+  'All games are awake. Nothing rests now.': 'Wszystkie gry obudzone. Na żadną nie trzeba czekać.',
+  'Spin the wheel': 'Zakręć kołem',
+  Spin: 'Zakręć',
+  'Spin again': 'Zakręć jeszcze raz',
+  'Wheel of fortune': 'Koło fortuny',
+  'Not now': 'Nie teraz',
+  'Spin the wheel of fortune': 'Zakręć kołem fortuny',
+  'Spin the wheel of fortune ({0})': 'Zakręć kołem fortuny ({0})',
+  'Wheel of fortune: score points in one more game to spin it':
+    'Koło fortuny: zakręcisz po punktach w jeszcze jednej grze',
+  'Wheel of fortune: score points in {0} more games to spin it':
+    'Koło fortuny: zakręcisz po punktach w {0} kolejnych grach',
+  'Hint (free this time)': 'Podpowiedź (tym razem gratis)',
+  'A wheel of fortune: a spin for every few games, with a few extra points, a free hint or no waiting':
+    'Koło fortuny: co kilka gier jeden obrót, a w nim kilka punktów, darmowa podpowiedź albo koniec czekania',
 };

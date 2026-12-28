@@ -7403,3 +7403,249 @@ body:has(.vault.yes) .place .hole {
     transition: none;
   }
 }
+
+/* One of several boxes */
+.choice > p {
+  margin: 10px 0 4px;
+}
+.trove {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 12px 0 6px;
+}
+.closed-box {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: 128px;
+  padding: 12px 8px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.closed-box i {
+  font-size: calc(56px * var(--big, 1));
+  line-height: 1;
+  transition: translate 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+button.closed-box:hover i {
+  translate: 0 -5px;
+}
+button.closed-box[aria-pressed='true'] {
+  border-color: var(--hot);
+  box-shadow: 0 0 0 2px var(--hot);
+}
+button.closed-box[aria-pressed='true'] i {
+  translate: 0 -8px;
+}
+.trove:has([aria-pressed='true']) [aria-pressed='false'] {
+  opacity: 0.6;
+}
+.trove.rest-of {
+  margin-top: 14px;
+  opacity: 0.7;
+}
+.key .rest-of .closed-box {
+  display: grid;
+  padding: 4px;
+  font: inherit;
+  user-select: auto;
+}
+.rest-of i {
+  font-size: calc(30px * var(--big, 1));
+  filter: grayscale(0.9);
+}
+
+/* A reward for a task, with a stamp for every game that counts */
+.stamps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.key .stamps > span {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 2px dashed var(--line);
+  border-radius: 50%;
+}
+.key .stamps > .on {
+  border: 2px solid var(--hot);
+  color: var(--hot);
+  background: color-mix(in srgb, var(--hot) 14%, #0000);
+}
+.stamps svg {
+  width: 26px;
+  height: 26px;
+  rotate: var(--turn);
+}
+.stamps .bar {
+  flex: 1;
+}
+.errand:not(.got, .ready) {
+  border-style: dashed;
+}
+
+/* The boxes in the creator */
+.quad {
+  grid-template-columns: 1.4fr 1.4fr 110px;
+}
+.quad > :first-child {
+  grid-column: 1 / -1;
+}
+.crates > button {
+  justify-self: start;
+  margin-bottom: 10px;
+}
+.crates {
+  display: grid;
+  gap: 10px;
+}
+.crate {
+  display: grid;
+  grid-template-columns: 34px 1fr 1.3fr auto;
+  align-items: center;
+  gap: 0 12px;
+}
+.crate > :first-child {
+  font-size: 30px;
+}
+@media (max-width: 620px) {
+  .quad {
+    grid-template-columns: 1fr;
+  }
+  .crate {
+    grid-template-columns: 34px 1fr auto;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .crate label:nth-of-type(2) {
+    grid-area: 2 / 2;
+  }
+}
+
+/* The wheel of fortune */
+.chance {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 18px auto 0;
+  padding: 8px 18px 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  background: var(--card);
+  color: var(--mut);
+  text-align: left;
+}
+.chance svg {
+  display: block;
+  width: 38px;
+  height: 38px;
+}
+.chance.on {
+  border-color: var(--hot);
+  color: var(--ink);
+  animation: beckon 2.6s ease-in-out infinite;
+}
+.chance.on svg {
+  animation: turn-round 9s linear infinite;
+}
+@keyframes beckon {
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--hot) 22%, #0000);
+  }
+}
+@keyframes turn-round {
+  to {
+    rotate: 360deg;
+  }
+}
+.spinner {
+  position: relative;
+  width: min(380px, 100%);
+  margin: 22px auto 10px;
+}
+.disc-of {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  box-shadow:
+    0 0 0 7px var(--hot),
+    0 14px 34px #0006;
+}
+.disc-of svg {
+  display: block;
+  width: 100%;
+}
+:is(.disc-of, .chance) {
+  .slice {
+    fill: #35558f;
+    stroke: #ffffff30;
+  }
+  .s1 {
+    fill: #a83f58;
+  }
+  .s2 {
+    fill: #2f7d62;
+  }
+  .s3 {
+    fill: #7a4ea3;
+  }
+  .slice.best-of {
+    fill: #c98a12;
+  }
+  text {
+    fill: #fff;
+    font:
+      700 19px system-ui,
+      sans-serif;
+    text-anchor: middle;
+  }
+  .peg {
+    fill: #fff2cf;
+  }
+  .hub {
+    fill: #fff2cf;
+    stroke: var(--hot);
+    stroke-width: 3;
+  }
+  .hub-star {
+    fill: var(--hot);
+  }
+}
+.flap {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  width: 26px;
+  height: 38px;
+  margin-left: -13px;
+  background: #fff2cf;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: 50% 10%;
+}
+.spun {
+  min-height: 108px;
+  margin-top: 22px;
+  text-align: center;
+}
+.spun .won {
+  font-size: calc(21px * var(--big, 1));
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chance.on,
+  .chance.on svg {
+    animation: none;
+  }
+}

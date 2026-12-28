@@ -9,13 +9,33 @@ import { norm } from '../shared/text.js';
 import { face, clock, grouped } from '../shared/games.js';
 import { gameIcon } from '../shared/icons.js';
 import { safeUrl } from '../shared/gift.js';
-import { D, S, save, sync, reset, total, next, needs, opened, rest, resting } from './state.js';
+import {
+  D,
+  S,
+  save,
+  sync,
+  reset,
+  total,
+  next,
+  needs,
+  opened,
+  rest,
+  resting,
+  line,
+  ready,
+  goal,
+  left,
+} from './state.js';
 import { leave, every, later } from './loop.js';
 import { fx, move, calm, confetti, soundBtn } from './fx.js';
 import { manual, PLAYER } from '../shared/manual.js';
 import { steam } from '../shared/steam.js';
 import { voice } from '../shared/voice.js';
 import { coupon } from './coupon.js';
+import { choice } from './choice.js';
+import { stamps } from './task.js';
+import { wheel } from './fortune.js';
+import { taskName } from '../shared/tasks.js';
 import { notice, hello, thanks } from './answer.js';
 import { sizeBtn } from '../shared/size.js';
 import { report } from '../shared/report.js';
@@ -38,6 +58,7 @@ const saveIcon = () => {
 function contents(r) {
   if (r.type === 'voice') return voice(r.voice, r.secs);
   if (r.type === 'coupon') return coupon(r);
+  if (r.type === 'pick') return choice(r, contents);
   if (r.type === 'link') {
     const url = safeUrl(r.url);
     return url
@@ -133,7 +154,7 @@ function showing(r, was, pts) {
 
 // The last reward can have three locks of its own, see final.js.
 const opens = (r) =>
-  D.final && r === D.rewards.at(-1)
+  D.final && r === line().at(-1)
     ? challenge(
         r.name,
         () => unlock([r]),
@@ -227,7 +248,7 @@ addEventListener('pointerup', (e) => {
   const blank =
     [document.documentElement, document.body, app].includes(e.target) ||
     e.target.matches?.('.games, .band, .gamegrid, .trail');
-  if (box || !blank || !D?.word || !next() || !app.querySelector('.games')) return;
+  if (box || !blank || !D?.word || !left() || !app.querySelector('.games')) return;
   const twice = e.timeStamp - tap.t < 450 && Math.hypot(e.pageX - tap.x, e.pageY - tap.y) < 30;
   tap = { t: twice ? 0 : e.timeStamp, x: e.pageX, y: e.pageY };
   if (!twice) return;
@@ -309,7 +330,7 @@ let back, trying, gift, was, last;
 // The rest folds up, so that the games stay close. `cards` are in the order of the rewards.
 let spread = {};
 function folded(cards, pts) {
-  const all = D.rewards,
+  const all = line(),
     done = (r) => S.found[r.id] && (!r.wrap || S.seen?.[r.id]),
     wait = (r) => !S.found[r.id] && pts < needs(r);
   if (all.length <= 6) return cards;
@@ -346,13 +367,13 @@ export function board(goBack = back, preview = trying) {
   const pts = total(),
     now = next(),
     // The bar runs to the last reward, with a mark where each one opens.
-    most = Math.max(...D.rewards.map(needs)),
+    most = Math.max(...line().map(needs)),
     bar = h('div', { className: 'bar' }, h('div')),
     road = h(
       'div',
-      { className: 'road' + (D.rewards.length > 10 ? ' many' : '') },
+      { className: 'road' + (line().length > 10 ? ' many' : '') },
       bar,
-      ...D.rewards.map((r) => {
+      ...line().map((r) => {
         const m = h('i', { title: `${r.name}: ${needs(r)}` }, S.found[r.id] ? '✓' : art('Present'));
         m.className = S.found[r.id] ? 'got' : pts >= needs(r) ? 'ready' : '';
         m.style.left = (needs(r) / most) * 100 + '%';
@@ -372,6 +393,44 @@ export function board(goBack = back, preview = trying) {
   fill(was);
   was = pts;
   last = null;
+  // The card of one reward
+  const card = (r) => {
+    const got = S.found[r.id],
+      open = ready(r),
+      closed = got && r.wrap && !S.seen?.[r.id];
+    const inside = h(
+      'div',
+      {},
+      got ? null : r.task ? stamps(r, gain > 0 && game) : showing(r, pts - gain, pts),
+      got
+        ? closed
+          ? wrapping(r)
+          : h('div', {}, contents(r), r.note ? h('p', { className: 'note', textContent: r.note }) : null)
+        : open
+          ? h(
+              'p',
+              { style: 'margin:10px 0 0' },
+              btn(tr('Open ') + r.name, () => opens(r), { className: 'main' }),
+            )
+          : null,
+    );
+    inside.dataset.key = `in-${r.id}-${got ? (closed ? 'closed' : 'got') : open ? 'ready' : ''}`;
+    const e = h(
+      'div',
+      {
+        className:
+          'key' + (got ? ' got' : r === now ? ' now' : '') + (open ? ' ready' : '') + (r.task ? ' errand' : ''),
+      },
+      h('b', { textContent: r.name }),
+      h('small', {
+        textContent: got ? tr(' Opened') : r.task ? ' ' + taskName(r, goal(r)) : tr` ${pts} of ${needs(r)} points`,
+      }),
+      inside,
+    );
+    e.dataset.key = 'reward-' + r.id;
+    e.dataset.id = r.id;
+    return e;
+  };
   // Drawn again in place, for example after a reward has been unwrapped: only what is new unfolds.
   const moved = app.querySelector('.games') ? watch(app) : null;
   screen(
@@ -398,47 +457,15 @@ export function board(goBack = back, preview = trying) {
       ),
       h('h1', { textContent: D.title }),
     ),
-    D.who && now ? h('p', { className: 'hello', textContent: tr`Hi ${D.who}!` }) : '',
+    D.who && left() ? h('p', { className: 'hello', textContent: tr`Hi ${D.who}!` }) : '',
     h('p', { className: 'intro', textContent: D.intro || '' }),
     road,
-    ...folded(
-      D.rewards.map((r) => {
-        const got = S.found[r.id],
-          ready = !got && pts >= needs(r),
-          closed = got && r.wrap && !S.seen?.[r.id];
-        const inside = h(
-          'div',
-          {},
-          got ? null : showing(r, pts - gain, pts),
-          got
-            ? closed
-              ? wrapping(r)
-              : h('div', {}, contents(r), r.note ? h('p', { className: 'note', textContent: r.note }) : null)
-            : ready
-              ? h(
-                  'p',
-                  { style: 'margin:10px 0 0' },
-                  btn(tr('Open ') + r.name, () => opens(r), { className: 'main' }),
-                )
-              : null,
-        );
-        inside.dataset.key = `in-${r.id}-${got ? (closed ? 'closed' : 'got') : ready ? 'ready' : ''}`;
-        const e = h(
-          'div',
-          { className: 'key' + (got ? ' got' : r === now ? ' now' : '') + (ready ? ' ready' : '') },
-          h('b', { textContent: r.name }),
-          h('small', { textContent: got ? tr(' Opened') : tr` ${pts} of ${needs(r)} points` }),
-          inside,
-        );
-        e.dataset.key = 'reward-' + r.id;
-        return e;
-      }),
-      pts,
-    ),
-    now ? '' : finale(),
+    ...folded(line().map(card), pts),
+    ...D.rewards.filter((r) => r.task).map(card),
+    left() ? '' : finale(),
     notice(),
   );
-  if (trying && !trying.short && now)
+  if (trying && !trying.short && left())
     app.append(
       h(
         'p',
@@ -500,13 +527,13 @@ export function board(goBack = back, preview = trying) {
       const all = grouped(D.games).flatMap((x) => x[2]);
       map = trail(
         all.map(tile),
-        D.rewards.map((r, i) => ({
+        line().map((r) => ({
           name: r.name,
           need: needs(r),
           got: S.found[r.id],
           ready: pts >= needs(r),
           go: () => {
-            const e = app.querySelectorAll('.key')[i],
+            const e = app.querySelector(`[data-id="${CSS.escape(r.id)}"]`),
               fold = e.closest('details');
             if (fold) fold.open = true;
             e.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
@@ -534,8 +561,9 @@ export function board(goBack = back, preview = trying) {
             h('div', { className: 'gamegrid' }, ...ids.map(tile)),
           ),
         );
+    if (!trying?.short) app.append(wheel(() => board()));
     app.append(
-      h('h2', { textContent: now ? tr('Pick a game') : tr('Play on, just for fun'), style: 'margin:26px 0 6px' }),
+      h('h2', { textContent: left() ? tr('Pick a game') : tr('Play on, just for fun'), style: 'margin:26px 0 6px' }),
       h('p', {
         className: 'mut center',
         textContent: [
@@ -573,8 +601,7 @@ export function board(goBack = back, preview = trying) {
       g,
     );
   }
-  app.querySelectorAll('.key').forEach((e, i) => (e.dataset.id = D.rewards[i].id));
-  if (gain > 0 && map && !D.rewards.some((r) => !S.found[r.id] && pts >= needs(r))) {
+  if (gain > 0 && map && !D.rewards.some(ready)) {
     // On the map the points move the pin, so it has to be in sight. With enough for a reward, the page goes up to it below.
     setTimeout(
       () => {

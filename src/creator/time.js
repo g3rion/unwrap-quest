@@ -1,7 +1,7 @@
 import { tr } from '../shared/i18n.js';
 import { h } from '../shared/dom.js';
 import { minutesOf } from '../shared/games.js';
-import { picked } from './draft.js';
+import { picked, inLine } from './draft.js';
 // How long a gift takes, in words, and a slider that sets the points to fit.
 export const STOPS = [
   [10, 'About 10 minutes'],
@@ -16,7 +16,7 @@ export const STOPS = [
 ];
 const near = (m) =>
   STOPS.reduce((best, [x], i) => (Math.abs(Math.log(x / m)) < Math.abs(Math.log(STOPS[best][0] / m)) ? i : best), 0);
-export const lasts = (st) => minutesOf(picked(st), Math.max(0, ...st.rewards.map((r) => +r.need || 0)));
+export const lasts = (st) => minutesOf(picked(st), Math.max(0, ...inLine(st).map((r) => +r.need || 0)));
 export const inWords = (st) => {
   const m = lasts(st);
   return m > 220 ? tr('More than 3 hours') : tr(STOPS[near(m || 1)][1]);

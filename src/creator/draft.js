@@ -32,15 +32,17 @@ export function recommended(games, rewards, goal) {
     Math.max(step * (i + 1), Math.round((last * (i + 1)) / rewards / step) * step),
   );
 }
+// The rewards that open for points. Those for a task stand beside them.
+export const inLine = (st) => st.rewards.filter((r) => !r.task);
 export const advice = (st) => {
   const games = picked(st);
-  return recommended(games.length, st.rewards.length, st.minutes && pointsIn(games, st.minutes));
+  return recommended(games.length, inLine(st).length, st.minutes && pointsIn(games, st.minutes));
 };
 // Fills in the recommended points wherever the giver hasn't typed a number of their own.
 export function tune(st) {
   const r = advice(st);
-  st.rewards.forEach((x, i) => {
-    if (!x.own) x.need = Math.max(r[i], st.rewards[i - 1]?.need || 0);
+  inLine(st).forEach((x, i, all) => {
+    if (!x.own) x.need = Math.max(r[i], all[i - 1]?.need || 0);
   });
 }
 export const newReward = (need = 0) => ({
@@ -60,6 +62,9 @@ export const newReward = (need = 0) => ({
   voice: '', // a recording, as MP3
   secs: 0,
   until: '', // the last day of a coupon
+  boxes: [], // [{ name, text }] of which they open one
+  task: '', // what opens it instead of points: `games`, `stars` or `full`, in `times` games
+  times: 0,
 });
 export const fresh = () => ({
   app: 'keyhunt-draft',
@@ -113,6 +118,7 @@ export const fresh = () => ({
   sent: {}, // until when the gift of each of them is online
   view: 'map', // the games lie on a map, or in tiles
   final: true, // three locks before the last reward
+  wheel: true, // the wheel of fortune
   kids: false, // for a child, see forChild()
 });
 // Fewer games, easy questions and more time. What was picked before comes back when the giver changes their mind.
@@ -149,6 +155,7 @@ export function restored(d) {
       ask: d.lang === 'pl' ? 'en' : '',
       view: '',
       final: false,
+      wheel: false,
       door: d.password?.trim() ? 'password' : '',
       ...d,
     },
@@ -170,15 +177,20 @@ export const short = (word, min) =>
   word.length >= Math.min(4, min - 2) && word.length < min
     ? tr`At least ${min} characters, ${more(min - word.length)}.`
     : undefined;
+export const filled = (r) => !!(r.text.trim() || r.url.trim() || r.data || r.voice || boxesOf(r).length);
+export const boxesOf = (r) => (r.boxes || []).filter((b) => b.text.trim());
 const isLink = (s) => /^https?:\/\/\S+\.\S+/.test(s);
 export function basics(st) {
   const e = [],
     games = picked(st),
     most = games.length * 100,
+    line = inLine(st),
     add = (at, text, rest) => e.push({ at, text, ...rest });
   if (!games.length) add('games', tr('Pick at least one game.'), { now: true });
   if (!st.topics.length) add('topics', tr('Pick at least one topic.'), { now: true });
   if (!st.rewards.length) add('rewards', tr('Add at least one reward.'), { now: true });
+  else if (!inLine(st).length)
+    add('need-' + st.rewards[0].id, tr('At least one reward has to open for points.'), { now: true });
   st.rewards.forEach((r, i) => {
     const n = r.name.trim() || tr`Reward ${i + 1}`,
       what = 'what-' + r.id,
@@ -196,9 +208,21 @@ export function basics(st) {
     if (r.type === 'voice' && !r.voice)
       add(what, tr`${n}: nothing was recorded.`, { note: tr('There is no recording yet.') });
     if (r.type === 'file' && !r.data) add(what, tr`${n}: no file was added.`, { note: tr('There is no file yet.') });
+    if (r.type === 'pick' && boxesOf(r).length < 2)
+      add(what, tr`${n}: fill in at least two boxes.`, { note: tr('Fill in at least two boxes.') });
+    if (r.task) {
+      if (!(r.times > 0))
+        add(points, tr`${n}: set in how many games.`, { note: tr('Set in how many games.'), now: true });
+      else if (games.length && r.times > games.length) {
+        const note = tr`Too many. At most ${games.length}.`;
+        add(points, tr`${n}: the task needs more games than there are.`, { note, soon: note, now: true });
+      }
+      return;
+    }
+    const before = line[line.indexOf(r) - 1];
     if (!(r.need > 0)) add(points, tr`${n}: set the points.`, { note: tr('Set the points.'), now: true });
-    else if (i && r.need < st.rewards[i - 1].need) {
-      const note = tr`At least ${st.rewards[i - 1].need}, like the reward before.`;
+    else if (before && r.need < before.need) {
+      const note = tr`At least ${before.need}, like the reward before.`;
       add(
         points,
         tr`${n}: it needs fewer points than the reward before it. The score carries over, so targets should go up.`,
@@ -331,12 +355,14 @@ export function toGift(st) {
     const b = {
       id: r.id,
       name: r.name.trim() || tr`Reward ${i + 1}`,
-      need: +r.need,
+      ...(r.task ? { task: { what: r.task, n: +r.times } } : { need: +r.need }),
       type: r.type,
       ...(r.note?.trim() && { note: name(r.note) }),
       ...(r.wrap && { wrap: r.wrap }),
       ...(r.type === 'text' && r.slow && { slow: true }),
     };
+    if (r.type === 'pick')
+      return { ...b, boxes: boxesOf(r).map((x) => ({ name: x.name.trim(), text: x.text.trim() })) };
     return r.type === 'link'
       ? { ...b, url: r.url.trim() }
       : r.type === 'voice'
@@ -367,6 +393,7 @@ export function toGift(st) {
     hints: st.hints,
     ...(st.view === 'map' && { map: true }),
     ...(st.final && { final: true }),
+    ...(st.wheel && { wheel: true }),
     ...(st.kids && { kids: true }),
     ...(st.tint && { tint: st.tint }),
     ...(st.back && { back: st.back }),
