@@ -905,7 +905,7 @@ function reward(r, i) {
   const [kind, what] = inside(r);
   // With many of them each is one line, and the one to work on opens.
   const slim = st.rewards.length > FEW,
-    line = slim && h('summary', {});
+    line = slim ? h('summary', {}) : null;
   const item = seen(
     r.id,
     h(

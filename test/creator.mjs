@@ -444,6 +444,8 @@ async function junk() {
   for (let i = 0; i < 6; i++) {
     await at(i);
     await p.waitForTimeout(350);
+    // A value that slipped in as a text
+    assert.doesNotMatch(await p.locator('#app').innerText(), /\b(false|true|undefined|null|NaN)\b/, `step ${i + 1}`);
     const { n, ...rest } = await fill(JUNK);
     assert.deepEqual(rest, { wide: 0, bad: false }, `step ${i + 1}`);
     filled += n;
