@@ -362,7 +362,7 @@ for (let i = 0, seen = {}; i < 60 && !(await p.locator('.score').count()); i++) 
   if (Object.values(seen).filter((x) => x.done).length === 8) break;
 }
 await b('Continue').click();
-await p.getByText(/All eight pairs/).waitFor();
+await p.getByText(/All 8 pairs/).waitFor();
 await b('Back to the games').click();
 step('Pairs');
 await game('Quick sums');
