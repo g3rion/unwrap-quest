@@ -70,8 +70,6 @@ await giver.getByText('Locked after ten wrong answers.').waitFor();
 await b(giver, 'Let them try again').click();
 await giver.getByText('No wrong answers so far.').waitFor();
 await friend.reload();
-await friend.goto(await link());
-await friend.reload();
 await friend.locator('.game').first().waitFor();
 step('ten wrong answers lock it, and the giver opens it again');
 
@@ -103,6 +101,8 @@ await friend.getByText('That isn’t the PIN.').waitFor();
 await friend.screenshot({ path: tmp + '/pin.png' });
 await friend.getByLabel('PIN').pressSequentially('2468');
 await friend.locator('.vault.yes').waitFor();
+// The moon behind the page is a lock too and opens with it.
+await friend.waitForFunction(() => getComputedStyle(document.querySelector('.place .key')).rotate === '90deg');
 await friend.locator('.game').first().waitFor();
 step('a PIN, digit by digit');
 assert.deepEqual(errors, []);

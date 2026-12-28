@@ -7078,10 +7078,94 @@ dialog:has(.vault-sample) {
 .heard .warn {
   color: var(--bad);
 }
+/* The moon behind a locked gift is a lock as well. It breathes while it waits, its keyhole turns a little with every
+   character, and with the right answer it turns all the way and shines. */
+.rays {
+  display: none;
+}
+.sky .key,
+.sky .rays {
+  transform-origin: 100px 100px;
+}
+body:has(.vault) .place .sky {
+  overflow: visible;
+  translate: 0 -9vh;
+  transition: translate 1.2s 0.2s cubic-bezier(0.2, 0.8, 0.3, 1);
+  animation: moon-waits 3.4s ease-in-out infinite alternate;
+}
+@keyframes moon-waits {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 0.85;
+  }
+}
+body:has(.vault) .place .key {
+  rotate: calc(var(--notch, 0) * 5deg);
+  transition: rotate 0.35s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+body:has(.vault) .place .rays {
+  display: block;
+  opacity: calc(var(--notch, 0) * 0.05);
+  scale: 0.86;
+  rotate: calc(var(--notch, 0) * 5deg);
+  transition:
+    opacity 0.5s,
+    scale 0.9s cubic-bezier(0.2, 1.5, 0.4, 1),
+    rotate 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.place .flare {
+  fill: var(--hot);
+}
+body:has(.vault) .place :is(.disc, .hole) {
+  transition: fill 0.5s 0.35s;
+}
+body:has(.vault.no) .place .key {
+  animation: vault-no 0.45s ease-in-out;
+}
+body:has(.vault.yes) .place .sky {
+  translate: 0 -17vh;
+  animation: moon-opens 0.9s 0.3s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+@keyframes moon-opens {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+    scale: 1.08;
+  }
+}
+body:has(.vault.yes) .place .key {
+  rotate: 90deg;
+  transition: rotate 0.6s 0.1s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+body:has(.vault.yes) .place .rays {
+  opacity: 1;
+  scale: 1;
+  rotate: 120deg;
+  transition-delay: 0.25s;
+}
+@media (max-width: 760px) {
+  body:has(.vault) .place .sky {
+    translate: 44px 13vh;
+  }
+  body:has(.vault.yes) .place .sky {
+    translate: 44px 7vh;
+  }
+}
+body:has(.vault.yes) .place .disc {
+  fill: color-mix(in srgb, var(--hot) 82%, #fff);
+}
+body:has(.vault.yes) .place .hole {
+  fill: #fffbe8;
+}
 @media (prefers-reduced-motion: reduce) {
   .vault *,
   .vault-lock::before,
-  .digits i {
+  .digits i,
+  body:has(.vault) .place :is(.sky, .sky *) {
     animation: none !important;
     transition: none !important;
   }

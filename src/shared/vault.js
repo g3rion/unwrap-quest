@@ -4,6 +4,8 @@ import { TRIES, PIN } from './guard.js';
 // The padlock in front of a gift, for a password, a question or a PIN. The player's page and the creator's preview share it.
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const wait = (ms) => new Promise((f) => setTimeout(f, still ? 0 : ms));
+// The moon behind the page turns its keyhole a little with every character. style.css has the rest of its part.
+const notch = (n) => document.body.style.setProperty('--notch', Math.min(n, 8));
 const again = (e, name) => {
   e.classList.remove(name);
   void e.offsetWidth;
@@ -94,7 +96,7 @@ export function vault(about, go) {
     busy(true);
     go(word);
   };
-  const boxes = pin && digits({ label, size: pin, full: send }),
+  const boxes = pin && digits({ label, size: pin, type: (v) => notch(v.length), full: send }),
     inp = pin
       ? boxes.inp
       : h('input', {
@@ -102,6 +104,7 @@ export function vault(about, go) {
           autocomplete: 'off',
           spellcheck: false,
           ariaLabel: label,
+          oninput: () => notch(inp.value.length),
           onkeydown: (e) => e.key === 'Enter' && send(inp.value),
         }),
     open = pin ? null : btn(tr('Open'), () => send(inp.value), { className: 'main' });
@@ -133,6 +136,7 @@ export function vault(about, go) {
     about ? h('div', { className: 'vault-tries' }, lights, count) : '',
     msg,
   );
+  notch(0);
   return Object.assign(box, {
     inp,
     // Wrong: the lock shakes, a light goes out, and the field is ready again.
@@ -145,16 +149,17 @@ export function vault(about, go) {
           ? tr('That isn’t the PIN.')
           : tr('That isn’t the answer.');
       if (about) tries(n);
+      notch(0);
       if (pin) boxes.set('');
       else inp.select();
       inp.focus();
     },
-    // Right: the digits light up, the key turns and the lock springs open.
+    // Right: the digits light up, the key turns and the lock springs open, and so does the moon behind the page.
     async win() {
       box.classList.remove('busy', 'no');
       box.classList.add('yes');
       inp.blur();
-      await wait(1150);
+      await wait(1500);
     },
   });
 }
