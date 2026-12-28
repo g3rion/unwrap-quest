@@ -14,7 +14,7 @@ Prezent powstaje w Twojej przeglądarce. Mały nie trafia na żaden serwer, a du
 
 ## Robienie prezentu
 
-1. Odpowiedz na cztery pytania: co dajesz, komu, jak ma wyglądać i ile ma trwać granie. Kliknij **Prezent gotowy**. Jeśli wolisz przejść przez wszystkie kroki, wybierz **Ustawię wszystko po swojemu**. Całość sprawdzisz przyciskiem **Wypróbuj**.
+1. Odpowiedz na cztery pytania: co dajesz, komu, jak ma wyglądać i ile ma trwać granie. Kliknij **Prezent gotowy**. Jeśli wolisz przejść przez wszystkie kroki, wybierz **Ustawię wszystko po swojemu**. Całość sprawdzisz przyciskiem **Wypróbuj**. Na górze czekają trzy gotowe prezenty: klucz do gry, wyjazd z kuponem i list z obrazkiem. Możesz w nie zagrać, zanim cokolwiek wpiszesz, a potem wybrać **Zrób podobny**.
 2. Wybierz sposób wysłania:
    - **Zrób link.** Mały prezent mieści się cały w linku. Prezent z muzyką, obrazkami lub plikami, do 25 MB, zostaje zapieczętowany w Twojej przeglądarce i sam trafia do sieci. Leży tam do 90 dni po tym, jak można go otworzyć. Wcześniej możesz go wycofać.
    - **Skróć link.** Mały prezent też możesz umieścić w sieci. Link robi się krótki, a obok pojawia się kod QR, który zapiszesz jako obrazek albo wydrukujesz na kartce.
@@ -32,6 +32,20 @@ Po poprawce zrób link lub plik jeszcze raz. Zdobyte punkty zostają.
 - **Link** albo **plik** do 15 MB.
 - **Wiadomość głosowa** do dwóch minut, nagrana mikrofonem.
 - **Kupon od Ciebie** na coś, co zrobisz dla tej osoby. Może mieć datę ważności, a po wykorzystaniu dostaje pieczątkę. Pieczątka zostaje w przeglądarce tej osoby, więc traktuj ją jako zabawę, a nie zabezpieczenie.
+
+## Opakowania
+
+Nagrodę możesz zapakować. Do wyboru są: zdrapka, pudełko, koperta z pieczęcią, balon do przebicia, skrzynia z zamkiem i bryła lodu. Każde opakowanie otwiera się kilkoma kliknięciami.
+
+Przy nagrodzie z kodem możesz zaznaczyć **Odsłaniaj kod znak po znaku**. Kod pojawia się wtedy po trochu w miarę zbierania punktów, a ostatni znak dopiero po otwarciu nagrody. Działa to dla kodów w jednej linii, do 60 znaków.
+
+## Mapa i finał
+
+W nowym prezencie gry leżą na mapie, przy ścieżce, a nagrody stoją tam, gdzie wystarczy na nie punktów. Pinezka pokazuje, jak daleko już się zaszło. W każdą grę można zagrać od razu, w dowolnej kolejności. W kroku „Gry” możesz wybrać zwykłe kafelki, a osoba, która gra, może w każdej chwili przełączyć widok.
+
+Przed ostatnią nagrodą czeka **wielki finał**: trzy zamki, czyli trzy bardzo krótkie gry. Nie da się tam przegrać i można go pominąć, bo nagrodę otwierają same punkty. Finał wyłączysz w kroku „Gry”.
+
+Prezenty zrobione przed wersją 0.9 zostają bez zmian: z kafelkami i bez finału.
 
 ## Tematy
 
@@ -70,7 +84,7 @@ Jest opcjonalna. Przydaje się, gdy wysyłasz prezent wcześniej, na przykład n
 
 Każda gra daje do 100 punktów i liczy się najlepszy wynik. Suwakiem **Ile ma trwać granie?** wybierasz czas, a kreator dopasuje punkty. To przybliżenie, bo każdy gra w swoim tempie. Jeśli nie ruszysz suwaka, kreator sam zaproponuje progi: przy jednej nagrodzie około 35% wszystkich punktów, przy kilku trochę więcej, najwyżej 50%. Każdy próg można wpisać ręcznie.
 
-Po próbie gra odpoczywa 10 sekund za każdą grę w prezencie, czyli przy 41 grach niecałe 7 minut. Czas można zmienić w kreatorze. Kilka gier jest zawsze otwartych, a po otwarciu wszystkich nagród przerw już nie ma.
+Po próbie gra odpoczywa 10 sekund za każdą grę w prezencie, czyli przy 43 grach około 7 minut. Czas można zmienić w kreatorze. Kilka gier jest zawsze otwartych, a po otwarciu wszystkich nagród przerw już nie ma.
 
 ## Czego nie wgrywać do repozytorium
 

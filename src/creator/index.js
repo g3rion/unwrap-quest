@@ -48,6 +48,7 @@ import { report } from '../shared/report.js';
 import { minute } from './minute.js';
 import { speak, letGo } from './voice.js';
 import { songs, hush } from './songs.js';
+import { samples, like } from './samples.js';
 const app = document.getElementById('app');
 const BIG = 15e6;
 let st,
@@ -55,7 +56,9 @@ let st,
   timer,
   step = 0,
   // The short way (minute.js) or the whole creator
-  brief = false;
+  brief = false,
+  // Back from a finished gift: the page it was started from
+  back = false;
 const mark = h('span', { className: 'mut small mark', role: 'status' });
 
 // Every change is kept in this browser a moment later, so closing the tab loses nothing.
@@ -63,12 +66,15 @@ const keep = async () => {
   clearTimeout(timer);
   timer = 0;
   const kept = await gifts.store(st);
+  if (!timer) mark.classList.remove('due');
   mark.classList.toggle('bad', !kept);
   mark.textContent = kept ? tr('Kept in this browser') : tr('This browser won’t keep your work. Save your copy.');
 };
 const touch = () => {
   clearTimeout(timer);
-  timer = setTimeout(keep, 600);
+  // Short, because a browser may not finish saving once the page is closing.
+  timer = setTimeout(keep, 200);
+  mark.classList.add('due');
   // A link made before this change would still bring the old gift.
   const link = document.getElementById('link');
   if (link?.firstChild) {
@@ -100,7 +106,7 @@ const tally = () => {
   const retune = document.getElementById('retune');
   if (retune) retune.hidden = !st.rewards.some((r) => r.own) && !st.minutes;
 };
-addEventListener('pagehide', () => timer && keep());
+for (const e of ['pagehide', 'blur', 'visibilitychange']) addEventListener(e, () => timer && keep());
 const leave = async () => {
   hush();
   if (timer) await keep();
@@ -166,10 +172,39 @@ export async function creator(play) {
   st = kept ? restored(kept) : fresh();
   await loaded(askOf(st));
   // The manual comes first, once. A button brings it back.
-  brief = !kept;
-  if (kept || (await get('manual'))) render();
+  brief = !kept || back === 'brief';
+  if ((kept && !back) || back === 'brief' || (await get('manual'))) render();
   else read();
+  if (back) app.querySelector('.sample.seen')?.scrollIntoView({ block: 'center' });
+  back = false;
 }
+// Finished gifts to play first. The draft waits, and afterwards it can get the same shape.
+const trying = () =>
+  h(
+    'section',
+    { className: 'step0 try' },
+    h('h2', { textContent: tr('See what a gift can be') }),
+    h('p', { className: 'mut', textContent: tr('Play a finished one first. You don’t have to fill in anything.') }),
+    samples(
+      async (s) => {
+        back = app.querySelector('.minute') ? 'brief' : 'manual';
+        await leave();
+        await loaded(askOf(s));
+        tune(s);
+        preview(toGift(s));
+      },
+      (id) => {
+        like(st, id);
+        put('manual', 1);
+        brief = true;
+        touch();
+        render();
+        scrollTo(0, 0);
+        say(tr('Your gift has the same shape now. Put your own things inside.'), 'ok');
+        app.querySelector('.minute .ask:not(.try)')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      },
+    ),
+  );
 function read() {
   setLang(st.lang);
   setTheme(st.theme);
@@ -178,11 +213,17 @@ function read() {
     app,
     'manual',
     0,
-    manual(tr('Before you start'), GIVER, tr('To the creator'), () => {
-      put('manual', 1);
-      render();
-      scrollTo(0, 0);
-    }),
+    manual(
+      tr('Before you start'),
+      GIVER,
+      tr('To the creator'),
+      () => {
+        put('manual', 1);
+        render();
+        scrollTo(0, 0);
+      },
+      trying(),
+    ),
   );
   scrollTo(0, 0);
 }
@@ -298,10 +339,18 @@ function inside(r) {
 function content(r, show) {
   let what;
   if (r.type === 'text')
-    what = field(
-      tr('What’s inside'),
-      tr('a game key, voucher code, password, letter…'),
-      bind(r, 'text', touch, { autocomplete: 'off', spellcheck: false, className: 'short' }, 'textarea'),
+    what = h(
+      'div',
+      {},
+      field(
+        tr('What’s inside'),
+        tr('a game key, voucher code, password, letter…'),
+        bind(r, 'text', touch, { autocomplete: 'off', spellcheck: false, className: 'short' }, 'textarea'),
+      ),
+      check(tr('Show a code sign by sign while they collect points, the last one at the end'), r.slow, (v) => {
+        r.slow = v;
+        touch();
+      }),
     );
   else if (r.type === 'voice') what = speak(r, show);
   else if (r.type === 'coupon')
@@ -406,7 +455,15 @@ function reward(r, i) {
       field(
         tr('Wrapping'),
         '',
-        choose(r, 'wrap', { '': tr('None'), scratch: tr('Scratch card'), box: tr('Box to unwrap') }),
+        choose(r, 'wrap', {
+          '': tr('None'),
+          scratch: tr('Scratch card'),
+          box: tr('Box to unwrap'),
+          envelope: tr('Sealed envelope'),
+          balloon: tr('Balloon to burst'),
+          chest: tr('Chest with a lock'),
+          ice: tr('Block of ice'),
+        }),
       ),
     ),
     st.rewards.length > 1
@@ -1030,7 +1087,10 @@ function quick() {
     'minute',
     0.5,
     minute({
-      inside: inside(st.rewards[0]),
+      samples: trying(),
+      inside: st.rewards.flatMap((r, i) =>
+        st.rewards.length > 1 ? [h('h3', { textContent: r.name || tr`Reward ${i + 1}` }), ...inside(r)] : inside(r),
+      ),
       name: bind(st, 'who', touch, {
         ariaLabel: tr('Who is it for'),
         placeholder: tr('Their name, shown in the gift'),
@@ -1148,6 +1208,7 @@ function render() {
         return;
       clearTimeout(timer);
       timer = 0;
+      mark.classList.remove('due');
       await gifts.drop(st.id);
       const next = await gifts.load();
       open(next ? restored(next) : fresh());
@@ -1406,6 +1467,19 @@ function render() {
           tr('a few short steps for each game'),
           choose(st, 'guide', { '': tr('Before the first try'), ask: tr('Only behind the question mark') }),
         ),
+        field(
+          tr('The games lie'),
+          tr('they can switch it'),
+          choose(st, 'view', { map: tr('On a map'), '': tr('In tiles') }),
+        ),
+      ),
+      check(
+        tr('A final challenge before the last reward: three locks, about a minute, can be skipped'),
+        st.final,
+        (v) => {
+          st.final = v;
+          touch();
+        },
       ),
     ),
     section(

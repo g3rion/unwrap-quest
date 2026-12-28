@@ -53,7 +53,7 @@ assert.equal(await e.locator('html').getAttribute('lang'), 'pl');
 await at(e, 0);
 await e.getByLabel('Co jest w środku').fill('AAAA-BBBB');
 await e.getByLabel('Opakowanie').selectOption('scratch');
-await e.getByText('Zapisane w tej przeglądarce').waitFor({ state: 'attached' });
+await e.locator('.mark:not(.due)', { hasText: 'Zapisane w tej przeglądarce' }).waitFor({ state: 'attached' });
 await e.reload();
 await e.getByRole('heading', { name: 'Zrób prezent' }).waitFor();
 await at(e, 5);
@@ -74,15 +74,17 @@ assert.deepEqual(await english(e), []);
 await fits(e, 'the list of games');
 await e.screenshot({ path: tmp + '/pl-player.png', fullPage: true });
 const n = await e.locator('.game').count();
-assert.equal(n, 38);
+assert.equal(n, 40);
 for (let i = 0; i < n; i++) {
   const name = await e.locator('.game b').nth(i).innerText();
   await e.locator('.game').nth(i).click();
   await e.locator('.card').waitFor();
   const hint = e.getByRole('button', { name: /^Podpowiedź/ });
   if (await hint.count()) await hint.click();
+  // A hint about an English question is in English.
+  const tip = (await e.locator('.tip').allInnerTexts()).join('\n');
   assert.deepEqual(
-    (await english(e)).filter((s) => !s.startsWith('💡')),
+    (await english(e)).filter((s) => !tip.includes(s.trim())),
     [],
     name,
   );

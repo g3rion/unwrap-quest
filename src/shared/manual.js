@@ -12,7 +12,7 @@ export const GIVER = [
   ],
   [
     '1. Rewards',
-    'Add one reward or several: a code, a letter, a link, a file, your own voice or a coupon for something you do for them. Set how many points each one needs. The slider sets how long it should take, and the points follow it. A reward can carry a message, and it can hide under a scratch card or in a box.',
+    'Add one reward or several: a code, a letter, a link, a file, your own voice or a coupon for something you do for them. Set how many points each one needs. The slider sets how long it should take, and the points follow it. A reward can carry a message, and it can be wrapped: under a scratch card, in a sealed envelope, in a chest with a lock and more. A code can also show itself sign by sign while the points come in.',
     'gift',
   ],
   [
@@ -22,7 +22,7 @@ export const GIVER = [
   ],
   [
     '3. Games',
-    'Take a ready-made set or tick the games yourself. Then choose what they like and how well they know it, so nobody gets questions about things they have never heard of. Some topics can be narrowed down, for example to one mythology or one series. If the gift is for a child, tick that at the top, and the games, the questions and the time follow.',
+    'Take a ready-made set or tick the games yourself. Then choose what they like and how well they know it, so nobody gets questions about things they have never heard of. Some topics can be narrowed down, for example to one mythology or one series. If the gift is for a child, tick that at the top, and the games, the questions and the time follow. The games lie on a map or in tiles, and three quick locks can wait before the last reward.',
     'pad',
   ],
   [
@@ -81,7 +81,8 @@ export const PLAYER = [
   ],
 ];
 // One part at a time, with Next and Back, the arrow keys, a swipe or the dots. `start` is the label of the button that leads on.
-export const manual = (title, parts, start, go) => {
+// `extra` stands above the parts.
+export const manual = (title, parts, start, go, extra) => {
   let at = 0;
   const slides = parts.map(([a, b, i]) =>
       h('div', { className: 'slide' }, icon(i), h('h2', { textContent: tr(a) }), h('p', { textContent: tr(b) })),
@@ -119,6 +120,7 @@ export const manual = (title, parts, start, go) => {
       },
     },
     h('div', { className: 'top' }, h('h1', { textContent: title }), skip),
+    extra,
     h('div', { className: 'card slides' }, ...slides),
     h('div', { className: 'pager' }, prev, h('div', { className: 'dots' }, ...dots), next),
   );

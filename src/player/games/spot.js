@@ -1,12 +1,13 @@
+import { art } from '../../shared/art.js';
 import { tr } from '../../shared/i18n.js';
 import { h, rnd, shuffle } from '../../shared/dom.js';
 import { D } from '../state.js';
 import { fx, move } from '../fx.js';
 // Things that look alike. One stands in for the other in the second picture.
 const TWINS =
-  '🍎🍅 🍋🍐 🐶🐻 🐱🦊 🌲🌳 🌷🌹 🚗🚕 🚌🚎 ⚽🏀 🌙⭐ 🐟🐠 🦋🐝 🍪🍩 🎈🎀 ☂️⛱️ 🏠🏡 🐸🐢 🍒🍓 🔔🎁 🧢🎩 🥕🌶️ 🐷🐮 🌻🌼 🕯️💡'
-    .split(' ')
-    .map((p) => [...new Intl.Segmenter().segment(p)].map((s) => s.segment));
+  'Apple/Tomato,Lemon/Pear,Dog/Bear,Cat/Fox,Fir tree/Leafy tree,Tulip/Rose,Car/Taxi,Bus/Tram,Football/Basketball,Moon/Star,Fish/Dolphin,Butterfly/Bee,Biscuit/Doughnut,Balloon/Kite,Umbrella/Parasol,House/Cottage,Frog/Tortoise,Cherries/Strawberry,Bell/Present,Cap/Top hat,Carrot/Pepper,Pig/Cow,Sunflower/Flower,Candle/Light bulb'
+    .split(',')
+    .map((p) => p.split('/'));
 
 export default function spot(u) {
   const N = 5,
@@ -40,14 +41,20 @@ export default function spot(u) {
     const e = h(
       'div',
       { className: 'scene' },
-      ...bag.map((t, i) =>
-        h('button', {
-          type: 'button',
-          textContent: t[second && odd.has(i) ? 1 : 0],
-          ariaLabel: `${t[second && odd.has(i) ? 1 : 0]}, ${tr`row ${((i / W) | 0) + 1}, column ${(i % W) + 1}`}`,
-          onclick: () => pick(i),
-        }),
-      ),
+      ...bag.map((t, i) => {
+        const name = t[second && odd.has(i) ? 1 : 0],
+          b = h(
+            'button',
+            {
+              type: 'button',
+              ariaLabel: `${tr(name)}, ${tr`row ${((i / W) | 0) + 1}, column ${(i % W) + 1}`}`,
+              onclick: () => pick(i),
+            },
+            art(name),
+          );
+        b.dataset.pic = name;
+        return b;
+      }),
     );
     e.style.setProperty('--w', W);
     return e;

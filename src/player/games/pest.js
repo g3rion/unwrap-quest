@@ -1,3 +1,4 @@
+import { art } from '../../shared/art.js';
 import { tr } from '../../shared/i18n.js';
 import { h, rnd } from '../../shared/dom.js';
 import { D } from '../state.js';
@@ -6,7 +7,7 @@ import { later, now } from '../loop.js';
 
 export default function pest(u) {
   const cells = Array.from({ length: 12 }, () => h('button', { type: 'button' })),
-    BAD = ['🦎', '🪲', '👾', '🦀'],
+    BAD = ['Lizard', 'Beetle', 'Alien', 'Crab'],
     SEC = 28,
     // How long a monster stays and how soon the next one comes, in ms, at the start and by how much less at the end;
     // how many of ten are presents, and what hitting one costs.
@@ -29,11 +30,11 @@ export default function pest(u) {
       if (k === 1) {
         hitn++;
         fx('tick');
-        c.textContent = '💥';
+        c.replaceChildren(art('Bang'));
       } else {
         slip++;
         fx('bad');
-        c.textContent = '💔';
+        c.replaceChildren(art('Broken heart'));
       }
       move(c, [{ transform: 'scale(1.35) rotate(8deg)' }, { transform: 'none' }], 200);
       up();
@@ -57,7 +58,7 @@ export default function pest(u) {
         good = rnd(10) >= gifts;
       c.k = good ? 1 : 2;
       if (good) shown++;
-      c.textContent = good ? BAD[rnd(4)] : '🎁';
+      c.replaceChildren(art(good ? BAD[rnd(4)] : 'Present'));
       move(c, [{ transform: 'translateY(18px) scale(.5)' }, { transform: 'none' }], 130);
       c.t = setTimeout(
         () => {

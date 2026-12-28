@@ -1,3 +1,4 @@
+import { art } from '../../shared/art.js';
 import { tr } from '../../shared/i18n.js';
 import { h, btn, rnd } from '../../shared/dom.js';
 import { D } from '../state.js';
@@ -5,7 +6,7 @@ import { later, setKeys } from '../loop.js';
 import { move as animate, fx } from '../fx.js';
 const N = 13,
   GOAL = 12,
-  FOOD = ['🍎', '🍓', '🍒', '🍇', '🍊'];
+  FOOD = ['Apple', 'Strawberry', 'Cherries', 'Grapes', 'Orange'];
 
 export default function snake(u) {
   const speed = { easy: 210, hard: 120 }[D.level] || 160;
@@ -23,7 +24,11 @@ export default function snake(u) {
     cells.forEach((c, i) => {
       const k = body.indexOf(i);
       c.className = k === 0 ? 'head' : k > 0 ? 'on' : '';
-      c.textContent = i === food[0] ? food[1] : '';
+      const pic = i === food[0] ? food[1] : '';
+      if ((c.dataset.pic || '') !== pic) {
+        c.replaceChildren(...(pic ? [art(pic)] : []));
+        c.dataset.pic = pic;
+      }
     });
     info.textContent = tr`Eaten: ${ate} of ${GOAL}. Lives: ${lives}.`;
   };

@@ -1,15 +1,28 @@
-import words from '../../data/words.txt';
-import flags from '../../data/flags.json';
 import places from '../../data/places.json';
-import { questionsOf, listsIn } from '../shared/content.js';
+import { questionsOf } from '../shared/content.js';
 import { restOf } from '../shared/games.js';
 import { norm } from '../shared/text.js';
 import { shuffle, rnd } from '../shared/dom.js';
 import { shapes, spots, KNOWN } from './map.js';
 
-// D is the open gift, P its questions, S the player's progress, W every word the games know.
-export let D, P, S, W;
-let slot = null;
+// D is the open gift, P its questions, S the player's progress.
+export let D, P, S;
+let slot = null,
+  // What load() brings
+  words = '',
+  polish = '',
+  flags = [],
+  dict = null;
+// The dictionary and the flags are big, so the page with the games comes first and they follow. A game waits for them.
+export const loaded = () => !!words && (!inPolish() || !!polish);
+export async function load() {
+  const jobs = [];
+  if (!words) jobs.push(import('./big.js').then((m) => ({ words, flags } = m)));
+  if (inPolish() && !polish) jobs.push(import('./big-pl.js').then((m) => (polish = m.words)));
+  await Promise.all(jobs);
+  if (P) P.flags = flags;
+  dict = null;
+}
 const fresh = () => ({ run: Date.now() + Math.random(), found: {}, best: {}, plays: {}, used: {}, wait: {} });
 
 export function open(gift, { preview = false } = {}) {
@@ -35,8 +48,13 @@ export function open(gift, { preview = false } = {}) {
   const first = !S;
   S = { ...fresh(), ...S };
   if (first) save();
-  W = new Set(words.split('\n'));
-  if (inPolish()) for (const w of listsIn('pl').words?.split('\n') || []) W.add(w);
+  dict = null;
+  load().catch(() => {});
+}
+// Every word the games know: the dictionary, and whatever the questions of this gift are about
+function dictionary() {
+  const all = new Set(words.split('\n'));
+  if (inPolish()) for (const w of polish.split('\n')) all.add(w);
   JSON.stringify([
     P.wordle,
     P.dive,
@@ -51,7 +69,8 @@ export function open(gift, { preview = false } = {}) {
     Object.keys(places),
   ])
     .split(/[^\p{L}\p{N}]+/u)
-    .forEach((w) => W.add(norm(w)));
+    .forEach((w) => all.add(norm(w)));
+  return all;
 }
 // The gift can be open in two tabs. Before writing, take in what the other tab has earned: the better score wins.
 // `run` changes when someone starts over, and then the newer run counts.
@@ -115,6 +134,7 @@ export const opened = (rewards) => {
 };
 // Are the questions in Polish?
 export const inPolish = () => D?.ask === 'pl';
+export const W = { has: (w) => (dict ||= dictionary()).has(w) };
 export const known = (w) => W.has(norm(w));
 // Phrases pass if one real word is in there. Words longer than the list covers get the benefit of the doubt.
 export const sensible = (g) =>

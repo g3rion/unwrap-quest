@@ -1,3 +1,4 @@
+import { art } from '../../shared/art.js';
 import { tr } from '../../shared/i18n.js';
 import { h, btn } from '../../shared/dom.js';
 import levels from '../../../data/parking.txt';
@@ -97,8 +98,8 @@ export default function parking(u) {
     const e = h('button', {
       type: 'button',
       className: 'car' + (i ? '' : ' mine'),
-      textContent: i ? '' : '🎁',
     });
+    if (!i) e.append(art('Present'));
     if (i) e.style.background = COLOURS[(i - 1) % COLOURS.length];
     let start = null,
       reach,

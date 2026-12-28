@@ -1,12 +1,13 @@
 import { tr } from '../shared/i18n.js';
 import { h, rnd, btn } from '../shared/dom.js';
+import { icon } from '../shared/icons.js';
 import { S, save } from './state.js';
 // Small sounds, confetti and number tweens. Motion is skipped when the system asks for less.
 export const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 export const move = (e, f, o) => (calm ? null : e.animate(f, o));
 // The pieces of a board, whatever the game.
 const PIECES =
-  '.wrow, .cable button, .chess img, .sudoku button, .car, .glass, .mines button, .pairs button, .picross button, .search button, .pad, .scene button, .merge div, .pest button, .jig button, .disc button, .tiles button, .sort > div, .opts button, .mem button, .vs > div, .eq i, .kb > div, .digits button, button.ball';
+  '.wrow, .cable button, .chess img, .sudoku button, .car, .glass, .mines button, .pairs button, .picross button, .search button, .pad, .scene button, .merge div, .pest button, .jig button, .nine button, .disc button, .tiles button, .sort > div, .opts button, .mem button, .vs > div, .eq i, .kb > div, .digits button, button.ball';
 // They come in one after another, and all are there in under half a second.
 export const deal = (root) => {
   if (calm) return;
@@ -119,7 +120,7 @@ export const soundBtn = () => {
       { className: 'snd' },
     ),
     set = () => {
-      b.textContent = S.mute ? '🔇' : '🔊';
+      b.replaceChildren(icon(S.mute ? 'silent' : 'loud'));
       b.setAttribute('aria-label', S.mute ? tr('Turn sounds on') : tr('Turn sounds off'));
     };
   set();

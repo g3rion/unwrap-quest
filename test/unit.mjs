@@ -1,4 +1,11 @@
+import { SAMPLES, like } from '../src/creator/samples.js';
+import { ART } from '../src/shared/art.js';
+import { stops, winding, along, reached } from '../src/player/way.js';
+import { peek, slow } from '../src/player/peek.js';
 // node test/unit.mjs
+import { crossing } from '../src/player/crossing.js';
+import { COURSES, mirrored } from '../src/player/golf-rules.js';
+import { golfer } from './golfer.js';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { suggest } from '../src/creator/analyze.js';
@@ -402,6 +409,14 @@ for (const topic of Object.keys(TOPICS)) {
 await ready('pl');
 {
   const lists = listsIn('pl');
+  // The crossword asks for a word by its hint, so every word has one.
+  for (const l of [DEFAULTS, lists])
+    assert.deepEqual(
+      parse('wordle', l.wordle)
+        .entries.filter((e) => !e.hint)
+        .map((e) => e.w),
+      [],
+    );
   for (const id of Object.keys(FMT)) assert.deepEqual(parse(id, lists[id]).errors, [], 'pl/' + id);
   for (const id of ['wordle', 'dive', 'groups', 'ranks', 'emoji', 'clues', 'quick', 'pixel'])
     assert.notEqual(lists[id], DEFAULTS[id], id);
@@ -432,6 +447,7 @@ await ready('pl');
 }
 // Polish answers: no Polish letters needed, any ending, and the plain word for a longer one
 state.open({ id: 'p', topics: ['general'], games: [], rewards: [], ask: 'pl' }, { preview: true });
+await state.load();
 {
   const l = [['kot'], ['pies'], ['żółw'], ['ser', 'mozzarella'], ['sowa']];
   for (const [g, n] of [
@@ -529,7 +545,7 @@ for (let n = 1; n <= ids.length; n++)
   const st = fresh();
   setLang('en');
   tune(st);
-  assert.equal(st.rewards[0].need, 1350);
+  assert.equal(st.rewards[0].need, 1400);
   st.off = ids.slice(20);
   setLang('en');
   tune(st);
@@ -614,6 +630,17 @@ for (const x of [
   ],
 ])
   all.add(x);
+for (const s of Object.values(SAMPLES))
+  for (const x of [
+    s.name,
+    s.about,
+    s.title,
+    s.intro,
+    s.finale,
+    ...s.rewards.map((r) => r.name),
+    ...s.inside.map((r) => r.text).filter((t) => t && !t.startsWith('DEMO')),
+  ])
+    all.add(x);
 // The same in both languages
 for (const x of ['ROT13', 'Base64']) all.delete(x);
 assert.deepEqual(
@@ -622,7 +649,7 @@ assert.deepEqual(
   'not translated',
 );
 assert.deepEqual(
-  Object.keys(pl).filter((k) => !all.has(k)),
+  Object.keys(pl).filter((k) => !all.has(k) && !(k in ART)),
   [],
   'no longer used',
 );
@@ -836,7 +863,7 @@ for (const l of ['en', 'pl'])
   delete old.had;
   old.off = ['snake'];
   const now = restored(JSON.parse(JSON.stringify(old)));
-  for (const id of ['place', 'outline', 'year', 'jigsaw', 'tower', 'common', 'know'])
+  for (const id of ['place', 'outline', 'year', 'jigsaw', 'tower', 'common', 'know', 'cross', 'golf'])
     assert.ok(now.off.includes(id), id);
   assert.ok(now.off.includes('snake') && !now.off.includes('pest'));
   now.off = [];
@@ -859,5 +886,124 @@ for (const l of ['en', 'pl'])
   assert.ok(toGift(st).games.includes('know') && toGift(st).photos.length === 1);
   st.off = ['jigsaw'];
   assert.ok(!('photos' in toGift(st)));
+}
+// Mini crossword: every word stands in the grid, touches another one, and nothing else can be read next to it.
+for (const list of [questionsFor(['general'], {}, [], {}, 'en'), questionsFor(['general'], {}, [], {}, 'pl')].map((x) =>
+  x.questions.wordle.map((e) => e.w).filter((w) => w.length < 10),
+))
+  for (let n = 0; n < 60; n++) {
+    const some = [...list].sort(() => Math.random() - 0.5).slice(0, 26),
+      c = crossing(some, 7, 9),
+      grid = Array.from({ length: c.h }, () => Array(c.w).fill(' '));
+    for (const p of c.words)
+      [...some[p.i]].forEach((l, k) => {
+        const [x, y] = p.down ? [p.x, p.y + k] : [p.x + k, p.y];
+        assert.ok([' ', l].includes(grid[y][x]));
+        grid[y][x] = l;
+      });
+    const rows = grid.map((r) => r.join('')),
+      cols = grid[0].map((_, x) => grid.map((r) => r[x]).join('')),
+      seen = [...rows, ...cols].flatMap((r) => r.split(/ +/)).filter((w) => w.length > 1);
+    assert.ok(c.words.length >= 5 && c.w <= 9 && c.h <= 9, `${c.words.length} words`);
+    assert.deepEqual(seen.sort(), c.words.map((p) => some[p.i]).sort());
+  }
+assert.equal(crossing(['kot'], 7, 9).words.length, 1);
+assert.equal(crossing([], 7, 9), null);
+// Mini golf: every hole can be played within its par, also in the mirror.
+for (const [i, c] of COURSES.flatMap((c) => [c, mirrored(c)]).entries()) {
+  const play = golfer(c);
+  let at = c.ball,
+    n = 1;
+  for (let r; (r = play(at)).end !== 'in' && n < 9; n++) at = r.at;
+  assert.ok(n <= c.par, `course ${i >> 1} takes ${n} strokes`);
+}
+// The map: every game and reward has a place, and the pin gets to a reward exactly with its points.
+for (const [games, needs] of [
+  [1, [10]],
+  [5, [100, 200]],
+  [43, [500, 900, 1300]],
+  [8, [300, 300, 100]],
+]) {
+  const order = stops(games, needs),
+    n = 6,
+    way = winding(order.length, n, 1000, 160, 90),
+    marks = order.flatMap((i, k) => (i < 0 ? [[needs[~i], way.until[k]]] : []));
+  assert.deepEqual([...order.filter((i) => i >= 0)], [...Array(games).keys()]);
+  assert.equal(order.filter((i) => i < 0).length, needs.length);
+  assert.ok(order.at(-1) < 0);
+  assert.equal(reached(marks, 0), 0);
+  for (const [p, l] of marks) assert.ok(reached(marks, p) >= l);
+  way.at.forEach(([x, y], i) => {
+    const [a, b] = along(way, way.until[i]);
+    assert.ok(Math.hypot(a - x, b - y) < 0.01);
+  });
+  for (const [x] of way.steps) assert.ok(x >= 0 && x <= 1000);
+}
+// A code that shows itself: dashes from the start, more with every point, the last sign never before the reward opens.
+{
+  const code = 'AB12-CD34-EF56',
+    at = (x) => peek(code, 'id', x);
+  assert.equal(at(0).filter(Boolean).join(''), '--');
+  let was = at(0);
+  for (let x = 0; x <= 1.2; x += 0.05) {
+    const now = at(x);
+    assert.ok(was.every((c, i) => c === null || now[i] === c));
+    assert.equal(now.at(-1), null);
+    was = now;
+  }
+  assert.equal(was.filter((c) => c === null).length, 1);
+  assert.ok(slow(code) && !slow('a\nb') && !slow('x'.repeat(80)));
+  const st = fresh();
+  Object.assign(st.rewards[0], { text: code, slow: true });
+  tune(st);
+  const g = toGift(st);
+  assert.ok(g.rewards[0].slow && g.map && g.final);
+  // Gifts from before stay in tiles and without the final challenge.
+  const old = JSON.parse(JSON.stringify(st));
+  delete old.view;
+  delete old.final;
+  assert.ok(!toGift(restored(old)).map && !toGift(restored(old)).final);
+}
+// Every picture named in the code is in art.js. (The dictionary itself is checked with the other texts.)
+for (const [f, re] of [
+  ['src/player/games/common.js', /const PICS =\s*'([^']+)'/],
+  ['src/player/games/pairs.js', /const PICS =\s*'([^']+)'/],
+  ['src/player/games/spot.js', /const TWINS =\s*'([^']+)'/],
+]) {
+  const names = re.exec(readFileSync(f, 'utf8'))[1].split(/[,/]/);
+  assert.deepEqual(
+    names.filter((n) => !(n in ART)),
+    [],
+    f,
+  );
+  assert.deepEqual(
+    names.filter((n) => !(n in pl)),
+    [],
+    f + ' in Polish',
+  );
+  if (f.includes('common')) assert.ok(new Set(names).size === names.length && names.length >= 57);
+}
+for (const f of readdirSync('src/player', { recursive: true }).filter((f) => f.endsWith('.js')))
+  for (const [, n] of readFileSync('src/player/' + f, 'utf8').matchAll(/\bart\('([^']+)'\)/g))
+    assert.ok(n in ART, f + ' ' + n);
+for (const [, list] of readFileSync('src/player/opening.js', 'utf8').matchAll(/out: \[([^\]]+)\]/g))
+  for (const [, n] of list.matchAll(/'([^']+)'/g)) assert.ok(n in ART, n);
+// Starting from a sample keeps what the giver has typed, and only the shape comes over.
+for (const id of Object.keys(SAMPLES)) {
+  const st = fresh();
+  st.rewards[0].text = 'MY-OWN-CODE';
+  st.who = 'Ola';
+  like(st, id);
+  assert.equal(st.rewards[0].text, 'MY-OWN-CODE');
+  assert.equal(st.who, 'Ola');
+  assert.equal(picked(st).length, 6, id);
+  assert.ok(!JSON.stringify(st.rewards).includes('DEMO') && !JSON.stringify(st.rewards).includes('example.com'));
+  const bare = fresh();
+  like(bare, id);
+  assert.deepEqual(
+    bare.rewards.map((r) => r.type),
+    SAMPLES[id].rewards.map((r) => r.type),
+  );
+  assert.ok(basics(bare).length, 'an empty one still has to be filled in');
 }
 console.log('unit tests passed');

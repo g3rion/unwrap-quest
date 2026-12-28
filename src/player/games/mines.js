@@ -1,3 +1,4 @@
+import { art, sign } from '../../shared/art.js';
 import { tr } from '../../shared/i18n.js';
 import { h, btn, shuffle } from '../../shared/dom.js';
 import { fx, move } from '../fx.js';
@@ -131,7 +132,7 @@ export default function mines(u) {
     if (open.size === SAFE) {
       // The mines that are left turn into flowers.
       for (const c of mine) {
-        cells[c].replaceChildren(h('span', { textContent: '🌼' }));
+        cells[c].replaceChildren(h('span', {}, art('Flower')));
         move(cells[c].firstChild, [{ scale: 0, rotate: '-90deg' }, { scale: 1.3, offset: 0.7 }, { scale: 1 }], {
           duration: 420,
           delay: 250 + far(i, c) * 60,
@@ -158,8 +159,9 @@ export default function mines(u) {
         k = o ? count(i) : 0,
         f = flags.has(i);
       c.className = o ? 'open n' + k : '';
-      const sign = String(all && mine.has(i) ? '💣' : o ? k || '' : f ? '🚩' : '');
-      if (c.textContent !== sign) c.replaceChildren(...(sign ? [h('span', { textContent: sign })] : []));
+      const mark = String(all && mine.has(i) ? 'Bomb' : o ? k || '' : f ? 'Flag' : '');
+      if ((c.dataset.sign || '') !== mark) c.replaceChildren(...(mark ? [h('span', {}, sign(mark))] : []));
+      c.dataset.sign = mark;
       c.setAttribute(
         'aria-label',
         tr`Row ${((i / W) | 0) + 1}, column ${(i % W) + 1}, ${o ? k + ' nearby' : f ? 'flagged' : 'closed'}`,
@@ -167,12 +169,14 @@ export default function mines(u) {
     });
     left.textContent = tr`${N - flags.size} mines left to flag`;
   };
+  const named = () => mode.replaceChildren(art('Flag'), ' ' + tr`Flag mode: ${marking ? 'on' : 'off'}`);
   const left = h('span', { className: 'mut' }),
-    mode = btn(tr('🚩 Flag mode: off'), () => {
+    mode = btn('', () => {
       marking = !marking;
-      mode.textContent = tr`🚩 Flag mode: ${marking ? 'on' : 'off'}`;
+      named();
       mode.setAttribute('aria-pressed', marking);
     });
+  named();
   u.body.append(
     h('p', {
       className: 'mut',

@@ -86,8 +86,8 @@ export function snap({ scene: name, season, time, w, h }) {
 }
 function size(first) {
   const { density: d } = stage;
-  stage.W = innerWidth;
-  stage.H = innerHeight;
+  stage.W = canvas.offsetWidth || innerWidth;
+  stage.H = canvas.offsetHeight || innerHeight;
   stage.phone = stage.W < 700;
   canvas.width = stage.W * d;
   canvas.height = stage.H * d;
@@ -241,6 +241,8 @@ const HANDLERS = {
     away = true;
   },
   resize() {
+    // On phones the bars of the browser come and go while scrolling. The canvas keeps its size then (see #live).
+    if (canvas.offsetWidth === stage.W && canvas.offsetHeight === stage.H) return measure();
     size();
     if (still || (home && stuck > 1)) draw(0.001);
   },

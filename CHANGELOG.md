@@ -2,6 +2,36 @@
 
 The number is in `package.json`, and the start page shows it.
 
+## 0.9
+
+The games lie on a map now, three locks wait before the last reward, and you can play a finished gift before you make your own.
+
+### New
+
+- **Finished gifts to try:** the creator starts with three of them, a game key, a trip with a coupon, and a letter with a picture. Play one before you fill in anything. **Make one like it** then gives your gift the same look, games and wrappings, and you put your own things inside.
+- **Map:** the games lie along a path through the landscape of the theme, and the rewards stand where the points for them are reached. A pin walks along as points come in. Every game can still be played at any time, in any order. **Show tiles** brings the old view back, and the creator picks which one comes first.
+- **Code sign by sign:** tick it at a reward with a code, and the code shows itself bit by bit while they collect points. The last sign comes only when the reward opens.
+- **Final challenge:** three locks before the last reward, each one a very short game. Nobody can lose there, and it can be skipped. You can turn it off in the step Games.
+- **Four wrappings:** a sealed envelope, a balloon to burst, a chest with a lock and a block of ice.
+- **Mini crossword:** seven words that cross each other, from the topics of the gift. In a Polish gift the words are Polish.
+- **Mini golf:** five holes out of 14, with walls, sand, water and slopes.
+
+### Changed
+
+- **Own pictures instead of emoji:** 139 of them, drawn for the app, so Shared picture, Pairs, Spot the difference and the others look the same on every phone.
+- **Words for children** all have a hint now, 140 of them, written simply. The crossword uses them as clues.
+- **Loading:** the start page fetches about a seventh of what it did, and the creator less than a third. The dictionary and the flags come while they look around.
+- **43 games** in all. The two new ones don't join a gift you've already made, but you can tick them there.
+- **Gifts made before** keep their tiles and have no final challenge. You can turn both on in the step Games.
+
+### Fixed
+
+- **Android:** the background no longer jumps or starts over when the browser hides or shows its bar.
+- **Creator in dark looks:** quiet buttons such as **Set everything myself** and the small texts next to them are easy to read, in every look.
+- **Saving in the creator:** what you typed last is kept even if you close or reload the page right away. Firefox could lose it.
+- **Text over the landscape** on the page with the games stands out from what is behind it.
+- **Wrapping** in the creator has its frame back.
+
 ## 0.8
 
 More ways to send a gift, three new things to put into one, and word back from the person who got it.

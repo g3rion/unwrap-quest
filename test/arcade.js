@@ -9,6 +9,7 @@ import { norm } from '../src/shared/text.js';
 import { solve } from '../src/player/sudoku-grid.js';
 import { solve as pouring } from '../src/player/pour-rules.js';
 import { board } from '../src/player/chess-rules.js';
+import { golfer } from './golfer.js';
 import { shift } from '../src/player/push.js';
 import chess from '../data/chess.txt';
 import { outline } from '../src/player/map.js';
@@ -279,7 +280,7 @@ const ROBOTS = {
             : (shut.find((j) => know[j] && mate(j) !== undefined) ?? shut.find((j) => !know[j]));
       if (i === undefined) return;
       c[i].click();
-      know[i] = c[i].textContent;
+      know[i] = c[i].dataset.pic;
       if (first === null) first = i;
       else {
         first = null;
@@ -428,7 +429,7 @@ const ROBOTS = {
       const c = $$('.snake i'),
         at = (f) => c.findIndex(f),
         head = at((e) => e.className === 'head'),
-        food = at((e) => e.textContent);
+        food = at((e) => e.firstChild);
       if (head < 0 || food < 0) return;
       const N = 13,
         seen = new Map([[head, null]]),
@@ -478,7 +479,7 @@ const ROBOTS = {
   },
   spot: () => () => {
     const [a, b] = $$('.scene').map((s) => [...s.children]);
-    b.find((x, i) => x.textContent !== a[i].textContent && !x.classList.contains('hit'))?.click();
+    b.find((x, i) => x.dataset.pic !== a[i].dataset.pic && !x.classList.contains('hit'))?.click();
   },
   know: () => () => {
     const q = state.P.know.find((q) => q.q === $('.card h3').textContent);
@@ -520,9 +521,27 @@ const ROBOTS = {
       [below, box] = all.slice(-2);
     if (Math.abs(below - box) < 1) $('.tower').dispatchEvent(new PointerEvent('pointerdown', { button: 0 }));
   },
+  cross: () => () => {
+    const clue = $('.clue').textContent,
+      p = state.P.wordle.find((x) => clue.endsWith(` ${x.hint} (${x.w.length})`));
+    const e = $('.cross input');
+    e.value = p.w;
+    e.dispatchEvent(new Event('input'));
+  },
+  golf: () => {
+    let c, play;
+    return () => {
+      const g = $('.golf');
+      if ($('.golf .ball').getAttribute('transform') !== still)
+        return void (still = $('.golf .ball').getAttribute('transform'));
+      if (g.course !== c) play = golfer((c = g.course));
+      const r = play(still.match(/[\d.]+/g).map(Number));
+      g.hit(r.angle, r.power);
+    };
+  },
   common: () => () => {
     const [a, b] = $$('.disc').map((d) => [...d.children]);
-    if (!$('.disc .hit')) a.find((x) => b.some((y) => y.textContent === x.textContent)).click();
+    if (!$('.disc .hit')) a.find((x) => b.some((y) => y.dataset.pic === x.dataset.pic)).click();
   },
   pest: () => () =>
     $$('.pest button')
@@ -530,6 +549,7 @@ const ROBOTS = {
       ?.dispatchEvent(new PointerEvent('pointerdown')),
 };
 let tried,
+  still,
   timer,
   expected,
   back = 0;
@@ -562,6 +582,7 @@ window.T = {
       },
       { preview: true },
     );
+    await state.load();
     state.S.mute = true;
   },
   robot: (id) => {

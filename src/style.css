@@ -14,7 +14,7 @@
   --deep: #0d1715;
   --cover: #22332d;
   --bad: #ff8c9b;
-  color-scheme: dark;
+  color-scheme: only dark;
 }
 * {
   box-sizing: border-box;
@@ -899,20 +899,20 @@ button:active:not(:disabled) {
   border-radius: 6px;
   overflow: hidden;
 }
-.cable svg {
+.cable button > svg {
   display: block;
   width: 100%;
   height: 100%;
   transition: transform 0.16s;
 }
-.cable path {
+.cable button > svg path {
   fill: none;
   stroke: #5b7168;
   stroke-width: 7;
   stroke-linecap: round;
   transition: stroke 0.2s;
 }
-.cable .hot path {
+.cable .hot > svg path {
   stroke: var(--hot);
 }
 .cable .hot {
@@ -1030,7 +1030,7 @@ button:active:not(:disabled) {
 .quiet {
   background: none;
   border-color: transparent;
-  color: var(--mut);
+  color: color-mix(in srgb, var(--ink) 80%, var(--mut));
   font-weight: 400;
 }
 section {
@@ -1189,11 +1189,13 @@ details > div {
 .msg {
   white-space: pre-wrap;
 }
+/* What lies behind the page is as high as the window without its bars. On phones the bars come and go while scrolling, and
+   the picture has to stay where it is. */
 #fall {
   position: fixed;
-  inset: 0;
+  inset: 0 0 auto;
   width: 100%;
-  height: 100%;
+  height: 100vh;
   pointer-events: none;
 }
 
@@ -1206,7 +1208,7 @@ details > div {
   --cover: #3b2850;
 }
 [data-theme='paper'] {
-  color-scheme: light;
+  color-scheme: only light;
   --bg: #f6f3ec;
   --card: #fffdf8;
   --up: #ece7db;
@@ -2433,7 +2435,7 @@ details > div {
   font-size: 36px;
   line-height: 1;
 }
-.cable.garden .hot path {
+.cable.garden .hot > svg path {
   stroke: #5db8f0;
 }
 .cable.garden .hot {
@@ -2460,7 +2462,8 @@ dialog::backdrop {
 /* The wait before the opening date. --g is how much of the glass has gone. */
 .wall {
   position: fixed;
-  inset: 0;
+  inset: 0 0 auto;
+  height: 100vh;
   overflow: hidden;
   background: var(--bg);
 }
@@ -2541,7 +2544,7 @@ dialog::backdrop {
 }
 .waiting #app {
   min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -2601,7 +2604,8 @@ html {
 }
 .place {
   position: fixed;
-  inset: 0;
+  inset: 0 0 auto;
+  height: 100vh;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
@@ -2636,49 +2640,49 @@ html {
   width: clamp(150px, 17vw, 400px);
   filter: drop-shadow(0 0 50px color-mix(in srgb, var(--hot) 40%, transparent));
 }
-.place .a {
+:is(.place, .scenic) .a {
   fill: var(--a);
 }
-.place .b {
+:is(.place, .scenic) .b {
   fill: var(--b);
 }
-.place .c {
+:is(.place, .scenic) .c {
   fill: var(--c);
 }
-.place .disc {
+:is(.place, .scenic) .disc {
   fill: color-mix(in srgb, var(--hot) 62%, var(--bg));
 }
-.place .hole {
+:is(.place, .scenic) .hole {
   fill: var(--bg);
 }
-.place .star {
+:is(.place, .scenic) .star {
   fill: var(--ink);
   opacity: 0.4;
 }
-.place .one {
+:is(.place, .scenic) .one {
   fill: color-mix(in srgb, var(--one) 55%, var(--bg));
 }
-.place .two {
+:is(.place, .scenic) .two {
   fill: color-mix(in srgb, var(--two) 55%, var(--bg));
 }
-.place .three {
+:is(.place, .scenic) .three {
   fill: color-mix(in srgb, var(--three) 55%, var(--bg));
 }
-.place .pale {
+:is(.place, .scenic) .pale {
   fill: color-mix(in srgb, var(--ink) 55%, var(--bg));
 }
-.place .glow {
+:is(.place, .scenic) .glow {
   opacity: 1;
   fill: color-mix(in srgb, var(--hot) 85%, var(--bg));
 }
-.place .string,
-.place .grid path {
+:is(.place, .scenic) .string,
+:is(.place, .scenic) .grid path {
   fill: none;
   stroke: color-mix(in srgb, var(--hot) 36%, var(--bg));
   stroke-width: 2;
 }
-.place .ray,
-.place .beam {
+:is(.place, .scenic) .ray,
+:is(.place, .scenic) .beam {
   fill: var(--hot);
   opacity: 0.1;
 }
@@ -3323,6 +3327,7 @@ h2 .ic {
   overflow: hidden;
 }
 .mini .place {
+  height: 100%;
   position: absolute;
   transition: scale 0.5s cubic-bezier(0.2, 0.8, 0.3, 1);
 }
@@ -3943,10 +3948,10 @@ textarea.short {
 /* The living picture behind the start page, see src/start */
 #live {
   position: fixed;
-  inset: 0;
+  inset: 0 0 auto;
   z-index: -1;
   width: 100%;
-  height: 100%;
+  height: 100vh;
   pointer-events: none;
 }
 /* Behind the glass of a gift with an opening date */
@@ -4487,21 +4492,21 @@ a.save {
 .place svg {
   overflow: visible;
 }
-.place [data-act] {
+:is(.place, .scenic) [data-act] {
   transform-box: fill-box;
   transform-origin: 50% 100%;
 }
-.place .near {
+:is(.place, .scenic) .near {
   filter: brightness(1.22);
 }
 html.reach,
 html.reach body {
   cursor: pointer;
 }
-.place .glow {
+:is(.place, .scenic) .glow {
   transition: opacity 0.25s;
 }
-.place .glow.off {
+:is(.place, .scenic) .glow.off {
   opacity: 0.12;
 }
 .place .bit {
@@ -4705,4 +4710,895 @@ html.reach body {
   background: var(--up);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+/* Mini crossword */
+.cross {
+  position: relative;
+  display: grid;
+  gap: 3px;
+  width: min(100%, calc(var(--w) * 46px));
+  margin: 0 auto;
+  grid-template-columns: repeat(var(--w), 1fr);
+}
+.cross > span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 5px;
+  background: #f4f1e8;
+  color: #1b1a17;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.cross > span b {
+  font-size: clamp(15px, 5vw, 23px);
+  text-transform: uppercase;
+}
+.cross > span i {
+  position: absolute;
+  left: 3px;
+  top: 1px;
+  font: 600 10px/1.2 sans-serif;
+  opacity: 0.65;
+}
+.cross > .on {
+  background: #ffe6a6;
+}
+.cross > .here {
+  background: #ffc94d;
+  box-shadow: 0 0 0 2px var(--ink);
+  z-index: 1;
+}
+.cross > .bad b {
+  color: #c02c3a;
+}
+.cross > .ok {
+  background: #a9e2bd;
+}
+.cross > input {
+  /* Big enough letters, or a phone zooms in. */
+  z-index: 2;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: transparent;
+  caret-color: transparent;
+  font-size: 16px;
+  opacity: 0;
+  pointer-events: none;
+}
+.clue {
+  min-height: 3em;
+  margin: 0 0 10px;
+}
+.clues {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 6px 22px;
+  text-align: left;
+}
+.clues h3 {
+  margin: 6px 0;
+  font-size: 16px;
+}
+.clues .hinted {
+  display: block;
+  width: 100%;
+  margin: 0 0 4px;
+  padding: 6px 10px;
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+  font-weight: 400;
+  font-size: 15px;
+  text-align: left;
+  white-space: normal;
+}
+.clues .on {
+  border-color: var(--hot);
+}
+.clues .done {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+/* Mini golf */
+.golf {
+  width: min(100%, 46vh, 420px);
+  margin: 0 auto 10px;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  outline: none;
+}
+.golf svg {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+}
+.golf .edge {
+  fill: #8a5a34;
+}
+.golf .lawn {
+  fill: #3d9455;
+}
+.golf .mown {
+  fill: #fff;
+  opacity: 0.055;
+}
+.golf .hill {
+  fill: #58ad63;
+}
+.golf .arrows path {
+  fill: none;
+  stroke: #d8f3c8;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+.golf .sand {
+  fill: #ecd59a;
+}
+.golf .water {
+  fill: #4aa3dc;
+}
+.golf .wall {
+  fill: #a86f41;
+  stroke: #6e4526;
+  stroke-width: 1;
+}
+.golf .post {
+  fill: #e4584f;
+  stroke: #fff;
+  stroke-width: 1.6;
+}
+.golf .hole {
+  fill: #10241a;
+}
+.golf .flag path {
+  fill: none;
+  stroke: #f6f6f0;
+  stroke-width: 1.1;
+}
+.golf .flag .cloth {
+  fill: var(--hot);
+  stroke: none;
+}
+.golf .ball circle {
+  fill: #fff;
+  stroke: #0004;
+  stroke-width: 0.6;
+}
+.golf .aim path {
+  fill: none;
+  stroke: inherit;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.golf .aim path:first-child {
+  stroke-dasharray: 0.1 4;
+  stroke-width: 2.2;
+}
+
+/* Wrappings */
+.parcel {
+  display: block;
+  width: min(230px, 70vw);
+  margin: 0 auto;
+  padding: 6px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.parcel svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.parcel path,
+.parcel g {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.envelope .in {
+  fill: #cdb991;
+}
+.envelope .sheet rect {
+  fill: #fffdf6;
+}
+.envelope .sheet path {
+  fill: none;
+  stroke: #cfc8b8;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.envelope .front {
+  fill: #f3e6cb;
+}
+.envelope .fold {
+  fill: none;
+  stroke: #d9c7a0;
+  stroke-width: 2;
+}
+.envelope .flap {
+  fill: #e8d6b1;
+  stroke: #cbb78d;
+  stroke-width: 1.5;
+}
+.envelope .flap {
+  transform-origin: top;
+  transition: transform 0.45s ease-in-out 0.15s;
+}
+.envelope .sheet {
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) 0.6s;
+}
+.envelope .half {
+  fill: #b8373f;
+  stroke: #8d2430;
+  stroke-width: 1.5;
+  transition: translate 0.2s;
+}
+.envelope.split .half:first-child {
+  translate: -3px 1px;
+}
+.envelope.split .half:last-child {
+  translate: 3px -1px;
+}
+.envelope.open .flap {
+  transform: scaleY(-1);
+}
+.envelope.open .sheet {
+  transform: translateY(-46px);
+}
+.balloon .string {
+  fill: none;
+  stroke: var(--mut);
+  stroke-width: 2;
+}
+.balloon .tag rect {
+  fill: var(--hot);
+}
+.balloon .tag path {
+  fill: none;
+  stroke: #fff9;
+  stroke-width: 4;
+}
+.balloon .shard {
+  fill: #e8506a;
+  stroke: #e8506a;
+  stroke-width: 0.8;
+}
+.balloon .shine {
+  fill: none;
+  stroke: #ffc3cc;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.balloon .air {
+  transform-origin: bottom;
+  transition: scale 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.balloon svg {
+  animation: bob 3.4s ease-in-out infinite alternate;
+}
+.balloon.gone .shine,
+.balloon.gone .string,
+.ice.gone .shine,
+.ice.gone .cracks {
+  opacity: 0;
+}
+@keyframes bob {
+  from {
+    transform: translateY(4px) rotate(-2deg);
+  }
+  to {
+    transform: translateY(-5px) rotate(2deg);
+  }
+}
+.chested {
+  position: relative;
+  max-width: 260px;
+  margin: 0 auto 10px;
+}
+.chest .wood {
+  fill: #94592c;
+  stroke: #6b3d1b;
+  stroke-width: 2;
+}
+.chest .iron {
+  fill: #59616f;
+}
+.chest .gold {
+  fill: #ffdf7a;
+}
+.chest .lid {
+  transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.chest.open .lid {
+  transform: translateY(-34px) rotate(-7deg);
+}
+.chested .lock {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  translate: -50% 0;
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 10px;
+  background: #d9a93a;
+  box-shadow: 0 3px 10px #0006;
+  perspective: 200px;
+  transition:
+    transform 0.4s ease-in,
+    opacity 0.4s;
+}
+.chested .off {
+  transform: translateY(50px) rotate(14deg);
+  opacity: 0;
+}
+.chested .wheel {
+  width: 38px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: #fff8e4;
+  color: #2b2110;
+  font-size: 21px;
+  box-shadow: inset 0 0 0 1px #0002;
+}
+.chested .code {
+  margin: 4px 0 0;
+}
+.chested .code span {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 4px;
+  background: #f3e6cb;
+  color: #3a2a12;
+  font-size: 20px;
+  rotate: -2deg;
+}
+.ice .pool {
+  fill: #8fd3f5;
+  opacity: 0.35;
+}
+.ice .gift rect {
+  fill: #e8506a;
+}
+.ice .gift path {
+  fill: none;
+  stroke: #ffd166;
+  stroke-width: 5;
+}
+.ice .shard {
+  fill: #bfe8fb;
+  stroke: #e9f8ff;
+  stroke-width: 0.8;
+  opacity: 0.62;
+}
+.ice .shard:nth-of-type(odd) {
+  fill: #9bd6f3;
+}
+.ice .shine {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.ice .cracks path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: reduce) {
+  .parcel *,
+  .chested * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* The map */
+.place.front {
+  z-index: 6;
+}
+.trail {
+  position: relative;
+  margin: 8px 0 0;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--b);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.trail > .path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.trail .a {
+  fill: var(--a);
+}
+.trail .b {
+  fill: var(--b);
+}
+.path :is(.edge, .lane, .done) {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.path .edge {
+  stroke: color-mix(in srgb, var(--deep) 70%, transparent);
+  stroke-width: 26;
+}
+.path .lane {
+  stroke: color-mix(in srgb, var(--ink) 34%, var(--a));
+  stroke-width: 16;
+}
+.path .done {
+  stroke: var(--hot);
+  stroke-width: 9;
+}
+.scenic {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.scenic svg {
+  position: absolute;
+  overflow: visible;
+  translate: -50% -100%;
+}
+.scenic .c {
+  fill: color-mix(in srgb, var(--c) 82%, var(--ink));
+}
+.trail .game,
+.trail .stop {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 3px;
+  width: var(--at);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  translate: -50% -36px;
+  overflow: visible;
+}
+.trail .game .ic,
+.trail .stop i {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 72px;
+  height: 72px;
+  border: 6px solid transparent;
+  border-radius: 50%;
+  background:
+    linear-gradient(170deg, var(--up), var(--card)) padding-box,
+    conic-gradient(var(--hot) calc(var(--p, 0) * 360deg), var(--line) 0) border-box;
+  box-shadow: 0 5px 0 var(--edge);
+  font-size: 34px;
+  transition: transform 0.15s;
+}
+.trail .game .ic svg {
+  width: 34px;
+  height: 34px;
+}
+.trail .game b,
+.trail .stop b {
+  max-width: 100%;
+  margin-top: 7px;
+  padding: 1px 8px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  font-size: 15px;
+  line-height: 1.25;
+}
+.trail .game .d,
+.trail .game::after {
+  display: none;
+}
+.trail .game .pt {
+  top: -7px;
+  right: calc(50% - 46px);
+  min-width: 30px;
+  padding: 1px 6px;
+  border-radius: 12px;
+  background: var(--hot);
+  color: #231702;
+  font-size: 14px;
+}
+.trail .game .pt:empty {
+  display: none;
+}
+.trail .game:hover:not(:disabled) .ic,
+.trail .stop:hover i {
+  transform: translateY(-3px) scale(1.05);
+}
+.trail .game:active:not(:disabled) .ic {
+  transform: translateY(3px);
+}
+.trail .game:disabled > :not(.pt) {
+  opacity: 1;
+}
+.trail .game:disabled :is(.ic svg, b) {
+  opacity: 0.45;
+}
+.trail .game:disabled .pt {
+  background: var(--up);
+  color: var(--ink);
+}
+.trail .game.lit {
+  box-shadow: none;
+}
+.trail .game.lit .ic {
+  box-shadow:
+    0 0 0 4px var(--hot),
+    0 0 26px var(--hot);
+}
+.trail .stop {
+  z-index: 2;
+}
+.trail .stop i {
+  border-radius: 20px;
+  border: 3px solid var(--hot);
+  background: var(--card);
+  font-style: normal;
+  font-size: 38px;
+}
+.trail .stop b {
+  background: var(--hot);
+  color: #231702;
+}
+.trail .stop small {
+  padding: 0 7px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  color: var(--ink);
+}
+.trail .stop.got i {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+.trail .stop.ready i {
+  animation: call 1.1s ease-in-out infinite alternate;
+}
+.pin {
+  position: absolute;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  margin: -44px 0 0 -17px;
+  display: grid;
+  place-items: center;
+  border: 3px solid #fff;
+  border-radius: 50% 50% 50% 4px;
+  rotate: -45deg;
+  background: var(--red);
+  color: #fff;
+  box-shadow: -3px 4px 8px #0005;
+  pointer-events: none;
+}
+.pin b {
+  rotate: 45deg;
+  font-size: 16px;
+  line-height: 1;
+}
+.any {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+@media (max-width: 560px) {
+  .trail .game .ic,
+  .trail .stop i {
+    width: 62px;
+    height: 62px;
+  }
+  .trail .game b,
+  .trail .stop b {
+    font-size: 13px;
+    padding: 1px 5px;
+  }
+}
+
+/* A code that shows itself sign by sign */
+.peek {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin: 12px 0 4px;
+}
+.peek u {
+  display: flex;
+  gap: 4px;
+  text-decoration: none;
+}
+.key .peek span {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 36px;
+  border-radius: 6px;
+  background: var(--deep);
+  color: var(--ink);
+  font-size: 19px;
+  user-select: none;
+}
+.key .peek .hid {
+  background: var(--up);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.key .peek .sep {
+  width: 12px;
+  background: none;
+}
+.peek .new {
+  animation: turn 0.7s 1.1s cubic-bezier(0.3, 1.3, 0.5, 1) backwards;
+}
+@keyframes turn {
+  from {
+    transform: rotateX(90deg);
+    background: var(--hot);
+  }
+}
+/* The final challenge */
+.final {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.final h2 {
+  margin-bottom: 8px;
+}
+.final .row {
+  justify-content: center;
+}
+.locks {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 14px 0 6px;
+}
+.locks i {
+  font-size: 40px;
+  font-style: normal;
+  line-height: 1.1;
+}
+.locks .got {
+  filter: drop-shadow(0 0 10px var(--hot));
+}
+.lockbody {
+  min-height: 330px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.sparks {
+  position: relative;
+  width: 100%;
+  height: 270px;
+  border-radius: 16px;
+  background: var(--deep);
+  overflow: hidden;
+  touch-action: manipulation;
+}
+.sparks button {
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--hot) 45%, transparent), transparent 68%);
+  box-shadow: none;
+  color: var(--hot);
+  font-size: 32px;
+  animation: call 0.7s ease-in-out infinite alternate;
+}
+.nine {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: min(100%, 290px);
+}
+.nine button {
+  min-height: 78px;
+  font-size: 25px;
+}
+.nine .got {
+  background: color-mix(in srgb, var(--ok) 35%, var(--deep));
+  opacity: 0.55;
+}
+.dial {
+  width: 220px;
+  margin-bottom: 12px;
+}
+.dial circle,
+.dial path {
+  fill: none;
+  stroke: var(--up);
+  stroke-width: 20;
+}
+.dial .zone {
+  stroke: var(--hot);
+}
+.dial .hand {
+  stroke: var(--ink);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.dial .hub {
+  fill: var(--ink);
+  stroke: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sparks button,
+  .peek .new {
+    animation: none;
+  }
+}
+@media (max-width: 560px) {
+  .key .peek span {
+    width: 23px;
+    height: 32px;
+    font-size: 17px;
+  }
+  .key .peek .sep {
+    width: 8px;
+  }
+  .peek,
+  .peek u {
+    gap: 3px;
+  }
+}
+
+/* Text that lies right on the landscape: buttons get a ground of their own, and nothing is grey there. */
+:is(.walk, .maker, .hud) .quiet {
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  border-color: var(--line);
+  color: var(--ink);
+}
+[data-theme='paper'] .wish {
+  color: var(--soon);
+}
+.maker a {
+  color: var(--ink);
+}
+.what .ck {
+  margin: 10px 0 14px;
+}
+
+/* The app's own pictures, see art.js. They are as big as the text around them. */
+.art {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.2em;
+  pointer-events: none;
+}
+:is(.disc, .pairs, .scene, .pest, .snake, .mines, .car, .box, .locks, .road, .stop, .part, .bit) .art {
+  display: block;
+  margin: auto;
+}
+.disc button .art {
+  width: 1.2em;
+  height: 1.2em;
+}
+.tip .ic {
+  display: inline-block;
+  vertical-align: -0.2em;
+}
+.scene .art {
+  width: 1.55em;
+  height: 1.55em;
+}
+.snake .art {
+  width: 1.4em;
+  height: 1.4em;
+}
+.cable .art,
+.pairs .art,
+.pest .art {
+  width: 1.35em;
+  height: 1.35em;
+}
+
+/* Finished gifts to play before making one */
+.try h2 {
+  margin: 0 0 4px;
+  font-size: 21px;
+}
+.try > p {
+  margin: 0 0 14px;
+}
+.samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 12px;
+}
+.sample {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 2px 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--up);
+}
+.sample .art {
+  grid-row: 1 / 3;
+  width: 46px;
+  height: 46px;
+}
+.sample p {
+  margin: 0;
+  color: color-mix(in srgb, var(--ink) 75%, var(--mut));
+  font-size: 15px;
+  line-height: 1.4;
+}
+.sample button {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}
+.sample:not(.seen) button {
+  border-color: var(--hot);
+}
+.minute .ask h3 {
+  margin: 14px 0 6px;
+}
+
+.snd .ico {
+  width: 24px;
+  height: 24px;
+  background: none;
+}
+.snd .ico svg {
+  width: 100%;
+  fill: var(--ink);
+  filter: none;
+}
+.snd .ico .line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.sub .art {
+  width: 36px;
+  height: 36px;
+}
+/* The landscape shows between the cards. Words that stand right on it get a little of the ground around them. */
+#app > :is(h1, h2, p, .center) {
+  text-shadow:
+    0 0 6px var(--deep),
+    0 0 6px var(--deep),
+    0 0 14px var(--deep);
+}
+
+.mark {
+  transition: opacity 0.2s;
+}
+.mark.due {
+  opacity: 0.45;
 }

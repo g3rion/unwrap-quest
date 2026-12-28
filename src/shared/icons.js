@@ -5,6 +5,8 @@ import { lookOf, groupOf } from './games.js';
 export const ICON = {
   plus: '<path d="M26 8h12v18h18v12H38v18H26V38H8V26h18z"/>',
   pad: '<path d="M20 15h24c9 0 13 7 15 18 2 10 1 18-5 18-5 0-7-4-10-9-1-2-3-3-5-3H25c-2 0-4 1-5 3-3 5-5 9-10 9-6 0-7-8-5-18 2-11 6-18 15-18z"/><path class="cut" d="M20 22v10M15 27h10"/><g class="dots"><circle cx="44" cy="22.5" r="2.2"/><circle cx="44" cy="31.5" r="2.2"/><circle cx="39.5" cy="27" r="2.2"/><circle cx="48.5" cy="27" r="2.2"/></g>',
+  loud: '<path d="M8 24h10l16-13v42L18 40H8z"/><path class="line" d="M42 23c5 5 5 13 0 18M48 15c10 9 10 25 0 34"/>',
+  silent: '<path d="M8 24h10l16-13v42L18 40H8z"/><path class="line" d="M42 25l14 14M56 25L42 39"/>',
   gift: '<rect x="11" y="31" width="42" height="26" rx="4"/><rect x="7" y="20" width="50" height="13" rx="3"/><path d="M32 20C26 6 11 6 13 14c1 5 11 6 19 6zm0 0c6-14 21-14 19-6-1 5-11 6-19 6z"/><path class="cut" d="M32 22v35M11 34h42"/>',
   star: '<path d="M32 6l7.7 16.6 18.1 2.2-13.4 12.4 3.5 18L32 46.3 16.1 55.2l3.5-18L6.2 24.8l18.1-2.2z"/>',
   look: '<path d="M32 7C17 7 6 18 6 32s11 25 24 25c5 0 7-3 6-7-2-5 1-9 6-9h7c6 0 9-4 9-10C58 17 47 7 32 7z"/><g class="dots"><circle cx="18" cy="30" r="4"/><circle cx="26" cy="19" r="4"/><circle cx="39" cy="18" r="4"/><circle cx="48" cy="27" r="4"/></g>',
@@ -88,6 +90,9 @@ export const ICON = {
     '<rect x="8" y="48" width="48" height="12" rx="3"/><rect class="soft" x="12" y="34" width="40" height="12" rx="3"/><rect x="17" y="20" width="32" height="12" rx="3"/><rect class="soft" x="30" y="4" width="28" height="12" rx="3"/>',
   common:
     '<circle class="soft" cx="22" cy="32" r="19"/><circle class="soft" cx="42" cy="32" r="19"/><path d="M32 16a19 19 0 0 1 0 32 19 19 0 0 1 0-32z"/><circle class="dots" cx="32" cy="32" r="4.5"/>',
+  cross:
+    '<path d="M6 24h52v16H6z"/><path class="soft" d="M14 6h16v52H14zM42 24h16v34H42z"/><path class="cut" d="M14 24v16M30 24v16M42 24v16M14 24h16M14 40h16M42 40h16"/>',
+  golf: '<path class="soft" d="M4 50c8-10 48-10 56 0-8 12-48 12-56 0z"/><path class="line" d="M34 50V8"/><path d="M34 6l22 9-22 9z"/><circle class="dots" cx="17" cy="48" r="6"/>',
   // The topics.
   't-world':
     '<circle cx="32" cy="32" r="28"/><path class="cut" d="M4 32h56M32 4c-17 16-17 40 0 56M32 4c17 16 17 40 0 56"/>',

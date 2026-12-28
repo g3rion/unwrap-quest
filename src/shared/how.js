@@ -178,4 +178,14 @@ export const HOW = {
     'Find it and tap it on either card. The pictures can be turned and in another size.',
     'A wrong tap costs a few points.',
   ],
+  cross: [
+    'Pick a square or a clue and type the word. Tap a square again to switch between across and down.',
+    'A word that fits turns green and stays. Its letters help you with the ones that cross it.',
+    'Accents and capitals don’t matter. One letter can be revealed for a few points.',
+  ],
+  golf: [
+    'Pull back from the ball like with a slingshot and let go. The longer the arrow, the harder the shot.',
+    'Sand slows the ball down, water costs a stroke, and arrows on the grass show where it slopes.',
+    'Every hole has a par. Stay within it for full points. Each stroke more costs a little.',
+  ],
 };

@@ -1,3 +1,4 @@
+import { art } from '../../shared/art.js';
 import { tr } from '../../shared/i18n.js';
 import { h, rnd } from '../../shared/dom.js';
 import { D } from '../state.js';
@@ -9,24 +10,24 @@ export default function cable(u) {
   const look = lookOf('cable', D),
     [hub, end, task, done, all, count] = {
       '': [
-        '📡',
-        '💻',
+        'Dish',
+        'Computer',
         tr('Click tiles to turn the cables until every computer reaches the router. Full points in the first minute.'),
         tr('The network is back up.'),
         tr('Everything is online.'),
         (a, b) => tr`${a} of ${b} tiles online`,
       ],
       garden: [
-        '🚰',
-        '🌷',
+        'Tap',
+        'Tulip',
         tr('Click tiles to turn the pipes until water reaches every flower. Full points in the first minute.'),
         tr('The garden is in bloom.'),
         tr('Every flower has water.'),
         (a, b) => tr`Water runs through ${a} of ${b} tiles`,
       ],
       lights: [
-        '🔌',
-        '💡',
+        'Plug',
+        'Light bulb',
         tr('Click tiles to turn the wires until every bulb is lit. Full points in the first minute.'),
         tr('The tree is glowing.'),
         tr('Every bulb is on.'),
@@ -122,7 +123,7 @@ export default function cable(u) {
           },
         });
       b.innerHTML = `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="${lines}"/></svg>`;
-      if (i === mid || leaf(v)) b.append(h('span', { textContent: i === mid ? hub : end }));
+      if (i === mid || leaf(v)) b.append(h('span', {}, art(i === mid ? hub : end)));
       b.setAttribute(
         'aria-label',
         tr`Tile ${(i % W) + 1}, ${((i / W) | 0) + 1}${i === mid ? ', source' : leaf(v) ? ', end' : ''}`,

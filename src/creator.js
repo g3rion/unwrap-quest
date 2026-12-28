@@ -3,9 +3,6 @@ import { tr } from './shared/i18n.js';
 import './style.css';
 import { setTheme } from './shared/theme.js';
 import './shared/lively.js';
-import { open } from './player/state.js';
-import { board } from './player/board.js';
-import { rehearse } from './player/wait.js';
 import { leave } from './player/loop.js';
 import { enter, back } from './shared/nav.js';
 import { creator } from './creator/index.js';
@@ -15,7 +12,8 @@ const make = async () => {
   leave();
   await creator(tryOut);
 };
-const tryOut = (gift, waiting) => {
+const tryOut = async (gift, waiting) => {
+  const { open, board, rehearse } = await import('./player/all.js');
   open(gift, { preview: true });
   setTheme(gift.theme, gift.kids);
   enter(make);
