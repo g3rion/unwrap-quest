@@ -462,8 +462,8 @@ export const factory = {
     this.window(dt, hit.window);
     for (const g of gears) this.gear(g, dt, hit.gear === g);
     this.pipe(dt, hit.valve);
-    for (const l of lamps) this.lamp(l, dt, hit.lamp === l);
     this.garland();
+    for (const l of lamps) this.lamp(l, dt, hit.lamp === l);
     this.end();
     this.move(dt, hit.thing);
     this.machine(dt, hit.box);

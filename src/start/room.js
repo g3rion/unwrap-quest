@@ -310,8 +310,9 @@ export const roomScene = {
       x.save();
       this[p.id](p, dt);
       x.restore();
+      // They hang on the wall, behind the cord of the lamp.
+      if (p.id === 'window') this.lights();
     }
-    this.lights();
     const t = parts.find((p) => p.id === 'train'),
       c = parts.find((p) => p.id === 'cat');
     x.save();
