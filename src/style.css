@@ -7797,6 +7797,7 @@ button.closed-box[aria-pressed='true'] i {
   list-style: none;
 }
 .overview li {
+  padding: 4px 0;
   display: grid;
   grid-template-columns: 26px 1fr auto;
   align-items: center;
