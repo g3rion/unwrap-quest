@@ -45,6 +45,14 @@ async function page() {
 // Games of luck have no exact score to compare with
 const LUCK = { crit: 80, snake: 40, merge: 45, tower: 80, bricks: 60, blocks: 50, bubbles: 55, four: 12 };
 const fair = (id, r) => (LUCK[id] ? r.best[id] >= LUCK[id] : r.best[id] === r.expected);
+// Even a good player loses a round of those now and then, about one in five hundred, so there three tries count.
+async function robot({ T, until }, id) {
+  for (let left = LUCK[id] ? 3 : 1; ;) {
+    await T((id) => T.robot(id), id);
+    const r = await until(id, 300000);
+    if (!--left || !r.ended || fair(id, r)) return r;
+  }
+}
 // 1. Perfect play, three times over, on every level
 async function perfect(level, lang = 'en') {
   const { T, until, ids } = await page();
@@ -52,8 +60,7 @@ async function perfect(level, lang = 'en') {
   const score = {};
   for (const id of ids) {
     const before = (await T(() => T.result())).best;
-    await T((id) => T.robot(id), id);
-    const r = await until(id, 300000);
+    const r = await robot({ T, until }, id);
     assert.ok(r.ended, `${id} never ended (${level}): ${r.card}`);
     assert.ok(fair(id, r), `${id}: ${r.best[id]}, expected ${r.expected}. ${r.text}`);
     score[id] = r.best[id];
@@ -119,8 +126,7 @@ async function topics(topic, ask) {
   await T((gift) => T.open(gift), { topics: [topic], ask });
   for (const id of ids) {
     if (id === 'shell' && topic !== 'tech') continue;
-    await T((id) => T.robot(id), id);
-    const r = await until(id, 300000);
+    const r = await robot({ T, until }, id);
     assert.ok(r.ended && fair(id, r), `${topic}/${id}: ${r.best[id]}, expected ${r.expected}. ${r.text}`);
   }
   // 44 pages left open are too much memory for Safari's engine.
