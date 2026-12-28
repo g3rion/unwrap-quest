@@ -3,6 +3,7 @@ import { tr } from '../../shared/i18n.js';
 import { h, btn, rnd } from '../../shared/dom.js';
 import { D } from '../state.js';
 import { later, setKeys } from '../loop.js';
+import { swipes } from '../swipe.js';
 import { move as animate, fx } from '../fx.js';
 const N = 13,
   GOAL = 12,
@@ -96,6 +97,8 @@ export default function snake(u) {
   };
   const steer = (x, y) => {
     if (u.over() || !body) return;
+    // Two turns wait at most. A third one takes the place of the second, so the snake follows the latest swipe.
+    if (turns.length > 1) turns.pop();
     const d = turns.at(-1) || dir;
     if (moving && ((d[0] === -x && d[1] === -y) || (d[0] === x && d[1] === y))) return;
     if (!moving) {
@@ -103,9 +106,10 @@ export default function snake(u) {
       if (x === -dir[0] && y === -dir[1]) return;
       dir = [x, y];
       moving = true;
+      hold();
       u.say('');
       later(tick, 60);
-    } else if (turns.length < 2) turns.push([x, y]);
+    } else turns.push([x, y]);
   };
   const WAY = {
     ArrowLeft: [-1, 0],
@@ -123,20 +127,7 @@ export default function snake(u) {
     e.preventDefault();
     steer(...w);
   });
-  let down = null;
-  pen.onpointerdown = (e) => {
-    down = [e.clientX, e.clientY];
-    pen.setPointerCapture(e.pointerId);
-  };
-  pen.onpointermove = (e) => {
-    if (!down) return;
-    const x = e.clientX - down[0],
-      y = e.clientY - down[1];
-    if (Math.max(Math.abs(x), Math.abs(y)) < 22) return;
-    down = [e.clientX, e.clientY];
-    Math.abs(x) > Math.abs(y) ? steer(Math.sign(x), 0) : steer(0, Math.sign(y));
-  };
-  pen.onpointerup = pen.onpointercancel = () => (down = null);
+  const hold = swipes(u.body, steer, { turns: true });
   const pad = (t, name, x, y, area) => {
     const b = btn(t, (e) => e.detail === 0 && steer(x, y), {
       ariaLabel: name,

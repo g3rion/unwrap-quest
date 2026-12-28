@@ -28,7 +28,7 @@ body {
     17px/1.5 'Segoe UI',
     system-ui,
     sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 h1,
 h2,
@@ -5601,4 +5601,20 @@ html.reach body {
 }
 .mark.due {
   opacity: 0.45;
+}
+
+/* A game that is played with swipes: the page doesn't scroll under the finger, see swipe.js. */
+.swiped,
+.swiped *,
+.steady:not(:has(.asking)),
+.steady:not(:has(.asking)) * {
+  touch-action: none;
+}
+.steady {
+  overscroll-behavior: none;
+}
+.swiped,
+.steady body {
+  user-select: none;
+  -webkit-user-select: none;
 }

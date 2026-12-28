@@ -157,7 +157,7 @@ function finale() {
   const played = D.games.filter((id) => S.plays[id]),
     tries = Object.values(S.plays).reduce((a, b) => a + b, 0),
     full = D.games.filter((id) => S.best[id] >= 100).length,
-    top = [...played].sort((a, b) => S.plays[b] - S.plays[a])[0],
+    [top, second] = [...played].sort((a, b) => S.plays[b] - S.plays[a]),
     fact = (n, t) => h('div', {}, h('span', { textContent: t }), h('b', { textContent: n }));
   return h(
     'section',
@@ -173,7 +173,8 @@ function finale() {
       fact(tries, tr('Tries')),
       fact(full, tr('Full hundreds')),
     ),
-    top
+    // Only when one game really leads
+    second && S.plays[top] > S.plays[second]
       ? h('p', {
           className: 'mut',
           textContent: tr`Played most often: ${tr(face(top, D)[0])}.`,
@@ -560,9 +561,24 @@ export function board(goBack = back, preview = trying) {
   moved?.();
 }
 
-// Another tab earned something: show it here too.
-addEventListener('storage', () => {
+// Another tab earned something: show it here too. Never between pressing a game and letting go, or the click would be lost.
+let pressed = false,
+  late = false;
+const catchUp = () => {
+  late = false;
   if (!D || !app.querySelector('.games')) return;
+  const before = JSON.stringify(S);
   sync();
-  board();
-});
+  if (JSON.stringify(S) !== before) board();
+};
+addEventListener('storage', () => (pressed ? (late = true) : catchUp()));
+addEventListener('pointerdown', () => (pressed = true), true);
+for (const up of ['pointerup', 'pointercancel', 'dragend'])
+  addEventListener(
+    up,
+    () => {
+      pressed = false;
+      setTimeout(() => late && !pressed && catchUp());
+    },
+    true,
+  );

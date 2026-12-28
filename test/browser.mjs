@@ -595,6 +595,64 @@ for (let i = 0; i < 6; i++) {
   assert.ok(await fits(), 'step ' + i);
 }
 
+// Snake on a phone: a swipe turns it wherever the finger starts, and the page stays where it is.
+{
+  const phone = await browser.newContext({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true }),
+    t = await phone.newPage();
+  await skip(phone);
+  watch(t);
+  await t.goto(link);
+  await t.locator('.game').first().waitFor();
+  await t.locator('[data-game=snake]').click();
+  await t.locator('.snake').waitFor();
+  await t.waitForTimeout(700);
+  const cdp = (process.env.BROWSER || 'chromium') === 'chromium' && (await phone.newCDPSession(t));
+  // Real touches where the browser has them, otherwise events that look like them.
+  const swipe = async (x, y, dx, dy) => {
+    const at = (type, k) =>
+      cdp
+        ? cdp.send('Input.dispatchTouchEvent', {
+            type: 'touch' + type,
+            touchPoints: type === 'End' ? [] : [{ x: x + dx * k, y: y + dy * k }],
+          })
+        : t.evaluate(
+            ([type, x, y]) =>
+              (document.elementFromPoint(x, y) || document.body).dispatchEvent(
+                new PointerEvent('pointer' + type, { bubbles: true, isPrimary: true, clientX: x, clientY: y }),
+              ),
+            [{ Start: 'down', Move: 'move', End: 'up' }[type], x + dx * k, y + dy * k],
+          );
+    await at('Start', 0);
+    for (let k = 1; k <= 4; k++) await at('Move', k * 12);
+    await at('End', 4 * 12);
+  };
+  const head = () => t.evaluate(() => [...document.querySelectorAll('.snake i')].findIndex((i) => i.matches('.head'))),
+    top = () => t.evaluate(() => scrollY),
+    pen = await t.locator('.snake').boundingBox();
+  const row = Math.floor((await head()) / 13);
+  // Up from the board, then to the right from under the whole game
+  await swipe(pen.x + 200, pen.y + 200, 0, -1);
+  const from = await top();
+  await t.waitForFunction((r) => {
+    const i = [...document.querySelectorAll('.snake i')].findIndex((i) => i.matches('.head'));
+    return i >= 0 && Math.floor(i / 13) < r;
+  }, row);
+  await swipe(100, 780, 1, 0);
+  const col = (await head()) % 13;
+  await t.waitForFunction((c) => {
+    const i = [...document.querySelectorAll('.snake i')].findIndex((i) => i.matches('.head'));
+    return i >= 0 && i % 13 > c;
+  }, col);
+  await swipe(100, 780, 0, -1);
+  assert.equal(await top(), from, 'the page moved under the finger');
+  await t.getByRole('button', { name: 'Give up' }).click();
+  await t.getByRole('button', { name: 'Back to the games' }).click();
+  await t.locator('.game').first().waitFor();
+  assert.equal(await t.evaluate(() => document.documentElement.classList.contains('steady')), false);
+  await phone.close();
+}
+step('snake turns with a swipe from anywhere, and the page stays');
+
 // The same way out on a phone, with taps
 const f = await (
   await browser.newContext({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true })

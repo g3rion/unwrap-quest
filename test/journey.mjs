@@ -169,6 +169,20 @@ await p.evaluate(
 );
 await p.getByText('WXYZ-1234-QRST').waitFor();
 await p.getByText('That’s everything!').waitFor();
+// The game they played most often is worth a line only when one of them leads.
+const often = p.getByText(/^Played most often/),
+  plays = async (plays) => {
+    await p.evaluate((plays) => {
+      const k = Object.keys(localStorage).find((k) => /^keyhunt-/.test(k) && localStorage[k].includes('"plays"'));
+      localStorage[k] = JSON.stringify({ ...JSON.parse(localStorage[k]), plays });
+    }, plays);
+    await p.reload();
+    await p.getByText('That’s everything!').waitFor();
+    return often.count();
+  };
+assert.equal(await plays({ odd: 1, crit: 1, quick: 1 }), 0);
+assert.equal(await plays({ odd: 2, crit: 2, quick: 1 }), 0);
+assert.equal(await plays({ odd: 1, crit: 3, quick: 1 }), 1);
 step('the final challenge, all three locks');
 
 // On a phone nothing sticks out, on the map or in the final

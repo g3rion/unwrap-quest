@@ -1,4 +1,5 @@
 import { tr } from '../../shared/i18n.js';
+import { swipes } from '../swipe.js';
 import { h, rnd } from '../../shared/dom.js';
 import { D } from '../state.js';
 import { setKeys } from '../loop.js';
@@ -70,20 +71,10 @@ export default function merge(u) {
     e.preventDefault();
     go(w);
   });
-  let down = null;
-  pen.onpointerdown = (e) => {
-    down = [e.clientX, e.clientY];
-    pen.setPointerCapture(e.pointerId);
-  };
-  pen.onpointerup = (e) => {
-    if (!down) return;
-    const x = e.clientX - down[0],
-      y = e.clientY - down[1];
-    down = null;
-    if (Math.max(Math.abs(x), Math.abs(y)) < 20) return;
-    go(Math.abs(x) > Math.abs(y) ? (x > 0 ? 'right' : 'left') : y > 0 ? 'down' : 'up');
-  };
-  pen.onpointercancel = () => (down = null);
+  const hold = swipes(u.body, (x, y) => {
+    hold();
+    go(x ? (x > 0 ? 'right' : 'left') : y > 0 ? 'down' : 'up');
+  });
   document.activeElement?.blur();
   add();
   add();
