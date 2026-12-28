@@ -9,7 +9,23 @@ import { norm } from '../shared/text.js';
 import { face, clock, grouped } from '../shared/games.js';
 import { gameIcon } from '../shared/icons.js';
 import { safeUrl } from '../shared/gift.js';
-import { D, S, save, sync, reset, total, next, needs, opened, rest, resting, line, ready, goal } from './state.js';
+import {
+  D,
+  S,
+  save,
+  sync,
+  reset,
+  total,
+  next,
+  needs,
+  opened,
+  rest,
+  resting,
+  line,
+  ready,
+  goal,
+  left,
+} from './state.js';
 import { leave, every, later } from './loop.js';
 import { fx, move, calm, confetti, soundBtn } from './fx.js';
 import { manual, PLAYER } from '../shared/manual.js';
@@ -232,7 +248,7 @@ addEventListener('pointerup', (e) => {
   const blank =
     [document.documentElement, document.body, app].includes(e.target) ||
     e.target.matches?.('.games, .band, .gamegrid, .trail');
-  if (box || !blank || !D?.word || !next() || !app.querySelector('.games')) return;
+  if (box || !blank || !D?.word || !left() || !app.querySelector('.games')) return;
   const twice = e.timeStamp - tap.t < 450 && Math.hypot(e.pageX - tap.x, e.pageY - tap.y) < 30;
   tap = { t: twice ? 0 : e.timeStamp, x: e.pageX, y: e.pageY };
   if (!twice) return;
@@ -441,15 +457,15 @@ export function board(goBack = back, preview = trying) {
       ),
       h('h1', { textContent: D.title }),
     ),
-    D.who && now ? h('p', { className: 'hello', textContent: tr`Hi ${D.who}!` }) : '',
+    D.who && left() ? h('p', { className: 'hello', textContent: tr`Hi ${D.who}!` }) : '',
     h('p', { className: 'intro', textContent: D.intro || '' }),
     road,
     ...folded(line().map(card), pts),
     ...D.rewards.filter((r) => r.task).map(card),
-    now ? '' : finale(),
+    left() ? '' : finale(),
     notice(),
   );
-  if (trying && !trying.short && now)
+  if (trying && !trying.short && left())
     app.append(
       h(
         'p',
@@ -547,7 +563,7 @@ export function board(goBack = back, preview = trying) {
         );
     if (!trying?.short) app.append(wheel(() => board()));
     app.append(
-      h('h2', { textContent: now ? tr('Pick a game') : tr('Play on, just for fun'), style: 'margin:26px 0 6px' }),
+      h('h2', { textContent: left() ? tr('Pick a game') : tr('Play on, just for fun'), style: 'margin:26px 0 6px' }),
       h('p', {
         className: 'mut center',
         textContent: [

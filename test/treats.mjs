@@ -121,6 +121,16 @@ assert.equal(await shelf.getByRole('button', { name: /Cinema|Box/ }).count(), 0)
 await shelf.getByText('Cinema stays closed').waitFor();
 await p.getByRole('heading', { name: /That’s everything/ }).waitFor();
 step('one of several boxes');
+
+// With the points all in and a task still open, the last words of the gift wait.
+const { found } = await state({}),
+  third = await task.getAttribute('data-id');
+await back({ found: { ...found, [third]: false } });
+assert.equal(await p.locator('.finale').count(), 0);
+await p.getByRole('heading', { name: 'Pick a game', exact: true }).waitFor();
+await b('Open Reward 3').click();
+await p.getByRole('heading', { name: /That’s everything/ }).waitFor();
+step('a task that is left for the end');
 assert.deepEqual(errors, []);
 console.log('treats tests passed');
 await browser.close();

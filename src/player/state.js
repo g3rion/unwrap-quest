@@ -119,6 +119,8 @@ export const total = () => D.games.reduce((a, g) => a + (S.best[g] || 0), S.extr
 // The rewards that open for points, in their order. The others open for a task and stand beside.
 export const line = () => D.rewards.filter((r) => !r.task);
 export const next = () => line().find((r) => !S.found[r.id]);
+// Whether anything is still closed, also a reward for a task after the last one for points
+export const left = () => D.rewards.some((r) => !S.found[r.id]);
 // What counts for a task, the games played last at the end
 const WORTH = { games: 1, stars: 80, full: 100 };
 export const doneFor = (r) => {
