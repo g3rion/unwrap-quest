@@ -89,10 +89,13 @@ assert.ok(!/<b>&|<i>one|<script|https?:\/\/(?!www\.w3)/.test(page), 'nothing run
 writeFileSync(tmp + 'keepsake.html', '');
 step('the page to keep');
 
-await p.keyboard.press('Escape');
-await p.goto(new URL(await p.locator('.after-all a').getAttribute('href'), p.url()).href);
-await p.getByText('A new gift in the same look, this time from you.').waitFor();
-const typed = await p.locator('input').evaluateAll((all) => all.map((e) => e.value));
+// In a context of its own, because the others skip the short way to make a gift.
+const answer = await (await browser.newContext()).newPage();
+answer.on('pageerror', (e) => errors.push(e.message));
+await answer.goto(new URL(await p.locator('.after-all a').getAttribute('href'), p.url()).href);
+await answer.getByText('A new gift in the same look, this time from you.').waitFor();
+await answer.getByRole('button', { name: 'Set everything myself' }).waitFor();
+const typed = await answer.locator('input').evaluateAll((all) => all.map((e) => e.value));
 assert.ok(typed.includes('Ala <b>&'), 'the giver’s name is where the recipient’s goes');
 step('giving something back');
 assert.deepEqual(errors, []);
