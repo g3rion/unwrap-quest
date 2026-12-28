@@ -920,6 +920,20 @@ assert.equal(state.resting('wordle'), 0);
   const all = questionsOf(g).quick;
   assert.equal(all.at(-1).q, 'Where did we meet?');
   state.open(g, { preview: true });
+  // The same word stands under two topics, and Word search could never be finished with both of them.
+  for (let k = 0; k < 20; k++)
+    assert.equal(
+      new Set(
+        state
+          .draw(
+            'search',
+            3,
+            ['quest', 'sword', 'quest', 'lunar'].map((w) => ({ w })),
+          )
+          .map((x) => x.w),
+      ).size,
+      3,
+    );
   assert.ok(state.draw('quick', 10, state.P.quick).some((q) => q.mine));
   st.only = ['quick'];
   assert.throws(

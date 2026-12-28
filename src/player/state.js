@@ -150,10 +150,22 @@ export function draw(id, n, pool, again) {
   // What the giver wrote comes first.
   free.sort((a, b) => !!pool[b].mine - !!pool[a].mine);
   const mix = again ?? (n >= 8 ? 2 : n >= 4 ? 1 : old.length >= 3 && rnd(4) === 0 ? 1 : 0);
-  const out = old.splice(0, Math.min(mix, n));
-  out.push(...free.splice(0, n - out.length));
-  out.push(...old.splice(0, n - out.length));
-  out.push(...shuffle([...last]).slice(0, n - out.length));
+  // Some words belong to more than one topic. One of them is enough, or there would be nothing left to find for the other.
+  const out = [],
+    words = new Set();
+  for (const [from, most] of [
+    [old, Math.min(mix, n)],
+    [free, n],
+    [old, n],
+    [shuffle([...last]), n],
+  ])
+    for (const i of from) {
+      if (out.length >= most) break;
+      const { w } = pool[i];
+      if (out.includes(i) || (w && words.has(w))) continue;
+      if (w) words.add(w);
+      out.push(i);
+    }
   S.used[id] = [...u, ...out].slice(-600);
   save();
   return shuffle(out).map((i) => pool[i]);

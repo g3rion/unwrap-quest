@@ -26,6 +26,7 @@ npm run build         # docs/ and unwrap-quest-try.html, the whole app in one fi
 npm run test:unit
 npm run test:games    # robots play every game
 npm run test:browser  # from the creator to the reward, in both languages
+npm run pictures      # the pictures in README.md
 ```
 
 The last two need Playwright installed globally. They run in Chromium, or in the browser you name: `BROWSER=firefox npm run test:browser`, `BROWSER=webkit` for the engine of Safari. Pull requests run all three. Commit `docs/` together with your change, because the site is served from there.

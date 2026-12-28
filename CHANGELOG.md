@@ -10,7 +10,7 @@ A link that falls into the wrong hands no longer opens the gift, if you don't wa
 
 - **What opens the gift:** in the step Safety you choose between just the link, or the link and a password, a question or a PIN. The page asks before it shows anything. After ten wrong answers to a question or a PIN the gift locks itself, and only you can allow more.
 - **Wrong answers so far:** the step Send shows how many there were. If they weren't theirs, somebody else has the link.
-- **A padlock:** it shakes when the answer is wrong, one of ten lights goes out, and it springs open when the answer is right. The PIN goes into boxes, digit by digit. In the creator you can try all of it before you send the gift.
+- **A padlock:** it shakes when the answer is wrong, one of ten lights goes out, and it springs open when the answer is right. The PIN goes into boxes, digit by digit. The moon in the background is a lock too: its keyhole turns with every digit, and when the gift opens, it rises and lights up. In the creator you can try all of it before you send the gift.
 - **Suggest a password:** twelve signs that are easy to read out over the phone and would take ages to guess.
 
 ### Changed
@@ -21,6 +21,7 @@ A link that falls into the wrong hands no longer opens the gift, if you don't wa
 
 ### Fixed
 
+- **Word search:** the same word could be in the grid's list twice, and then the sixth word was never found.
 - **Recording a song in Polish:** the button that starts it was called “Początek”, which means a beginning.
 - **Polish texts:** the size of the text, optional fields, the hint about too few characters and a few more fit what they describe now, and the same things have the same names everywhere.
 - **Files in gifts:** a file that isn't a picture can only be saved, whatever it says it is. A web page hidden in somebody's gift can't open as a part of this site.
