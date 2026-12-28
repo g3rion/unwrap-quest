@@ -2,6 +2,22 @@
 
 The number is in `package.json`, and the start page shows it.
 
+## 0.12
+
+You decide how hard each game is, and hard now really means hard.
+
+### New
+
+- **A level for every game:** in the step Games you choose easy, medium or hard for all games, for a group or for a single game. Next to each game you see what the level changes in it.
+- **Hard questions:** about 300 new ones. Polish quick questions had no hard ones before, now almost every topic has some.
+- **Artificial intelligence:** a new part of the topic Computers and Linux, with easy questions for everybody and hard ones for people who call themselves experts.
+- **Try it:** a tab under **Make a gift** on the start page. One short game, one present to unwrap, and then you can make one like it.
+
+### Changed
+
+- **What a level does:** until now it mostly changed the time. Now every game has something of its own, for example longer words and fewer tries, more colours in the code, more cards, a smaller target, answers that are closer together, or mistakes that cost more. On easy it's the other way round.
+- **Gifts you have already sent** stay exactly as hard as they were.
+
 ## 0.11.1
 
 A link that falls into the wrong hands no longer opens the gift, if you don't want it to. And five times as many gifts fit online.

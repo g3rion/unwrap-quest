@@ -23,7 +23,7 @@ export function levels(st, changed) {
         b.dataset.level = l;
         return b;
       }),
-      e = h('div', { className: 'three', role: 'group', ariaLabel: label }, ...all);
+      e = h('div', { className: 'trio', role: 'group', ariaLabel: label }, ...all);
     e.paint = () => {
       const l = now();
       all.forEach((b) => b.setAttribute('aria-pressed', b.dataset.level === l));

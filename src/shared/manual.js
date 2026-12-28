@@ -23,7 +23,7 @@ export const GIVER = [
   ],
   [
     '3. Games',
-    'Take a ready-made set or tick the games yourself. Then choose what they like and how well they know it, so nobody gets questions about things they have never heard of. Some topics can be narrowed down, for example to one mythology or one series. If the gift is for a child, tick that at the top, and the games, the questions and the time follow. The games lie on a map or in tiles, and three quick locks can wait before the last reward.',
+    'Take a ready-made set or tick the games yourself. Then choose what they like and how well they know it, so nobody gets questions about things they have never heard of. Some topics can be narrowed down, for example to one mythology or one series. How hard it is you set for all games, for a group or for each game, and next to a game you see what the level changes. If the gift is for a child, tick that at the top, and the games, the questions and the time follow. The games lie on a map or in tiles, and three quick locks can wait before the last reward.',
     'pad',
   ],
   [

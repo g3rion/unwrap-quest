@@ -74,7 +74,13 @@ Prezenty zrobione przed wersją 0.9 zostają bez zmian: z kafelkami i bez finał
 
 ## Tematy
 
-Przy każdym temacie zaznaczasz, czy ktoś zna go trochę, czy bardzo dobrze. Gry, filmy, seriale, muzykę, sport, książki, historię i mity możesz zawęzić, na przykład do mitologii słowiańskiej albo jednego serialu. Gdy wybranych pytań jest za mało, dochodzi reszta tematu, a potem „Po trochu wszystkiego”.
+Przy każdym temacie zaznaczasz, czy ktoś zna go trochę, czy bardzo dobrze. Komputery, gry, filmy, seriale, muzykę, sport, książki, historię i mity możesz zawęzić, na przykład do mitologii słowiańskiej albo jednego serialu. Gdy wybranych pytań jest za mało, dochodzi reszta tematu, a potem „Po trochu wszystkiego”.
+
+## Poziom trudności
+
+W kroku „Gry” wybierasz łatwy, średni albo trudny poziom dla wszystkich gier, dla grupy albo dla jednej gry. Obok każdej gry widać, co poziom w niej zmienia. Na trudnym pytania są dla znawców, czasu jest mniej, a błędy kosztują więcej. Możesz więc dać komuś najtrudniejsze pytania o sztucznej inteligencji, a zręcznościowe gry zostawić łatwe.
+
+Prezenty wysłane przed wersją 0.12 są dokładnie tak trudne jak wcześniej.
 
 ## Prezent dla dziecka
 

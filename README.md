@@ -30,11 +30,12 @@ Rewards come wrapped, too. There is an envelope with a seal, a scratch card, a b
 
 ## How to make one
 
-1. Open **Make a gift**. Three finished gifts wait there, and you can play them to see what this is all about. Then answer four questions: what you're giving, who it's for, the theme and how long they should play. Press **My gift is ready**, and it really is.
-2. Want more say? Go through the steps. Everything is filled in already, so change what you like and skip the rest.
-3. Press **Try it** and play a round yourself.
-4. Press **Make the link** and send it. **Make it short** gives you a shorter one and a QR code you can print on a card. If you'd rather send a file, press **Make a file**. They open it on the start page under **Open a gift**.
-5. Press **Save my copy** and keep that file. With it you can change the gift later or on another computer.
+1. Not sure what this is? Press **Try it** under **Make a gift** and win a small present yourself. It takes a minute.
+2. Open **Make a gift**. Three more finished gifts wait there. Then answer four questions: what you're giving, who it's for, the theme and how long they should play. Press **My gift is ready**, and it really is.
+3. Want more say? Go through the steps. Everything is filled in already, so change what you like and skip the rest.
+4. Press **Try it** and play a round yourself.
+5. Press **Make the link** and send it. **Make it short** gives you a shorter one and a QR code you can print on a card. If you'd rather send a file, press **Make a file**. They open it on the start page under **Open a gift**.
+6. Press **Save my copy** and keep that file. With it you can change the gift later or on another computer.
 
 If something is wrong, like a password that's too short, you see it at the field while you type. Ctrl+Z undoes anything, and on a wide screen the gift stands right beside the steps.
 
@@ -47,6 +48,7 @@ If something is wrong, like a password that's too short, you see it at the field
 - **Rewards:** a code or a letter, a link, a file, a voice message, or a coupon for something you do yourself, like breakfast in bed. Each has its own points and a message from you.
 - **A code sign by sign:** a game key can show itself bit by bit while the points come in. The last sign waits until the end.
 - **What they like:** 22 topics, from films and food to myths and Linux. You set how well they know each one, and some can be narrowed down, for example to one series or one mythology.
+- **How hard:** easy, medium or hard, for all games, for a group or for a single one. So a self-proclaimed AI guru can get questions that hurt, and a very forgiving Crit check.
 - **Things only the two of you know:** write a few questions about yourselves, and they become a game. Your photos can become a jigsaw.
 - **Your own questions and songs:** type the questions into simple fields. Record a piece of a song from another browser tab (Chrome and Edge on a computer) or add music files, and they have to name that tune.
 - **15 looks:** birthday, wedding, new baby, new home, Christmas, love and more. Each has its own landscape and opening animation, and the things in it react when you click them. A colour and a background photo can be your own.

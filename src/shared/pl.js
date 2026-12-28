@@ -556,6 +556,8 @@ export default {
   'Open ': 'Otwórz: ',
   'You’re trying it out. Points aren’t kept. ': 'To tylko próba. Punkty się nie zapisują. ',
   'Give me 100 points': 'Daj mi 100 punktów',
+  'Opened already: {0}': 'Już otwarte: {0}',
+  'More rewards: {0}': 'Kolejne nagrody: {0}',
   'Pick a game': 'Wybierz grę',
   'Play on, just for fun': 'Graj dalej dla zabawy',
   'Each game gives up to 100 points, and only your best score counts. Points carry over to the next reward.':
@@ -1217,8 +1219,8 @@ export default {
   'Pick a theme, type their name, and write a message for the start and one for the end. {name} in a text turns into their name. You can also take a colour and a background photo of your own. On a wide screen the preview stands beside, and it changes while you type.':
     'Wybierz motyw, wpisz imię tej osoby i napisz wiadomość na start oraz na koniec. Wpisane w tekście {imię} zamieni się w jej imię. Możesz też wybrać własny kolor i własne zdjęcie w tle. Na szerokim ekranie podgląd stoi obok i zmienia się w trakcie pisania.',
   '3. Games': '3. Gry',
-  'Take a ready-made set or tick the games yourself. Then choose what they like and how well they know it, so nobody gets questions about things they have never heard of. Some topics can be narrowed down, for example to one mythology or one series. If the gift is for a child, tick that at the top, and the games, the questions and the time follow. The games lie on a map or in tiles, and three quick locks can wait before the last reward.':
-    'Weź gotowy zestaw albo zaznacz gry samodzielnie. Potem wybierz, co ta osoba lubi i jak dobrze się na tym zna, żeby nie dostała pytań o rzeczy, o których nigdy nie słyszała. Niektóre tematy możesz zawęzić, na przykład do jednej mitologii albo jednego serialu. Jeśli prezent jest dla dziecka, zaznacz to na górze, a gry, pytania i czas się dopasują. Gry leżą na mapie albo w kafelkach, a przed ostatnią nagrodą mogą czekać trzy szybkie zamki.',
+  'Take a ready-made set or tick the games yourself. Then choose what they like and how well they know it, so nobody gets questions about things they have never heard of. Some topics can be narrowed down, for example to one mythology or one series. How hard it is you set for all games, for a group or for each game, and next to a game you see what the level changes. If the gift is for a child, tick that at the top, and the games, the questions and the time follow. The games lie on a map or in tiles, and three quick locks can wait before the last reward.':
+    'Weź gotowy zestaw albo zaznacz gry samodzielnie. Potem wybierz, co ta osoba lubi i jak dobrze się na tym zna, żeby nie dostała pytań o rzeczy, o których nigdy nie słyszała. Niektóre tematy możesz zawęzić, na przykład do jednej mitologii albo jednego serialu. Jak trudno ma być, ustawiasz dla wszystkich gier, dla grupy albo dla każdej gry, a obok widać, co poziom w niej zmienia. Jeśli prezent jest dla dziecka, zaznacz to na górze, a gry, pytania i czas się dopasują. Gry leżą na mapie albo w kafelkach, a przed ostatnią nagrodą mogą czekać trzy szybkie zamki.',
   '4. Questions and music': '4. Pytania i muzyka',
   '5. Safety: an opening date': '5. Zabezpieczenia: data otwarcia',
   'You can also set an opening date, for example their birthday. Then you can send the gift early: until that moment they can’t play and only see a countdown behind a wall of glass, which breaks more and more as the time comes closer. After it the games open by themselves. See the countdown shows you every stage. Without a date they can play at once.':

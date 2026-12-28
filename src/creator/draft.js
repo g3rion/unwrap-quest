@@ -26,9 +26,10 @@ export const newWord = () => {
 // With `goal` they lead up to that many points instead, as far as the games allow.
 export function recommended(games, rewards, goal) {
   const last = goal ? Math.min(goal, games * 60) : games * 100 * Math.min(0.5, 0.35 + 0.05 * (rewards - 1)),
-    step = last >= 500 ? 50 : 10;
+    // Many rewards behind few games stand closer together, so that even the last one can be reached.
+    step = [50, 10, 5].find((s) => s <= last / rewards && (s < 50 || last >= 500)) || 1;
   return Array.from({ length: rewards }, (_, i) =>
-    Math.max(10 * (i + 1), Math.round((last * (i + 1)) / rewards / step) * step),
+    Math.max(step * (i + 1), Math.round((last * (i + 1)) / rewards / step) * step),
   );
 }
 export const advice = (st) => {

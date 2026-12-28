@@ -125,10 +125,12 @@ export function resting(id) {
     first = [...D.games].sort((a, b) => left(a) - left(b)).slice(0, open);
   return next() && !first.includes(id) ? left(id) : 0;
 }
-export const needs = (r) =>
-  D.mercy
-    ? Math.ceil((r.need * Math.max(0.7, 1 - 0.02 * Math.max(0, tries() - (S.mark || 0) - 20))) / 10) * 10
-    : r.need;
+export const needs = (r) => {
+  if (!D.mercy) return r.need;
+  const step = r.need % 10 ? 1 : 10,
+    part = Math.max(0.7, 1 - 0.02 * Math.max(0, tries() - (S.mark || 0) - 20));
+  return Math.ceil((r.need * part) / step) * step;
+};
 export const opened = (rewards) => {
   rewards.forEach((r) => (S.found[r.id] = true));
   S.mark = tries();

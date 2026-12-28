@@ -264,7 +264,7 @@ async function home(problem) {
           h('a', { className: 'door', href: create }, h('b', { textContent: tr('Make a gift') }), icon('plus')),
           // One file for everything has its pages behind #, and there the hash is already taken.
           h('a', {
-            className: 'peek',
+            className: 'tryit',
             href: create + (create[0] === '#' ? '-try' : '#try'),
             textContent: tr('Try it'),
           }),

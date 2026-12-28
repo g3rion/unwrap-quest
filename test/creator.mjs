@@ -379,13 +379,41 @@ async function family() {
   await p.locator('.card').waitFor();
   step('questions about the giver, a photo and a random game');
 }
+// How hard: for all games, for a group and for one game, and it stays after a reload
+async function hard() {
+  const ctx = await browser.newContext({ locale: 'en-US', viewport: { width: 1100, height: 900 } }),
+    p = (await skip(ctx), await ctx.newPage()),
+    level = (where, name) => where.locator('.trio button', { hasText: name }),
+    row = (name) => p.locator('.level', { hasText: name }).first(),
+    on = (where, name) => assert.doesNotReject(level(where, name).and(p.locator('[aria-pressed=true]')).waitFor());
+  p.setDefaultTimeout(8000);
+  p.on('pageerror', (e) => errors.push(e.message));
+  await p.goto(file + '#create');
+  await maker(p);
+  await p.locator('.steps button').nth(2).click();
+  await level(row('All games'), 'Hard').click();
+  const group = p.locator('.level.group', { hasText: 'Knowledge' });
+  await on(group, 'Hard');
+  await level(group, 'Easy').click();
+  await on(group, 'Easy');
+  assert.equal(await row('All games').locator('[aria-pressed=true]').count(), 0);
+  await p.locator('.mark', { hasText: 'Saved' }).waitFor();
+  await p.reload();
+  await maker(p);
+  await p.locator('.steps button').nth(2).click();
+  await on(p.locator('.level.group', { hasText: 'Knowledge' }), 'Easy');
+  await on(p.locator('.level.group', { hasText: 'Logic' }), 'Hard');
+  await p.screenshot({ path: `${tmp}/creator-levels.png`, fullPage: true });
+  step('a level for all games, a group and one game');
+  await p.close();
+}
 const b2 = async (q, name) => {
   await q.getByRole('button', { name, exact: true }).click();
   await q.getByRole('button', { name: 'Back to the games' }).click();
 };
 // Firefox gives the keyboard to one page at a time, and WebKit without a graphics card draws so slowly that a living
 // picture on one page holds up the others. There they take turns.
-const parts = [creator, player, mistakes, minute, family];
+const parts = [creator, player, mistakes, minute, family, hard];
 if (['firefox', 'webkit'].includes(process.env.BROWSER)) for (const f of parts) await f();
 else await Promise.all(parts.map((f) => f()));
 assert.deepEqual(errors, []);

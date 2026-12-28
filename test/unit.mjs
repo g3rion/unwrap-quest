@@ -668,6 +668,9 @@ for (const f of readdirSync('test').filter((f) => f.startsWith('sent-'))) {
     state.open(g, { preview: true });
     assert.ok(state.P.quick.length >= 10 && state.rest() === 60 && g.topics.every((t) => t in TOPICS), f);
     assert.ok(g.games.length > 30, 'a game was renamed or removed');
+    // Gifts from before 0.12 have one level for everything, and their games stay as they were.
+    if (!g.levels) assert.equal(state.by('pairs', 1, 2, 3), 2, f);
+    else assert.deepEqual([state.by('pairs', 1, 2, 3), state.by('crit', 1, 2, 3)], [3, 1], f);
     // Gifts from before 0.6 keep their English questions.
     assert.equal(
       state.P.dive.some((d) => d.q.startsWith('Wymień')),
@@ -680,6 +683,22 @@ for (const f of readdirSync('test').filter((f) => f.startsWith('sent-'))) {
     assert.equal(toGift(st).rewards[0].text, 'AAAA-BBBB', f);
   }
 }
+// A level for each game: the gift holds one for all of them and the exceptions, and the hard questions follow it
+{
+  const st = fresh();
+  st.rewards[0].text = 'X';
+  Object.assign(st, {
+    level: 'hard',
+    levels: { crit: 'easy', mines: 'hard' },
+    topics: ['tech'],
+    subs: { tech: ['ai'] },
+  });
+  tune(st);
+  const g = toGift(st);
+  assert.deepEqual([g.level, g.levels], ['hard', { crit: 'easy' }]);
+  state.open(g, { preview: true });
+  assert.deepEqual([state.levelOf('crit'), state.levelOf('quick')], ['easy', 'hard']);
+}
 // The glass before the opening date only ever loses pieces
 {
   let was = -1;
@@ -689,18 +708,21 @@ for (const f of readdirSync('test').filter((f) => f.startsWith('sent-'))) {
   }
   assert.equal(gone(0), 1);
 }
-// Recommended points follow the number of games, for every number of games and up to six rewards
+// Recommended points follow the number of games, for every number of games and up to thirty rewards
 setLang('en');
 const ids = Object.keys(GAMES);
 for (let n = 1; n <= ids.length; n++)
-  for (let k = 1; k <= 6; k++) {
+  for (const k of [1, 2, 3, 4, 5, 6, 10, 12, 20, 30]) {
     const st = fresh();
     st.off = ids.slice(n);
     st.rewards = Array.from({ length: k }, () => ({ ...newReward(), text: 'x' }));
     tune(st);
     const need = st.rewards.map((r) => r.need);
     assert.deepEqual(basics(st), [], `${n} games, ${k} rewards: ${need}`);
-    assert.ok(need[0] >= 10 && need.at(-1) <= Math.max(k * 10, n * 55));
+    assert.ok(
+      need[0] >= 1 && need.at(-1) <= n * 55 && need.every((x, i) => !i || x > need[i - 1]),
+      `${n}, ${k}: ${need}`,
+    );
   }
 {
   const st = fresh();

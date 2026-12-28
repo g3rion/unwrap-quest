@@ -2107,13 +2107,13 @@ details > div {
 }
 .tryit {
   position: absolute;
-  top: calc(100% - 30px);
+  top: calc(100% - 16px);
   left: 9%;
   right: 9%;
   display: grid;
   place-items: center;
-  min-height: 74px;
-  padding: 36px 8px 6px;
+  min-height: 62px;
+  padding: 23px 8px 7px;
   border: 1px solid color-mix(in srgb, var(--hot) 45%, var(--line));
   border-radius: 0 0 20px 20px;
   background: linear-gradient(var(--card), var(--up));
@@ -2359,6 +2359,32 @@ details > div {
   font-style: normal;
   font-size: calc(14px * var(--big, 1));
   line-height: 1;
+}
+.road.many i {
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  font-size: 9px;
+}
+.road.many .art {
+  display: none;
+}
+.road.many .ready {
+  background: var(--hot);
+}
+.more-keys {
+  margin: 10px 0;
+}
+.more-keys > summary {
+  width: fit-content;
+  margin: 0 auto;
+  padding: 9px 16px;
+  color: var(--mut);
+  font-weight: 700;
+  cursor: pointer;
+}
+.more-keys > summary:hover {
+  color: var(--hot);
 }
 .road .ready {
   border-color: var(--hot);
@@ -5369,6 +5395,14 @@ html.reach body {
   }
 }
 
+/* Two lines are enough to know a reward by. A longer name would run into the next row. */
+.trail .stop b {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
 /* A code that shows itself sign by sign */
 .peek {
   display: flex;
@@ -7265,7 +7299,7 @@ body:has(.vault.yes) .place .hole {
 .level .fold[aria-expanded='true']::before {
   rotate: 90deg;
 }
-.three {
+.trio {
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -7274,7 +7308,7 @@ body:has(.vault.yes) .place .hole {
   background: var(--deep);
   border: 1px solid var(--line);
 }
-.three button {
+.trio button {
   position: relative;
   min-width: 74px;
   margin: 0;
@@ -7286,11 +7320,11 @@ body:has(.vault.yes) .place .hole {
   font-size: calc(14px * var(--big, 1));
   transition: color 0.2s;
 }
-.three button[aria-pressed='true'] {
+.trio button[aria-pressed='true'] {
   color: #0b1312;
 }
 /* The mark slides from one level to the other and takes its colour: green, gold, red. */
-.three::before {
+.trio::before {
   content: '';
   position: absolute;
   inset: 3px auto 3px 3px;
@@ -7303,19 +7337,19 @@ body:has(.vault.yes) .place .hole {
     opacity 0.2s,
     scale 0.2s;
 }
-.three[data-now='']::before {
+.trio[data-now='']::before {
   opacity: 0;
   scale: 0.7;
   translate: 100% 0;
 }
-.three[data-now='easy']::before {
+.trio[data-now='easy']::before {
   background: #7ed6a0;
 }
-.three[data-now='normal']::before {
+.trio[data-now='normal']::before {
   translate: 100% 0;
   background: #f5c451;
 }
-.three[data-now='hard']::before {
+.trio[data-now='hard']::before {
   translate: 200% 0;
   background: #f58a94;
 }
@@ -7330,12 +7364,12 @@ body:has(.vault.yes) .place .hole {
   .level.one {
     padding-left: 12px;
   }
-  .level.group .three {
+  .level.group .trio {
     grid-column: 1 / -1;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .three::before,
+  .trio::before,
   .level .fold::before {
     transition: none;
   }
