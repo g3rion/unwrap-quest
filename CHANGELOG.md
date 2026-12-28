@@ -12,7 +12,6 @@ You decide how hard each game is, and hard now really means hard.
 - **Hard questions:** about 300 new ones. Polish quick questions had no hard ones before, now almost every topic has some.
 - **Artificial intelligence:** a new part of the topic Computers and Linux, with easy questions for everybody and hard ones for people who call themselves experts.
 - **Try it:** a tab under **Make a gift** on the start page. One short game, one present to unwrap, and then you can make one like it.
-
 - **Any number of rewards:** one or thirty, with four games or with all of them. With more than six, the gift shows the one to play for and folds the others, and in the creator each reward is one line until you open it.
 - **A game that breaks down** ends only its own round. The points stay, the round doesn't count as a try, and you go on with that game or with another one.
 
