@@ -501,74 +501,74 @@ piernik ?? pachnie cynamonem i miodem
 wigilia ?? dwanaście potraw
 sanie ?? jadą po śniegu
 [kids]
-balon
-bajka
-bocian
-burza
-chleb
-cukier
-deszcz
-domek
-drzewo
-dywan
-foka
-grzyb
-gruszka
-gwiazda
-jabłko
-jeżyk
-jogurt
-kaczka
-kakao
-klocki
-komin
-konik
-kotek
-kółko
-krowa
-królik
-książka
-kubek
-kurczak
-kwiat
-lalka
-lampa
-latawiec
-lizak
-małpa
-mleko
-motyl
-myszka
-naleśnik
-okno
-osioł
-owoce
-panda
-piesek
-pilot
-pirat
-plaża
-pociąg
-rakieta
-robot
-rower
-ryba
-sanki
-serek
-smok
-sowa
-szkoła
-śnieg
-tęcza
-tygrys
-wiatr
-wilk
-wróbel
-zamek
-zebra
-zegar
-żaba
-żyrafa
+balon ?? nadmuchujesz go, a on może pęknąć
+bajka ?? opowieść na dobranoc
+bocian ?? ma długie czerwone nogi i gniazdo na słupie
+burza ?? grzmi i błyska się
+chleb ?? robi się z niego kanapki
+cukier ?? biały i słodki, wsypuje się go do herbaty
+deszcz ?? pada z chmur, więc bierzesz parasol
+domek ?? mały budynek z dachem i drzwiami
+drzewo ?? ma pień, gałęzie i liście
+dywan ?? leży na podłodze i jest miękki
+foka ?? pływa w morzu i lubi ryby, a na brzegu się wyleguje
+grzyb ?? ma kapelusz i rośnie w lesie
+gruszka ?? owoc podobny do żarówki
+gwiazda ?? świeci nocą na niebie
+jabłko ?? okrągły owoc z sadu
+jeżyk ?? mały zwierzak z kolcami
+jogurt ?? je się go łyżeczką z kubeczka
+kaczka ?? pływa po stawie i mówi: kwa
+kakao ?? ciepły brązowy napój z mlekiem
+klocki ?? budujesz z nich wieże
+komin ?? wychodzi z niego dym
+konik ?? mały koń
+kotek ?? małe zwierzątko, które mruczy
+kółko ?? okrągły kształt bez rogów
+krowa ?? daje mleko i mówi: mu
+królik ?? ma długie uszy i je marchewki
+książka ?? ma kartki i można ją czytać
+kubek ?? pijesz z niego herbatę
+kurczak ?? mały, żółty, wykluwa się z jajka
+kwiat ?? ładnie pachnie i lubią go pszczoły
+lalka ?? zabawka, którą można ubierać i czesać
+lampa ?? świeci w pokoju, gdy jest ciemno
+latawiec ?? lata na sznurku, gdy wieje wiatr
+lizak ?? cukierek na patyku
+małpa ?? skacze po drzewach i lubi banany
+mleko ?? biały napój od krowy
+motyl ?? ma kolorowe skrzydła, a kiedyś był gąsienicą
+myszka ?? boi się kota i lubi ser
+naleśnik ?? cienki placek, który można zwinąć z dżemem
+okno ?? patrzysz przez nie na dwór
+osioł ?? ma długie uszy i mówi: i-o
+owoce ?? jabłka, gruszki i banany to razem
+panda ?? czarno-biały miś, który je bambus
+piesek ?? merda ogonem i szczeka
+pilot ?? kieruje samolotem
+pirat ?? pływa statkiem i szuka skarbów
+plaża ?? dużo piasku nad morzem
+pociąg ?? jedzie po torach
+rakieta ?? leci w kosmos
+robot ?? maszyna, która umie się ruszać
+rower ?? ma dwa koła i pedały
+ryba ?? pływa i ma płetwy
+sanki ?? zjeżdżasz na nich z górki po śniegu
+serek ?? mały, biały, w sam raz na śniadanie
+smok ?? zieje ogniem w bajkach
+sowa ?? nie śpi w nocy i mówi: hu, hu
+szkoła ?? uczysz się tam czytać i pisać
+śnieg ?? biały i zimny, lepisz z niego bałwana
+tęcza ?? siedem kolorów na niebie po deszczu
+tygrys ?? duży kot w paski
+wiatr ?? wieje i zrywa czapki z głów
+wilk ?? w bajce chciał zjeść Czerwonego Kapturka
+wróbel ?? mały szary ptak, który ćwierka
+zamek ?? mieszka w nim król
+zebra ?? wygląda jak koń w paski
+zegar ?? wisi na ścianie i pokazuje godzinę
+żaba ?? zielona, skacze i kumka
+żyrafa ?? ma najdłuższą szyję ze wszystkich zwierząt
 `;var e=`[general]
 Figury szachowe: Goniec, Skoczek, Wieża, Hetman
 Gry karciane: Makao, Remik, Brydż, Wojna

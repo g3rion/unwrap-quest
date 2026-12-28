@@ -922,78 +922,78 @@ snowy ?? the kind of Christmas everyone wants
 stars ?? the shepherds followed one
 holly ?? red berries, sharp leaves
 [kids]
-apple
-bread
-candy
-chair
-clock
-cloud
-dance
-dream
-grass
-green
-happy
-horse
-house
-juice
-lemon
-light
-lucky
-mouse
-music
-night
-party
-pizza
-plane
-queen
-robot
-sheep
-sleep
-smile
-snake
-spoon
-sunny
-sweet
-table
-tiger
-train
-water
-witch
-zebra
-banana
-cheese
-circus
-dragon
-farmer
-flower
-forest
-guitar
-kitten
-monkey
-orange
-pencil
-pirate
-planet
-rabbit
-rocket
-school
-spider
-summer
-turtle
-window
-winter
-balloon
-chicken
-dolphin
-giraffe
-pancake
-penguin
-rainbow
-snowman
-dinosaur
-elephant
-sandwich
-treasure
+apple ?? a round fruit that grows on a tree
+bread ?? you make sandwiches with it
+candy ?? small, sweet and bad for your teeth
+chair ?? you sit on it at the table
+clock ?? it hangs on the wall and tells the time
+cloud ?? white and fluffy, up in the sky
+dance ?? what you do when you like the music
+dream ?? a story you see while you sleep
+grass ?? it's green and somebody has to mow it
+green ?? the colour of a frog
+happy ?? how you feel on your birthday
+horse ?? you can ride it, and it says neigh
+house ?? it has a roof, a door and windows
+juice ?? a drink made from fruit
+lemon ?? a yellow fruit that is very sour
+light ?? you switch it on when it gets dark
+lucky ?? how you feel when you find a four-leaf clover
+mouse ?? a small animal that likes cheese
+music ?? you listen to it with your ears
+night ?? the time when the moon and stars come out
+party ?? there is cake, and your friends come
+pizza ?? round, hot and cut into slices
+plane ?? it has wings and carries people
+queen ?? she wears a crown
+robot ?? a machine that can move and beep
+sheep ?? wool comes from it
+sleep ?? what you do in bed at night
+smile ?? what your mouth does when you are happy
+snake ?? a long animal without any legs
+spoon ?? you eat soup with it
+sunny ?? the weather when you need sunglasses
+sweet ?? how honey tastes
+table ?? it has four legs, and you eat at it
+tiger ?? a big cat with stripes
+train ?? it runs on rails
+water ?? fish live in it
+witch ?? she flies on a broom
+zebra ?? it looks like a horse in pyjamas with stripes
+banana ?? a long yellow fruit that monkeys love
+cheese ?? it is yellow and can have holes
+circus ?? clowns and acrobats work there
+dragon ?? it breathes fire in fairy tales
+farmer ?? somebody who drives a tractor and keeps cows
+flower ?? it smells nice, and bees visit it
+forest ?? a place full of trees
+guitar ?? it has six strings
+kitten ?? a baby cat
+monkey ?? it climbs trees and swings on its tail
+orange ?? a fruit and a colour at the same time
+pencil ?? you draw with it and can rub it out
+pirate ?? he has a ship and looks for treasure
+planet ?? the Earth is one
+rabbit ?? it has long ears and eats carrots
+rocket ?? it flies into space
+school ?? you learn to read and write there
+spider ?? it has eight legs and makes a web
+summer ?? the hottest part of the year
+turtle ?? it carries its house on its back
+window ?? you look outside through it
+winter ?? the time of the year for snow
+balloon ?? you blow it up, and it can pop
+chicken ?? it lays eggs
+dolphin ?? a clever sea animal that jumps out of the water
+giraffe ?? the animal with the longest neck
+pancake ?? flat and round, good with jam
+penguin ?? a bird that swims but can't fly
+rainbow ?? seven colours in the sky after the rain
+snowman ?? he has a carrot for a nose
+dinosaur ?? a huge animal from long, long ago
+elephant ?? a big grey animal with a trunk
+sandwich ?? two slices of bread with something in between
+treasure ?? a chest full of gold
 `;var R=`[general]
 Burger toppings: Lettuce, Onion, Cheese, Pickles
 Olympic sports: Judo, Rowing, Fencing, Archery
@@ -4001,4 +4001,4 @@ Ride of the Valkyries | Valkyries = 130 | B3:.75 F#3:.25 B3:.5 D4:1.5 B3:1.5 D4:
 God Rest Ye Merry Gentlemen = 170 | E4 E4 B4 B4 A4 G4 F#4 E4 D4 E4 F#4 G4 A4 B4:3 E4 E4 B4 B4 A4 G4 F#4 E4 D4 E4 F#4 G4 A4 B4:3 ?? relax, gentlemen
 Carol of the Bells = 170 | Bb4 A4:.5 Bb4:.5 G4 Bb4 A4:.5 Bb4:.5 G4 Bb4 A4:.5 Bb4:.5 G4 Bb4 A4:.5 Bb4:.5 G4 Bb4 A4:.5 Bb4:.5 G4 D5 C5:.5 D5:.5 Bb4 ?? Ukrainian, and it rings
 `;var ve=e=>e.replace(/\+\+/g,"pp").replace(/(?<=\w)#/g,"sharp").normalize("NFKD").toLowerCase().replace(/ł/g,"l").replace(/[^\p{L}\p{N}]/gu,""),P={ą:"a",ć:"c",ę:"e",ł:"l",ń:"n",ó:"o",ś:"s",ź:"z",ż:"z"},Be=Object.keys(P).join(""),Me=e=>e.replace(/[ąćęłńóśźż]/gi,a=>P[a]??P[a.toLowerCase()].toUpperCase()),T=(e,a)=>e.split(a).map(o=>o.trim()).filter(Boolean);var S=e=>T(e,"|"),re={C:0,D:2,E:4,F:5,G:7,A:9,B:11},ie=e=>{let a=/^([A-G])([#b]?)(\d)(?::(\d*\.?\d+))?$/.exec(e);if(!a)throw 0;return[440*2**((re[a[1]]+(a[2]==="#"?1:a[2]==="b"?-1:0)+12*(+a[3]+1)-69)/12),+(a[4]||1)]},v=e=>{let a=e.indexOf("=");if(a<1||!e.slice(a+1).trim())throw 0;return[e.slice(0,a).trim(),e.slice(a+1).trim()]},ne=e=>{let a=e.lastIndexOf("??");return a<0?[e,""]:[e.slice(0,a).trim(),e.slice(a+2).trim()]},te=["wordle","emoji","pixel","tunes","shell"],b=e=>{if(!e)throw 0},A={wordle:["Words for Word guess, Unscramble and Decrypt","One word per line, 4 to 10 letters. Word guess only uses the 5-letter ones.",10,e=>{let a=e.toLowerCase();return b(/^[a-ząćęłńóśźż]{4,10}$/.test(a)),{w:a}}],dive:["Deep dive prompts","Prompt: 10-point answers / 30 / 60 / 85 / the one 100-point answer. Commas between answers, | between spellings.",5,e=>{let a=e.search(/:\s/);b(a>0);let o=e.slice(a+1).split(" / ").map(i=>T(i,",").map(S));return b(o.length===5&&o[4].length===1&&o.every(i=>i.length)),{q:e.slice(0,a).trim(),t:o}}],groups:["Four groups","Group name: four, things, that, fit. The game mixes four random groups.",8,e=>{let a=e.indexOf(":");b(a>0);let o=T(e.slice(a+1),",");return b(o.length===4),{n:e.slice(0,a).trim(),t:o}}],ranks:["Higher or lower, and In order","Start a set with # question ; word for higher ; word for lower ; sorting instruction. Then one Name = number per line, at least six different numbers.",1,null],emoji:["Emoji talk","Emojis = answer | other accepted answer",5,e=>{let[a,o]=v(e);return{q:a,n:S(o)}}],clues:["Who or what am I","Answer | other spelling = hardest clue | easier | easier | giveaway",2,e=>{let[a,o]=v(e),i=S(o);return b(i.length>1),{n:S(a),c:i}}],quick:["Quickfire","Question = right answer | wrong | wrong | wrong",10,e=>{let[a,o]=v(e),i=S(o);return b(i.length>1),{q:a,a:i}}],shell:["Shell shock","Task = command | other accepted command",5,e=>{let[a,o]=v(e);return{q:a,a:S(o)}}],pixel:["Pixelated","Emoji = answer | other accepted answer. You can add your own pictures below.",1,e=>{let[a,o]=v(e);return{e:a,n:S(o)}}],year:["Which year","Event = year. The years can go back as far as you like.",5,e=>{let a=e.lastIndexOf("="),o=e.slice(a+1).trim();return b(a>0&&/^\d{1,4}$/.test(o)),{q:e.slice(0,a).trim(),y:+o}}],tunes:["Name that tune","Title | other title = speed | notes",1,e=>{let[a,o]=v(e),i=S(o);return b(i.length===2&&+i[0]>0),{n:S(a),bpm:+i[0],notes:T(i[1]," ").map(ie)}}]};function V(e,a){let[o,,i,p]=A[e],l=d(o),u=[],h=[],c,y="general",s={};return a.split(`
-`).map(n=>n.trim()).forEach((n,m)=>{if(!n)return;let k=/^\[(\w+)(?:\/(\w+))?(\+?)\]$/.exec(n);if(k){y=k[1],s={...k[2]&&{sub:k[2]},...k[3]&&{hard:!0}};return}try{if(e==="ranks"){if(n[0]==="#"){let w=T(n.slice(1),";");b(w.length===4),u.push(c={topic:y,...s,q:w[0],hi:w[1],lo:w[2],o:w[3],e:[]})}else{let w=n.lastIndexOf("="),M=n.slice(w+1).trim();b(c&&w>0&&M!==""&&isFinite(M)),c.e.push({n:n.slice(0,w).trim(),v:+M})}return}let[r,t]=te.includes(e)?ne(n):[n,""],f=p(r);t&&(f.hint=t),u.push({...f,topic:y,...s})}catch{h.push(d`${l}, line ${m+1}: can’t read “${n.slice(0,50)}”.`)}}),e==="ranks"&&u.filter(n=>new Set(n.e.map(m=>m.v)).size<6).forEach(n=>h.push(d`${l}: “${n.q}” needs six different numbers.`)),u.length<i&&h.push(d`${l}: needs at least ${i} entries.`),{entries:u,errors:h}}var j=Object.fromEntries(Object.entries({wordle:G,dive:L,groups:R,ranks:F,emoji:E,clues:N,quick:x,shell:K,pixel:J,year:O,tunes:z}).map(([e,a])=>[e,a.trim()])),W={};async function Ve(e){if(e!=="pl"||W.pl)return;let{questions:a,typing:o}=(await import("./polish-VQGLJ6NC.js").catch(()=>{throw Error(d("The Polish questions didn’t load. Check your connection and try again."))})).default;W.pl={...j,...Object.fromEntries(Object.entries(a).map(([i,p])=>[i,p.trim()])),typing:o}}var se=e=>W[e]||j,je={general:"A bit of everything",world:"Countries and flags",gaming:"Video games",tech:"Computers and Linux",gym:"Gym and training",films:"Films",series:"Series",music:"Music",food:"Food and cooking",nature:"Animals and nature",sport:"Sport",books:"Books",science:"Science and space",history:"History",travel:"Travel",cars:"Cars and motorbikes",home:"Home and garden",fashion:"Fashion and beauty",cartoons:"Cartoons and fairy tales",myths:"Myths and legends",christmas:"Christmas",kids:"For children"},qe={gaming:{nintendo:"Mario, Zelda and Pokémon",minecraft:"Minecraft",lol:"League of Legends",skyrim:"Skyrim",hollow:"Hollow Knight",ror:"Risk of Rain 2"},films:{starwars:"Star Wars",marvel:"Marvel",bond:"James Bond",eighties:"Hits of the 80s and 90s"},series:{friends:"Friends",breaking:"Breaking Bad",thrones:"Game of Thrones",stranger:"Stranger Things",office:"The Office"},music:{rock:"Rock",pop:"Pop",hiphop:"Hip-hop",classical:"Classical music"},sport:{football:"Football",basketball:"Basketball",tennis:"Tennis",winter:"Winter sports",racing:"Motor racing"},books:{potter:"Harry Potter",tolkien:"The Lord of the Rings",crime:"Crime stories",classics:"The classics"},history:{ancient:"The ancient world",medieval:"The Middle Ages",wars:"The 20th century and its wars",poland:"History of Poland"},myths:{greek:"Greek and Roman",norse:"Norse",slavic:"Slavic",chinese:"Chinese",egypt:"Egyptian",arthur:"King Arthur"}},le={wordle:20,dive:10,groups:12,ranks:2,emoji:10,clues:6,quick:20,shell:5,pixel:5,tunes:4,year:15},he=(e,a)=>a>=e.length?e:Array.from({length:a},(o,i)=>e[Math.floor(i*e.length/a)]);function de(e,a={},o=[],i={},p){let l={},u={};for(let h of Object.keys(A)){let c=V(h,a[h]??se(p)[h]),y=c.entries.filter(r=>e.includes(r.topic)),s=r=>!(r.hard&&o.includes(r.topic)),n=r=>!i[r.topic]?.length||i[r.topic].includes(r.sub),m=y.filter(r=>s(r)&&n(r)),k=a[h]!==void 0&&!/^\s*\[\w+(\/\w+)?\+?\]\s*$/m.test(a[h]);if(!k)for(let r of[y.filter(t=>n(t)&&i[t.topic]?.length),y.filter(t=>s(t)&&!t.sub),y.filter(s),c.entries.filter(t=>t.topic==="general"&&!t.hard)]){let t=r.filter(f=>!m.includes(f));m.push(...he(t,Math.max(0,le[h]-m.length)))}l[h]=k?c.entries:m,u[h]=c.errors}return{questions:l,errors:u}}var ue=(e,a,{more:o,only:i})=>{let p=(o?.[e]||[]).map(l=>({...l,topic:"general",mine:!0}));return p.length&&i?.includes(e)?p:[...a,...p]};function Ue(e){let{questions:a}=de(e.topics,e.packs,e.easy,e.subs,e.ask);for(let o in e.more)a[o]&&(a[o]=ue(o,a[o],e));return a.know=e.more?.know||[],e.songs?.length&&(a.tunes=e.ownSongs?e.songs:[...e.songs,...a.tunes]),e.pics?.length&&(a.pixel=e.ownPics?e.pics:[...e.pics,...a.pixel]),a}var $e=[["What this is","You hide something digital, such as a game key, a voucher, a letter, a link or a file, behind small games. The other person plays, collects points and opens your rewards. Four questions are enough for a gift, and you can change everything afterwards.","info"],["1. Rewards","Add one reward or several: a code, a letter, a link, a file, your own voice or a coupon for something you do for them. Set how many points each one needs. The slider sets how long it should take, and the points follow it. A reward can carry a message, and it can be wrapped: under a scratch card, in a sealed envelope, in a chest with a lock and more. A code can also show itself sign by sign while the points come in.","gift"],["2. Look","Pick a theme, type their name, and write a message for the start and one for the end. {name} in a text turns into their name.","look"],["3. Games","Take a ready-made set or tick the games yourself. Then choose what they like and how well they know it, so nobody gets questions about things they have never heard of. Some topics can be narrowed down, for example to one mythology or one series. If the gift is for a child, tick that at the top, and the games, the questions and the time follow. The games lie on a map or in tiles, and three quick locks can wait before the last reward.","pad"],["4. Questions and music","You can skip this step. Name that tune needs your songs: record them from another tab or add files. Your own questions make it personal: type them into the fields, and they come up first. How well do you know me? is a game about the two of you, and your photos can become a jigsaw.","note"],["5. Safety: a password","A password locks the gift for real, in the link and in the file.","lock"],["5. Safety: an opening date","You can also set an opening date, for example their birthday. Then you can send the gift early: until that moment they can’t play and only see a countdown behind a wall of glass, which breaks more and more as the time comes closer. After it the games open by themselves. See the countdown shows you every stage. Without a date they can play at once.","date"],["5. Safety: the hidden way out","There is also a hidden way out in case they have had enough: they double-click or double-tap an empty spot on the page with the games, type your secret word and press Enter, and everything opens. The game never mentions it, so only you can tell them.","door"],["6. Send","Press Try it and play a round yourself. Then make a link, or a file they open on the start page, under Open a gift. Files, pictures and songs don’t fit into a link, so such a gift is sealed and kept online until 90 days after it can be opened. A short link comes with a QR code that you can print on a card. If you want to know when the gift is opened, tick that here: they are told, and they can write back. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well.","send"],["Good to know","Everything stays in this browser until you make the link. What goes online is sealed, and only the link opens it. Whoever has the link or the file and the password can open the gift. The questions and answers in the games follow the language of the gift, and you can pick another one in the step Questions and music.","key"]],_e=[["What this is","Somebody hid something here for you. Play small games, collect points and open it.","gift"],["How points work","Every game gives up to 100 points. Only your best try counts, so playing again can never cost you anything.","star"],["Opening rewards","The bar at the top shows how far you are, and every present on it is a reward. When you reach one, press Open. Points are never used up, they count towards the next reward too.","key"],["Choosing games","Play whatever you like, in any order. You don’t need all the games. After a try, a game rests for a few minutes and shows how long, so take another one meanwhile. There is always something open.","pad"],["If you don’t know a game","A few short steps come up before your first try. The question mark brings them back, and the clock stops while you read. Most games also have a hint.","ask"],["Taking a break","Your points are kept in this browser. Come back on the same device, and you carry on where you stopped.","cup"]],ea=(e,a,o,i,p)=>{let l=0,u=a.map(([r,t,f])=>g("div",{className:"slide"},D(f),g("h2",{textContent:d(r)}),g("p",{textContent:d(t)}))),h=a.map(([r],t)=>C("",()=>n(t),{ariaLabel:d(r),title:d(r)})),c=C(d("Previous"),()=>n(l-1),{className:"quiet"}),y=C("",()=>l===a.length-1?i():n(l+1),{className:"main"}),s=C(d("Skip"),i,{className:"quiet skip"}),n=r=>{a[r]&&(l=r,u.forEach((t,f)=>{t.className="slide"+(f<r?" past":f===r?" on":""),t.inert=f!==r}),h.forEach((t,f)=>t.setAttribute("aria-current",f===r)),c.style.visibility=r?"":"hidden",y.textContent=r===a.length-1?o:d("Next"))};n(0);let m,k=g("div",{className:"manual",onkeydown:r=>{r.key==="ArrowRight"&&n(l+1),r.key==="ArrowLeft"&&n(l-1)},ontouchstart:r=>m=r.touches[0],ontouchend:r=>{let t=r.changedTouches[0].clientX-m.clientX,f=r.changedTouches[0].clientY-m.clientY;Math.abs(t)>50&&Math.abs(t)>2*Math.abs(f)&&n(l+(t<0?1:-1))}},g("div",{className:"top"},g("h1",{textContent:e}),s),p,g("div",{className:"card slides"},...u),g("div",{className:"pager"},c,g("div",{className:"dots"},...h),y));return setTimeout(()=>y.focus({preventScroll:!0})),k};var B,ce=()=>B?.(),I=e=>`${Math.floor(e/60)}:${String(Math.floor(e%60)).padStart(2,"0")}`;function na(e,a){let o,i,p=g("div",{className:"bar"},g("div")),l=g("small",{textContent:I(a)}),u=C("▶",()=>o?c():y(),{className:"main",ariaLabel:d("Play the message")}),h=s=>p.firstChild.style.transform=`scaleX(${s})`,c=()=>{clearInterval(i),o?.close(),o=null,B===c&&(B=null),u.textContent="▶",u.ariaLabel=d("Play the message"),l.textContent=I(a),h(0)},y=async()=>{ce(),B=c;let s=o=new(window.AudioContext||webkitAudioContext);u.textContent="■",u.ariaLabel=d("Stop");try{await s.resume();let n=await s.decodeAudioData(H(e).buffer);if(o!==s)return;let m=Object.assign(s.createBufferSource(),{buffer:n,onended:()=>o===s&&c()}),k=s.currentTime;m.connect(s.destination),m.start(),i=setInterval(()=>{if(!u.isConnected)return c();let r=s.currentTime-k;l.textContent=I(Math.max(0,n.duration-r)),h(Math.min(1,r/n.duration))},100)}catch{o===s&&c()}};return h(0),g("div",{className:"voice"},u,p,l)}export{ve as a,Be as b,Me as c,T as d,ne as e,te as f,A as g,Ve as h,se as i,je as j,qe as k,de as l,ue as m,Ue as n,$e as o,_e as p,ea as q,ce as r,I as s,na as t};
+`).map(n=>n.trim()).forEach((n,m)=>{if(!n)return;let k=/^\[(\w+)(?:\/(\w+))?(\+?)\]$/.exec(n);if(k){y=k[1],s={...k[2]&&{sub:k[2]},...k[3]&&{hard:!0}};return}try{if(e==="ranks"){if(n[0]==="#"){let w=T(n.slice(1),";");b(w.length===4),u.push(c={topic:y,...s,q:w[0],hi:w[1],lo:w[2],o:w[3],e:[]})}else{let w=n.lastIndexOf("="),M=n.slice(w+1).trim();b(c&&w>0&&M!==""&&isFinite(M)),c.e.push({n:n.slice(0,w).trim(),v:+M})}return}let[r,t]=te.includes(e)?ne(n):[n,""],f=p(r);t&&(f.hint=t),u.push({...f,topic:y,...s})}catch{h.push(d`${l}, line ${m+1}: can’t read “${n.slice(0,50)}”.`)}}),e==="ranks"&&u.filter(n=>new Set(n.e.map(m=>m.v)).size<6).forEach(n=>h.push(d`${l}: “${n.q}” needs six different numbers.`)),u.length<i&&h.push(d`${l}: needs at least ${i} entries.`),{entries:u,errors:h}}var j=Object.fromEntries(Object.entries({wordle:G,dive:L,groups:R,ranks:F,emoji:E,clues:N,quick:x,shell:K,pixel:J,year:O,tunes:z}).map(([e,a])=>[e,a.trim()])),W={};async function Ve(e){if(e!=="pl"||W.pl)return;let{questions:a,typing:o}=(await import("./polish-NXZQ6YR3.js").catch(()=>{throw Error(d("The Polish questions didn’t load. Check your connection and try again."))})).default;W.pl={...j,...Object.fromEntries(Object.entries(a).map(([i,p])=>[i,p.trim()])),typing:o}}var se=e=>W[e]||j,je={general:"A bit of everything",world:"Countries and flags",gaming:"Video games",tech:"Computers and Linux",gym:"Gym and training",films:"Films",series:"Series",music:"Music",food:"Food and cooking",nature:"Animals and nature",sport:"Sport",books:"Books",science:"Science and space",history:"History",travel:"Travel",cars:"Cars and motorbikes",home:"Home and garden",fashion:"Fashion and beauty",cartoons:"Cartoons and fairy tales",myths:"Myths and legends",christmas:"Christmas",kids:"For children"},qe={gaming:{nintendo:"Mario, Zelda and Pokémon",minecraft:"Minecraft",lol:"League of Legends",skyrim:"Skyrim",hollow:"Hollow Knight",ror:"Risk of Rain 2"},films:{starwars:"Star Wars",marvel:"Marvel",bond:"James Bond",eighties:"Hits of the 80s and 90s"},series:{friends:"Friends",breaking:"Breaking Bad",thrones:"Game of Thrones",stranger:"Stranger Things",office:"The Office"},music:{rock:"Rock",pop:"Pop",hiphop:"Hip-hop",classical:"Classical music"},sport:{football:"Football",basketball:"Basketball",tennis:"Tennis",winter:"Winter sports",racing:"Motor racing"},books:{potter:"Harry Potter",tolkien:"The Lord of the Rings",crime:"Crime stories",classics:"The classics"},history:{ancient:"The ancient world",medieval:"The Middle Ages",wars:"The 20th century and its wars",poland:"History of Poland"},myths:{greek:"Greek and Roman",norse:"Norse",slavic:"Slavic",chinese:"Chinese",egypt:"Egyptian",arthur:"King Arthur"}},le={wordle:20,dive:10,groups:12,ranks:2,emoji:10,clues:6,quick:20,shell:5,pixel:5,tunes:4,year:15},he=(e,a)=>a>=e.length?e:Array.from({length:a},(o,i)=>e[Math.floor(i*e.length/a)]);function de(e,a={},o=[],i={},p){let l={},u={};for(let h of Object.keys(A)){let c=V(h,a[h]??se(p)[h]),y=c.entries.filter(r=>e.includes(r.topic)),s=r=>!(r.hard&&o.includes(r.topic)),n=r=>!i[r.topic]?.length||i[r.topic].includes(r.sub),m=y.filter(r=>s(r)&&n(r)),k=a[h]!==void 0&&!/^\s*\[\w+(\/\w+)?\+?\]\s*$/m.test(a[h]);if(!k)for(let r of[y.filter(t=>n(t)&&i[t.topic]?.length),y.filter(t=>s(t)&&!t.sub),y.filter(s),c.entries.filter(t=>t.topic==="general"&&!t.hard)]){let t=r.filter(f=>!m.includes(f));m.push(...he(t,Math.max(0,le[h]-m.length)))}l[h]=k?c.entries:m,u[h]=c.errors}return{questions:l,errors:u}}var ue=(e,a,{more:o,only:i})=>{let p=(o?.[e]||[]).map(l=>({...l,topic:"general",mine:!0}));return p.length&&i?.includes(e)?p:[...a,...p]};function Ue(e){let{questions:a}=de(e.topics,e.packs,e.easy,e.subs,e.ask);for(let o in e.more)a[o]&&(a[o]=ue(o,a[o],e));return a.know=e.more?.know||[],e.songs?.length&&(a.tunes=e.ownSongs?e.songs:[...e.songs,...a.tunes]),e.pics?.length&&(a.pixel=e.ownPics?e.pics:[...e.pics,...a.pixel]),a}var $e=[["What this is","You hide something digital, such as a game key, a voucher, a letter, a link or a file, behind small games. The other person plays, collects points and opens your rewards. Four questions are enough for a gift, and you can change everything afterwards.","info"],["1. Rewards","Add one reward or several: a code, a letter, a link, a file, your own voice or a coupon for something you do for them. Set how many points each one needs. The slider sets how long it should take, and the points follow it. A reward can carry a message, and it can be wrapped: under a scratch card, in a sealed envelope, in a chest with a lock and more. A code can also show itself sign by sign while the points come in.","gift"],["2. Look","Pick a theme, type their name, and write a message for the start and one for the end. {name} in a text turns into their name.","look"],["3. Games","Take a ready-made set or tick the games yourself. Then choose what they like and how well they know it, so nobody gets questions about things they have never heard of. Some topics can be narrowed down, for example to one mythology or one series. If the gift is for a child, tick that at the top, and the games, the questions and the time follow. The games lie on a map or in tiles, and three quick locks can wait before the last reward.","pad"],["4. Questions and music","You can skip this step. Name that tune needs your songs: record them from another tab or add files. Your own questions make it personal: type them into the fields, and they come up first. How well do you know me? is a game about the two of you, and your photos can become a jigsaw.","note"],["5. Safety: a password","A password locks the gift for real, in the link and in the file.","lock"],["5. Safety: an opening date","You can also set an opening date, for example their birthday. Then you can send the gift early: until that moment they can’t play and only see a countdown behind a wall of glass, which breaks more and more as the time comes closer. After it the games open by themselves. See the countdown shows you every stage. Without a date they can play at once.","date"],["5. Safety: the hidden way out","There is also a hidden way out in case they have had enough: they double-click or double-tap an empty spot on the page with the games, type your secret word and press Enter, and everything opens. The game never mentions it, so only you can tell them.","door"],["6. Send","Press Try it and play a round yourself. Then make a link, or a file they open on the start page, under Open a gift. Files, pictures and songs don’t fit into a link, so such a gift is sealed and kept online until 90 days after it can be opened. A short link comes with a QR code that you can print on a card. If you want to know when the gift is opened, tick that here: they are told, and they can write back. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well.","send"],["Good to know","Everything stays in this browser until you make the link. What goes online is sealed, and only the link opens it. Whoever has the link or the file and the password can open the gift. The questions and answers in the games follow the language of the gift, and you can pick another one in the step Questions and music.","key"]],_e=[["What this is","Somebody hid something here for you. Play small games, collect points and open it.","gift"],["How points work","Every game gives up to 100 points. Only your best try counts, so playing again can never cost you anything.","star"],["Opening rewards","The bar at the top shows how far you are, and every present on it is a reward. When you reach one, press Open. Points are never used up, they count towards the next reward too.","key"],["Choosing games","Play whatever you like, in any order. You don’t need all the games. After a try, a game rests for a few minutes and shows how long, so take another one meanwhile. There is always something open.","pad"],["If you don’t know a game","A few short steps come up before your first try. The question mark brings them back, and the clock stops while you read. Most games also have a hint.","ask"],["Taking a break","Your points are kept in this browser. Come back on the same device, and you carry on where you stopped.","cup"]],ea=(e,a,o,i,p)=>{let l=0,u=a.map(([r,t,f])=>g("div",{className:"slide"},D(f),g("h2",{textContent:d(r)}),g("p",{textContent:d(t)}))),h=a.map(([r],t)=>C("",()=>n(t),{ariaLabel:d(r),title:d(r)})),c=C(d("Previous"),()=>n(l-1),{className:"quiet"}),y=C("",()=>l===a.length-1?i():n(l+1),{className:"main"}),s=C(d("Skip"),i,{className:"quiet skip"}),n=r=>{a[r]&&(l=r,u.forEach((t,f)=>{t.className="slide"+(f<r?" past":f===r?" on":""),t.inert=f!==r}),h.forEach((t,f)=>t.setAttribute("aria-current",f===r)),c.style.visibility=r?"":"hidden",y.textContent=r===a.length-1?o:d("Next"))};n(0);let m,k=g("div",{className:"manual",onkeydown:r=>{r.key==="ArrowRight"&&n(l+1),r.key==="ArrowLeft"&&n(l-1)},ontouchstart:r=>m=r.touches[0],ontouchend:r=>{let t=r.changedTouches[0].clientX-m.clientX,f=r.changedTouches[0].clientY-m.clientY;Math.abs(t)>50&&Math.abs(t)>2*Math.abs(f)&&n(l+(t<0?1:-1))}},g("div",{className:"top"},g("h1",{textContent:e}),s),p,g("div",{className:"card slides"},...u),g("div",{className:"pager"},c,g("div",{className:"dots"},...h),y));return setTimeout(()=>y.focus({preventScroll:!0})),k};var B,ce=()=>B?.(),I=e=>`${Math.floor(e/60)}:${String(Math.floor(e%60)).padStart(2,"0")}`;function na(e,a){let o,i,p=g("div",{className:"bar"},g("div")),l=g("small",{textContent:I(a)}),u=C("▶",()=>o?c():y(),{className:"main",ariaLabel:d("Play the message")}),h=s=>p.firstChild.style.transform=`scaleX(${s})`,c=()=>{clearInterval(i),o?.close(),o=null,B===c&&(B=null),u.textContent="▶",u.ariaLabel=d("Play the message"),l.textContent=I(a),h(0)},y=async()=>{ce(),B=c;let s=o=new(window.AudioContext||webkitAudioContext);u.textContent="■",u.ariaLabel=d("Stop");try{await s.resume();let n=await s.decodeAudioData(H(e).buffer);if(o!==s)return;let m=Object.assign(s.createBufferSource(),{buffer:n,onended:()=>o===s&&c()}),k=s.currentTime;m.connect(s.destination),m.start(),i=setInterval(()=>{if(!u.isConnected)return c();let r=s.currentTime-k;l.textContent=I(Math.max(0,n.duration-r)),h(Math.min(1,r/n.duration))},100)}catch{o===s&&c()}};return h(0),g("div",{className:"voice"},u,p,l)}export{ve as a,Be as b,Me as c,T as d,ne as e,te as f,A as g,Ve as h,se as i,je as j,qe as k,de as l,ue as m,Ue as n,$e as o,_e as p,ea as q,ce as r,I as s,na as t};

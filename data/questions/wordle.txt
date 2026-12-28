@@ -736,75 +736,75 @@ snowy ?? the kind of Christmas everyone wants
 stars ?? the shepherds followed one
 holly ?? red berries, sharp leaves
 [kids]
-apple
-bread
-candy
-chair
-clock
-cloud
-dance
-dream
-grass
-green
-happy
-horse
-house
-juice
-lemon
-light
-lucky
-mouse
-music
-night
-party
-pizza
-plane
-queen
-robot
-sheep
-sleep
-smile
-snake
-spoon
-sunny
-sweet
-table
-tiger
-train
-water
-witch
-zebra
-banana
-cheese
-circus
-dragon
-farmer
-flower
-forest
-guitar
-kitten
-monkey
-orange
-pencil
-pirate
-planet
-rabbit
-rocket
-school
-spider
-summer
-turtle
-window
-winter
-balloon
-chicken
-dolphin
-giraffe
-pancake
-penguin
-rainbow
-snowman
-dinosaur
-elephant
-sandwich
-treasure
+apple ?? a round fruit that grows on a tree
+bread ?? you make sandwiches with it
+candy ?? small, sweet and bad for your teeth
+chair ?? you sit on it at the table
+clock ?? it hangs on the wall and tells the time
+cloud ?? white and fluffy, up in the sky
+dance ?? what you do when you like the music
+dream ?? a story you see while you sleep
+grass ?? it's green and somebody has to mow it
+green ?? the colour of a frog
+happy ?? how you feel on your birthday
+horse ?? you can ride it, and it says neigh
+house ?? it has a roof, a door and windows
+juice ?? a drink made from fruit
+lemon ?? a yellow fruit that is very sour
+light ?? you switch it on when it gets dark
+lucky ?? how you feel when you find a four-leaf clover
+mouse ?? a small animal that likes cheese
+music ?? you listen to it with your ears
+night ?? the time when the moon and stars come out
+party ?? there is cake, and your friends come
+pizza ?? round, hot and cut into slices
+plane ?? it has wings and carries people
+queen ?? she wears a crown
+robot ?? a machine that can move and beep
+sheep ?? wool comes from it
+sleep ?? what you do in bed at night
+smile ?? what your mouth does when you are happy
+snake ?? a long animal without any legs
+spoon ?? you eat soup with it
+sunny ?? the weather when you need sunglasses
+sweet ?? how honey tastes
+table ?? it has four legs, and you eat at it
+tiger ?? a big cat with stripes
+train ?? it runs on rails
+water ?? fish live in it
+witch ?? she flies on a broom
+zebra ?? it looks like a horse in pyjamas with stripes
+banana ?? a long yellow fruit that monkeys love
+cheese ?? it is yellow and can have holes
+circus ?? clowns and acrobats work there
+dragon ?? it breathes fire in fairy tales
+farmer ?? somebody who drives a tractor and keeps cows
+flower ?? it smells nice, and bees visit it
+forest ?? a place full of trees
+guitar ?? it has six strings
+kitten ?? a baby cat
+monkey ?? it climbs trees and swings on its tail
+orange ?? a fruit and a colour at the same time
+pencil ?? you draw with it and can rub it out
+pirate ?? he has a ship and looks for treasure
+planet ?? the Earth is one
+rabbit ?? it has long ears and eats carrots
+rocket ?? it flies into space
+school ?? you learn to read and write there
+spider ?? it has eight legs and makes a web
+summer ?? the hottest part of the year
+turtle ?? it carries its house on its back
+window ?? you look outside through it
+winter ?? the time of the year for snow
+balloon ?? you blow it up, and it can pop
+chicken ?? it lays eggs
+dolphin ?? a clever sea animal that jumps out of the water
+giraffe ?? the animal with the longest neck
+pancake ?? flat and round, good with jam
+penguin ?? a bird that swims but can't fly
+rainbow ?? seven colours in the sky after the rain
+snowman ?? he has a carrot for a nose
+dinosaur ?? a huge animal from long, long ago
+elephant ?? a big grey animal with a trunk
+sandwich ?? two slices of bread with something in between
+treasure ?? a chest full of gold

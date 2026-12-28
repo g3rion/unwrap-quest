@@ -19,6 +19,7 @@ The games lie on a map now, three locks wait before the last reward, and you can
 ### Changed
 
 - **Own pictures instead of emoji:** 139 of them, drawn for the app, so Shared picture, Pairs, Spot the difference and the others look the same on every phone.
+- **Words for children** all have a hint now, 140 of them, written simply. The crossword uses them as clues.
 - **Loading:** the start page fetches about a seventh of what it did, and the creator less than a third. The dictionary and the flags come while they look around.
 - **43 games** in all. The two new ones don't join a gift you've already made, but you can tick them there.
 - **Gifts made before** keep their tiles and have no final challenge. You can turn both on in the step Games.

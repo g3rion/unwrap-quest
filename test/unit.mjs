@@ -409,6 +409,14 @@ for (const topic of Object.keys(TOPICS)) {
 await ready('pl');
 {
   const lists = listsIn('pl');
+  // The crossword asks for a word by its hint, so every word has one.
+  for (const l of [DEFAULTS, lists])
+    assert.deepEqual(
+      parse('wordle', l.wordle)
+        .entries.filter((e) => !e.hint)
+        .map((e) => e.w),
+      [],
+    );
   for (const id of Object.keys(FMT)) assert.deepEqual(parse(id, lists[id]).errors, [], 'pl/' + id);
   for (const id of ['wordle', 'dive', 'groups', 'ranks', 'emoji', 'clues', 'quick', 'pixel'])
     assert.notEqual(lists[id], DEFAULTS[id], id);
