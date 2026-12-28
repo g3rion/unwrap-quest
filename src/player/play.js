@@ -5,7 +5,7 @@ import { screen, ghostOf } from '../shared/screen.js';
 import { gameIcon, star } from '../shared/icons.js';
 import { face } from '../shared/games.js';
 import { HOW } from '../shared/how.js';
-import { D, S, save, total, next, needs, rest, load, loaded, levelOf, by } from './state.js';
+import { D, S, save, total, next, needs, rest, load, loaded, levelOf, by, ready } from './state.js';
 import { leave, every, later, setKeys, now, pause, cleanup } from './loop.js';
 import { report } from '../shared/report.js';
 import { enter, back } from '../shared/nav.js';
@@ -178,7 +178,8 @@ export function play(id, board) {
     setKeys(null);
     score = Math.max(0, Math.min(100, Math.round(score)));
     const old = S.best[k] || 0,
-      was_ = total();
+      was_ = total(),
+      had = D.rewards.filter(ready);
     S.best[k] = Math.max(old, score);
     S.wait[id] = Date.now() + rest() * 1000;
     save();
@@ -237,6 +238,9 @@ export function play(id, board) {
                   ? tr('You have enough points to open a reward.')
                   : tr`${need - pts} points to go.`),
           }),
+          ...D.rewards
+            .filter((r) => r.task && ready(r) && !had.includes(r))
+            .map((r) => h('p', { className: 'msg ok', textContent: tr`Task done! You can open: ${r.name}.` })),
           b,
         ),
       );
@@ -391,8 +395,11 @@ export function play(id, board) {
       if (!tip.hidden) ghostOf(tip);
       tip.hidden = true;
       if (D.hints === 'off') return h('span');
-      const free = D.hints === 'free';
-      const b = btn(free ? tr('Hint') : tr`Hint (costs ${cost})`, () => {
+      const all = D.hints === 'free',
+        // From the wheel of fortune
+        lucky = () => !all && (S.hints || 0) > (S.hinted || 0),
+        name = () => (all ? tr('Hint') : lucky() ? tr('Hint (free this time)') : tr`Hint (costs ${cost})`);
+      const b = btn(name(), () => {
         if (over) return;
         const t = typeof text === 'function' ? text() : text;
         fx('hint');
@@ -401,7 +408,10 @@ export function play(id, board) {
         if (t.free) tip.replaceChildren(art('Light bulb'), ' ' + tr`${t.free} No charge.`);
         else {
           b.disabled = true;
-          if (!free && pay) pay();
+          if (lucky()) {
+            S.hinted = (S.hinted || 0) + 1;
+            save();
+          } else if (!all && pay) pay();
           tip.replaceChildren(art('Light bulb'), ' ' + t);
         }
         const i = body.querySelector('input');
