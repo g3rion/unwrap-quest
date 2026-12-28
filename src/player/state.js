@@ -89,7 +89,7 @@ const merge = () => {
     return;
   }
   for (const k of ['best', 'plays', 'wait']) S[k] = both(S[k], o[k], Math.max);
-  for (const k of ['found', 'seen', 'torn']) S[k] = { ...o[k], ...S[k] };
+  for (const k of ['found', 'seen', 'torn', 'notes', 'spent']) S[k] = { ...o[k], ...S[k] };
   // Whoever chose first has chosen.
   if (o.picked) S.picked = { ...S.picked, ...o.picked };
   S.used = both(S.used, o.used, (a, b) => (a.length < b.length ? b : a));

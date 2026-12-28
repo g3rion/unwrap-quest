@@ -4,7 +4,7 @@ import { h, btn, rnd, shuffle } from '../shared/dom.js';
 import { screen } from '../shared/screen.js';
 import { watch } from '../shared/unfold.js';
 import { sure } from '../shared/dialog.js';
-import { un } from '../shared/bytes.js';
+import { un, enc, toUrl } from '../shared/bytes.js';
 import { norm } from '../shared/text.js';
 import { face, clock, grouped } from '../shared/games.js';
 import { gameIcon } from '../shared/icons.js';
@@ -34,6 +34,8 @@ import { voice } from '../shared/voice.js';
 import { coupon } from './coupon.js';
 import { choice } from './choice.js';
 import { stamps } from './task.js';
+import { spots, found } from './notes.js';
+import { won, haul, keepsake } from './won.js';
 import { wheel } from './fortune.js';
 import { taskName } from '../shared/tasks.js';
 import { notice, hello, thanks } from './answer.js';
@@ -176,6 +178,12 @@ function unlock(rewards) {
   );
 }
 
+// The creator, already in the same look and with the two names the other way round
+const inReturn = () => {
+  const { theme, tint, lang, from, who } = D,
+    create = document.body.dataset.create || 'create.html';
+  return `${create}${create[0] === '#' ? '-back=' : '#back='}${toUrl(enc.encode(JSON.stringify({ theme, tint, lang, who: from, from: who })))}`;
+};
 // Everything is open: the giver's last words, and how the whole thing went.
 function finale() {
   const played = D.games.filter((id) => S.plays[id]),
@@ -212,6 +220,18 @@ function finale() {
           btn(tr('To the start page'), trying.home),
         )
       : thanks(),
+    trying
+      ? null
+      : h(
+          'div',
+          { className: 'row after-all' },
+          btn(tr('Save as a page to keep'), keepsake),
+          h(
+            'a',
+            { className: 'button', href: inReturn() },
+            D.from ? tr`Make a gift for ${D.from}` : tr('Give something back'),
+          ),
+        ),
   );
 }
 
@@ -276,6 +296,21 @@ addEventListener('pointerup', (e) => {
   setTimeout(() => box?.focus(), 0);
 });
 
+// The first thing they see: who it's from, and what will never be asked of them. A link out of nowhere could be anything.
+const trust = () => [
+  D.from ? tr`A gift from ${D.from}` : tr('A gift for you'),
+  'Somebody hid something here for you. Play small games, collect points and open it.',
+  'gift',
+  h(
+    'ul',
+    { className: 'promise' },
+    ...[
+      D.from ? tr`${D.from} made it for you` : tr('Somebody made it for you. Ask them if you aren’t sure'),
+      tr('No account, no payment, nothing to install'),
+      tr('What you type in the games stays on this device'),
+    ].map((textContent) => h('li', { textContent })),
+  ),
+];
 // The player's manual comes once before the games, and a button on the page with the games brings it back.
 export function before() {
   if (S.read) return board();
@@ -284,7 +319,7 @@ export function before() {
     app,
     'manual',
     1,
-    manual(D.who ? tr`Hi ${D.who}!` : tr('How it works'), PLAYER, tr('To the games'), () => {
+    manual(D.who ? tr`Hi ${D.who}!` : tr('How it works'), [trust(), ...PLAYER.slice(1)], tr('To the games'), () => {
       S.read = true;
       save();
       board();
@@ -451,6 +486,12 @@ export function board(goBack = back, preview = trying) {
           },
           { className: 'quiet' },
         ),
+        won().length
+          ? btn(tr`Won: ${won().length}`, () => haul(contents, () => board()), {
+              className: 'quiet loot',
+              ariaLabel: tr('What you have won'),
+            })
+          : '',
         sizeBtn(),
         soundBtn(),
         back ? btn(tr('Back to the creator'), () => back(), { className: 'quiet' }) : null,
@@ -542,6 +583,7 @@ export function board(goBack = back, preview = trying) {
         D.who,
         pts - gain,
         pts,
+        spots(() => board()),
       );
       g.append(map);
     } else
@@ -561,7 +603,11 @@ export function board(goBack = back, preview = trying) {
             h('div', { className: 'gamegrid' }, ...ids.map(tile)),
           ),
         );
-    if (!trying?.short) app.append(wheel(() => board()));
+    if (!trying?.short)
+      app.append(
+        found(() => board()),
+        wheel(() => board()),
+      );
     app.append(
       h('h2', { textContent: left() ? tr('Pick a game') : tr('Play on, just for fun'), style: 'margin:26px 0 6px' }),
       h('p', {

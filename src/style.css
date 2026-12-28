@@ -7649,3 +7649,187 @@ button.closed-box[aria-pressed='true'] i {
     animation: none;
   }
 }
+
+/* What will never be asked of them, on the first page of a gift */
+.promise {
+  display: inline-block;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.promise li {
+  position: relative;
+  margin: 8px 0;
+  padding-left: 32px;
+}
+.promise li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ok) 24%, #0000);
+  color: var(--ok);
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+  animation: tick-in 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+.promise li:nth-child(1)::before {
+  animation-delay: 0.45s;
+}
+.promise li:nth-child(2)::before {
+  animation-delay: 0.7s;
+}
+.promise li:nth-child(3)::before {
+  animation-delay: 0.95s;
+}
+@keyframes tick-in {
+  from {
+    scale: 0;
+  }
+}
+
+/* Notes from the giver on the map, and one unfolded */
+.trail .mail {
+  position: absolute;
+  z-index: 1;
+  width: 38px;
+  height: 38px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  box-shadow: none;
+  font-size: 27px;
+  line-height: 1;
+  translate: -50% -50%;
+  rotate: -8deg;
+  opacity: 0.45;
+  filter: grayscale(0.8);
+}
+.trail .mail.here {
+  opacity: 1;
+  filter: drop-shadow(0 0 7px var(--hot));
+  animation: hop 1.6s ease-in-out infinite;
+}
+.trail .mail.read {
+  opacity: 1;
+  filter: none;
+}
+@keyframes hop {
+  0%,
+  60%,
+  100% {
+    translate: -50% -50%;
+  }
+  80% {
+    translate: -50% -72%;
+  }
+}
+.chance > .art {
+  font-size: 28px;
+}
+.scrap {
+  max-width: 420px;
+  margin: 4px auto 18px;
+  padding: 26px 26px 20px;
+  border-radius: 4px;
+  background: linear-gradient(#0000 49.6%, #00000012 50%, #0000 50.4%), #fbf3df;
+  color: #3b2f1c;
+  box-shadow: 0 8px 24px #0005;
+  font-size: calc(19px * var(--big, 1));
+  line-height: 1.5;
+}
+.scrap p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.scrap small {
+  display: block;
+  margin-top: 12px;
+  color: #7a6846;
+  text-align: right;
+}
+
+/* Everything won, in one place */
+.haul {
+  display: grid;
+  gap: 12px;
+  max-height: 62vh;
+  margin: 14px 0;
+  overflow: auto;
+}
+.haul section {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-align: center;
+  transition: opacity 0.2s;
+}
+.haul h3 {
+  margin: 0 0 6px;
+}
+.haul .ck {
+  justify-content: center;
+}
+.haul .spent .big {
+  text-decoration: line-through;
+}
+.haul .spent > :not(.ck, h3) {
+  opacity: 0.5;
+}
+.after-all {
+  justify-content: center;
+  margin-top: 18px;
+}
+
+/* A last look before sending */
+.overview {
+  display: grid;
+  gap: 2px;
+  margin: 14px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+.overview li {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+}
+.overview i {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ok) 22%, #0000);
+  color: var(--ok);
+  font-style: normal;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+}
+.overview .hint i {
+  background: color-mix(in srgb, var(--hot) 22%, #0000);
+  color: var(--hot);
+}
+.overview .bad i {
+  background: color-mix(in srgb, var(--bad) 22%, #0000);
+  color: var(--bad);
+}
+.crate.one {
+  grid-template-columns: 34px 1fr auto;
+  padding: 0;
+  border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .trail .mail.here,
+  .promise li::before {
+    animation: none;
+  }
+}
