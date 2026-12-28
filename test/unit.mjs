@@ -12,6 +12,7 @@ import { shades, light, tintOf, backOf } from '../src/shared/own.js';
 import { SAMPLES, like } from '../src/creator/samples.js';
 import { ART } from '../src/shared/art.js';
 import { stops, winding, along, reached } from '../src/player/way.js';
+import * as fortune from '../src/player/fortune-rules.js';
 import { peek, slow } from '../src/player/peek.js';
 // node test/unit.mjs
 import { crossing } from '../src/player/crossing.js';
@@ -671,6 +672,14 @@ for (const f of readdirSync('test').filter((f) => f.startsWith('sent-'))) {
     // Gifts from before 0.12 have one level for everything, and their games stay as they were.
     if (!g.levels) assert.equal(state.by('pairs', 1, 2, 3), 2, f);
     else assert.deepEqual([state.by('pairs', 1, 2, 3), state.by('crit', 1, 2, 3)], [3, 1], f);
+    // Since 0.13 a reward can be one of several boxes or open for a task, which never stands in the line of points.
+    if (g.wheel) {
+      assert.deepEqual([g.rewards.length - state.line().length, g.rewards.at(-2).boxes.length], [1, 2], f);
+      state.S.best = Object.fromEntries(g.games.slice(0, 4).map((id) => [id, 1]));
+      assert.equal(state.ready(g.rewards.at(-1)), false, f);
+      state.S.best[g.games[4]] = 1;
+      assert.deepEqual([state.ready(g.rewards.at(-1)), state.next() === g.rewards[0]], [true, true], f);
+    }
     // Gifts from before 0.6 keep their English questions.
     assert.equal(
       state.P.dive.some((d) => d.q.startsWith('Wymień')),
@@ -683,6 +692,27 @@ for (const f of readdirSync('test').filter((f) => f.startsWith('sent-'))) {
     assert.equal(toGift(st).rewards[0].text, 'AAAA-BBBB', f);
   }
 }
+// The wheel of fortune: every gift with two games or more has a turn, and all turns together stay near a twentieth of what the
+// last reward needs, whatever the number of games and rewards.
+for (const n of [2, 3, 5, 8, 12, 20, 30, 58])
+  for (const k of [1, 3, 10]) {
+    const st = fresh(),
+      ids = Object.keys(GAMES).slice(0, n);
+    st.off = Object.keys(GAMES).slice(n);
+    st.rewards = Array.from({ length: k }, () => ({ ...newReward(), text: 'X' }));
+    tune(st);
+    const g = { ...toGift({ ...st, songs: [] }), games: ids };
+    state.open(g, { preview: true });
+    assert.equal(fortune.turns(), 0);
+    state.S.best = Object.fromEntries(ids.map((id) => [id, 1]));
+    const turns = fortune.turns(),
+      won = fortune.prizes().map((p) => p.n || 0),
+      all = (won.reduce((a, b) => a + b) / 8) * turns,
+      last = g.rewards.at(-1).need;
+    assert.ok(turns >= 1 && turns <= 11, `${n} games: ${turns} turns`);
+    assert.ok(all <= Math.max(4 * turns, last * 0.06), `${n} games, ${k} rewards: ${all} of ${last}`);
+    assert.ok(new Set(won.filter(Boolean)).size === 3, won.join());
+  }
 // A level for each game: the gift holds one for all of them and the exceptions, and the hard questions follow it
 {
   const st = fresh();

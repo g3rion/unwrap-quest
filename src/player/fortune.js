@@ -3,43 +3,12 @@ import { tr } from '../shared/i18n.js';
 import { h, btn, rnd } from '../shared/dom.js';
 import { screen } from '../shared/screen.js';
 import { enter, back } from '../shared/nav.js';
-import { D, S, save, sync, line, next, resting } from './state.js';
+import { D, S, save, sync, next } from './state.js';
+import { turns, until, most, prizes } from './fortune-rules.js';
 import { leave, cleanup, later } from './loop.js';
 import { fx, move, calm, confetti, rise } from './fx.js';
-// The wheel of fortune turns once for every few different games with points. All turns together add about a twentieth of
-// what the last reward needs, however many games and rewards there are, so it helps along but doesn't play for anybody.
-const app = document.getElementById('app'),
-  many = () => D.games.length,
-  every = () => (many() <= 5 ? 2 : many() <= 12 ? 3 : many() <= 30 ? 4 : 5),
-  most = () => Math.floor(many() / every()),
-  scored = () => D.games.filter((id) => S.best[id] > 0).length;
-export const turns = () => (D.wheel ? Math.min(most(), Math.floor(scored() / every())) - (S.spun || 0) : 0);
-// How many games are left to the next turn, or 0 when there won't be another one
-const until = () => (Math.floor(scored() / every()) < most() ? every() - (scored() % every()) : 0);
-export function prizes() {
-  const unit = (0.05 * (line().at(-1)?.need || 0)) / most(),
-    a = Math.max(1, Math.round(unit / 2)),
-    b = Math.max(a + 1, Math.round(unit)),
-    c = Math.max(b + 2, Math.round(unit * 2.5)),
-    points = (n) => ({ n, text: '+' + n, say: n === 1 ? tr('One more point!') : tr`${n} more points!` }),
-    // A free hint is worth something only where hints cost points, and waking the games only while some rest.
-    hint = D.hints === 'normal' && { hint: true, pic: 'Light bulb', say: tr('Your next hint is free.') },
-    wake = D.games.some(resting) && {
-      wake: true,
-      pic: 'Bell',
-      say: tr('All games are awake. Nothing rests now.'),
-    };
-  return [
-    points(a),
-    hint || points(b),
-    points(b),
-    wake || points(a),
-    points(c),
-    hint || points(a),
-    points(b),
-    points(a),
-  ];
-}
+// What the wheel gives and how often it turns is in fortune-rules.js.
+const app = document.getElementById('app');
 const TURN = 45,
   at = (deg, r) => [100 + r * Math.sin((deg * Math.PI) / 180), 100 - r * Math.cos((deg * Math.PI) / 180)];
 const drawn = (all) =>

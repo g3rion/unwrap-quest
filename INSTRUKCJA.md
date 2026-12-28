@@ -46,6 +46,12 @@ Przy pytaniu i PIN-ie prezent leży w schowku w sieci, a schowek nie wyda go bez
 
 ## Opakowania
 
+Nagroda **Jedno pudełko z kilku** to od dwóch do sześciu zamkniętych pudełek. Osoba obdarowana otwiera jedno, a reszta zostaje zamknięta na zawsze. Na pudełku możesz napisać, co w nim jest, albo zostawić niespodziankę.
+
+Gdy nagród jest co najmniej dwie, w polu **Otwiera się za** możesz wybrać zadanie zamiast punktów: punkty w kilku różnych grach, gry na trzy gwiazdki albo gry na 100 punktów. Taka nagroda stoi obok pozostałych i ma kartę na stempelki. Przynajmniej jedna nagroda musi otwierać się za punkty.
+
+**Koło fortuny** (krok 3, Gry) daje co kilka gier jeden obrót: kilka punktów, darmową podpowiedź albo koniec czekania. Wszystkie obroty razem to mniej więcej dwudziesta część punktów na ostatnią nagrodę, więc gra się dalej o to samo.
+
 Nagrodę możesz zapakować. Do wyboru są: zdrapka, pudełko, koperta z pieczęcią, balon do przebicia, skrzynia z zamkiem i bryła lodu. Każde opakowanie otwiera się kilkoma kliknięciami.
 
 Przy nagrodzie z kodem możesz zaznaczyć **Odsłaniaj kod znak po znaku**. Kod pojawia się wtedy po trochu w miarę zbierania punktów, a ostatni znak dopiero po otwarciu nagrody. Działa to dla kodów w jednej linii, do 60 znaków.

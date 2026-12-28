@@ -2,6 +2,20 @@
 
 The number is in `package.json`, and the start page shows it.
 
+## 0.13
+
+Rewards can be opened in new ways: one box out of several, or for a task instead of points. And there is a wheel of fortune.
+
+### New
+
+- **One of several boxes:** a new kind of reward. You fill two to six boxes, they open one of them, and the others stay closed for good. You can write on a box what is in it, or leave it a surprise.
+- **A reward for a task:** with two rewards or more, one of them can open for something else than points: for points in five different games, for three stars in a few games or for full hundreds. It stands beside the others and has a card with a stamp for every game that counts. At least one reward still opens for points.
+- **The wheel of fortune:** every few games they can spin it for a few extra points, a free hint, or an end to the waiting. All spins together give about a twentieth of the points for the last reward, whether there are 300 or 3500. You can turn it off in the step Games.
+
+### Changed
+
+- **Gifts you have already sent** don't get the wheel. A gift you change and send again gets it only if you tick it.
+
 ## 0.12
 
 You decide how hard each game is, and hard now really means hard.
