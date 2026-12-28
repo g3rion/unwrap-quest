@@ -98,7 +98,7 @@ Jest opcjonalna. Przydaje się, gdy wysyłasz prezent wcześniej, na przykład n
 
 Każda gra daje do 100 punktów i liczy się najlepszy wynik. Suwakiem **Ile ma trwać granie?** wybierasz czas, a kreator dopasuje punkty. To przybliżenie, bo każdy gra w swoim tempie. Jeśli nie ruszysz suwaka, kreator sam zaproponuje progi: przy jednej nagrodzie około 35% wszystkich punktów, przy kilku trochę więcej, najwyżej 50%. Każdy próg można wpisać ręcznie.
 
-Po próbie gra odpoczywa 10 sekund za każdą grę w prezencie, czyli przy 43 grach około 7 minut. Czas można zmienić w kreatorze. Kilka gier jest zawsze otwartych, a po otwarciu wszystkich nagród przerw już nie ma.
+Po próbie gra odpoczywa 10 sekund za każdą grę w prezencie, czyli przy 58 grach prawie 10 minut. Czas można zmienić w kreatorze. Kilka gier jest zawsze otwartych, a po otwarciu wszystkich nagród przerw już nie ma.
 
 ## Czego nie wgrywać do repozytorium
 

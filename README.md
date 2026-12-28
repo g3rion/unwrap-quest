@@ -21,7 +21,7 @@ If something is wrong, like a password that's too short, the creator tells you a
 ## What you get
 
 - **Rewards:** a code or a letter, a link, a file, a voice message, or a coupon for something you do yourself. Each has its own points, a message, and a wrapping: a scratch card, a box, a sealed envelope, a balloon, a chest with a lock or a block of ice.
-- **43 games:** words, a mini crossword, maps, flags, mini golf, chess puzzles, sudoku, jigsaws, snake, reflexes and more. Each one gives up to 100 points and only the best try counts, so playing again never costs anything.
+- **58 games:** words, a mini crossword, maps, flags, mini golf, chess puzzles, sudoku, jigsaws, snake, falling blocks, ships, cards, reflexes and more. Each one gives up to 100 points and only the best try counts, so playing again never costs anything.
 - **A map:** the games lie along a path through the landscape, and the rewards stand where the points for them are reached. Prefer tiles? One press switches.
 - **A code sign by sign:** a game key can show itself bit by bit while the points come in. The last sign waits until the end.
 - **A final challenge:** three quick locks before the last reward. Nobody can lose there, and it can be skipped.

@@ -1,3 +1,11 @@
+import { press, solve as darken } from '../src/player/lights-rules.js';
+import { SHAPES as FIGURES, finish } from '../src/player/stroke-shapes.js';
+import { mixed, near, track, move as slip } from '../src/player/slide-rules.js';
+import { maze, steps } from '../src/player/maze-rules.js';
+import { fleet, ring } from '../src/player/ships-rules.js';
+import { riddle, solutions as answers } from '../src/player/riddle-rules.js';
+import { start as tower, next as onward, move as shifted } from '../src/player/hanoi-rules.js';
+import { deal as peaks } from '../src/player/peaks-rules.js';
 import { history } from '../src/creator/history.js';
 import { fromList, giftOf, twice } from '../src/creator/people.js';
 import { shades, light, tintOf, backOf } from '../src/shared/own.js';
@@ -609,7 +617,7 @@ for (let n = 1; n <= ids.length; n++)
   const st = fresh();
   setLang('en');
   tune(st);
-  assert.equal(st.rewards[0].need, 1400);
+  assert.equal(st.rewards[0].need, 1900);
   st.off = ids.slice(20);
   setLang('en');
   tune(st);
@@ -927,7 +935,18 @@ for (const l of ['en', 'pl'])
   delete old.had;
   old.off = ['snake'];
   const now = restored(JSON.parse(JSON.stringify(old)));
-  for (const id of ['place', 'outline', 'year', 'jigsaw', 'tower', 'common', 'know', 'cross', 'golf'])
+  for (const id of [
+    'place',
+    'outline',
+    'year',
+    'jigsaw',
+    'tower',
+    'common',
+    'know',
+    'cross',
+    'golf',
+    ...'lights stroke slide beat bricks blocks bubbles maze ships four hanoi riddle shade tones cards'.split(' '),
+  ])
     assert.ok(now.off.includes(id), id);
   assert.ok(now.off.includes('snake') && !now.off.includes('pest'));
   now.off = [];
@@ -1069,5 +1088,74 @@ for (const id of Object.keys(SAMPLES)) {
     SAMPLES[id].rewards.map((r) => r.type),
   );
   assert.ok(basics(bare).length, 'an empty one still has to be filled in');
+}
+// The rules of the games from 0.11: whatever is dealt can be done.
+for (const n of [4, 5])
+  for (let k = 0; k < 40; k++) {
+    let on = Array(n * n).fill(false);
+    for (let i = 0; i < 7; i++) on = press(on, Math.floor(Math.random() * n * n), n);
+    for (const i of darken(on, n)) on = press(on, i, n);
+    assert.ok(!on.some(Boolean), 'lights out');
+  }
+FIGURES.forEach((s, k) => {
+  const way = finish(s, [], -1);
+  assert.equal(way?.length, s.lines.length + 1, `figure ${k}`);
+  const all = s.lines.map((l) => [...l].sort().join('-'));
+  assert.equal(new Set(all).size, all.length, `figure ${k} has a line twice`);
+});
+for (const n of [3, 4])
+  for (let k = 0; k < 40; k++) {
+    let { g, trail, home } = mixed(n, 30);
+    while (trail.length) {
+      const i = g.indexOf(trail.at(-1));
+      assert.ok(near(g, n).includes(i));
+      trail = track(trail, g[i]);
+      g = slip(g, i);
+    }
+    assert.deepEqual(g, home);
+  }
+for (const n of [9, 11, 13, 15, 17])
+  for (let k = 0; k < 20; k++) {
+    const m = maze(n),
+      d = steps(m.open, n, m.start);
+    assert.equal(d[m.end], m.best);
+    assert.ok(
+      m.open.every((o, i) => !o || d[i] >= 0),
+      'every path can be reached',
+    );
+  }
+for (const [n, lengths] of [
+  [7, [3, 3, 2]],
+  [8, [4, 3, 2, 2]],
+  [9, [4, 3, 2, 2, 2]],
+])
+  for (let k = 0; k < 60; k++) {
+    const all = fleet(n, lengths);
+    assert.deepEqual(
+      all.map((s) => s.length),
+      lengths,
+    );
+    all.forEach((s, i) =>
+      all
+        .slice(i + 1)
+        .forEach((o) => assert.ok(!s.some((c) => o.includes(c) || ring(c, n).some((r) => o.includes(r))))),
+    );
+  }
+for (const [kinds, houses] of [
+  [3, 3],
+  [3, 4],
+  [4, 4],
+])
+  for (let k = 0; k < 15; k++) assert.equal(answers(kinds, houses, riddle(kinds, houses).clues, 3).length, 1);
+for (const n of [3, 4, 5]) {
+  let pegs = tower(n),
+    k = 0;
+  for (let m; (m = onward(pegs)); k++) pegs = shifted(pegs, ...m);
+  assert.deepEqual([k, pegs[2].length], [2 ** n - 1, n]);
+}
+for (let k = 0; k < 20; k++) {
+  const { cards, stock, way } = peaks();
+  assert.equal(new Set([...cards, ...stock]).size, 52);
+  assert.equal(way.filter((i) => i >= 0).length, 28);
 }
 console.log('unit tests passed');

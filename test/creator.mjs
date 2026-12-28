@@ -182,7 +182,7 @@ async function player() {
   await b('Make the link').waitFor();
   await b('Make the link').click();
   const link = await p.getByLabel('Link to send').inputValue(),
-    game = (q, n) => q.locator('.game', { has: q.locator('b', { hasText: n }) }).click(),
+    game = (q, n) => q.locator('.game', { has: q.locator('b').getByText(n, { exact: true }) }).click(),
     sum = async (q) => {
       const [x, o, y] = (await q.locator('.big').innerText()).split(' ');
       await q.getByLabel('Answer').fill(String({ '+': +x + +y, '−': x - y, '×': x * y, '÷': x / y }[o]));

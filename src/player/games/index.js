@@ -41,6 +41,21 @@ import tower from './tower.js';
 import cross from './cross.js';
 import golf from './golf.js';
 import common from './common.js';
+import lights from './lights.js';
+import stroke from './stroke.js';
+import slide from './slide.js';
+import beat from './beat.js';
+import bricks from './bricks.js';
+import blocks from './blocks.js';
+import bubbles from './bubbles.js';
+import maze from './maze.js';
+import ships from './ships.js';
+import four from './four.js';
+import hanoi from './hanoi.js';
+import riddle from './riddle.js';
+import shade from './shade.js';
+import tones from './tones.js';
+import cards from './peaks.js';
 
 export const RUN = {
   chess,
@@ -50,7 +65,6 @@ export const RUN = {
   snake,
   merge,
   spot,
-
   search,
   typing,
   simon,
@@ -87,4 +101,19 @@ export const RUN = {
   cross,
   golf,
   common,
+  lights,
+  stroke,
+  slide,
+  beat,
+  bricks,
+  blocks,
+  bubbles,
+  maze,
+  ships,
+  four,
+  hanoi,
+  riddle,
+  shade,
+  tones,
+  cards,
 };

@@ -1806,4 +1806,260 @@ export default {
   'Text size: largest': 'Wielkość tekstu: największa',
   'Ready. {0} {1}, one for each person.': (n) =>
     `Gotowe. ${n} ${many(n, 'link', 'linki', 'linków')}, po jednym dla każdej osoby.`,
+  // Lights out
+  'Lights out': 'Zgaś światła',
+  'Get the whole house dark. Every window turns its neighbours, too.':
+    'Zgaś światło w całym domu. Każde okno przełącza też sąsiednie.',
+  'Tap a window and its light changes. The windows above, below, left and right of it change as well.':
+    'Dotknij okna, a światło się w nim przełączy. Razem z nim przełączą się okna nad nim, pod nim i po bokach.',
+  'Turn off every light in the house.': 'Zgaś wszystkie światła w domu.',
+  'Pressing the same window twice changes nothing, and the order doesn’t matter.':
+    'Dwa naciśnięcia tego samego okna nic nie zmieniają, a kolejność nie ma znaczenia.',
+  'All dark after {0} {1}. Good night!': (n) =>
+    `Wszędzie ciemno po ${n} ${n === 1 ? 'naciśnięciu' : 'naciśnięciach'}. Dobranoc!`,
+  'Window {0}, light': 'Okno {0}, światło zapalone',
+  'Window {0}, dark': 'Okno {0}, ciemno',
+  'Lights still on: {0}': 'Zapalone okna: {0}',
+  'Press the window in row {0}, place {1}.': 'Naciśnij okno w rzędzie {0}, miejsce {1}.',
+  // One stroke
+  'One stroke': 'Jedną linią',
+  'Draw the figure without lifting the pen.': 'Narysuj figurę bez odrywania ołówka.',
+  'Put your finger or the mouse on a corner and follow the lines without letting go. Tapping one corner after another works, too.':
+    'Zacznij palcem albo myszą w rogu figury i prowadź po liniach bez puszczania. Możesz też dotykać rogów po kolei.',
+  'Go along every line exactly once. You may cross a corner as often as you like.':
+    'Każdą linią przejdź dokładnie raz. Przez rogi możesz przechodzić dowolnie często.',
+  'Stuck? Corners where an odd number of lines meet are good places to start.':
+    'Nie wychodzi? Dobrze zacząć w rogu, w którym schodzi się nieparzysta liczba linii.',
+  'The figure': 'Figura',
+  'Corner {0}': 'Róg {0}',
+  'Figure {0} of {1}. Lines left: {2}': 'Figura {0} z {1}. Pozostałe linie: {2}',
+  'Stuck. Nothing leads on from here, so start this figure again.':
+    'Ślepy zaułek. Stąd nic już nie prowadzi, więc zacznij tę figurę od nowa.',
+  'From here it can’t be finished. Start this figure again.':
+    'Stąd nie da się już skończyć. Zacznij tę figurę od nowa.',
+  'Start at the corner that lights up.': 'Zacznij w rogu, który się świeci.',
+  'Go to the corner that lights up.': 'Idź do rogu, który się świeci.',
+  'That was the last figure.': 'To była ostatnia figura.',
+  // Sliding tiles
+  'Sliding tiles': 'Przesuwanka',
+  'Put the numbers in order with the help of one gap.': 'Ułóż liczby po kolei, mając jedno wolne miejsce.',
+  'Tap a tile next to the gap and it slides over. You can move a whole row at once.':
+    'Dotknij płytki obok wolnego miejsca, a przesunie się tam. Możesz też przesunąć cały rząd naraz.',
+  'Put the numbers in order from the top left, with the gap at the end.':
+    'Ułóż liczby po kolei od lewego górnego rogu, z wolnym miejscem na końcu.',
+  'Finish the top row first, then the one below.': 'Najpierw ułóż górny rząd, potem następny.',
+  'In order after {0} {1}.': (n) => `Ułożone po ${n} ${n === 1 ? 'ruchu' : 'ruchach'}.`,
+  'Move the tile {0}.': 'Przesuń płytkę {0}.',
+  // Keep the beat
+  'Keep the beat': 'Trzymaj rytm',
+  'Press the lanes in time with the drum.': 'Naciskaj tory w rytm bębna.',
+  'Notes fall down four lanes. Press a lane just when its note reaches the line.':
+    'Nuty spadają czterema torami. Naciśnij tor dokładnie wtedy, gdy nuta dotrze do linii.',
+  'On a keyboard these are the keys D, F, J and K, or the four arrows.':
+    'Na klawiaturze służą do tego klawisze D, F, J i K albo cztery strzałki.',
+  'It works without sound as well. Pressing at nothing costs a little.':
+    'Bez dźwięku też się da. Naciskanie, gdy nie ma nuty, trochę kosztuje.',
+  'Lane {0}': 'Tor {0}',
+  'Get ready. Press a lane when its note reaches the line.': 'Przygotuj się. Naciśnij tor, gdy nuta dotrze do linii.',
+  Perfect: 'Idealnie',
+  Good: 'Dobrze',
+  '{0} in a row': '{0} z rzędu',
+  '{0} of {1} notes, and {2} in a row.': 'Trafione nuty: {0} z {1}, najwięcej z rzędu: {2}.',
+  // Brick breaker
+  'Brick breaker': 'Rozbij cegły',
+  'Keep the ball in the air until every brick is gone.': 'Odbijaj piłkę, aż znikną wszystkie cegły.',
+  'Slide the bar with your finger, the mouse or the arrow keys, and tap to send the ball off.':
+    'Przesuwaj belkę palcem, myszą albo strzałkami, a dotknięciem wypuść piłkę.',
+  'The ball leaves the bar towards the side where it hit it, so you can aim.':
+    'Piłka odbija się w tę stronę, po której trafi w belkę, więc da się celować.',
+  'Every brick gives points. You have three balls.': 'Każda cegła daje punkty. Masz trzy piłki.',
+  'Bricks to break': 'Cegły do rozbicia',
+  'Bricks left: {0}. Lives: {1}.': 'Pozostałe cegły: {0}. Życia: {1}.',
+  'Not one brick is left.': 'Nie została ani jedna cegła.',
+  'You broke {0} of {1} bricks.': 'Rozbite cegły: {0} z {1}.',
+  'Missed. {0} {1} left. Tap to go on.': (n) => `Pudło. ${lives(n)} Dotknij, żeby grać dalej.`,
+  'Slide your finger, the mouse or use the arrows. Tap or press space to start.':
+    'Przesuwaj palcem, myszą albo strzałkami. Zacznij dotknięciem lub spacją.',
+  // Falling blocks
+  'Falling blocks': 'Spadające klocki',
+  'Fill whole rows with the shapes that fall.': 'Zapełniaj całe rzędy spadającymi klockami.',
+  'Shapes fall one by one. Swipe to move them, tap to turn them, or use the buttons and arrow keys.':
+    'Klocki spadają jeden po drugim. Przesuwaj je palcem i obracaj dotknięciem albo użyj przycisków lub strzałek.',
+  'A row without a gap disappears.': 'Rząd bez dziur znika.',
+  'Clear enough rows before the pile reaches the top.': 'Usuń wymaganą liczbę rzędów, zanim stos sięgnie samej góry.',
+  'The next shape': 'Następny klocek',
+  'Rows: {0} of {1}': 'Rzędy: {0} z {1}',
+  'Full to the top, with {0} of {1} rows.': 'Pełno po samą górę. Usunięte rzędy: {0} z {1}.',
+  '{0} rows at once!': (n) => `${n} ${many(n, 'rząd', 'rzędy', 'rzędów')} naraz!`,
+  Turn: 'Obróć',
+  '{0} rows with {1} shapes.': 'Usunięte rzędy: {0}. Użyte klocki: {1}.',
+  'Out of time, with {0} of {1} rows.': 'Koniec czasu. Usunięte rzędy: {0} z {1}.',
+  // Bubbles
+  Bubbles: 'Bąbelki',
+  'Shoot at bubbles of the same colour, and they pop.': 'Strzelaj w bąbelki tego samego koloru, a pękną.',
+  'Aim with your finger or the mouse and let go to shoot. The bubble can bounce off the walls.':
+    'Celuj palcem albo myszą i puść, żeby strzelić. Bąbelek może odbić się od ściany.',
+  'Three or more of one colour next to each other pop.': 'Trzy lub więcej bąbelków jednego koloru obok siebie pęka.',
+  'Whatever hangs on nothing falls down with them, so aim high.':
+    'Spada też wszystko, co nie ma się już czego trzymać, więc celuj wysoko.',
+  'Shots left: {0}. Bubbles: {1}.': 'Pozostałe strzały: {0}. Bąbelki: {1}.',
+  '{0} at once!': '{0} naraz!',
+  'All gone, with {0} shots to spare.': 'Nie ma już ani jednego. Niewykorzystane strzały: {0}.',
+  'The bubbles have reached the bottom.': 'Bąbelki dotarły na sam dół.',
+  'Out of shots. {0} bubbles are left.': 'Koniec strzałów. Pozostałe bąbelki: {0}.',
+  'No group of three is within reach. Put it next to its own colour.':
+    'Żadnej trójki nie da się teraz trafić. Dołóż bąbelek do jego koloru.',
+  'The line shows a good shot now.': 'Linia pokazuje teraz dobry strzał.',
+  // Dark maze
+  'Dark maze': 'Ciemny labirynt',
+  'You only see a few steps ahead. Find the present.': 'Widać tylko na kilka kroków. Znajdź prezent.',
+  'Your lamp shows only what is near. Walk with the arrows or by swiping.':
+    'Lampa oświetla tylko najbliższą okolicę. Chodzisz strzałkami albo przesuwając palcem.',
+  'Paths you have already seen stay faintly visible.': 'Ścieżki, które już było widać, zostają słabo widoczne.',
+  'There is a present somewhere in each of the two mazes. The first few seconds are free, so take a look around.':
+    'W każdym z dwóch labiryntów jest gdzieś prezent. Pierwsze sekundy nic nie kosztują, więc rozejrzyj się spokojnie.',
+  'A dark maze': 'Ciemny labirynt',
+  'Maze {0} of {1}. Somewhere in the dark there is a present.': 'Labirynt {0} z {1}. Gdzieś w ciemności jest prezent.',
+  'The present is far to the right.': 'Prezent jest dalej w prawo.',
+  'The present is far to the left.': 'Prezent jest dalej w lewo.',
+  'The present is far down.': 'Prezent jest dalej w dół.',
+  'The present is far up.': 'Prezent jest dalej w górę.',
+  'Out of time. The present was here.': 'Koniec czasu. Prezent był tutaj.',
+  'Out of the dark again.': 'I znów jest jasno.',
+  // Ships
+  Ships: 'Statki',
+  'Find the fleet that hides under the water.': 'Znajdź flotę ukrytą pod wodą.',
+  'Ships of different lengths hide under the water. Tap a square to look there.':
+    'Pod wodą kryją się statki różnej długości. Dotknij pola, żeby tam zajrzeć.',
+  'When you hit one, try the squares next to it. Ships lie straight and never touch each other.':
+    'Po trafieniu sprawdź pola obok. Statki leżą prosto i nigdy się nie stykają.',
+  'A number of misses is free. After that each one costs a little.':
+    'Część pudeł jest za darmo. Każde następne trochę kosztuje.',
+  'Row {0}, place {1}': 'Rząd {0}, miejsce {1}',
+  'Ships still afloat: {0}': 'Niezatopione statki: {0}',
+  'Misses: {0}, {1} are free.': 'Pudła: {0}, za darmo: {1}.',
+  water: 'woda',
+  hit: 'trafiony',
+  'Hit!': 'Trafiony!',
+  'Sunk! That was a ship of {0}.': 'Zatopiony! Długość statku: {0}.',
+  'Out of shots. You sank {0} of {1} ships.': 'Koniec strzałów. Zatopione statki: {0} z {1}.',
+  'The whole fleet is down, with {0} misses.': (n) =>
+    `Cała flota zatopiona, ${n} ${many(n, 'pudło', 'pudła', 'pudeł')}.`,
+  'There is a ship in row {0}.': 'Statek jest w rzędzie {0}.',
+  // Four in a row
+  'Four in a row': 'Cztery w rzędzie',
+  'Against the computer. Who gets four in a row first?': 'Gra z komputerem. Kto pierwszy ułoży cztery w rzędzie?',
+  'You and the computer take turns to drop a disc into a column. You begin.':
+    'Wrzucacie z komputerem krążki do kolumn, na zmianę. Pierwszy ruch jest Twój.',
+  'Four of your own in a row win: across, down or slanted.':
+    'Wygrywają cztery własne krążki w rzędzie: poziomo, pionowo albo na ukos.',
+  'Look at what the computer could do next, too.': 'Patrz też, co komputer może zrobić w następnym ruchu.',
+  'Column {0}: ': 'Kolumna {0}: ',
+  theirs: 'komputer',
+  yours: 'Ty',
+  'Four in a row, but not yours. Try again!': 'Cztery w rzędzie, ale nie Twoje. Spróbuj jeszcze raz!',
+  'Four in a row. You win!': 'Cztery w rzędzie. Wygrana!',
+  'The board is full. A draw.': 'Plansza jest pełna. Remis.',
+  'The computer is thinking…': 'Komputer myśli…',
+  'Your turn. Pick a column.': 'Twój ruch. Wybierz kolumnę.',
+  'Column {0} looks good.': 'Kolumna {0} wygląda dobrze.',
+  'Wait for your turn.': 'Poczekaj na swój ruch.',
+  // Tower of discs
+  'Tower of discs': 'Wieża z krążków',
+  'Move the tower, one disc at a time.': 'Przenieś wieżę, po jednym krążku naraz.',
+  'Tap a peg to pick up its top disc, and another peg to put it down.':
+    'Dotknij słupka, żeby podnieść z niego górny krążek, a potem drugiego, żeby go odłożyć.',
+  'A larger disc never goes on a smaller one.': 'Większy krążek nigdy nie leży na mniejszym.',
+  'Move the whole tower to the last peg. To get the biggest disc over, everything else has to wait in the middle.':
+    'Przenieś całą wieżę na ostatni słupek. Żeby przełożyć największy krążek, reszta musi poczekać na środkowym.',
+  'Peg {0}: ': 'Słupek {0}: ',
+  '{0} {1}, {2} are enough.': (n, _, best) => `${n} ${many(n, 'ruch', 'ruchy', 'ruchów')}, wystarczy ${best}.`,
+  'A larger disc can’t lie on a smaller one.': 'Większy krążek nie może leżeć na mniejszym.',
+  'The tower stands on the last peg after {0} moves.': 'Wieża stoi na ostatnim słupku po {0} ruchach.',
+  'Move the whole tower to the last peg.': 'Przenieś całą wieżę na ostatni słupek.',
+  'Move the top disc from peg {0} to peg {1}.': 'Przenieś górny krążek ze słupka {0} na słupek {1}.',
+  // Who lives where?
+  'Who lives where?': 'Kto gdzie mieszka?',
+  'A few clues, and everything finds its house.': 'Kilka wskazówek i wszystko trafia do swojego domu.',
+  'Each house has one thing from every shelf. The clues tell you where they belong.':
+    'W każdym domu jest po jednej rzeczy z każdej półki. Wskazówki mówią, co gdzie pasuje.',
+  'Tap a picture below, then its place in a house. Tap it in the house to take it back.':
+    'Dotknij obrazka na dole, a potem miejsca w domu. Dotknij go w domu, żeby go zabrać.',
+  'A clue turns green when it’s true and red when it isn’t.':
+    'Spełniona wskazówka robi się zielona, a niespełniona czerwona.',
+  ' is in the same house as ': ' jest w tym samym domu co ',
+  ' isn’t in the same house as ': ' nie jest w tym samym domu co ',
+  ' is right next to ': ' jest w domu obok: ',
+  ' is somewhere to the left of ': ' jest gdzieś na lewo od: ',
+  ' is in house {0}': ' jest w domu {0}',
+  'House {0}, shelf {1}: ': 'Dom {0}, półka {1}: ',
+  'Pick a picture for this shelf first, from the row below.': 'Najpierw wybierz obrazek na tę półkę, z rzędu na dole.',
+  'Everybody is at home. Solved!': 'Wszystko na swoim miejscu. Rozwiązane!',
+  'Something doesn’t fit yet. The clues it breaks are marked.':
+    'Coś jeszcze nie pasuje. Niespełnione wskazówki są zaznaczone.',
+  'Everything here lives in one of the houses. Use the clues to put it in.':
+    'Wszystko z dołu mieszka w którymś z domów. Rozmieść to według wskazówek.',
+  '{0}: house {1}. It’s there now.': '{0}: dom {1}. Już tam jest.',
+  // Match the colour
+  'Match the colour': 'Dobierz kolor',
+  'Mix the same colour with three sliders.': 'Ustaw taki sam kolor trzema suwakami.',
+  'The left half shows a colour. Mix the same one on the right with the sliders.':
+    'Lewa połowa pokazuje kolor. Ustaw suwakami taki sam po prawej.',
+  'Begin with the kind of colour, then its strength and brightness.':
+    'Zacznij od barwy, potem ustaw nasycenie i jasność.',
+  'It doesn’t have to be exact. What looks the same counts as the same.':
+    'Nie musi być co do joty. Liczy się to, co wygląda tak samo.',
+  'Colour {0} of {1}. Make the right half like the left one.': 'Kolor {0} z {1}. Zrób prawą połowę taką jak lewą.',
+  Colour: 'Barwa',
+  Strength: 'Nasycenie',
+  Brightness: 'Jasność',
+  'Nobody could tell them apart.': 'Nikt by ich nie odróżnił.',
+  'Very close.': 'Bardzo blisko.',
+  'Not far off.': 'Całkiem niedaleko.',
+  'That’s another colour.': 'To już inny kolor.',
+  'That’s it': 'Gotowe, sprawdź',
+  'The first slider is right now.': 'Pierwszy suwak stoi teraz dobrze.',
+  'A good eye pays off.': 'Dobre oko się opłaca.',
+  // Pairs by ear
+  'Pairs by ear': 'Pary na słuch',
+  'Find the cards that sound the same.': 'Znajdź karty, które brzmią tak samo.',
+  'Every card hides a sound. Tap two cards that sound the same.':
+    'Każda karta kryje dźwięk. Dotknij dwóch, które brzmią tak samo.',
+  'Pairs you have found stay open, and you can listen to them again.':
+    'Znalezione pary zostają odkryte i można ich znowu posłuchać.',
+  'Can’t listen right now? The button below shows a sign for every sound.':
+    'Nie możesz teraz słuchać? Przycisk pod kartami pokazuje znak dla każdego dźwięku.',
+  'Tap two cards that sound the same.': 'Dotknij dwóch kart, które brzmią tak samo.',
+  'Card {0}': 'Karta {0}',
+  'All {0} pairs in {1} turns.': (n, k) => `Wszystkie pary (${n}), ${k} ${many(k, 'ruch', 'ruchy', 'ruchów')}.`,
+  'The sound is off, and this game needs it.': 'Dźwięk jest wyłączony, a ta gra go potrzebuje.',
+  'Show signs for the sounds': 'Pokazuj znaki zamiast dźwięków',
+  'Out of time, with {0} of {1} pairs.': 'Koniec czasu. Znalezione pary: {0} z {1}.',
+  // Three peaks
+  'Three peaks': 'Trzy szczyty',
+  'A short card game for one. Clear the table.': 'Krótki pasjans. Zbierz wszystkie karty ze stołu.',
+  'Take any open card that is one higher or one lower than the card on the pile. Suits don’t matter, and an ace goes with a two and a king.':
+    'Zbieraj odkryte karty o jeden wyższe albo niższe od tej na stosie. Kolor nie ma znaczenia, a as pasuje do dwójki i do króla.',
+  'A card opens when nothing lies on it any more.': 'Karta odkrywa się, gdy nic już na niej nie leży.',
+  'Nothing fits? Turn over a new card. There is always a way to clear the table, and you can undo as often as you like.':
+    'Nic nie pasuje? Weź nową kartę. Stół zawsze da się wyczyścić, a cofać możesz do woli.',
+  A: 'A',
+  J: 'W',
+  Q: 'D',
+  K: 'K',
+  'Face down': 'Karta zakryta',
+  'On the pile: {0}': 'Na stosie: {0}',
+  'New card, {0} left': 'Nowa karta, zostało: {0}',
+  '{0} cards to clear.': 'Karty do zebrania: {0}.',
+  'All three peaks are cleared!': 'Wszystkie trzy szczyty zebrane!',
+  'No card fits any more. Undo a few moves, or stop here.':
+    'Żadna karta już nie pasuje. Cofnij kilka ruchów albo zakończ.',
+  'It has to be one higher or one lower than the card on the pile.':
+    'Karta musi być o jeden wyższa albo niższa od tej na stosie.',
+  '{0} in a row!': '{0} z rzędu!',
+  'Stop here': 'Zakończ',
+  '{0} of {1} cards cleared.': 'Zebrane karty: {0} z {1}.',
+  'Nothing fits. Take a new card.': 'Nic nie pasuje. Weź nową kartę.',
+  '{0} fits.': 'Pasuje {0}.',
+  'Out of time, with {0} of {1} cards cleared.': 'Koniec czasu. Zebrane karty: {0} z {1}.',
 };

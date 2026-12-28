@@ -94,11 +94,11 @@ const place = async (el) => {
   }
 };
 const need = () => p.locator('.need').evaluateAll((x) => x.map((i) => +i.value));
-assert.deepEqual(await need(), [1400]);
+assert.deepEqual(await need(), [1900]);
 await at(2);
 for (const g of ['Word guess', 'Deep dive', 'Name that tune', 'Four groups', 'Flag peek', 'Secret writing'])
   await p.getByRole('checkbox', { name: g, exact: true }).uncheck();
-assert.deepEqual(await need(), [1250]);
+assert.deepEqual(await need(), [1750]);
 await at(0);
 await p.locator('.need').fill('500');
 await at(2);
@@ -109,7 +109,7 @@ await b('Use the recommended points').click();
 await at(2);
 for (const g of ['Deep dive', 'Name that tune', 'Four groups', 'Flag peek', 'Secret writing'])
   await p.getByRole('checkbox', { name: g, exact: true }).check();
-assert.deepEqual(await need(), [1400]);
+assert.deepEqual(await need(), [1900]);
 step('recommended points follow the games');
 await at(4);
 await p.getByLabel('Password to open it').fill('sesame street');
@@ -221,7 +221,7 @@ if (process.env.OLD_SONGS) {
   await p.locator('#out.ok').waitFor({ timeout: 60000 });
   step(await p.locator('#out').innerText());
 }
-assert.deepEqual(await need(), [650, 1250, 1900]);
+assert.deepEqual(await need(), [850, 1700, 2550]);
 await p.waitForTimeout(900);
 await shot('creator', true);
 await p.reload();
@@ -271,7 +271,7 @@ assert.match(await p.locator('.big').innerText(), /\d+ days \d\d:\d\d:\d\d/);
 step('password and opening date');
 await visit(online);
 await p.locator('.game').first().waitFor();
-assert.equal(await p.locator('.game').count(), 42);
+assert.equal(await p.locator('.game').count(), 57);
 step('a big gift from the online store');
 const [id, was] = [...shelf][0];
 shelf.clear();
@@ -289,7 +289,7 @@ shelf.clear();
 step('a gift that comes later opens by itself');
 await visit(link);
 await p.locator('.game').first().waitFor();
-assert.equal(await p.locator('.game').count(), 42);
+assert.equal(await p.locator('.game').count(), 57);
 await p.waitForTimeout(700);
 await shot('player');
 const game = (n) =>
@@ -521,9 +521,9 @@ const edit = (f) =>
   }, f);
 await edit({ plays: 30 });
 await p.reload();
-await p.getByText(/of 520 points/).waitFor();
-step('30 tries lower 650 points to 520');
-await edit({ plays: 1, best: ['wordle', 'tunes', 'groups', 'flags', 'dive'] });
+await p.getByText(/of 680 points/).waitFor();
+step('30 tries lower 850 points to 680');
+await edit({ plays: 1, best: 'wordle tunes groups flags dive code memory crit odd'.split(' ') });
 await p.reload();
 await b('Open Reward 1').click();
 await p.getByText('AAAA-BBBB-CCCC').waitFor();
