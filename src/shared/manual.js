@@ -18,7 +18,7 @@ export const GIVER = [
   ],
   [
     '2. Look',
-    'Pick a theme, type their name, and write a message for the start and one for the end. {name} in a text turns into their name. You can also take a colour and a background photo of your own. On a wide screen the preview stands beside, and it changes while you type.',
+    'Pick a theme, type their name, and write a message for the start and one for the end. {name} in a text turns into their name. You can also take a colour and a background photo of your own. Up to five short notes can lie on the map between the games. On a wide screen the preview stands beside, and it changes while you type.',
     'look',
   ],
   [
@@ -48,7 +48,7 @@ export const GIVER = [
   ],
   [
     '6. Send',
-    'Press Try it and play a round yourself. Then make a link, or a file they open on the start page, under Open a gift. Files, pictures and songs don’t fit into a link, so such a gift is sealed and kept online until 90 days after it can be opened. A short link comes with a QR code that you can print on a card. If you want to know when the gift is opened, tick that here: they are told, and they can write back. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well. If many people should get the same gift, write a list of names: everybody gets a link of their own, and if you like, a key of their own.',
+    'Press Try it and play a round yourself. The list above the buttons shows what they will get and what may be missing. Then make a link, or a file they open on the start page, under Open a gift. Files, pictures and songs don’t fit into a link, so such a gift is sealed and kept online until 90 days after it can be opened. A short link comes with a QR code that you can print on a card. If you want to know when the gift is opened, tick that here: they are told, and they can write back. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well. If many people should get the same gift, write a list of names: everybody gets a link of their own, and if you like, a key of their own.',
     'send',
   ],
   [
@@ -81,7 +81,7 @@ export const PLAYER = [
   ],
   [
     'Taking a break',
-    'Your points are kept in this browser. Come back on the same device, and you carry on where you stopped.',
+    'Your points are kept in this browser. Come back on the same device, and you carry on where you stopped. What you have won waits under the button at the top, and at the end you can save it all as one page.',
     'cup',
   ],
 ];

@@ -212,7 +212,7 @@ function finale() {
           btn(tr('Save as a page to keep'), keepsake),
           h(
             'a',
-            { className: 'button', href: inReturn() },
+            { className: 'save', href: inReturn() },
             D.from ? tr`Make a gift for ${D.from}` : tr('Give something back'),
           ),
         ),
