@@ -1,6 +1,5 @@
 import { tr } from '../../shared/i18n.js';
 import { h, btn, rnd } from '../../shared/dom.js';
-import { D } from '../state.js';
 import { later } from '../loop.js';
 import { fx, move } from '../fx.js';
 const ROUNDS = 5;
@@ -28,10 +27,10 @@ export const apart = (a, b) => Math.hypot(...oklab(a).map((x, i) => x - oklab(b)
 const css = ([a, b, c]) => `hsl(${a} ${b}% ${c}%)`;
 export default function shade(u) {
   // Up to this far away it's as good as the same, and from that far on it's worth nothing.
-  const [near, far] = { easy: [5, 30], hard: [2.5, 18] }[D.level] || [3.5, 22];
+  const [near, far] = { easy: [5, 30], hard: [2.5, 18] }[u.level] || [3.5, 22];
   let i = 0;
   const round = () => {
-    const three = D.level !== 'easy',
+    const three = u.level !== 'easy',
       goal = [rnd(72) * 5, three ? 35 + rnd(60) : 75, 28 + rnd(46)],
       mine = [180, three ? 50 : 75, 50];
     let done = false,

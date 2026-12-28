@@ -34,7 +34,9 @@ const app = document.getElementById('app'),
     el.dispatchEvent(new Event('input'));
     el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
   },
-  last = (id) => state.S.used[id].at(-1);
+  // What the game on the screen has drawn, and one of three things for its level
+  drawn = (id) => state.drawn[id],
+  by = state.by;
 const MORSE =
   '.- -... -.-. -.. . ..-. --. .... .. .--- -.- .-.. -- -. --- .--. --.- .-. ... - ..- ...- .-- -..- -.-- --..'.split(
     ' ',
@@ -92,19 +94,18 @@ const turn = (v) => ((v << 1) | (v >> 3)) & 15;
 
 const ROBOTS = {
   wordle: () => () => {
-    const five = state.P.wordle.filter((x) => x.w.length === 5);
-    for (const c of [...five[last('wordle')].w, 'Enter']) dispatchEvent(new KeyboardEvent('keydown', { key: c }));
+    for (const c of [...drawn('wordle')[0].w, 'Enter']) dispatchEvent(new KeyboardEvent('keydown', { key: c }));
   },
   dive: () => () => {
     const q = $('.dive h3')?.textContent,
-      p = state.P.dive.find((x) => x.q === q);
+      p = drawn('dive').find((x) => x.q === q);
     if (p && $('.card input')) type(p.t[4][0][0]);
   },
-  tunes: () => () => type(state.P.tunes[last('tunes')].n[0]),
-  pixel: () => () => type(state.P.pixel[last('pixel')].n[0]),
+  tunes: () => () => type(drawn('tunes')[0].n[0]),
+  pixel: () => () => type(drawn('pixel')[0].n[0]),
   groups: () => () => {
     const tiles = $$('.tiles button').map((b) => b.textContent),
-      g = state.P.groups.find((x) => x.t.every((t) => tiles.includes(t)) && !tried.has(x));
+      g = drawn('groups').find((x) => x.t.every((t) => tiles.includes(t)) && !tried.has(x));
     if (!g) return;
     tried.add(g);
     g.t.forEach((t) =>
@@ -122,9 +123,8 @@ const ROBOTS = {
   cipher: () => () => {
     const x = $('.card .big').textContent,
       abc = (w, f) => [...w].map((c) => String.fromCharCode(97 + f(c.charCodeAt(0) - 97))).join('');
-    const w = state.S.used.cipher
-      .slice(-4)
-      .map((i) => norm(state.P.wordle[i].w))
+    const w = drawn('cipher')
+      .map((x) => norm(x.w))
       .find((w) => {
         const rail = [...w].filter((_, i) => i % 2 === 0).join('') + [...w].filter((_, i) => i % 2).join('');
         const num = (b) =>
@@ -162,49 +162,51 @@ const ROBOTS = {
       i = rows.findIndex((v, i) => i && v < rows[i - 1]);
     i < 0 ? button('Check').click() : $$('.sort div')[i].querySelector('button').click();
   },
-  emoji: () => () => type(state.P.emoji.find((e) => e.q === $('.emo').textContent).n[0]),
+  emoji: () => () => type(drawn('emoji').find((e) => e.q === $('.emo').textContent).n[0]),
   scramble: () => () => {
     const s = (w) => [...w].sort().join('');
-    type(state.P.wordle.find((x) => s(x.w) === s($('.card .big').textContent.toLowerCase().replaceAll(' ', ''))).w);
+    type(drawn('scramble').find((x) => s(x.w) === s($('.card .big').textContent.toLowerCase().replaceAll(' ', ''))).w);
   },
   // Two mysteries can share their first clues. Then the robot asks for another one, which costs points.
   clues: () => () => {
-    const two = state.S.used.clues.slice(-2).map((i) => state.P.clues[i]),
+    const all = drawn('clues'),
+      free = by('clues', 2, 1, 1),
       shown = $$('.sort span').map((s) => s.textContent),
-      fit = two.filter((c) => shown.every((s, i) => c.c[i] === s));
+      fit = all.filter((c) => shown.every((s, i) => c.c[i] === s));
     if (fit.length > 1) return button('Next clue').click();
-    if (shown.length > 1) expected -= Math.round((65 * (shown.length - 1)) / (fit[0].c.length - 1)) / 2;
+    if (shown.length > free)
+      expected -= Math.round((by('clues', 50, 65, 90) * (shown.length - free)) / (fit[0].c.length - free)) / all.length;
     type(fit[0].n[0]);
   },
   quick: () => () => {
     const o = $$('.opts button'),
-      q = state.P.quick.find((q) => q.q === $('.card h3').textContent && o.every((b) => q.a.includes(b.textContent)));
+      q = drawn('quick').find((q) => q.q === $('.card h3').textContent && o.every((b) => q.a.includes(b.textContent)));
     o.find((b) => b.textContent === q.a[0] && !b.disabled)?.click();
   },
   odd: () => () => {
     const o = $$('.opts button'),
       t = o.map((b) => b.textContent);
     // The puzzle can have two readings, so take the group this round really drew.
-    const g = state.S.used.odd.slice(-8).map((i) => state.P.groups[i]);
+    const g = drawn('odd');
     const at = t.findIndex((_, i) => g.some((x) => t.every((y, j) => (j === i) !== x.t.includes(y))));
     o[at]?.click();
   },
   code: () => {
     // Asks the first code that fits every answer so far.
-    const all = [];
-    for (let i = 0; i < 1296; i++) {
-      const c = [i % 6, ((i / 6) | 0) % 6, ((i / 36) | 0) % 6, (i / 216) | 0];
-      if (new Set(c).size === 4) all.push(c);
-    }
+    const n = by('code', 4, 4, 5),
+      colours = [...Array(by('code', 5, 6, 8)).keys()],
+      rows = (k) =>
+        k ? rows(k - 1).flatMap((c) => colours.filter((x) => !c.includes(x)).map((x) => [...c, x])) : [[]],
+      all = rows(n);
     return () => {
-      const L = [...'RGBYWP'].map((c) => tr(c)),
+      const L = [...'RGBYWPOT'].map((c) => tr(c)),
         past = $$('.bau')
           .slice(0, -1)
           .map((r) => [
             [...r.querySelectorAll('.ball')].map((b) => L.indexOf(b.textContent)),
             r.lastChild.textContent.match(/\d/g).map(Number),
           ]);
-      if (past.at(-1)?.[1][0] === 4) return;
+      if (past.at(-1)?.[1][0] === n) return;
       const c = all.find((c) =>
         past.every(([g, [a, b]]) => {
           const hit = g.filter((x, i) => x === c[i]).length;
@@ -217,7 +219,12 @@ const ROBOTS = {
           .click(),
       );
       button('Check').click();
-      expected = [100, 100, 100, 100, 95, 85, 70, 55][past.length];
+      expected = by(
+        'code',
+        [100, 100, 100, 100, 100, 95, 85, 70],
+        [100, 100, 100, 100, 95, 85, 70, 55],
+        [100, 100, 100, 100, 100, 95, 85, 72, 58, 44],
+      )[past.length];
     };
   },
   memory: () => {
@@ -236,7 +243,7 @@ const ROBOTS = {
   },
   cable: () => {
     // Solves the network first, then clicks.
-    const W = 6,
+    const W = by('cable', 5, 6, 7),
       bit = { V0: 1, H40: 2, V40: 4, H0: 8 },
       tile = $$('.cable button').map((b) =>
         [
@@ -311,7 +318,7 @@ const ROBOTS = {
       else {
         first = null;
         turns++;
-        expected = Math.max(20, 100 - Math.max(0, turns - 13) * 5);
+        expected = Math.max(20, 100 - Math.max(0, turns - by('pairs', 10, 13, 16)) * by('pairs', 4, 5, 6));
       }
     };
   },
@@ -342,7 +349,8 @@ const ROBOTS = {
     if (go === undefined) return;
     c[go].click();
     const n = $$('.mines .open').length;
-    expected = n === 55 ? 100 : Math.round((n / 55) * 50);
+    const all = 64 - by('mines', 6, 9, 12);
+    expected = n === all ? 100 : Math.round((n / all) * 50);
   },
   search: () => () => {
     const L = $$('.search button').map((b) => b.textContent),
@@ -371,11 +379,12 @@ const ROBOTS = {
   },
   picross: () => {
     const clue = $$('.picross span').map((s) => s.textContent.trim().split(/\s+/).map(Number)),
-      lines = Array.from({ length: 32 }, (_, m) => [0, 1, 2, 3, 4].map((i) => (m >> i) & 1)),
+      N = clue.length / 2,
+      lines = Array.from({ length: 1 << N }, (_, m) => Array.from({ length: N }, (_, i) => (m >> i) & 1)),
       solve = (y, g) => {
-        if (y === 5) return clue.slice(0, 5).every((c, x) => runs(g.map((l) => l[x])).join() === c.join()) ? g : null;
+        if (y === N) return clue.slice(0, N).every((c, x) => runs(g.map((l) => l[x])).join() === c.join()) ? g : null;
         for (const l of lines)
-          if (runs(l).join() === clue[5 + y].join()) {
+          if (runs(l).join() === clue[N + y].join()) {
             const s = solve(y + 1, [...g, l]);
             if (s) return s;
           }
@@ -385,7 +394,10 @@ const ROBOTS = {
         .flat()
         .map((v, i) => (v ? i : -1))
         .filter((i) => i >= 0);
-    return () => $$('.picross button')[todo.shift()]?.click();
+    return () => {
+      const i = todo.find((i) => $$('.picross button')[i].className !== 'fill');
+      $$('.picross button')[i]?.click();
+    };
   },
   chess: () => {
     let two = null;
@@ -700,6 +712,7 @@ window.T = {
         guide: 'ask',
         games: Object.keys(GAMES),
         rewards: [{ id: 'a', need: 1e5 }],
+        levels: {},
         more: {
           know: [1, 2, 3, 4].map((n) => ({ q: `Question ${n}`, a: ['right', 'a', 'b', 'c'], say: 'More' })),
         },

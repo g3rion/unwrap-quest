@@ -22,9 +22,9 @@ export default function crit(u) {
     t0,
     x = 0;
   const set = () => {
-    w = 0.2 - 0.022 * n;
+    w = (0.2 - 0.022 * n) * u.by(1.7, 1, 0.85);
     c = 0.2 + rnd(600) / 1000;
-    sp = (0.55 + 0.13 * n) * ({ easy: 0.7, hard: 1.25 }[D.level] || 1);
+    sp = (0.55 + 0.13 * n) * ({ easy: 0.7, hard: 1.25 }[u.level] || 1);
     t0 = now();
     z.style.cssText = `left:${(c - w / 2) * 100}%;width:${w * 100}%`;
     z2.style.cssText = `left:${(c - w / 6) * 100}%;width:${(w / 3) * 100}%`;

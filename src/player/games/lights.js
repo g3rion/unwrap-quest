@@ -1,12 +1,11 @@
 import { tr } from '../../shared/i18n.js';
 import { h, btn, shuffle } from '../../shared/dom.js';
-import { D } from '../state.js';
 import { every, later, now } from '../loop.js';
 import { fx, move } from '../fx.js';
 import { around, press, solve } from '../lights-rules.js';
 // A house in the evening: every window turns its neighbours on or off as well.
 export default function lights(u) {
-  const [n, steps] = { easy: [4, 3], hard: [5, 8] }[D.level] || [5, 5],
+  const [n, steps] = { easy: [4, 3], hard: [5, 8] }[u.level] || [5, 5],
     t0 = now();
   let first;
   do {

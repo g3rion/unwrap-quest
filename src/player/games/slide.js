@@ -1,6 +1,5 @@
 import { tr } from '../../shared/i18n.js';
 import { h } from '../../shared/dom.js';
-import { D } from '../state.js';
 import { every, later, now, setKeys } from '../loop.js';
 import { fx, glide } from '../fx.js';
 import { swipes } from '../swipe.js';
@@ -8,7 +7,7 @@ import { wayOf } from '../pad.js';
 import { mixed, move, near, track } from '../slide-rules.js';
 // The old puzzle with a gap. 3 × 3 for a relaxed pace, otherwise 15 tiles.
 export default function slide(u) {
-  const [n, steps] = { easy: [3, 14], hard: [4, 60] }[D.level] || [4, 26],
+  const [n, steps] = { easy: [3, 14], hard: [4, 60] }[u.level] || [4, 26],
     t0 = now(),
     start = mixed(n, steps);
   let { g, trail } = start,

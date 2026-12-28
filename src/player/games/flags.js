@@ -1,9 +1,10 @@
 import { tr } from '../../shared/i18n.js';
 import { h, btn, shuffle } from '../../shared/dom.js';
-import { P, draw } from '../state.js';
+import { P, draw, fitting } from '../state.js';
 import { fix, was, start } from '../match.js';
 import { country, local, localPart } from '../countries.js';
 import { later } from '../loop.js';
+import { KNOWN } from '../map.js';
 
 const TWINS = [
   ['Chad', 'Romania'],
@@ -11,11 +12,13 @@ const TWINS = [
 ];
 
 export default function flags(u) {
-  const fs = draw('flags', 5, P.flags, 0);
+  const seen = (f) => KNOWN.includes(f.n[0]),
+    suits = u.by(seen, null, (f) => !seen(f)),
+    fs = draw('flags', 5, suits ? fitting('flags', 'flags', 5, suits) : P.flags, 0);
   let i = 0,
     sum = 0;
   const log = [],
-    V = [20, 18, 16, 13, 10, 6];
+    V = u.by([20, 19, 18, 16, 14, 10], [20, 18, 16, 13, 10, 6], [20, 15, 11, 7, 4, 2]);
   u.rounds(5);
   const next = () => {
     if (i >= fs.length) return u.end((sum * 5) / fs.length, log.join('\n'));

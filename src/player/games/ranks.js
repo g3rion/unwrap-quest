@@ -3,19 +3,29 @@ import { h, btn, rnd } from '../../shared/dom.js';
 import { P, draw } from '../state.js';
 import { later } from '../loop.js';
 import { move } from '../fx.js';
-const RK = [0, 5, 15, 25, 40, 55, 70, 85, 100];
 
 export default function ranks(u) {
   const s = draw('ranks', 1, P.ranks)[0],
+    // How much so many right calls are worth
+    RK = u.by(
+      [0, 20, 40, 60, 75, 90, 100],
+      [0, 5, 15, 25, 40, 55, 70, 85, 100],
+      [0, 0, 5, 10, 20, 30, 42, 56, 70, 85, 100],
+    ),
+    // Things far apart are easy to tell from each other, and neighbours are not.
+    far = (a, b) => Math.abs(order.indexOf(a.v) - order.indexOf(b.v)),
+    order = [...new Set(s.e.map((e) => e.v))].sort((a, b) => a - b),
     pick = (not) => {
-      const c = s.e.filter((e) => !not || (e.v !== not.v && e !== prev));
+      const c = s.e.filter((e) => !not || (e.v !== not.v && e !== prev)),
+        n = Math.max(2, Math.ceil(c.length / 2));
+      if (not && u.by(1, 0, 1)) c.sort((a, b) => u.by(-1, 0, 1) * (far(a, not) - far(b, not))).splice(n);
       return c[rnd(c.length)];
     };
   let prev = null,
     a = pick(),
     n = 0,
     sc = 0;
-  const N = 8;
+  const N = RK.length - 1;
   u.rounds(N);
   const step = () => {
     const b = pick(a);

@@ -8,7 +8,7 @@ export const HOW = {
   dive: [
     'You get a question with many right answers. Type one and press Enter.',
     'An obvious answer gives few points. A rare one that hardly anybody thinks of gives a lot.',
-    'There are five questions with thirty seconds each. All your answers add up.',
+    'There are five questions, each with its own clock. All your answers add up.',
   ],
   tunes: [
     'Press play and listen to a tiny piece of a song.',
@@ -33,10 +33,10 @@ export const HOW = {
   ],
   ranks: [
     'Two things, one question: is the second one higher or lower than the first?',
-    'Pick your answer. Eight rounds, and each right one gives points.',
+    'Pick your answer. The more right ones, the more each of them gives.',
   ],
   order: [
-    'Put the six things in the order the question asks for.',
+    'Put the things in the order the question asks for.',
     'Move them up and down with the arrows, then press Check.',
     'What is already right stays marked, so you can fix the rest.',
   ],
@@ -50,19 +50,19 @@ export const HOW = {
   ],
   scramble: [
     'The letters of a word are mixed up. Put them back in order and type the word.',
-    'Four words, and the clock is running. Skip one if you are stuck.',
+    'A few words, and the clock is running. Skip one if you are stuck.',
   ],
   pixel: [
     'The picture is made of big blocks. Every miss makes it sharper, and so does the button.',
     'Type what it shows as soon as you know. There is no clock, but every step costs points.',
   ],
   quick: [
-    'Ten questions, four answers each, ten seconds to choose.',
-    'A wrong answer gives nothing, so a guess never hurts.',
+    'Every question has its own short clock. Pick an answer before it runs out.',
+    'A wrong answer gives nothing. On the hard level it also takes away half a question.',
   ],
   code: [
-    'Four colours are hidden in a row. No colour appears twice.',
-    'Choose four colours and check them. You learn how many are in the right place, and how many are right but in another place.',
+    'A few colours are hidden in a row. No colour appears twice.',
+    'Fill the row and check it. You learn how many colours are in the right place, and how many are right but in another place.',
     'Use that for the next try until you have the whole row.',
   ],
   memory: [
@@ -146,7 +146,7 @@ export const HOW = {
   pest: ['Tap the monsters as soon as they pop up.', 'Leave the presents alone, they cost you points.'],
   know: [
     'These questions come from the person who made this gift, and they are about the two of you.',
-    'Pick an answer. When it’s wrong, you get one more try for fewer points.',
+    'Pick an answer. The first one counts most, and another try, if there is one, gives fewer points.',
   ],
   place: [
     'You get the name of a city or a country, and a map.',
@@ -261,6 +261,6 @@ export const HOW = {
   cards: [
     'Take any open card that is one higher or one lower than the card on the pile. Suits don’t matter, and an ace goes with a two and a king.',
     'A card opens when nothing lies on it any more.',
-    'Nothing fits? Turn over a new card. There is always a way to clear the table, and you can undo as often as you like.',
+    'Nothing fits? Turn over a new card. There is always a way to clear the table, and you can undo moves.',
   ],
 };

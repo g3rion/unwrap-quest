@@ -1,14 +1,14 @@
 import { tr } from '../../shared/i18n.js';
 import { h, btn } from '../../shared/dom.js';
-import { P, sensible, draw } from '../state.js';
+import { sensible, draw, fitting } from '../state.js';
 import { read, was, start, names } from '../match.js';
 import { about } from '../category.js';
 import { move } from '../fx.js';
-const STEP = [100, 90, 80, 65, 50, 30];
 
 export default async function pixel(u) {
-  const p = draw('pixel', 1, P.pixel)[0],
-    RES = [5, 8, 12, 18, 28, 60];
+  const p = draw('pixel', 1, fitting('pixel', 'pixel', 1))[0],
+    RES = u.by([9, 14, 20, 30, 45, 80], [5, 8, 12, 18, 28, 60], [3, 5, 7, 10, 15, 24]),
+    STEP = u.by([100, 95, 85, 75, 60, 40], [100, 90, 80, 65, 50, 30], [100, 85, 70, 50, 35, 20]);
   let r = 0,
     cost = 0;
   const cv = h('canvas', { className: 'px', width: 240, height: 240 }),

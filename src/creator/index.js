@@ -1,3 +1,4 @@
+import { levels } from './levels.js';
 import { tr, setLang, keepLang, getLang } from '../shared/i18n.js';
 import { screen, slide, fade } from '../shared/screen.js';
 import { flags } from '../shared/flags.js';
@@ -114,6 +115,7 @@ const tally = () => {
     askless = app.querySelector('.askless');
   if (songless) toggle(songless, !st.kids && !st.off.includes('tunes') && !ready(st).length);
   if (askless) toggle(askless, !st.off.includes('know') && !st.more.know?.length);
+  app.querySelector('.levels')?.paint();
   const auto = app.querySelector('select.rest option');
   if (auto) auto.textContent = automatic();
   app.querySelectorAll('.takes').forEach((e) => e.paint());
@@ -1955,18 +1957,13 @@ function render() {
       2,
       tr('Difficulty'),
       '',
+      levels(st, () => {
+        tally();
+        touch();
+      }),
       h(
         'div',
         { className: 'two' },
-        field(
-          tr('Pace'),
-          '',
-          choose(st, 'level', {
-            easy: tr('Relaxed: longer timers'),
-            normal: tr('Normal'),
-            hard: tr('Tough: shorter timers'),
-          }),
-        ),
         field(tr('Hints'), '', choose(st, 'hints', { free: tr('Free'), normal: tr('Cost points'), off: tr('None') })),
         field(
           tr('Break before the same game again'),

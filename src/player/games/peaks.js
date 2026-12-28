@@ -12,7 +12,8 @@ export default function peaks(u) {
     top = stock[0],
     past = [],
     streak = 0,
-    cost = 0;
+    cost = 0,
+    undo = u.by(Infinity, Infinity, 3);
   const RANKS = [tr('A'), '2', '3', '4', '5', '6', '7', '8', '9', '10', tr('J'), tr('Q'), tr('K')],
     // The number of a card decides its suit, too.
     name = (c) => RANKS[c % 13] + SUITS[(c / 13) | 0],
@@ -101,8 +102,9 @@ export default function peaks(u) {
     h(
       'div',
       { className: 'row' },
-      btn(tr('Undo'), () => {
-        if (u.over() || !past.length) return;
+      btn(undo > 9 ? tr('Undo') : tr`Undo (${undo})`, (e) => {
+        if (u.over() || !past.length || !undo) return;
+        if (--undo < 9) e.currentTarget.textContent = tr`Undo (${undo})`;
         [gone, s, top] = past.pop();
         streak = 0;
         // Taking back costs nothing, but the points of the card go with it.

@@ -1,7 +1,6 @@
 import { art } from '../../shared/art.js';
 import { tr } from '../../shared/i18n.js';
 import { h } from '../../shared/dom.js';
-import { D } from '../state.js';
 import { later, now, setKeys } from '../loop.js';
 import { fx, move } from '../fx.js';
 import { swipes } from '../swipe.js';
@@ -14,7 +13,7 @@ const SIZES = { easy: [9, 11], hard: [13, 17] },
 export default function maze(u) {
   let i = 0;
   const round = () => {
-    const m = dig((SIZES[D.level] || [11, 15])[i]),
+    const m = dig((SIZES[u.level] || [11, 15])[i]),
       { size, open, end } = m,
       cells = open.map((o) => h('i', { className: o ? '' : 'rock' })),
       pen = h('div', { className: 'maze', role: 'img', ariaLabel: tr('A dark maze') }, ...cells),

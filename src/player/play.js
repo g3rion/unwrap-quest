@@ -5,14 +5,13 @@ import { screen, ghostOf } from '../shared/screen.js';
 import { gameIcon, star } from '../shared/icons.js';
 import { face } from '../shared/games.js';
 import { HOW } from '../shared/how.js';
-import { D, S, save, total, next, needs, rest, load, loaded } from './state.js';
+import { D, S, save, total, next, needs, rest, load, loaded, levelOf, by } from './state.js';
 import { leave, every, later, setKeys, now, pause } from './loop.js';
 import { enter, back } from '../shared/nav.js';
 import { fx, move, calm, count, confetti, soundBtn, deal, cheer, rise } from './fx.js';
 import { RUN } from './games/index.js';
-// Difficulty changes how long the timers run. Points stay the same.
+// The level changes how long the timers run, and in every game something of its own: see by() in state.js.
 const LEVEL = { easy: { time: 1.5 }, normal: { time: 1 }, hard: { time: 0.75 } };
-const level = () => LEVEL[D.level] || LEVEL.normal;
 const app = document.getElementById('app');
 
 // Stopping early keeps the points already collected. Games that count down from 100 pay only when finished.
@@ -246,6 +245,8 @@ export function play(id, board) {
   };
   const ui = {
     body,
+    level: levelOf(id),
+    by: (...a) => by(id, ...a),
     end,
     over: () => over,
     say: (t, c = '') => {
@@ -303,7 +304,7 @@ export function play(id, board) {
     },
     timer(sec, done) {
       // Children get more time than that.
-      sec *= level().time * (D.kids ? 1.5 : 1);
+      sec *= (LEVEL[levelOf(id)] || LEVEL.normal).time * (D.kids ? 1.5 : 1);
       ui.stop && ui.stop();
       tm.hidden = false;
       const t0 = now(),

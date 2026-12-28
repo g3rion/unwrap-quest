@@ -1,11 +1,16 @@
 import { tr } from '../../shared/i18n.js';
 import { h, btn, shuffle } from '../../shared/dom.js';
 import { fx, move } from '../fx.js';
-const MEM = [0, 0, 0, 0, 20, 40, 55, 70, 80, 90, 95, 100];
 
 export default function memory(u) {
-  let n = 4,
-    lives = 2,
+  // What so many numbers are worth. The last one ends the game.
+  const MEM = u.by(
+    [0, 0, 0, 25, 45, 65, 85, 100],
+    [0, 0, 0, 0, 20, 40, 55, 70, 80, 90, 95, 100],
+    [0, 0, 0, 0, 5, 15, 25, 36, 48, 61, 74, 87, 100],
+  );
+  let n = u.by(3, 4, 5),
+    lives = u.by(3, 2, 1),
     best = 0;
   const round = () => {
     const at = shuffle([...Array(30).keys()]).slice(0, n);
@@ -46,7 +51,7 @@ export default function memory(u) {
                 best = n;
                 u.set(MEM[best], 'Score ');
                 n++;
-                if (n > 11) return u.end(100, tr('Perfect.'));
+                if (n >= MEM.length) return u.end(100, tr('Perfect.'));
                 u.say(tr('Correct. One more.'), 'ok');
                 round();
               }

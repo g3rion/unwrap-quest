@@ -1,6 +1,6 @@
 import { tr } from '../../shared/i18n.js';
 import { h, btn, shuffle } from '../../shared/dom.js';
-import { D, S, save } from '../state.js';
+import { S, save } from '../state.js';
 import { later } from '../loop.js';
 import { fx, move } from '../fx.js';
 import { play } from '../sound.js';
@@ -21,7 +21,7 @@ const SIGNS = {
 };
 // Pairs by ear: the cards look all the same.
 export default function tones(u) {
-  const n = { easy: 4, hard: 8 }[D.level] || 6,
+  const n = { easy: 4, hard: 8 }[u.level] || 6,
     deck = shuffle(
       shuffle(ALL)
         .slice(0, n)

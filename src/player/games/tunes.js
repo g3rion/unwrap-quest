@@ -4,11 +4,11 @@ import { P, draw } from '../state.js';
 import { read, was, start } from '../match.js';
 import { cleanup } from '../loop.js';
 import { un } from '../../shared/bytes.js';
-const STEP = [100, 90, 80, 65, 50, 30];
 
 export default function tunes(u) {
   const t = draw('tunes', 1, P.tunes)[0],
-    LEN = [1, 2, 4, 7, 11, 16];
+    LEN = u.by([2, 3, 5, 8, 12, 16], [1, 2, 4, 7, 11, 16], [0.5, 1, 2, 3, 5, 8]),
+    STEP = u.by([100, 95, 85, 75, 60, 40], [100, 90, 80, 65, 50, 30], [100, 80, 60, 45, 30, 15]);
   let r = 0,
     cost = 0,
     ctx,
@@ -26,7 +26,7 @@ export default function tunes(u) {
     ctx && ctx.close();
   });
   const playIt = async () => {
-    eq.style.setProperty('--n', Math.round(LEN[r] / 0.45));
+    eq.style.setProperty('--n', Math.max(2, Math.round(LEN[r] / 0.45)));
     eq.classList.remove('go');
     void eq.offsetWidth;
     eq.classList.add('go');

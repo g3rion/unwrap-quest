@@ -130,6 +130,7 @@ const spread = (list, n) =>
 // first, then the rest of the topic, then a bit of everything.
 export function questionsFor(topics, packs = {}, easy = [], subs = {}, ask) {
   const questions = {},
+    deep = {},
     errors = {};
   for (const id of Object.keys(FMT)) {
     const r = parse(id, packs[id] ?? listsIn(ask)[id]),
@@ -150,9 +151,11 @@ export function questionsFor(topics, packs = {}, easy = [], subs = {}, ask) {
         on.push(...spread(left, Math.max(0, ENOUGH[id] - on.length)));
       }
     questions[id] = own ? r.entries : on;
+    // For connoisseurs, and left out above. A game that the giver has set to hard wants them all the same.
+    deep[id] = own ? [] : mine.filter((e) => e.hard && picked(e) && !on.includes(e));
     errors[id] = r.errors;
   }
-  return { questions, errors };
+  return { questions, deep, errors };
 }
 
 // The giver's own questions go behind the others, because the player's browser remembers the used ones by their place.
@@ -163,8 +166,9 @@ export const withOwn = (id, ready, { more, only }) => {
 };
 // Everything the games need. Only the giver's changes, songs and pictures travel with a gift, which keeps links short.
 export function questionsOf(gift) {
-  const { questions: q } = questionsFor(gift.topics, gift.packs, gift.easy, gift.subs, gift.ask);
+  const { questions: q, deep } = questionsFor(gift.topics, gift.packs, gift.easy, gift.subs, gift.ask);
   for (const id in gift.more) if (q[id]) q[id] = withOwn(id, q[id], gift);
+  q.deep = deep;
   // Only what the giver wrote. There are no ready questions about people.
   q.know = gift.more?.know || [];
   // Before 0.4.1 the giver could mix the melodies in.

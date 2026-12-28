@@ -12,7 +12,7 @@ export default function cable(u) {
       '': [
         'Dish',
         'Computer',
-        tr('Click tiles to turn the cables until every computer reaches the router. Full points in the first minute.'),
+        tr('Click tiles to turn the cables until every computer reaches the router.'),
         tr('The network is back up.'),
         tr('Everything is online.'),
         (a, b) => tr`${a} of ${b} tiles online`,
@@ -20,7 +20,7 @@ export default function cable(u) {
       garden: [
         'Tap',
         'Tulip',
-        tr('Click tiles to turn the pipes until water reaches every flower. Full points in the first minute.'),
+        tr('Click tiles to turn the pipes until water reaches every flower.'),
         tr('The garden is in bloom.'),
         tr('Every flower has water.'),
         (a, b) => tr`Water runs through ${a} of ${b} tiles`,
@@ -28,15 +28,15 @@ export default function cable(u) {
       lights: [
         'Plug',
         'Light bulb',
-        tr('Click tiles to turn the wires until every bulb is lit. Full points in the first minute.'),
+        tr('Click tiles to turn the wires until every bulb is lit.'),
         tr('The tree is glowing.'),
         tr('Every bulb is on.'),
         (a, b) => tr`Power reaches ${a} of ${b} tiles`,
       ],
     }[look];
   // A random tree on a grid, with every tile turned. Bits: 1 up, 2 right, 4 down, 8 left.
-  const W = 6,
-    H = 5,
+  const [W, H] = u.by([5, 4], [6, 5], [7, 6]),
+    FREE = u.by(60, 60, 75),
     n = W * H,
     m = Array(n).fill(0),
     D4 = [
@@ -77,7 +77,7 @@ export default function cable(u) {
   let hot = new Set();
   const worth = () => {
     const t = (now() - t0) / 1000;
-    return t <= 60 ? 100 : Math.max(40, 100 - (t - 60) / 2);
+    return t <= FREE ? 100 : Math.max(40, 100 - (t - FREE) / 2);
   };
   const flow = () => {
     hot = new Set([mid]);
@@ -135,7 +135,7 @@ export default function cable(u) {
     h('p', {
       textContent: task,
     }),
-    h('div', { className: 'cable ' + look }, ...bs),
+    h('div', { className: 'cable ' + look, style: `--n:${W}` }, ...bs),
     cnt,
   );
   flow();

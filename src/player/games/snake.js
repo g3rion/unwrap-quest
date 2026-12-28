@@ -1,7 +1,6 @@
 import { art } from '../../shared/art.js';
 import { tr } from '../../shared/i18n.js';
 import { h, rnd } from '../../shared/dom.js';
-import { D } from '../state.js';
 import { later, setKeys } from '../loop.js';
 import { swipes } from '../swipe.js';
 import { dpad, wayOf } from '../pad.js';
@@ -11,7 +10,7 @@ const N = 13,
   FOOD = ['Apple', 'Strawberry', 'Cherries', 'Grapes', 'Orange'];
 
 export default function snake(u) {
-  const speed = { easy: 210, hard: 120 }[D.level] || 160;
+  const speed = { easy: 210, hard: 120 }[u.level] || 160;
   let body,
     dir,
     turns,

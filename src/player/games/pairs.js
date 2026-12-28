@@ -11,17 +11,20 @@ const PICS =
   );
 
 export default function pairs(u) {
+  const N = u.by(6, 8, 10),
+    // Perfect memory takes about this many turns, so that still pays full points.
+    PAR = u.by(10, 13, 16),
+    COST = u.by(4, 5, 6);
   const deck = shuffle(
       shuffle(PICS)
-        .slice(0, 8)
+        .slice(0, N)
         .flatMap((a) => [a, a]),
     ),
     info = h('p', { className: 'mut' });
   let up = [],
     turns = 0,
     found = 0;
-  // Perfect memory takes about 13 turns, so that still pays full points.
-  const worth = () => Math.max(20, 100 - Math.max(0, turns - 13) * 5);
+  const worth = () => Math.max(20, 100 - Math.max(0, turns - PAR) * COST);
   const cards = deck.map((a, i) =>
     h('button', {
       type: 'button',
@@ -48,7 +51,7 @@ export default function pairs(u) {
             move(cards[k], [{ scale: 1 }, { scale: 1.14 }, { scale: 1 }], { duration: 300, delay: 160 });
           fx('ok');
           u.set(worth());
-          if (++found === 8) u.end(worth(), tr`All eight pairs in ${turns} turns.`, 500);
+          if (++found === N) u.end(worth(), tr`All ${N} pairs in ${turns} turns.`, 500);
           return;
         }
         u.set(worth());
@@ -68,5 +71,5 @@ export default function pairs(u) {
   info.textContent = tr('Turn over two cards at a time.');
   u.body.append(info, h('div', { className: 'pairs' }, ...cards));
   u.set(100);
-  u.timer(180, () => u.end(found * 4, tr`Out of time, with ${found} of 8 pairs.`));
+  u.timer(180, () => u.end((found * 32) / N, tr`Out of time, with ${found} of ${N} pairs.`));
 }

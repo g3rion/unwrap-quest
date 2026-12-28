@@ -1,6 +1,6 @@
 import { tr } from '../../shared/i18n.js';
 import { h, rnd } from '../../shared/dom.js';
-import { P, D, draw, inPolish } from '../state.js';
+import { P, draw, inPolish } from '../state.js';
 import { fx, move } from '../fx.js';
 const N = 10;
 
@@ -11,12 +11,12 @@ export default function search(u) {
     P.wordle.filter((x) => x.w.length <= 8),
   ).map((x) => x.w.toUpperCase());
   const dirs =
-    D.level === 'easy'
+    u.level === 'easy'
       ? [
           [1, 0],
           [0, 1],
         ]
-      : D.level === 'hard'
+      : u.level === 'hard'
         ? [
             [1, 0],
             [0, 1],

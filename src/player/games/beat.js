@@ -1,6 +1,5 @@
 import { tr } from '../../shared/i18n.js';
 import { h, rnd } from '../../shared/dom.js';
-import { D } from '../state.js';
 import { cleanup, now, setKeys } from '../loop.js';
 import { move } from '../fx.js';
 import { play, note } from '../sound.js';
@@ -15,7 +14,7 @@ export default function beat(u) {
   const { bpm, bars, set, good } = {
       easy: { bpm: 84, bars: 8, set: EASY, good: 220 },
       hard: { bpm: 122, bars: 14, set: FULL, good: 130 },
-    }[D.level] || { bpm: 104, bars: 12, set: FULL.slice(0, 4), good: 170 },
+    }[u.level] || { bpm: 104, bars: 12, set: FULL.slice(0, 4), good: 170 },
     half = 30000 / bpm,
     lead = 8,
     notes = [];

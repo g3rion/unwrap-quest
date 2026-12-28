@@ -1,6 +1,6 @@
 import { tr } from '../../shared/i18n.js';
 import { h } from '../../shared/dom.js';
-import { D, draw, inPolish } from '../state.js';
+import { draw, inPolish } from '../state.js';
 import { every, later, now } from '../loop.js';
 import { follow } from '../match.js';
 import { listsIn } from '../../shared/content.js';
@@ -24,7 +24,7 @@ export default function typing(u) {
   const text = draw('typing', 1, (inPolish() && listsIn('pl').typing?.trim().split('\n')) || TEXTS)[0],
     // A keyboard without Polish letters is no mistake.
     along = (v) => follow(plain(v), plain(text)),
-    goal = { easy: 30, hard: 55 }[D.level] || 42,
+    goal = { easy: 30, hard: 55 }[u.level] || 42,
     show = h('p', { className: 'typing', ariaLabel: text });
   let t0 = 0,
     done = false;

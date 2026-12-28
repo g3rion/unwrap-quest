@@ -1,7 +1,6 @@
 import { art } from '../../shared/art.js';
 import { tr } from '../../shared/i18n.js';
 import { h, rnd } from '../../shared/dom.js';
-import { D } from '../state.js';
 import { move, fx } from '../fx.js';
 import { later, now } from '../loop.js';
 
@@ -14,7 +13,7 @@ export default function pest(u) {
     [stay, less, gap, sooner, gifts, cost] = {
       easy: [1250, 400, 780, 380, 3, 0.05],
       hard: [820, 300, 540, 270, 4, 0.1],
-    }[D.level] || [980, 360, 640, 320, 3, 0.08];
+    }[u.level] || [980, 360, 640, 320, 3, 0.08];
   let shown = 0,
     hitn = 0,
     slip = 0;

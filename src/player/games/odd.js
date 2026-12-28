@@ -1,18 +1,29 @@
 import { tr } from '../../shared/i18n.js';
 import { h, btn, rnd, shuffle } from '../../shared/dom.js';
-import { P, draw } from '../state.js';
+import { P, draw, fitting } from '../state.js';
 import { later } from '../loop.js';
 
 export default function odd(u) {
-  const N = 8;
+  const N = u.by(6, 8, 10),
+    LOSS = u.by(0, 0, 0.5);
   let n = 0,
-    sc = 0;
+    sc = 0,
+    bad = 0;
   u.rounds(N);
-  const gs = draw('odd', N, P.groups);
+  const gs = draw('odd', N, fitting('odd', 'groups', N));
   const next = () => {
-    if (n >= N) return u.end((sc * 100) / N, tr`${sc} of ${N} right.`);
+    if (n >= N) return u.end(((sc - bad * LOSS) * 100) / N, tr`${sc} of ${N} right.`);
     const g = gs[n++];
-    const others = P.groups.filter((x) => x !== g && !x.t.some((t) => g.t.includes(t))),
+    // The stranger comes from the same topic when it should be hard, and from another one when it should be easy.
+    const all = P.groups.filter((x) => x !== g && !x.t.some((t) => g.t.includes(t))),
+      near = all.filter(
+        u.by(
+          (x) => x.topic !== g.topic,
+          () => true,
+          (x) => x.topic === g.topic,
+        ),
+      ),
+      others = near.length ? near : all,
       o = others[rnd(others.length)] || P.groups.find((x) => x !== g);
     let done = false;
     u.say('');
@@ -29,7 +40,8 @@ export default function odd(u) {
       u.stop();
       const ok = !!(x && x.odd);
       if (ok) sc++;
-      u.add(ok ? 100 / N : 0, 100 / N);
+      else if (x) bad++;
+      u.add(ok ? 100 / N : x ? (-LOSS * 100) / N : 0, 100 / N);
       bs.forEach((b, j) => {
         b.disabled = true;
         b.className = it[j].odd ? 'r' : it[j] === x ? 'w' : '';

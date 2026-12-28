@@ -1,7 +1,6 @@
 import { art } from '../../shared/art.js';
 import { tr } from '../../shared/i18n.js';
 import { h, btn, shuffle } from '../../shared/dom.js';
-import { D } from '../state.js';
 import { every, later, now } from '../loop.js';
 import { fx, move } from '../fx.js';
 import { riddle as make, holds } from '../riddle-rules.js';
@@ -13,7 +12,7 @@ const KINDS = [
   ['Cactus', 'Sunflower', 'Tulip', 'Clover', 'Rose', 'Mushroom', 'Fir tree', 'Palm tree'],
 ];
 export default function riddle(u) {
-  const [kinds, houses] = { easy: [3, 3], hard: [4, 4] }[D.level] || [3, 4],
+  const [kinds, houses] = { easy: [3, 3], hard: [4, 4] }[u.level] || [3, 4],
     pics = shuffle(KINDS.slice(0, kinds)).map((k) => shuffle(k).slice(0, houses)),
     { where, clues } = make(kinds, houses),
     t0 = now(),

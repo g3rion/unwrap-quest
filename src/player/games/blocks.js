@@ -1,13 +1,12 @@
 import { tr } from '../../shared/i18n.js';
 import { h, shuffle } from '../../shared/dom.js';
-import { D } from '../state.js';
 import { every, now, setKeys } from '../loop.js';
 import { fx, move } from '../fx.js';
 import { quickBtn } from '../pad.js';
 import { swipes } from '../swipe.js';
 import { W, H, SHAPES, pit, squares, fits, spin, down, lay } from '../blocks-rules.js';
 export default function blocks(u) {
-  const [GOAL, pace] = { easy: [6, 900], hard: [12, 430] }[D.level] || [9, 640];
+  const [GOAL, pace] = { easy: [6, 900], hard: [12, 430] }[u.level] || [9, 640];
   let g = pit(),
     bag = [],
     piece = null,

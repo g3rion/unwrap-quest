@@ -28,6 +28,8 @@ const arrows = ([x, y, w, h, a, b]) => {
 };
 
 export default function golf(u) {
+  const OVER = u.by(2, 4, 7), // points for each stroke over par
+    LEAST = u.by(8, 4, 2);
   const courses = draw('golf', HOLES, COURSES).map((c) => (rnd(2) ? mirrored(c) : c)),
     lab = h('p', { className: 'mut' }),
     lawn = h('div', { className: 'golf', tabIndex: -1 });
@@ -113,7 +115,7 @@ export default function golf(u) {
       const more = strokes - c.par;
       return done(
         strokes === 1 ? tr('Hole in one!') : more <= 0 ? tr('In the hole!') : tr`In the hole, ${more} over par.`,
-        Math.max(20 - 4 * Math.max(0, more), 4),
+        Math.max(20 - OVER * Math.max(0, more), LEAST),
         true,
       );
     }

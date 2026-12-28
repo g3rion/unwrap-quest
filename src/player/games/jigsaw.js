@@ -62,7 +62,7 @@ export default async function jigsaw(u) {
   }
   if (u.over()) return;
   wait.remove();
-  const [X, Y] = cut(w, hh, { easy: 12, hard: 30 }[D.level] || 20),
+  const [X, Y] = cut(w, hh, { easy: 12, hard: 30 }[u.level] || 20),
     n = X * Y,
     board = h('div', { className: 'jig' });
   board.style.cssText = `--x:${X};--y:${Y};--r:${w / hh}`;

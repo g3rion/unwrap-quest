@@ -1,6 +1,5 @@
 import { tr } from '../../shared/i18n.js';
 import { h, rnd } from '../../shared/dom.js';
-import { D } from '../state.js';
 import { cleanup, now, setKeys } from '../loop.js';
 import { fx, move } from '../fx.js';
 // Everything is measured in hundredths of the width of the field. The field is 100 wide and 118 high.
@@ -12,7 +11,7 @@ const HIGH = 118,
   R = 1.9,
   FLOOR = 108;
 export default function bricks(u) {
-  const { speed, wide } = { easy: { speed: 58, wide: 27 }, hard: { speed: 92, wide: 17 } }[D.level] || {
+  const { speed, wide } = { easy: { speed: 58, wide: 27 }, hard: { speed: 92, wide: 17 } }[u.level] || {
       speed: 74,
       wide: 21,
     },

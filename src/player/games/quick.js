@@ -1,22 +1,27 @@
 import { tr } from '../../shared/i18n.js';
 import { h, btn, shuffle } from '../../shared/dom.js';
-import { D, P, draw } from '../state.js';
+import { D, draw, fitting } from '../state.js';
 import { fx } from '../fx.js';
 import { later } from '../loop.js';
 
 export default function quick(u) {
-  const qs = draw('quick', 10, P.quick);
+  const n = u.by(8, 10, 12),
+    qs = draw('quick', n, fitting('quick', 'quick', n)),
+    // On the hard level a wrong answer takes something away. No answer never does.
+    LOSS = u.by(0, 0, 0.5);
   let i = 0,
     sc = 0,
+    bad = 0,
     used = false;
-  const cost = D.hints === 'free' ? 0 : 5;
+  const cost = D.hints === 'free' ? 0 : 5,
+    worth = () => ((sc - bad * LOSS) * 100) / qs.length - (used ? cost : 0);
   u.rounds(qs.length);
   const next = () => {
-    if (i >= qs.length) return u.end((sc * 100) / qs.length - (used ? cost : 0), tr`${sc} of ${qs.length} right.`);
+    if (i >= qs.length) return u.end(worth(), tr`${sc} of ${qs.length} right.`);
     const q = qs[i++];
     let done = false;
     u.say('');
-    const o = shuffle(q.a.map((t, j) => ({ t, ok: !j }))),
+    const o = shuffle(q.a.slice(0, u.by(3, 9, 9)).map((t, j) => ({ t, ok: !j }))),
       bs = o.map((x) => btn(x.t, () => pick(x)));
     const pick = (x) => {
       if (done || u.over()) return;
@@ -24,8 +29,9 @@ export default function quick(u) {
       u.stop();
       const good = !!(x && x.ok);
       if (good) sc++;
+      else if (x) bad++;
       u.pip(good ? 'full' : 'none');
-      u.set((sc * 100) / qs.length - (used ? cost : 0), 'Score ');
+      u.set(worth(), 'Score ');
       fx(good ? 'ok' : 'bad');
       bs.forEach((b, j) => {
         b.disabled = true;
@@ -40,7 +46,7 @@ export default function quick(u) {
       () => {
         if (done || u.over()) return;
         used = true;
-        u.set((sc * 100) / qs.length - cost, 'Score ');
+        u.set(worth(), 'Score ');
         half.disabled = true;
         shuffle(o.map((x, j) => j).filter((j) => !o[j].ok))
           .slice(0, Math.max(1, o.length - 2))

@@ -1,10 +1,11 @@
 import { tr } from '../../shared/i18n.js';
 import { h } from '../../shared/dom.js';
-import { P, draw } from '../state.js';
+import { P, draw, fitting } from '../state.js';
 import { cmd } from '../match.js';
 
 export default function shell(u) {
-  const ts = draw('shell', 5, P.shell);
+  const ts = draw('shell', 5, fitting('shell', 'shell', 5)),
+    PAY = u.by([20, 17, 13], [20, 14], [20]);
   let i = 0,
     sum = 0,
     tries,
@@ -27,7 +28,7 @@ export default function shell(u) {
     u.body.replaceChildren(
       h('p', {
         className: 'mut small',
-        textContent: tr`Task ${i} of ${ts.length}. Two tries each. Capitals and spaces count here.`,
+        textContent: tr`Task ${i} of ${ts.length}. Tries for each: ${PAY.length}. Capitals and spaces count here.`,
       }),
       h(
         'div',
@@ -42,7 +43,7 @@ export default function shell(u) {
         const g = typed.replace(/—/g, '--');
         if (t.a.some((a) => cmd(a) === cmd(g))) {
           {
-            const v = (tries ? 14 : 20) - cost;
+            const v = PAY[tries] - cost;
             sum += v;
             u.add((v * 5) / ts.length, (20 * 5) / ts.length);
           }
@@ -51,12 +52,12 @@ export default function shell(u) {
           next();
         } else if (!BIN.has(cmd(g).split(' ')[0]))
           u.say(tr`bash: ${g.trim().split(/\s+/)[0]}: command not found. That was free.`, 'bad');
-        else if (tries++) {
+        else if (++tries >= PAY.length) {
           u.add(0, 20);
           log.push(tr`${t.q}: ${t.a[0]} (missed)`);
           u.say(tr`It was: ${t.a[0]}`, 'bad');
           next();
-        } else u.say(tr`bash: ${g.split(' ')[0]}: not what I wanted. One more try.`, 'bad');
+        } else u.say(tr`bash: ${g.split(' ')[0]}: not what I wanted. Try again.`, 'bad');
       }),
       h(
         'p',

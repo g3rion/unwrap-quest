@@ -1,6 +1,5 @@
 import { rnd } from '../shared/dom.js';
 // Picture puzzles with exactly one solution.
-const N = 5;
 export const runs = (a) => {
   const r = [];
   let n = 0;
@@ -14,11 +13,14 @@ export const runs = (a) => {
   return r.length ? r : [0];
 };
 export const same = (a, b) => a.join() === b.join();
-const LINES = Array.from({ length: 1 << N }, (_, m) => Array.from({ length: N }, (_, i) => (m >> i) & 1));
+const lines = {},
+  linesOf = (N) =>
+    (lines[N] ||= Array.from({ length: 1 << N }, (_, m) => Array.from({ length: N }, (_, i) => (m >> i) & 1)));
 
 // How many grids fit the numbers, counting no further than two.
 export function solutions(rows, cols) {
-  const fit = rows.map((r) => LINES.filter((l) => same(runs(l), r)));
+  const N = rows.length,
+    fit = rows.map((r) => linesOf(N).filter((l) => same(runs(l), r)));
   let n = 0;
   const go = (y, g) => {
     if (n > 1) return;
@@ -31,7 +33,7 @@ export function solutions(rows, cols) {
   go(0, []);
   return n;
 }
-export function puzzle() {
+export function puzzle(N = 5) {
   for (;;) {
     const g = Array.from({ length: N }, () => Array.from({ length: N }, () => +(rnd(100) < 58)));
     const rows = g.map(runs),

@@ -9,7 +9,9 @@ export default function typed(u, qs, sec, view, exact) {
   let i = 0,
     sum = 0;
   const log = [],
-    V = 100 / qs.length;
+    V = 100 / qs.length,
+    // What is left after so many wrong tries
+    worth = (n) => u.by(n > 2 ? 0.7 : 1, n > 1 ? 0.6 : 1, Math.max(0.25, 1 - 0.3 * n));
   u.rounds(qs.length);
   const next = () => {
     if (i >= qs.length) return u.end(sum, log.join('\n'));
@@ -23,7 +25,7 @@ export default function typed(u, qs, sec, view, exact) {
       u.ask(tr('Your answer'), (g) => {
         const x = exact ? { ok: exact(norm(g), q.n[0]) } : read(g, q.n, names());
         if (x.ok) {
-          const v = V * ((tries > 1 ? 0.6 : 1) - cost);
+          const v = V * Math.max(0, worth(tries) - cost);
           sum += v;
           u.add(v, V);
           log.push(q.n[0]);

@@ -1,6 +1,5 @@
 import { tr } from '../../shared/i18n.js';
 import { h, btn } from '../../shared/dom.js';
-import { D } from '../state.js';
 import { move, fx } from '../fx.js';
 import { later, cleanup, setKeys, now } from '../loop.js';
 // Boxes slide in from the side. What sticks out over the edge of the one below is cut off.
@@ -22,7 +21,7 @@ export default function tower(u) {
     t0 = 0,
     frozen = false,
     side = 1;
-  const speed = () => (0.42 + 0.03 * n) * ({ easy: 0.7, hard: 1.3 }[D.level] || 1);
+  const speed = () => (0.42 + 0.03 * n) * ({ easy: 0.7, hard: 1.3 }[u.level] || 1);
   const block = (at, w, i, cls = '') => {
     const e = h('div', { className: 'floor ' + cls });
     e.style.cssText = `left:${at * 100}%;width:${w * 100}%;bottom:${i * TALL}px;--c:${RAINBOW[i % RAINBOW.length]}`;

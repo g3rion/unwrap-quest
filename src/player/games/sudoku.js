@@ -1,12 +1,11 @@
 import { tr } from '../../shared/i18n.js';
 import { h, btn } from '../../shared/dom.js';
-import { D } from '../state.js';
 import { every, now, setKeys } from '../loop.js';
 import { move as animate, fx } from '../fx.js';
 import { make, near } from '../sudoku-grid.js';
 
 export default function sudoku(u) {
-  const { g, full } = make({ easy: 22, hard: 13 }[D.level] || 17),
+  const { g, full } = make({ easy: 22, hard: 13 }[u.level] || 17),
     at = [...g],
     t0 = now();
   let on = g.indexOf(0),

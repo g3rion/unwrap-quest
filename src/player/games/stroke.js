@@ -1,6 +1,5 @@
 import { tr } from '../../shared/i18n.js';
 import { h, btn, shuffle } from '../../shared/dom.js';
-import { D } from '../state.js';
 import { later } from '../loop.js';
 import { fx, move } from '../fx.js';
 import { SHAPES, finish, free } from '../stroke-shapes.js';
@@ -14,7 +13,7 @@ const el = (t, at) => {
 export default function stroke(u) {
   // The larger figures come later, and only the small ones when the pace is relaxed.
   const all = [...SHAPES].sort((a, b) => a.lines.length - b.lines.length),
-    some = D.level === 'easy' ? all.slice(0, 7) : D.level === 'hard' ? all.slice(4) : all,
+    some = u.level === 'easy' ? all.slice(0, 7) : u.level === 'hard' ? all.slice(4) : all,
     set = shuffle(some)
       .slice(0, ROUNDS)
       .sort((a, b) => a.lines.length - b.lines.length);

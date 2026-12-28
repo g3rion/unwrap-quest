@@ -1,13 +1,12 @@
 import { tr } from '../../shared/i18n.js';
 import { swipes } from '../swipe.js';
 import { h, rnd } from '../../shared/dom.js';
-import { D } from '../state.js';
 import { setKeys } from '../loop.js';
 import { move as animate, fx } from '../fx.js';
 import { N, LINE, shift, origin } from '../push.js';
 
 export default function merge(u) {
-  const goal = { easy: 128, hard: 512 }[D.level] || 256;
+  const goal = { easy: 128, hard: 512 }[u.level] || 256;
   let g = Array(N * N).fill(0);
   const cells = g.map(() => h('div')),
     pen = h('div', { className: 'merge' }, ...cells);

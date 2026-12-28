@@ -1,13 +1,12 @@
 import { tr } from '../../shared/i18n.js';
 import { h } from '../../shared/dom.js';
-import { D } from '../state.js';
 import { later } from '../loop.js';
 import { fx, move } from '../fx.js';
 import { H, empty, open, drop, line, best, answer } from '../four-rules.js';
 // Against the computer. The player has the discs with a star and begins.
 const LEVEL = { easy: { depth: 2, slip: 45 }, normal: { depth: 4, slip: 22 }, hard: { depth: 5, slip: 6 } };
 export default function four(u) {
-  const how = LEVEL[D.level] || LEVEL.normal;
+  const how = LEVEL[u.level] || LEVEL.normal;
   let b = empty(),
     mine = true,
     discs = 0,

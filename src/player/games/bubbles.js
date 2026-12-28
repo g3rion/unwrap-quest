@@ -1,6 +1,5 @@
 import { tr } from '../../shared/i18n.js';
 import { h, rnd } from '../../shared/dom.js';
-import { D } from '../state.js';
 import { later, setKeys } from '../loop.js';
 import { fx, move, calm } from '../fx.js';
 import { W, TALL, ROWS, GUN, fill, place, fly, put, count, colours, useful } from '../bubbles-rules.js';
@@ -15,7 +14,7 @@ const HIGH = ROWS * TALL + 1.6,
   ];
 export default function bubbles(u) {
   const { rows, kinds, shots } = { easy: { rows: 4, kinds: 3, shots: 30 }, hard: { rows: 7, kinds: 5, shots: 45 } }[
-    D.level
+    u.level
   ] || { rows: 5, kinds: 4, shots: 36 };
   let b = fill(rows, kinds),
     left = shots,

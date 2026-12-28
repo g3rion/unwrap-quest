@@ -1,14 +1,13 @@
 import { art } from '../../shared/art.js';
 import { tr } from '../../shared/i18n.js';
 import { h } from '../../shared/dom.js';
-import { D } from '../state.js';
 import { later } from '../loop.js';
 import { fx, move } from '../fx.js';
 import { fleet, ring } from '../ships-rules.js';
 const SEA = { easy: [7, [3, 3, 2], 14], hard: [9, [4, 3, 2, 2, 2], 20] };
 export default function ships(u) {
   // The size of the sea, the ships, and how many misses cost nothing
-  const [n, lengths, free] = SEA[D.level] || [8, [4, 3, 2, 2], 18],
+  const [n, lengths, free] = SEA[u.level] || [8, [4, 3, 2, 2], 18],
     all = fleet(n, lengths),
     left = all.map((s) => new Set(s)),
     MOST = free + 22;

@@ -4,17 +4,20 @@ import { P, draw } from '../state.js';
 import { move, fx } from '../fx.js';
 
 export default function order(u) {
-  const s = draw('order', 1, P.ranks)[0],
+  // How many things there are, and what a check is worth, the last one first
+  const MANY = u.by(5, 6, 8),
+    PAY = u.by([40, 60, 85, 100], [40, 70, 100], [60, 100]),
+    s = draw('order', 1, P.ranks)[0],
     seen = new Set(),
     it = [];
   for (const e of shuffle(s.e))
-    if (!seen.has(e.v) && it.length < 6) {
+    if (!seen.has(e.v) && it.length < MANY) {
       seen.add(e.v);
       it.push(e);
     }
   const right = [...it].sort((a, b) => a.v - b.v);
   let cur = it,
-    left = 3,
+    left = PAY.length,
     ok = [],
     cost = 0;
   const hb = u.hint(
@@ -27,7 +30,7 @@ export default function order(u) {
     },
     () => {
       cost = 10;
-      u.set([40, 70, 100][left - 1] - 10);
+      u.set(PAY[left - 1] - 10);
     },
   );
   if (cur.every((e, i) => e === right[i])) cur.reverse();
@@ -86,9 +89,9 @@ export default function order(u) {
             .forEach((e, i) =>
               move(e, [{ scale: 1 }, { scale: 1.04 }, { scale: 1 }], { duration: 260, delay: i * 70 }),
             );
-          if (c === cur.length) return u.end([40, 70, 100][left] - cost, list(), 300);
-          if (!left) return u.end(c * 8, list(), 300);
-          u.set([40, 70, 100][left - 1] - cost);
+          if (c === cur.length) return u.end(PAY[left] - cost, list(), 300);
+          if (!left) return u.end((c * 48) / cur.length, list(), 300);
+          u.set(PAY[left - 1] - cost);
           u.say(tr`${c} of ${cur.length} in the right place. ${left} ${left === 1 ? 'check' : 'checks'} left.`, 'bad');
         },
         { className: 'main' },

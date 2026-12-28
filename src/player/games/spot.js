@@ -1,7 +1,6 @@
 import { art } from '../../shared/art.js';
 import { tr } from '../../shared/i18n.js';
 import { h, rnd, shuffle } from '../../shared/dom.js';
-import { D } from '../state.js';
 import { fx, move } from '../fx.js';
 // Things that look alike. One stands in for the other in the second picture.
 const TWINS =
@@ -11,7 +10,7 @@ const TWINS =
 
 export default function spot(u) {
   const N = 5,
-    [W, H] = { easy: [5, 4], hard: [6, 6] }[D.level] || [5, 5],
+    [W, H] = { easy: [5, 4], hard: [6, 6] }[u.level] || [5, 5],
     bag = shuffle([...TWINS, ...TWINS, ...TWINS].slice(0, W * H)).map((t) => shuffle(t)),
     odd = new Set(shuffle([...bag.keys()]).slice(0, N)),
     found = new Set();

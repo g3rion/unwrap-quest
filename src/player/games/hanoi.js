@@ -1,11 +1,10 @@
 import { tr } from '../../shared/i18n.js';
 import { h, btn } from '../../shared/dom.js';
-import { D } from '../state.js';
 import { fx, glide, move as animate } from '../fx.js';
 import { start, can, move, next, left } from '../hanoi-rules.js';
 const NAMES = ['1', '2', '3'];
 export default function hanoi(u) {
-  const n = { easy: 3, hard: 5 }[D.level] || 4,
+  const n = { easy: 3, hard: 5 }[u.level] || 4,
     best = left(start(n));
   let pegs = start(n),
     from = -1,

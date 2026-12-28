@@ -82,6 +82,7 @@ import { deck } from '../src/player/deck.js';
 import { others } from '../src/player/countries.js';
 import { GIVER, PLAYER } from '../src/shared/manual.js';
 import { HOW } from '../src/shared/how.js';
+import { CHANGES } from '../src/shared/levels.js';
 import * as state from '../src/player/state.js';
 import { ICON } from '../src/shared/icons.js';
 import { GAMES, GROUPS, LOOKS } from '../src/shared/games.js';
@@ -468,6 +469,7 @@ assert.ok(!read('northern Ireland', ['Ireland'], [], false).ok);
 // The player's manual keeps the secrets
 assert.doesNotMatch(JSON.stringify(PLAYER), /way out|double|secret|word|slowly/i);
 assert.deepEqual(Object.keys(HOW).sort(), Object.keys(GAMES).sort());
+assert.deepEqual(Object.keys(CHANGES).sort(), Object.keys(GAMES).sort());
 // Every game is in one group, and every game and topic has an icon
 assert.deepEqual(
   Object.values(GROUPS)
@@ -766,6 +768,7 @@ for (const x of [
   ...Object.values(THEMES).flatMap((x) => [x.name, x.title, x.intro]),
   ...Object.values(LOOKS).flatMap((l) => Object.values(l).flat()),
   ...Object.values(HOW).flat(),
+  ...Object.values(CHANGES),
   ...[...GIVER, ...PLAYER].flatMap((x) => x.slice(0, 2)),
   ...Object.values(TOPICS),
   ...Object.values(SUBS).flatMap((x) => Object.values(x)),

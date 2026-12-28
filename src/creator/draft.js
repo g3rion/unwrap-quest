@@ -90,6 +90,7 @@ export const fresh = () => ({
   easy: ['general', 'food', 'nature'],
   subs: {},
   level: 'normal',
+  levels: {}, // the games that are easier or harder than the rest
   hints: 'normal',
   rest: '',
   minutes: 0, // how long they should play, 0 leaves it to the number of games
@@ -114,7 +115,7 @@ export const fresh = () => ({
   kids: false, // for a child, see forChild()
 });
 // Fewer games, easy questions and more time. What was picked before comes back when the giver changes their mind.
-const CHOICES = ['off', 'topics', 'easy', 'subs', 'level', 'hints', 'autoTopic'];
+const CHOICES = ['off', 'topics', 'easy', 'subs', 'level', 'levels', 'hints', 'autoTopic'];
 export function forChild(st, on) {
   if (on === st.kids) return;
   st.kids = on;
@@ -126,6 +127,7 @@ export function forChild(st, on) {
       easy: ['kids'],
       subs: {},
       level: 'easy',
+      levels: {},
       hints: 'free',
       autoTopic: false,
     });
@@ -357,6 +359,10 @@ export function toGift(st) {
     mercy: st.mercy,
     ...(st.tell && { tell: true }),
     level: st.level,
+    // Also when it's empty: it says that the level means what it does since 0.12.
+    levels: Object.fromEntries(
+      games.filter((id) => (st.levels[id] || st.level) !== st.level).map((id) => [id, st.levels[id]]),
+    ),
     hints: st.hints,
     ...(st.view === 'map' && { map: true }),
     ...(st.final && { final: true }),

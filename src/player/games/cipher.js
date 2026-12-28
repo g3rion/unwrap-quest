@@ -1,6 +1,6 @@
 import { tr } from '../../shared/i18n.js';
 import { h, btn, rnd, shuffle } from '../../shared/dom.js';
-import { D, P, known, draw } from '../state.js';
+import { D, known, draw, fitting } from '../state.js';
 import { was, start } from '../match.js';
 import { about } from '../category.js';
 import { lookOf } from '../../shared/games.js';
@@ -56,6 +56,8 @@ export default function cipher(u) {
   ];
   // Without the computers topic only ciphers that work with pen and paper are used, and the game says what they are.
   const plain = lookOf('cipher', D),
+    told = plain && !u.by(false, false, true),
+    MISS = u.by(1, 3, 6),
     PAPER = [
       [tr('Written backwards'), (w) => [...w].reverse().join('')],
       [tr('Every letter moved on by one, so A became B'), (w) => rot(w, 1)],
@@ -69,7 +71,20 @@ export default function cipher(u) {
         (w) => [...w].map((c) => c + 'aeiourstlnkm'[rnd(12)]).join(''),
       ],
     ];
-  const ws = draw('cipher', 4, P.wordle),
+  const ws = draw(
+      'cipher',
+      4,
+      fitting(
+        'cipher',
+        'wordle',
+        4,
+        u.by(
+          (e) => e.w.length < 6,
+          null,
+          (e) => e.w.length > 5,
+        ),
+      ),
+    ),
     cs = shuffle(plain ? PAPER : C).slice(0, 4);
   let i = 0,
     sum = 0;
@@ -90,12 +105,12 @@ export default function cipher(u) {
     u.about(about(ws[i - 1], full));
     u.body.replaceChildren(
       h('p', { className: 'mut small', textContent: tr`Message ${i} of ${ws.length}. Each hides one word.` }),
-      ...(plain ? [h('p', { textContent: tr`The key: ${n}.` })] : []),
+      ...(told ? [h('p', { textContent: tr`The key: ${n}.` })] : []),
       h('div', { className: 'big', textContent: f(w) }),
       w === full
         ? ''
         : h('p', { className: 'mut small', textContent: tr('Polish signs are left out here: ł is l, ż is z.') }),
-      ...(plain && /Morse/.test(n)
+      ...(told && /Morse/.test(n)
         ? [
             h('p', {
               className: 'mono mut small',
@@ -116,9 +131,9 @@ export default function cipher(u) {
           next();
         } else if (!known(g)) u.say(tr`“${g}” isn’t in my dictionary. That was free.`, 'bad');
         else {
-          v = Math.max(2, v - 3);
+          v = Math.max(2, v - MISS);
           u.slip();
-          u.say(tr('No. Wrong guesses cost 3.'), 'bad');
+          u.say(tr`No. Wrong guesses cost ${MISS}.`, 'bad');
         }
       }),
       h(
@@ -132,7 +147,7 @@ export default function cipher(u) {
           },
           () => (v = Math.max(2, v - 5)),
         ),
-        plain ? null : hb,
+        told ? null : hb,
         btn(tr('Skip'), () => {
           u.add(0, 25);
           log.push(tr`${full}: ${n} (skipped)`);
