@@ -10,6 +10,7 @@ Swipes on a phone do what you mean.
 
 - **Snake and Join the tiles on a phone:** a swipe works wherever your finger starts, not only on the board, and the page no longer scrolls instead. Snake follows your latest swipe when you turn twice in a row.
 - **The last page** names the game they played most often only when one game really leads.
+- **A gift open in two tabs:** a click on a game no longer gets lost when the other tab has just earned points.
 
 ## 0.9
 

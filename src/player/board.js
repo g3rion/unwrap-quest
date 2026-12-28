@@ -561,9 +561,24 @@ export function board(goBack = back, preview = trying) {
   moved?.();
 }
 
-// Another tab earned something: show it here too.
-addEventListener('storage', () => {
+// Another tab earned something: show it here too. Never between pressing a game and letting go, or the click would be lost.
+let pressed = false,
+  late = false;
+const catchUp = () => {
+  late = false;
   if (!D || !app.querySelector('.games')) return;
+  const before = JSON.stringify(S);
   sync();
-  board();
-});
+  if (JSON.stringify(S) !== before) board();
+};
+addEventListener('storage', () => (pressed ? (late = true) : catchUp()));
+addEventListener('pointerdown', () => (pressed = true), true);
+for (const up of ['pointerup', 'pointercancel', 'dragend'])
+  addEventListener(
+    up,
+    () => {
+      pressed = false;
+      setTimeout(() => late && !pressed && catchUp());
+    },
+    true,
+  );
