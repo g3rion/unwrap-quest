@@ -98,5 +98,15 @@ export function put(b, [r, c], colour) {
   for (const [y, x] of fall) now[y][x] = null;
   return { b: now, burst, fall };
 }
+// The colours of the field that would burst something, wherever they are shot
+export function useful(b) {
+  const out = new Set(),
+    all = colours(b);
+  for (let a = -1.3; a <= 1.3; a += 0.06) {
+    const { to } = fly(b, a);
+    if (to) for (const x of all) if (!out.has(x) && put(b, to, x).burst.length) out.add(x);
+  }
+  return [...out];
+}
 export const count = (b) => b.flat().filter((x) => x !== null).length;
 export const colours = (b) => [...new Set(b.flat().filter((x) => x !== null))];

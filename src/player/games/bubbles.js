@@ -3,7 +3,7 @@ import { h, rnd } from '../../shared/dom.js';
 import { D } from '../state.js';
 import { later, setKeys } from '../loop.js';
 import { fx, move, calm } from '../fx.js';
-import { W, TALL, ROWS, GUN, fill, place, fly, put, count, colours } from '../bubbles-rules.js';
+import { W, TALL, ROWS, GUN, fill, place, fly, put, count, colours, useful } from '../bubbles-rules.js';
 const HIGH = ROWS * TALL + 1.6,
   // A sign on each colour, for those who can't tell the colours apart
   LOOK = [
@@ -21,10 +21,13 @@ export default function bubbles(u) {
     left = shots,
     angle = 0,
     busy = false,
+    dry = 0,
     cost = 0;
   const all = count(b),
     draw = () => {
-      const c = colours(b);
+      // After three shots that burst nothing, a colour comes that can. Bad luck alone must not decide a round.
+      const good = dry < 3 ? [] : useful(b),
+        c = good.length ? good : colours(b);
       return c.length ? c[rnd(c.length)] : 0;
     };
   let hand = [draw(), draw()];
@@ -92,6 +95,7 @@ export default function bubbles(u) {
     const had = b,
       r = put(b, to, colour);
     b = r.b;
+    dry = r.burst.length ? 0 : dry + 1;
     hand = [hand[1], draw()];
     // A colour that is gone from the field isn't handed out any more.
     if (count(b) && !colours(b).includes(hand[0])) hand[0] = draw();
