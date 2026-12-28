@@ -79,7 +79,7 @@ export function page() {
   const css = getComputedStyle(document.body),
     c = (k) => css.getPropertyValue('--' + k).trim(),
     notes = opened(),
-    day = new Date().toLocaleDateString(getLang(), { dateStyle: 'long' }),
+    today = new Date().toLocaleDateString(getLang(), { dateStyle: 'long' }),
     facts = [
       [total(), tr('Points')],
       [D.games.filter((id) => S.plays[id]).length, tr('Games played')],
@@ -87,7 +87,7 @@ export function page() {
     ];
   return `<!doctype html><html lang="${getLang()}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${safe(D.title)}</title>
 <style>body{margin:0;padding:40px 18px;background:${c('bg')};color:${c('ink')};font:17px/1.55 system-ui,sans-serif}main{max-width:640px;margin:auto}h1,header{text-align:center}h1{font-size:38px;margin:0 0 6px;text-wrap:balance}header p,small{color:${c('mut')}}section{margin:18px 0;padding:18px 22px;border:1px solid ${c('line')};border-radius:14px;background:${c('card')};break-inside:avoid}h2{margin:0 0 8px;font-size:21px;color:${c('hot')}}p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}.code{font:600 20px/1.4 ui-monospace,monospace}img{max-width:100%;border-radius:8px}audio{width:100%}a{color:${c('hot')};overflow-wrap:anywhere}.facts{display:flex;gap:10px}.facts div{flex:1;text-align:center}.facts b{display:block;font-size:26px;color:${c('hot')}}</style>
-<main><header><h1>${safe(D.title)}</h1><p>${safe([D.who, day].filter(Boolean).join(' · '))}</p></header>
+<main><header><h1>${safe(D.title)}</h1><p>${safe([D.who, today].filter(Boolean).join(' · '))}</p></header>
 ${D.finale || D.from ? `<section>${D.finale ? `<p>${safe(D.finale)}</p>` : ''}${D.from ? `<p><b>${safe(D.from)}</b></p>` : ''}</section>` : ''}
 ${won()
   .map(

@@ -107,6 +107,7 @@ const changed = () => {
   }
   demo();
   flaws.later();
+  app.querySelector('.overview')?.paint();
 };
 // The points follow the games until the giver types their own.
 const automatic = () => tr`Automatic, now ${clock(restOf(picked(st).length))}`;
@@ -123,7 +124,6 @@ const tally = () => {
   if (askless) toggle(askless, !st.off.includes('know') && !st.more.know?.length);
   app.querySelectorAll('.item.slim').forEach((e) => e.paint());
   app.querySelector('.levels')?.paint();
-  app.querySelector('.overview')?.paint();
   const auto = app.querySelector('select.rest option');
   if (auto) auto.textContent = automatic();
   app.querySelectorAll('.takes').forEach((e) => e.paint());

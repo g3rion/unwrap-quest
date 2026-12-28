@@ -680,6 +680,8 @@ for (const f of readdirSync('test').filter((f) => f.startsWith('sent-'))) {
       state.S.best[g.games[4]] = 1;
       assert.deepEqual([state.ready(g.rewards.at(-1)), state.next() === g.rewards[0]], [true, true], f);
     }
+    // Since 0.14 short notes can lie on the way.
+    if (g.notes) assert.deepEqual([g.from, g.notes.length, g.notes[1]], ['Ala', 2, 'Nearly there'], f);
     // Gifts from before 0.6 keep their English questions.
     assert.equal(
       state.P.dive.some((d) => d.q.startsWith('Wymień')),
