@@ -410,14 +410,19 @@ async function hard() {
 // Junk in every field of every step: no error, nothing runs, and the draft still opens after a reload. Then a gift whose
 // texts are code: they show as text.
 async function junk() {
-  const ctx = await browser.newContext({ locale: 'en-US', viewport: { width: 390, height: 800 } }),
-    p = (await skip(ctx), await ctx.newPage()),
-    at = (i) => p.locator('.steps button').nth(i).click();
-  p.setDefaultTimeout(8000);
-  p.on('pageerror', (e) => errors.push(e.message));
-  p.on('dialog', (d) => d.accept());
-  await p.goto(file + '#create');
-  await maker(p);
+  const page = async () => {
+    const ctx = await browser.newContext({ locale: 'en-US', viewport: { width: 390, height: 800 } });
+    await skip(ctx);
+    const p = await ctx.newPage();
+    p.setDefaultTimeout(8000);
+    p.on('pageerror', (e) => errors.push(e.message));
+    p.on('dialog', (d) => d.accept());
+    await p.goto(file + '#create');
+    await maker(p);
+    return p;
+  };
+  let p = await page();
+  const at = (i) => p.locator('.steps button').nth(i).click();
   const fill = (texts) =>
     p.evaluate(async (texts) => {
       const kinds = ':is(input:not([type]), input[type=text], input[type=number], input[type=password], textarea)';
@@ -448,10 +453,9 @@ async function junk() {
   await p.waitForTimeout(700);
   await p.reload();
   await p.locator('.steps').waitFor();
+  await p.context().close();
   // What can't work is pointed at, as everywhere, so the gift itself is a new one.
-  await p.evaluate(() => indexedDB.databases().then((all) => all.forEach((d) => indexedDB.deleteDatabase(d.name))));
-  await p.reload();
-  await maker(p);
+  p = await page();
   const code = '<img src=x onerror="window.pwned=1">';
   await at(1);
   await p.getByLabel(/^Title/).fill(code);
@@ -466,7 +470,7 @@ async function junk() {
   assert.equal(await p.locator('h1').first().textContent(), code);
   assert.equal(await p.evaluate(() => !!window.pwned || !!document.querySelector('img[src=x]')), false);
   step('junk in every field');
-  await ctx.close();
+  await p.context().close();
 }
 const b2 = async (q, name) => {
   await q.getByRole('button', { name, exact: true }).click();
@@ -474,7 +478,11 @@ const b2 = async (q, name) => {
 };
 // Firefox gives the keyboard to one page at a time, and WebKit without a graphics card draws so slowly that a living
 // picture on one page holds up the others. There they take turns.
-const parts = [creator, player, mistakes, minute, family, hard, junk];
+const all = { creator, player, mistakes, minute, family, hard, junk },
+  // Some of them by name, or all
+  parts = Object.entries(all)
+    .filter(([name]) => process.argv.length < 3 || process.argv.includes(name))
+    .map((x) => x[1]);
 if (['firefox', 'webkit'].includes(process.env.BROWSER)) for (const f of parts) await f();
 else await Promise.all(parts.map((f) => f()));
 assert.deepEqual(errors, []);
