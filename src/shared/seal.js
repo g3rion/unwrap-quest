@@ -6,6 +6,13 @@ export const seal = async (key, iv, data) =>
   new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await aes(key, 'encrypt'), data));
 export const unseal = async (key, iv, data) =>
   new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, await aes(key, 'decrypt'), data));
+// Twelve signs that are easy to read out, without the ones that look alike. Trying them all would take ages.
+export function strongWord() {
+  const signs = 'abcdefghjkmnpqrstuvwxyz23456789',
+    out = [];
+  while (out.length < 12) for (const x of rand(16)) if (x < 248 && out.length < 12) out.push(signs[x % 31]);
+  return out.join('').replace(/(.{4})(?=.)/g, '$1-');
+}
 export async function sealText(key, text) {
   const iv = rand(12);
   return JSON.stringify([b64(iv), b64(await seal(key, iv, enc.encode(text)))]);

@@ -184,6 +184,7 @@ export default {
   '{0} more': 'brakuje {0}',
   'At least {0} characters, {1}.': 'Co najmniej {0} znaków, {1}.',
   '✓ Long enough': '✓ Wystarczająco długie',
+  '✓ Long enough. Twelve characters are much safer.': '✓ Wystarczy, ale dwanaście znaków jest dużo bezpieczniejsze.',
   'It’s still empty. Write what they get.': 'Tu jest jeszcze pusto. Wpisz, co dostaną.',
   'Paste the whole address. It starts with https://.': 'Wklej cały adres. Zaczyna się od https://.',
   'There is no file yet.': 'Nie ma jeszcze pliku.',
@@ -1194,7 +1195,9 @@ export default {
     'Zapisane i zamknięte. Bez hasła nikt tego nie otworzy, nawet Ty.',
   'The link and the file are locked with your password. Send it some other way.':
     'Link i plik są zamknięte Twoim hasłem. Przekaż je inną drogą.',
-  'Without a password. You can set one in the step Safety.': 'Bez hasła. Możesz je ustawić w kroku „Zabezpieczenia”.',
+  'Without a password, so anybody who gets hold of the link or the file can open the gift. You can set one in the step Safety.':
+    'Bez hasła, więc prezent otworzy każdy, do kogo trafi link albo plik. Hasło możesz ustawić w kroku „Zabezpieczenia”.',
+  'Suggest a password': 'Podpowiedz hasło',
   'leave it empty and they can play at once': 'puste pole oznacza, że można grać od razu',
   'Break before the same game again': 'Przerwa przed kolejną próbą w tej samej grze',
   'a few other games are always open': 'kilka innych gier jest zawsze otwartych',

@@ -11,6 +11,7 @@ import { THEMES, setTheme, behind, paint } from '../shared/theme.js';
 import { sizeBtn } from '../shared/size.js';
 import { listsIn, ready as load, TOPICS, SUBS } from '../shared/content.js';
 import { manual, GIVER } from '../shared/manual.js';
+import { strongWord } from '../shared/seal.js';
 import { STORE, sendUp, takeBack, news as newsOf } from '../shared/online.js';
 import { get, put, del, keys } from '../shared/store.js';
 import { toHash, toFile, newKey, lockCopy } from '../shared/gift.js';
@@ -143,7 +144,9 @@ const news = (parts, c) => {
 let secret,
   rest = [];
 const TOO_SHORT = () => tr('The password needs at least six characters.');
-const enough = (word) => word.length >= PASSWORD && tr('✓ Long enough');
+const enough = (word) =>
+  word.length >= PASSWORD &&
+  (word.length < 12 ? tr('✓ Long enough. Twelve characters are much safer.') : tr('✓ Long enough'));
 const flaws = checks(app, {
   find(quick) {
     if (!st) return [];
@@ -1589,6 +1592,7 @@ function render() {
   setLang(st.lang);
   document.title = tr('Make a gift') + ' · Unwrap Quest';
   const y = scrollY,
+    password = bind(st, 'password', touch, { autocomplete: 'off', spellcheck: false }),
     load = h('input', {
       type: 'file',
       accept: '.json',
@@ -1821,10 +1825,18 @@ function render() {
         { className: 'two' },
         spot(
           'password',
-          field(
-            tr('Password to open it'),
-            tr('six characters or more'),
-            bind(st, 'password', touch, { autocomplete: 'off', spellcheck: false }),
+          h(
+            'div',
+            {},
+            field(tr('Password to open it'), tr('six characters or more'), password),
+            btn(
+              tr('Suggest a password'),
+              () => {
+                password.value = strongWord();
+                password.dispatchEvent(new Event('input', { bubbles: true }));
+              },
+              { className: 'quiet', style: 'margin-top:8px' },
+            ),
           ),
         ),
         spot(
@@ -2114,7 +2126,9 @@ function show() {
   });
   document.getElementById('locked').textContent = st.password.trim()
     ? tr('The link and the file are locked with your password. Send it some other way.')
-    : tr('Without a password. You can set one in the step Safety.');
+    : tr(
+        'Without a password, so anybody who gets hold of the link or the file can open the gift. You can set one in the step Safety.',
+      );
   document.getElementById('prev').hidden = !step;
   document.getElementById('next').hidden = step === STEPS.length - 1;
 }

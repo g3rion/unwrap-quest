@@ -56,7 +56,9 @@ import { push } from '../src/player/push.js';
 import { STAGES, gone } from '../src/player/glass.js';
 import { read, simpler, fix, follow, cmd } from '../src/player/match.js';
 import store, { idOf } from '../store/worker.js';
-import { sealText, openText } from '../src/shared/seal.js';
+import { shelfFor } from './shelf.mjs';
+import { sealText, openText, strongWord } from '../src/shared/seal.js';
+import { squeeze, unsqueeze } from '../src/shared/bytes.js';
 import { calendar } from '../src/shared/calendar.js';
 import { steam } from '../src/shared/steam.js';
 import {
@@ -265,22 +267,19 @@ assert.ok(read('golden key', ['Key'], []).ok && read('some keys', ['Key'], []).o
 assert.ok(read('Harry Potter and the Goblet of Fire', ['Harry Potter'], []).ok);
 assert.ok(!read('monkey', ['Key'], []).ok && !read('hot dog', ['Dog'], []).ok);
 assert.ok(!read('northern Ireland', ['Ireland'], [], false).ok);
+// A small file that unpacks into something huge is refused, and a suggested password is strong and always different.
+{
+  const zeros = await squeeze(new Uint8Array(3e6));
+  assert.equal((await unsqueeze(zeros)).length, 3e6);
+  await assert.rejects(unsqueeze(zeros, 1e6), /too big/);
+  const words = Array.from({ length: 50 }, strongWord);
+  assert.ok(words.every((w) => /^[a-hjkmnp-z2-9]{4}(-[a-hjkmnp-z2-9]{4}){2}$/.test(w)));
+  assert.equal(new Set(words).size, 50);
+}
 // The online store: only the giver can change a gift, only sealed gifts get in, and it can't be filled up
 {
-  const kept = new Map(),
-    env = {
-      SITES: 'https://here.example',
-      GIFTS: {
-        get: async (k) => kept.get(k)?.value ?? null,
-        getWithMetadata: async (k) => ({ value: kept.get(k)?.value ?? null, metadata: kept.get(k)?.metadata }),
-        put: async (k, value, o) => void kept.set(k, { value, ...o }),
-        delete: async (k) => void kept.delete(k),
-        list: async () => ({
-          keys: [...kept].map(([name, x]) => ({ name, metadata: x.metadata })),
-          list_complete: true,
-        }),
-      },
-    },
+  const shelf = shelfFor('https://here.example'),
+    { env } = shelf,
     pen = newKey(),
     id = await idOf(pen),
     key = newKey(),
@@ -326,7 +325,7 @@ assert.ok(!read('northern Ireland', ['Ireland'], [], false).ok);
   assert.equal((await back('POST', 'open')).status, 200);
   const { open } = await told();
   assert.ok(Math.abs(open - now) < 5);
-  kept.get(id + '/open').value = '5';
+  env.GIFT.open(id).storage.data.set('open', 5);
   await back('POST', 'open');
   assert.equal((await told()).open, 5, 'the first time counts');
   assert.equal((await back('PUT', 'thanks', 'Thank you!')).status, 415, 'only sealed');
@@ -337,14 +336,54 @@ assert.ok(!read('northern Ireland', ['Ireland'], [], false).ok);
   assert.equal((await back('POST', 'open', null, { origin: 'https://other.example' })).status, 403);
   assert.equal((await back('GET', 'thanks')).status, 405);
   assert.equal((await ask('POST', null, {}, `/${'a'.repeat(22)}/open`)).status, 404, 'no such gift');
-  kept.set('other', { metadata: { size: 260 * 1024 * 1024, at: now } });
-  assert.equal((await ask('PUT', text)).status, 507, 'too much in one day');
-  kept.set('other', { metadata: { size: 260 * 1024 * 1024, at: now - 2 * 86400 } });
+  const MB = 1024 * 1024;
+  // Bigger than one part, and then smaller again
+  const large = text.slice(0, -2) + 'A'.repeat(2.5 * MB) + text.slice(-2);
+  assert.equal((await ask('PUT', large)).status, 200);
+  assert.equal(await (await ask('GET')).text(), large);
   assert.equal((await ask('PUT', text)).status, 200);
+  assert.equal(await (await ask('GET')).text(), text);
+  assert.ok(!env.GIFT.open(id).storage.data.has('part1'), 'nothing is left of the bigger one');
+  shelf.fill(1000 * MB);
+  assert.equal((await ask('PUT', text)).status, 507, 'too much in one day');
+  shelf.fill(1000 * MB, { at: now - 2 * 86400 });
+  assert.equal((await ask('PUT', text)).status, 200);
+  shelf.fill(4500 * MB, { at: now - 2 * 86400 });
+  assert.equal((await ask('PUT', text)).status, 507, 'no room at all');
+  shelf.fill(4500 * MB, { until: now - 60 });
+  assert.equal((await ask('PUT', text)).status, 200, 'a gift past its last day takes no room');
+  const mine = [...env.SHELF.open('all').storage.data.values()].find((x) => x.who).who;
+  shelf.fill(300 * MB, { who: mine });
+  assert.equal((await ask('PUT', text)).status, 507, 'one connection fills the store');
+  assert.equal((await ask('PUT', text, { 'cf-connecting-ip': '1.2.3.4' })).status, 200, 'others still can');
+  assert.ok(!JSON.stringify([...env.SHELF.open('all').storage.data]).includes('1.2.3.4'), 'the address is kept');
+  shelf.empty();
   assert.equal((await ask('DELETE')).status, 200);
-  assert.ok(!kept.has(id + '/open') && !kept.has(id + '/thanks'), 'the answers go with the gift');
+  assert.equal(env.GIFT.open(id).storage.data.size, 0, 'the answers go with the gift');
+  assert.ok(!env.SHELF.open('all').storage.data.has(id));
   await assert.rejects(openHash(`#c=${id}.${key}`, load), (e) => e.stored && e.missing === id);
   assert.equal((await ask('OPTIONS')).headers.get('access-control-allow-origin'), env.SITES);
+  // On its last day a gift deletes itself.
+  await ask('PUT', text);
+  assert.equal(Math.round((env.GIFT.open(id).storage.at / 1000 - now) / 86400), 90);
+  await env.GIFT.open(id).alarm();
+  assert.equal((await ask('GET')).status, 404);
+  assert.deepEqual(shelf.ids(), []);
+  // A gift from before 0.11.1, when they were in Workers KV
+  const old = new Map([
+    [id, { value: new TextEncoder().encode(text).buffer, metadata: { until: Math.floor(now) + 40 * 86400 } }],
+    [id + '/open', { value: '7' }],
+  ]);
+  env.GIFTS = {
+    get: async (k) => old.get(k)?.value ?? null,
+    getWithMetadata: async (k) => ({ value: null, metadata: null, ...old.get(k) }),
+    delete: async (k) => void old.delete(k),
+  };
+  assert.equal(await (await ask('GET')).text(), text);
+  assert.equal(Math.round((env.GIFT.open(id).storage.at / 1000 - now) / 86400), 40, 'it keeps its last day');
+  assert.equal((await told()).open, 7);
+  assert.equal((await ask('DELETE')).status, 200);
+  assert.equal((await ask('GET')).status, 404);
 }
 // Typing: one letter too many is one mistake, and the rest still counts as right
 {

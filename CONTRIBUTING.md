@@ -8,7 +8,7 @@ You need this only if you want to change the app or keep big gifts in a store of
 2. Go to **Settings → Pages**, choose **Deploy from a branch**, then `main` and `/docs`. GitHub Pages is free for public repositories.
 3. After a minute or two the app is at `https://YOUR-NAME.github.io/unwrap-quest/`.
 4. Big gifts need a store, because the one of this site doesn't take gifts from other sites. The folder `store` has one for [Cloudflare Workers](https://developers.cloudflare.com/workers/), and the free plan is enough:
-   - In `store/wrangler.jsonc` put the address of your site into `SITES` and remove the `id` of the place for gifts.
+   - In `store/wrangler.jsonc` put the address of your site into `SITES` and take out the line with `kv_namespaces`.
    - In the Cloudflare dashboard, create a Worker from your repository with `store` as the root directory.
    - Put the address of the Worker into `src/shared/online.js`, run `npm run build` and commit `docs/`.
 

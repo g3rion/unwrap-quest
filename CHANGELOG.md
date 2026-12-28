@@ -2,6 +2,25 @@
 
 The number is in `package.json`, and the start page shows it.
 
+## 0.11.1
+
+Gifts are safer on their way, and five times as many fit online.
+
+### New
+
+- **Suggest a password:** a button in the step Safety. It gives twelve signs that are easy to read out over the phone and would take ages to guess.
+
+### Changed
+
+- **Gifts kept online:** there is now room for 4.5 GB instead of 0.9, still free. That is over 400 gifts of 3 MB every month, and small gifts stay in their links and take no room at all. Nobody can use up the whole day's room alone. Links you have already sent keep working.
+- **Without a password:** the step Send now says plainly that anybody who gets hold of the link or the file can open the gift.
+- **Short passwords:** from six characters on they are still fine, and the creator tells you that twelve are much safer.
+
+### Fixed
+
+- **Files in gifts:** a file that isn't a picture can only be saved, whatever it says it is. A web page hidden in somebody's gift can't open as a part of this site.
+- **Damaged or malicious gift files:** a tiny file that unpacks into gigabytes is refused and no longer freezes the browser.
+
 ## 0.11
 
 Fifteen new games, so there are 58 now.

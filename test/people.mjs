@@ -4,6 +4,7 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { browser } from './open.mjs';
 import { skip } from './skip.js';
 import store from '../store/worker.js';
+import { shelfFor } from './shelf.mjs';
 export const tmp = process.env.OUT || '/tmp/unwrap-quest-test',
   errors = [],
   step = (t) => console.log('ok:', t);
@@ -19,17 +20,8 @@ export const server = createServer((q, r) => {
 }).listen(0);
 export const url = `http://localhost:${server.address().port}/`,
   STORE = /STORE = '([^']+)'/.exec(readFileSync('src/shared/online.js', 'utf8'))[1],
-  shelf = new Map(),
-  env = {
-    SITES: new URL(url).origin,
-    GIFTS: {
-      get: async (k) => shelf.get(k) ?? null,
-      getWithMetadata: async (k) => ({ value: shelf.get(k) ?? null }),
-      put: async (k, v) => void shelf.set(k, typeof v === 'string' ? v : new TextDecoder().decode(v)),
-      delete: async (k) => void shelf.delete(k),
-      list: async () => ({ keys: [], list_complete: true }),
-    },
-  };
+  shelf = shelfFor(new URL(url).origin),
+  { env } = shelf;
 export async function person(size = {}) {
   const c = await browser.newContext({ viewport: { width: 900, height: 900 }, ...size, acceptDownloads: true });
   await skip(c);

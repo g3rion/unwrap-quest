@@ -12,4 +12,20 @@ export const toUrl = (u) => b64(u).replace(/\+/g, '-').replace(/\//g, '_').repla
 export const fromUrl = (s) => un(s.replace(/-/g, '+').replace(/_/g, '/'));
 const through = async (u, s) => new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(s)).arrayBuffer());
 export const squeeze = (u) => through(u, new CompressionStream('deflate-raw'));
-export const unsqueeze = (u) => through(u, new DecompressionStream('deflate-raw'));
+// A few bytes can unpack into gigabytes and freeze the browser, so a file like that is refused on the way.
+const MOST = 300 * 1024 * 1024;
+export async function unsqueeze(u, most = MOST) {
+  const from = new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),
+    parts = [];
+  for (let size = 0; ;) {
+    const { done, value } = await from.read();
+    if (done) break;
+    size += value.length;
+    if (size > most) {
+      from.cancel().catch(() => {});
+      throw Error('too big');
+    }
+    parts.push(value);
+  }
+  return new Uint8Array(await new Blob(parts).arrayBuffer());
+}

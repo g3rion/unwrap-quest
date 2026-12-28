@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { browser } from './open.mjs';
 import { createServer } from 'node:http';
 import store from '../store/worker.js';
+import { shelfFor } from './shelf.mjs';
 import { skip, maker } from './skip.js';
 import { readFileSync, existsSync, mkdirSync, renameSync } from 'node:fs';
 const tmp = process.env.OUT || '/tmp/unwrap-quest-test';
@@ -23,8 +24,7 @@ const ctx = await browser.newContext({ viewport: { width: 1000, height: 850 }, a
   errors = [];
 p.setDefaultTimeout(12000);
 // The online store runs right here instead of at Cloudflare.
-const shelf = new Map();
-let storeWorks = true;
+const shelf = shelfFor(new URL(url).origin);
 await ctx.route(STORE + '/**', async (route) => {
   const q = route.request(),
     body = q.postDataBuffer(),
@@ -34,16 +34,7 @@ await ctx.route(STORE + '/**', async (route) => {
         body,
         headers: { ...(await q.allHeaders()), ...(body && { 'content-length': String(body.length) }) },
       }),
-      {
-        SITES: new URL(url).origin,
-        GIFTS: {
-          get: async (k) => shelf.get(k) ?? null,
-          getWithMetadata: async (k) => ({ value: shelf.get(k) ?? null }),
-          put: async (k, v) => void shelf.set(k, typeof v === 'string' ? v : new TextDecoder().decode(v)),
-          delete: async (k) => void shelf.delete(k),
-          list: async () => ({ keys: storeWorks ? [] : [{ metadata: { size: 1e9 } }], list_complete: true }),
-        },
-      },
+      shelf.env,
     );
   await route.fulfill({ status: r.status, headers: Object.fromEntries(r.headers), body: await r.text() });
 });
@@ -229,7 +220,7 @@ assert.equal(await p.getByLabel('Way-out word').inputValue(), 'dość tego');
 step('the draft survives a reload');
 await at(5);
 // The store is full, so there is the file and the way for people with their own copy
-storeWorks = false;
+shelf.fill(5e9);
 await b('Make the link').click();
 await p.getByText('The online store is full for now').waitFor();
 await b('Make the file to send').waitFor();
@@ -239,12 +230,12 @@ const name = await save('Make a link and a file to upload'),
   sealed = readFileSync(`${tmp}/${name}`, 'utf8');
 step(await p.locator('#out').innerText());
 assert.ok(!sealed.includes('AAAA-BBBB') && !sealed.includes(link.split('.').pop()));
-storeWorks = true;
+shelf.empty();
 await b('Make the link').click();
 await b('Take the gift back').waitFor();
 const online = await linkOf();
 assert.match(online, /#c=[\w-]{22}\.[\w-]{43}$/);
-assert.ok(![...shelf.values()].some((x) => String(x).includes(online.split('.').pop())));
+assert.ok(!shelf.texts().some((x) => x.includes(online.split('.').pop())));
 await shot('online');
 await save('Save my copy');
 await b('Try it').click();
@@ -273,15 +264,16 @@ await visit(online);
 await p.locator('.game').first().waitFor();
 assert.equal(await p.locator('.game').count(), 57);
 step('a big gift from the online store');
-const [id, was] = [...shelf][0];
-shelf.clear();
+const kept = shelf.env.GIFT.all,
+  [id, was] = [...kept][0];
+kept.clear();
 {
   const later = await ctx.newPage();
   watch(later);
   await later.clock.install();
   await later.goto(online);
   await later.getByText('This gift isn’t here').waitFor();
-  shelf.set(id, was);
+  kept.set(id, was);
   await later.clock.runFor(21000);
   await later.locator('.game').first().waitFor();
   await later.close();
@@ -531,7 +523,7 @@ await p.getByText('Have fun!').waitFor();
 await p.goto(url + 'create.html');
 await p.getByLabel('What’s inside').first().fill('AAAA-BBBB-DDDD');
 await at(5);
-storeWorks = false;
+shelf.fill(5e9);
 await b('Make the link').click();
 await p.getByText('I run my own copy').click();
 await save('Make a link and a file to upload');

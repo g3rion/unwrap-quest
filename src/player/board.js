@@ -45,8 +45,10 @@ function contents(r) {
       : h('div', { className: 'big', textContent: r.url });
   }
   if (r.type === 'file') {
-    const url = URL.createObjectURL(new Blob([un(r.data)], { type: r.mime }));
-    const picture = /^image\/(png|jpeg|gif|webp)$/.test(r.mime);
+    const picture = /^image\/(png|jpeg|gif|webp)$/.test(r.mime),
+      // Anything but a picture can only be saved. A page inside a gift must never open as if it belonged to this site.
+      type = picture ? r.mime : 'application/octet-stream',
+      url = URL.createObjectURL(new Blob([un(r.data)], { type }));
     return h(
       'div',
       {},

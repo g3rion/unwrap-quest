@@ -1,4 +1,4 @@
-// The store for big gifts, on Cloudflare's free plan. See "Run your own copy" in README.md.
+// The store for big gifts, on Cloudflare's free plan. See "Run your own copy" in CONTRIBUTING.md.
 {
   "name": "unwrap-quest-gifts",
   "main": "worker.js",
@@ -7,7 +7,15 @@
   "preview_urls": false,
   // Addresses of the app that may put gifts here, with spaces between them
   "vars": { "SITES": "https://g3rion.github.io" },
-  // For a store of your own, leave out the id and Cloudflare makes a new place for the gifts
+  // The gifts, and the list that knows how much room is left
+  "durable_objects": {
+    "bindings": [
+      { "name": "GIFT", "class_name": "Gift" },
+      { "name": "SHELF", "class_name": "Shelf" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Gift", "Shelf"] }],
+  // Where gifts were up to 0.11. For a store of your own, leave this line out.
   "kv_namespaces": [{ "binding": "GIFTS", "id": "dd614af49f464576b7a7f5f5ab1225f0" }],
   // At most ten gifts a minute from one connection
   "ratelimits": [{ "name": "PACE", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }]
