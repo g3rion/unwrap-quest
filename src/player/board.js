@@ -12,6 +12,11 @@ import { D, S, save, sync, reset, total, next, needs, opened, rest, resting } fr
 import { leave, every, later } from './loop.js';
 import { fx, move, calm, confetti, soundBtn } from './fx.js';
 import { manual, PLAYER } from '../shared/manual.js';
+import { steam } from '../shared/steam.js';
+import { voice } from '../shared/voice.js';
+import { coupon } from './coupon.js';
+import { notice, hello, thanks } from './answer.js';
+import { report } from '../shared/report.js';
 import { opening } from './opening.js';
 import { play } from './play.js';
 const app = document.getElementById('app');
@@ -25,6 +30,8 @@ const saveIcon = () => {
 };
 // A reward is { id, name, need, type, ... }: text (a key, code or message), link (url) or file (file, mime, data).
 function contents(r) {
+  if (r.type === 'voice') return voice(r.voice, r.secs);
+  if (r.type === 'coupon') return coupon(r);
   if (r.type === 'link') {
     const url = safeUrl(r.url);
     return url
@@ -60,6 +67,7 @@ function contents(r) {
       ),
     );
   }
+  const shop = steam(r);
   const copy = btn(tr('Copy'), async () => {
     try {
       await navigator.clipboard.writeText(r.text);
@@ -68,7 +76,22 @@ function contents(r) {
       copy.textContent = tr('Select it and press Ctrl+C');
     }
   });
-  return h('div', {}, h('div', { className: 'big', textContent: r.text }), h('p', {}, copy));
+  return h(
+    'div',
+    {},
+    h('div', { className: 'big', textContent: r.text }),
+    h(
+      'p',
+      { className: 'row', style: 'justify-content:center' },
+      copy,
+      shop &&
+        h(
+          'a',
+          { href: shop, target: '_blank', rel: 'noopener noreferrer', className: 'save' },
+          h('span', { textContent: tr('Add it on Steam') }),
+        ),
+    ),
+  );
 }
 
 // Scratch it off, or knock on the box. Either way there is a plain button too, for keyboards and shaky hands.
@@ -213,6 +236,7 @@ function finale() {
           textContent: tr`Played most often: ${tr(face(top, D)[0])}.`,
         })
       : null,
+    thanks(),
   );
 }
 
@@ -351,7 +375,10 @@ export function board(goBack = back, preview = trying) {
     ),
     fill = (p) => (bar.firstChild.style.transform = `scaleX(${now ? Math.min(1, p / most) : 1})`);
   const fresh = gift !== D;
-  if (fresh) was = pts;
+  if (fresh) {
+    was = pts;
+    hello();
+  }
   gift = D;
   const gain = pts - was,
     game = last;
@@ -417,6 +444,7 @@ export function board(goBack = back, preview = trying) {
       return e;
     }),
     now ? '' : finale(),
+    notice(),
   );
   if (trying && now)
     app.append(
@@ -535,6 +563,7 @@ export function board(goBack = back, preview = trying) {
       },
       { className: 'reset' },
     ),
+    h('p', { className: 'center' }, report()),
   );
   moved?.();
 }

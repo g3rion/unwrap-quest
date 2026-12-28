@@ -12,7 +12,7 @@ export const GIVER = [
   ],
   [
     '1. Rewards',
-    'Add one reward or several and set how many points each one needs. The slider sets how long it should take, and the points follow it. A reward can carry a message, and it can hide under a scratch card or in a box.',
+    'Add one reward or several: a code, a letter, a link, a file, your own voice or a coupon for something you do for them. Set how many points each one needs. The slider sets how long it should take, and the points follow it. A reward can carry a message, and it can hide under a scratch card or in a box.',
     'gift',
   ],
   [
@@ -43,7 +43,7 @@ export const GIVER = [
   ],
   [
     '6. Send',
-    'Press Try it and play a round yourself. Then make a link, or a file they open on the start page, under Open a gift. Files, pictures and songs don’t fit into a link, so such a gift is sealed and kept online until 90 days after it can be opened. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well.',
+    'Press Try it and play a round yourself. Then make a link, or a file they open on the start page, under Open a gift. Files, pictures and songs don’t fit into a link, so such a gift is sealed and kept online until 90 days after it can be opened. A short link comes with a QR code that you can print on a card. If you want to know when the gift is opened, tick that here: they are told, and they can write back. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well.',
     'send',
   ],
   [

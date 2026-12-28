@@ -16,6 +16,16 @@
   performance.now = () => now;
   const start = 1.8e12;
   Date.now = () => start + now;
+  // Decoding a picture takes real time, more of it on a busy computer. The clock stands still until it's done.
+  const pictures = new Set(),
+    decode = HTMLImageElement.prototype.decode;
+  HTMLImageElement.prototype.decode = function () {
+    const p = decode.call(this),
+      over = () => pictures.delete(p);
+    pictures.add(p);
+    p.then(over, over);
+    return p;
+  };
   // Runs `ms` of game time, or until `done` says so. Promises get their turn after every timer.
   window.advance = async (ms, done) => {
     const end = now + ms;
@@ -30,7 +40,8 @@
       else jobs.delete(id);
       j.f();
       await null;
-      // Now and then real time passes too, for decoding pictures.
+      while (pictures.size) await Promise.allSettled(pictures);
+      // Now and then real time passes too.
       if (k % 200 === 0)
         await new Promise((ok) => ((c) => ((c.port1.onmessage = () => ok()), c.port2.postMessage(0)))(new real()));
     }

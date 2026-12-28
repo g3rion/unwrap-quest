@@ -53,7 +53,7 @@ async function perfect(level, lang = 'en') {
   for (const id of ids) {
     const before = (await T(() => T.result())).best;
     await T((id) => T.robot(id), id);
-    const r = await until(id, id === 'jigsaw' ? 600000 : 90000); // its picture has to be drawn first
+    const r = await until(id, 90000);
     assert.ok(r.ended, `${id} never ended (${level}): ${r.card}`);
     assert.ok(fair(id, r), `${id}: ${r.best[id]}, expected ${r.expected}. ${r.text}`);
     score[id] = r.best[id];
@@ -120,7 +120,7 @@ async function topics(topic, ask) {
   for (const id of ids) {
     if (id === 'shell' && topic !== 'tech') continue;
     await T((id) => T.robot(id), id);
-    const r = await until(id, id === 'jigsaw' ? 600000 : 90000); // its picture has to be drawn first
+    const r = await until(id, 90000);
     assert.ok(r.ended && fair(id, r), `${topic}/${id}: ${r.best[id]}, expected ${r.expected}. ${r.text}`);
   }
   // 44 pages left open are too much memory for Safari's engine.
@@ -162,17 +162,28 @@ const TOPICS = readFileSync('src/shared/content.js', 'utf8')
   .match(/TOPICS = \{([^}]*)/)[1]
   .match(/^ +\w+/gm)
   .map((x) => x.trim());
+// Safari's engine for Linux itself falls over now and then, about once in ninety pages. That says nothing about the games,
+// so the part starts again, twice at most, and says so. Anything else that goes wrong still ends the test.
+const sturdy = async (part, ...a) => {
+  for (let left = 2; ; left--)
+    try {
+      return await part(...a);
+    } catch (e) {
+      if (!left || !/browser has been closed|Target crashed|Page crashed/.test(e.message)) throw e;
+      console.log(`the browser itself crashed in ${a.join(' ') || part.name}, so that part starts again`);
+    }
+};
 const parts = {
-  guide,
-  polish: () => perfect('normal', 'pl'),
-  perfect: () => Promise.all(['normal', 'easy', 'hard'].map((l) => perfect(l))),
-  idle,
-  quiet,
+  guide: () => sturdy(guide),
+  polish: () => sturdy(perfect, 'normal', 'pl'),
+  perfect: () => Promise.all(['normal', 'easy', 'hard'].map((l) => sturdy(perfect, l))),
+  idle: () => sturdy(idle),
+  quiet: () => sturdy(quiet),
   // Four at a time, or the pages slow each other down
   topics: () =>
     Promise.all(
       [0, 1, 2, 3].map(async (k) => {
-        for (const t of TOPICS.filter((_, i) => i % 4 === k)) (await topics(t), await topics(t, 'pl'));
+        for (const t of TOPICS.filter((_, i) => i % 4 === k)) (await sturdy(topics, t), await sturdy(topics, t, 'pl'));
       }),
     ),
 };

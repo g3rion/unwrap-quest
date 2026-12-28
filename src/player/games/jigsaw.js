@@ -13,9 +13,11 @@ const size = async (src) => {
 };
 // Only places full of things. Two pieces of a dark sky would look the same.
 const BUSY = ['valley', 'city', 'sea'];
-async function ready() {
-  const { snap } = await import('../../start/index.js'),
-    { season, of = BUSY } = BEHIND[D.theme] || {},
+async function ready(u) {
+  const { snap } = await import('../../start/index.js');
+  // They may have left while it was loading. Then nothing is drawn, and nothing is saved.
+  if (u.over()) return '';
+  const { season, of = BUSY } = BEHIND[D.theme] || {},
     fits = of.filter((x) => BUSY.includes(x)),
     all = (fits.length ? fits : BUSY).flatMap((scene) =>
       (season ? [season] : ['spring', 'summer', 'autumn', 'winter']).flatMap((season) =>
@@ -51,10 +53,11 @@ export default async function jigsaw(u) {
   await new Promise((f) => later(f, 60));
   let src, w, hh;
   try {
-    src = own || (await ready());
+    src = own || (await ready(u));
+    if (u.over()) return;
     [w, hh] = await size(src);
   } catch (e) {
-    src = await ready();
+    src = await ready(u);
     [w, hh] = [960, 720];
   }
   if (u.over()) return;

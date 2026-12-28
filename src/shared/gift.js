@@ -1,5 +1,6 @@
 import { tr } from './i18n.js';
 import { b64, un, enc, dec, toUrl, fromUrl, squeeze, unsqueeze } from './bytes.js';
+import { rand, seal, unseal } from './seal.js';
 import { STORE } from './online.js';
 import { GAMES } from './games.js';
 // A gift travels in one of two ways, and the player only ever clicks a link:
@@ -9,8 +10,6 @@ import { GAMES } from './games.js';
 //                    The key is only in the link, so the file is safe to keep in a public repository.
 //   #c=<id>.<key>    the same, but in the online store (see online.js).
 // The part after # never reaches a server. Whoever has the link has the rewards, though: someone technical can skip the games.
-const aes = (k, use) => crypto.subtle.importKey('raw', fromUrl(k), 'AES-GCM', false, [use]);
-const rand = (n) => crypto.getRandomValues(new Uint8Array(n));
 export const newId = () => toUrl(rand(9));
 export const newKey = () => toUrl(rand(32));
 // A password is real protection: without it nobody can read the gift, not even from the link. Longer is safer.
@@ -24,10 +23,6 @@ const derive = async (password, salt) =>
       256,
     ),
   );
-const seal = async (key, iv, data) =>
-  new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await aes(key, 'encrypt'), data));
-const unseal = async (key, iv, data) =>
-  new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, await aes(key, 'decrypt'), data));
 async function lock(bytes, password) {
   const salt = rand(16),
     iv = rand(12),

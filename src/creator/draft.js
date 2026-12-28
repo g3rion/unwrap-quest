@@ -54,6 +54,9 @@ export const newReward = (need = 0) => ({
   data: '',
   note: '',
   wrap: '',
+  voice: '', // a recording, as MP3
+  secs: 0,
+  until: '', // the last day of a coupon
 });
 export const fresh = () => ({
   app: 'keyhunt-draft',
@@ -67,6 +70,7 @@ export const fresh = () => ({
   pen: newKey(), // the secret that lets only the giver change the gift in the online store
   online: 0, // until when it is there
   mercy: true,
+  tell: false, // the giver sees when the gift was opened, and can get an answer
   password: '',
   openAt: '',
   teaser: '',
@@ -153,7 +157,7 @@ export function basics(st) {
       what = 'what-' + r.id,
       points = 'need-' + r.id,
       url = r.url.trim();
-    if (r.type === 'text' && !r.text.trim())
+    if ((r.type === 'text' || r.type === 'coupon') && !r.text.trim())
       add(what, tr`${n}: the text is empty.`, { note: tr('It’s still empty. Write what they get.') });
     if (r.type === 'link' && !isLink(url)) {
       const note = tr('Paste the whole address. It starts with https://.');
@@ -162,6 +166,8 @@ export function basics(st) {
         soon: 'https://'.startsWith(url) || /^https?:/.test(url) ? undefined : note,
       });
     }
+    if (r.type === 'voice' && !r.voice)
+      add(what, tr`${n}: nothing was recorded.`, { note: tr('There is no recording yet.') });
     if (r.type === 'file' && !r.data) add(what, tr`${n}: no file was added.`, { note: tr('There is no file yet.') });
     if (!(r.need > 0)) add(points, tr`${n}: set the points.`, { note: tr('Set the points.'), now: true });
     else if (i && r.need < st.rewards[i - 1].need) {
@@ -276,9 +282,11 @@ export function toGift(st) {
     };
     return r.type === 'link'
       ? { ...b, url: r.url.trim() }
-      : r.type === 'file'
-        ? { ...b, file: r.file, mime: r.mime, data: r.data }
-        : { ...b, text: r.text.trim() };
+      : r.type === 'voice'
+        ? { ...b, voice: r.voice, secs: r.secs }
+        : r.type === 'file'
+          ? { ...b, file: r.file, mime: r.mime, data: r.data }
+          : { ...b, text: r.text.trim(), ...(r.type === 'coupon' && r.until && { until: r.until }) };
   });
   const gift = {
     id: st.id,
@@ -293,6 +301,7 @@ export function toGift(st) {
     theme: st.theme,
     word: st.word.trim(),
     mercy: st.mercy,
+    ...(st.tell && { tell: true }),
     level: st.level,
     hints: st.hints,
     ...(st.kids && { kids: true }),

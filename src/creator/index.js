@@ -1,7 +1,7 @@
 import { tr, setLang, keepLang, getLang } from '../shared/i18n.js';
 import { screen, slide, fade } from '../shared/screen.js';
 import { flags } from '../shared/flags.js';
-import { h, btn } from '../shared/dom.js';
+import { h, btn, save } from '../shared/dom.js';
 import { b64 } from '../shared/bytes.js';
 import { GAMES, GROUPS, face, restOf, clock } from '../shared/games.js';
 import { gameIcon, topicIcon } from '../shared/icons.js';
@@ -10,14 +10,14 @@ import { FMT, HINTED } from '../shared/questions.js';
 import { THEMES, setTheme } from '../shared/theme.js';
 import { listsIn, ready as load, TOPICS, SUBS } from '../shared/content.js';
 import { manual, GIVER } from '../shared/manual.js';
-import { STORE, sendUp, takeBack } from '../shared/online.js';
+import { STORE, sendUp, takeBack, news as newsOf } from '../shared/online.js';
 import { get, put, del, keys } from '../shared/store.js';
 import { toHash, toFile, newKey, lockCopy } from '../shared/gift.js';
 import * as gifts from './gifts.js';
 import { SETS } from './sets.js';
 import { FORMS } from './forms.js';
 import { drop, forget } from './undo.js';
-import { field, bind, check, tile, save, chooser } from './form.js';
+import { field, bind, check, tile, chooser } from './form.js';
 import {
   fresh,
   newReward,
@@ -43,7 +43,10 @@ import { checks, spot } from './checks.js';
 import { withWishes } from './suggest.js';
 import { timer as playtime, inWords } from './time.js';
 import { ownQuestions, hasForm } from './own.js';
+import { share, FITS } from './card.js';
+import { report } from '../shared/report.js';
 import { minute } from './minute.js';
+import { speak, letGo } from './voice.js';
 import { songs, hush } from './songs.js';
 const app = document.getElementById('app');
 const BIG = 15e6;
@@ -264,6 +267,8 @@ function inside(r) {
     text: tr('Code or message'),
     link: tr('Link'),
     file: tr('File'),
+    voice: tr('Voice message'),
+    coupon: tr('Coupon from you'),
   };
   const kind = h(
     'select',
@@ -284,6 +289,7 @@ function inside(r) {
     ),
     // Only this field changes, and everything around it stays where it is.
     show = () => {
+      letGo();
       trade(slot, content(r, show));
       touch();
     };
@@ -296,6 +302,18 @@ function content(r, show) {
       tr('What’s inside'),
       tr('a game key, voucher code, password, letter…'),
       bind(r, 'text', touch, { autocomplete: 'off', spellcheck: false, className: 'short' }, 'textarea'),
+    );
+  else if (r.type === 'voice') what = speak(r, show);
+  else if (r.type === 'coupon')
+    what = h(
+      'div',
+      { className: 'two' },
+      field(
+        tr('What is it good for?'),
+        tr('something you do for them'),
+        bind(r, 'text', touch, { placeholder: tr('One dinner, cooked by me'), maxLength: 160 }),
+      ),
+      field(tr('Good until'), tr('optional'), bind(r, 'until', touch, { type: 'date' })),
     );
   else if (r.type === 'link')
     what = field(
@@ -825,17 +843,42 @@ const online = () =>
         ),
       ]
     : [];
-async function deliver(own) {
+// What came back from the person who got the gift
+function heard() {
+  const box = h('div', { className: 'heard' });
+  const look = async () => {
+    try {
+      const { open, thanks } = await newsOf(st.pen, st.key);
+      box.replaceChildren(
+        h('p', {
+          className: open ? 'ok' : 'mut',
+          textContent: open
+            ? tr`✓ Opened on ${new Date(open).toLocaleString(getLang(), { dateStyle: 'long', timeStyle: 'short' })}`
+            : tr('Not opened yet.'),
+        }),
+        thanks ? h('blockquote', { textContent: thanks }) : '',
+        btn(tr('Look again'), (e) => run(e.target, look), { className: 'quiet' }),
+      );
+    } catch (e) {
+      box.replaceChildren(h('p', { className: 'mut small', textContent: e.message }));
+    }
+  };
+  if (STORE && st.tell && st.online > Date.now()) look();
+  return box;
+}
+// `tiny` puts a gift online that would also fit into the link, so that the link gets short.
+async function deliver(own, tiny = st.tell) {
   const gift = toGift(st),
     box = document.getElementById('link'),
     web = /^https?:$/.test(location.protocol);
   box.replaceChildren();
   let hash =
-      gift.songs || gift.pics || gift.photos || gift.rewards.some((r) => r.type === 'file')
+      gift.songs || gift.pics || gift.photos || gift.rewards.some((r) => r.type === 'file' || r.type === 'voice')
         ? ''
         : await toHash(gift, st.password.trim()),
     file = '';
-  const big = !hash || hash.length > LONGEST;
+  const small = hash;
+  const big = !hash || hash.length > LONGEST || (tiny && STORE && web);
   if (big && !own) {
     if (!STORE || !web) return tooBig(box);
     try {
@@ -846,7 +889,16 @@ async function deliver(own) {
       hash = `#c=${sent.id}.${st.key}`;
       st.online = sent.until;
     } catch (e) {
-      return tooBig(box, e.message);
+      if (!small || small.length > LONGEST) return tooBig(box, e.message);
+      await deliver(false, false);
+      return say(
+        e.message +
+          ' ' +
+          (st.tell
+            ? tr('The long link works, but it doesn’t tell you anything.')
+            : tr('The long link works all the same.')),
+        'bad',
+      );
     }
     say(tr('Ready. The gift is online, sealed, and this link opens it.'), 'ok');
   } else if (big) {
@@ -881,6 +933,26 @@ async function deliver(own) {
     { className: 'main' },
   );
   box.append(h('div', { className: 'row' }, h('div', { style: 'flex:1 1 260px' }, inp), copy));
+  if (url.length <= FITS) box.append(share(url, gift));
+  else if (web && STORE && !file)
+    box.append(
+      h(
+        'div',
+        { className: 'share' },
+        h(
+          'div',
+          {},
+          h('b', { textContent: tr('Shorter link and QR code') }),
+          h('p', {
+            className: 'mut small',
+            textContent: tr(
+              'The gift goes online, sealed, and the link gets short enough for any chat and for a card to print. It stays there until 90 days after it can be opened.',
+            ),
+          }),
+          btn(tr('Make it short'), (e) => run(e.target, () => deliver(false, true))),
+        ),
+      ),
+    );
   const notes = [];
   if (!web)
     notes.push(
@@ -905,6 +977,7 @@ async function deliver(own) {
     }),
   );
   document.getElementById('online').replaceChildren(...online());
+  app.querySelector('.heard')?.replaceWith(heard());
   unfold(box);
 }
 
@@ -940,6 +1013,7 @@ function quick() {
     focus = held(app),
     y = scrollY;
   hush();
+  letGo();
   setLang(st.lang);
   setTheme(st.theme);
   tune(st);
@@ -1404,6 +1478,21 @@ function render() {
         style: 'margin:12px 0 0',
         id: 'locked',
       }),
+      STORE
+        ? check(tr('Tell me when it’s opened, and let them write back'), st.tell, (v) => {
+            st.tell = v;
+            touch();
+          })
+        : '',
+      STORE
+        ? h('p', {
+            className: 'mut small',
+            textContent: tr(
+              'You find both here. They are told that you can see it. The gift then goes online, sealed, and so does their answer.',
+            ),
+          })
+        : '',
+      heard(),
       h('div', { id: 'online' }, ...online()),
     ),
     section(
@@ -1441,6 +1530,7 @@ function render() {
       btn(tr('Previous'), () => go(step - 1), { id: 'prev' }),
       btn(tr('Next'), () => go(step + 1), { id: 'next', className: 'main' }),
     ),
+    h('p', { className: 'center' }, report()),
   );
   tally();
   show();

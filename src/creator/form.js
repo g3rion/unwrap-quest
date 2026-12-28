@@ -50,13 +50,3 @@ export const chooser = (text, label, take, more = {}) => {
     inp,
   );
 };
-export const save = (name, text, type) => {
-  const a = h('a', {
-    href: URL.createObjectURL(new Blob([text], { type })),
-    download: name,
-  });
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-};

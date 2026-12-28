@@ -38,6 +38,9 @@ import { push } from '../src/player/push.js';
 import { STAGES, gone } from '../src/player/glass.js';
 import { read, simpler, fix, follow, cmd } from '../src/player/match.js';
 import store, { idOf } from '../store/worker.js';
+import { sealText, openText } from '../src/shared/seal.js';
+import { calendar } from '../src/shared/calendar.js';
+import { steam } from '../src/shared/steam.js';
 import {
   CITIES,
   KNOWN,
@@ -251,6 +254,7 @@ assert.ok(!read('northern Ireland', ['Ireland'], [], false).ok);
       SITES: 'https://here.example',
       GIFTS: {
         get: async (k) => kept.get(k)?.value ?? null,
+        getWithMetadata: async (k) => ({ value: kept.get(k)?.value ?? null, metadata: kept.get(k)?.metadata }),
         put: async (k, value, o) => void kept.set(k, { value, ...o }),
         delete: async (k) => void kept.delete(k),
         list: async () => ({
@@ -297,11 +301,30 @@ assert.ok(!read('northern Ireland', ['Ireland'], [], false).ok);
     return r.text();
   };
   assert.equal((await openHash(`#c=${id}.${key}`, load)).rewards[0].text, 'SECRET-KEY');
+  // The way back: opened once, a sealed answer, and only the giver can read them
+  const back = (method, part, body, headers) => ask(method, body, headers, `/${id}/${part}`);
+  const told = async () => (await back('GET', 'news')).json();
+  assert.deepEqual(await told(), { open: 0, thanks: '' });
+  assert.equal((await back('POST', 'open')).status, 200);
+  const { open } = await told();
+  assert.ok(Math.abs(open - now) < 5);
+  kept.get(id + '/open').value = '5';
+  await back('POST', 'open');
+  assert.equal((await told()).open, 5, 'the first time counts');
+  assert.equal((await back('PUT', 'thanks', 'Thank you!')).status, 415, 'only sealed');
+  assert.equal((await back('PUT', 'thanks', await sealText(key, 'x'.repeat(12000)))).status, 413);
+  assert.equal((await back('PUT', 'thanks', await sealText(key, 'Dziękuję!'))).status, 200);
+  assert.equal(await openText(key, (await told()).thanks), 'Dziękuję!');
+  assert.equal((await back('GET', 'news', null, { 'x-pen': newKey() })).status, 403, 'somebody else');
+  assert.equal((await back('POST', 'open', null, { origin: 'https://other.example' })).status, 403);
+  assert.equal((await back('GET', 'thanks')).status, 405);
+  assert.equal((await ask('POST', null, {}, `/${'a'.repeat(22)}/open`)).status, 404, 'no such gift');
   kept.set('other', { metadata: { size: 260 * 1024 * 1024, at: now } });
   assert.equal((await ask('PUT', text)).status, 507, 'too much in one day');
   kept.set('other', { metadata: { size: 260 * 1024 * 1024, at: now - 2 * 86400 } });
   assert.equal((await ask('PUT', text)).status, 200);
   assert.equal((await ask('DELETE')).status, 200);
+  assert.ok(!kept.has(id + '/open') && !kept.has(id + '/thanks'), 'the answers go with the gift');
   await assert.rejects(openHash(`#c=${id}.${key}`, load), (e) => e.stored && e.missing === id);
   assert.equal((await ask('OPTIONS')).headers.get('access-control-allow-origin'), env.SITES);
 }
@@ -608,6 +631,22 @@ for (const x of ['Ctrl+C', 'ctrl+c', 'CTRL+C', ' ctrl+C ']) assert.equal(cmd(x),
 assert.equal(cmd('Sudo  ls -al'), cmd('ls -la'));
 assert.equal(cmd('zQ'), cmd('ZQ'));
 assert.notEqual(cmd('ls -A'), cmd('ls -a'));
+// Steam keys: three groups of five, or five groups where the reward says Steam
+assert.match(steam({ text: 'Key: abcde-12345-FGHIJ' }), /key=ABCDE-12345-FGHIJ$/);
+assert.ok(steam({ text: 'AAAAA-BBBBB-CCCCC-DDDDD-EEEEE', name: 'Steam game' }));
+for (const text of ['AAAAA-BBBBB-CCCCC-DDDDD-EEEEE', 'AAAA-BBBB-CCCC', 'AAAAA-BBBBB-CCCCC AAAAA-BBBBB-DDDDD', 'hello'])
+  assert.equal(steam({ text }), null, text);
+{
+  const c = calendar({
+    id: 'a',
+    title: 'Otwórz: „Święta”, a, b; ' + 'ż'.repeat(60),
+    at: Date.UTC(2027, 0, 2, 17),
+    url: 'https://x.y/#g=1',
+  });
+  assert.match(c, /\r\nDTSTART:20270102T170000Z\r\nDTEND:20270102T173000Z\r\n/);
+  assert.match(c.replace(/\r\n /g, ''), /SUMMARY:Otwórz: „Święta”\\, a\\, b\\; ż{60}\r\n/);
+  assert.ok(c.split('\r\n').every((l) => new TextEncoder().encode(l).length <= 75));
+}
 const slots = (s) => [...new Set(s.match(/\{\d\}/g))].sort().join();
 for (const [k, v] of Object.entries(pl)) if (typeof v === 'string') assert.equal(slots(v), slots(k), k);
 setLang('pl');

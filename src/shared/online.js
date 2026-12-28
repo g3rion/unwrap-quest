@@ -1,7 +1,10 @@
 import { tr } from './i18n.js';
 import { enc, toUrl } from './bytes.js';
+import { sealText, openText } from './seal.js';
 // The store for gifts that are too big for a link (see store/worker.js). Without an address, big gifts go as files only.
 export const STORE = 'https://unwrap-quest-gifts.g3rion.workers.dev';
+// Where the app lives. Chats need the whole address for the picture they show next to a link.
+export const SITE = 'https://g3rion.github.io/unwrap-quest/';
 export const FULL = 25 * 1024 * 1024;
 // The address of a gift is the hash of the giver's secret, so having the link isn't enough to change the gift.
 const idOf = async (pen) => toUrl(new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(pen)))).slice(0, 22);
@@ -39,4 +42,31 @@ export async function takeBack(pen) {
     /* no connection */
   }
   if (!r?.ok) throw Error(tr('The online store doesn’t answer. Check your connection.'));
+}
+// The way back to the giver, for gifts that ask for it (see player/answer.js)
+export const tellOpened = (id) =>
+  fetch(`${STORE}/${id}/open`, { method: 'POST' }).then(
+    (r) => r.ok,
+    () => false,
+  );
+export async function sendThanks(id, key, text) {
+  let r;
+  try {
+    r = await fetch(`${STORE}/${id}/thanks`, { method: 'PUT', body: await sealText(key, text) });
+  } catch (e) {
+    /* no connection */
+  }
+  if (r?.status === 404) throw Error(tr('This gift isn’t online any more, so nothing can be sent back.'));
+  if (!r?.ok) throw Error(tr('The online store doesn’t answer. Check your connection.'));
+}
+export async function news(pen, key) {
+  let r;
+  try {
+    r = await fetch(`${STORE}/${await idOf(pen)}/news`, { headers: { 'x-pen': pen }, cache: 'no-store' });
+  } catch (e) {
+    /* no connection */
+  }
+  if (!r?.ok) throw Error(tr('The online store doesn’t answer. Check your connection.'));
+  const { open, thanks } = await r.json();
+  return { open: open * 1000, thanks: thanks && (await openText(key, thanks).catch(() => '')) };
 }

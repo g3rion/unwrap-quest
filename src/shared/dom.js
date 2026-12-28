@@ -14,3 +14,14 @@ export const shuffle = (a) => {
   return a;
 };
 export const btn = (t, f, p = {}) => h('button', { type: 'button', textContent: t, onclick: f, ...p });
+// Hands a file to the person: text, or a Blob as it is.
+export const save = (name, text, type) => {
+  const a = h('a', {
+    href: URL.createObjectURL(text instanceof Blob ? text : new Blob([text], { type })),
+    download: name,
+  });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
