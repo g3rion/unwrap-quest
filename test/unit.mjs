@@ -1,3 +1,6 @@
+import { history } from '../src/creator/history.js';
+import { fromList, giftOf, twice } from '../src/creator/people.js';
+import { shades, light, tintOf, backOf } from '../src/shared/own.js';
 import { SAMPLES, like } from '../src/creator/samples.js';
 import { ART } from '../src/shared/art.js';
 import { stops, winding, along, reached } from '../src/player/way.js';
@@ -485,6 +488,67 @@ for (const id of Object.keys(FMT))
   const g = toGift(st);
   assert.deepEqual([g.subs, g.teaser, g.rest], [{ myths: ['norse'] }, 'For Ola', 0]);
   assert.ok(g.openAt > Date.now());
+}
+// A list of people: every gift has its own name, key and address, and the rest is the same.
+{
+  const st = fresh();
+  Object.assign(st, { tint: '#4dd0e1', back: 'data:image/png;base64,AAAA', text: 1 });
+  st.rewards = [
+    { ...newReward(10), type: 'coupon', text: 'A hug' },
+    { ...newReward(20), text: 'COMMON' },
+  ];
+  st.people = fromList('Ann; KEY-A\r\nBen\tKEY-B\n\nCleo: https://example.com/a\nDan');
+  assert.deepEqual(
+    st.people.map((p) => [p.who, p.what]),
+    [
+      ['Ann', 'KEY-A'],
+      ['Ben', 'KEY-B'],
+      ['Cleo', 'https://example.com/a'],
+      ['Dan', ''],
+    ],
+  );
+  const all = st.people.map((p) => toGift(giftOf(st, p)));
+  assert.deepEqual(
+    all.map((g) => [g.who, g.rewards[0].text, g.rewards[1].text]),
+    [
+      ['Ann', 'A hug', 'KEY-A'],
+      ['Ben', 'A hug', 'KEY-B'],
+      ['Cleo', 'A hug', 'https://example.com/a'],
+      ['Dan', 'A hug', 'COMMON'],
+    ],
+  );
+  assert.equal(new Set(all.map((g) => g.id)).size, 4);
+  assert.deepEqual([all[0].tint, all[0].text], ['#4dd0e1', 1]);
+  assert.equal(twice(fromList('a;1\nb;2\nc;1')).size, 1);
+}
+// A colour of one's own is changed until letters can be read, and nothing but a colour gets in.
+for (const c of ['#000000', '#1a1aff', '#ff0000', '#ffffff', '#4dd0e1']) {
+  const { hot, ink } = shades(c),
+    l = (x) => light([1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16)));
+  assert.ok((l(hot) + 0.05) / (light([35, 23, 2]) + 0.05) >= 4.5, 'dark letters on ' + hot);
+  assert.ok((light([246, 243, 236]) + 0.05) / (l(ink) + 0.05) >= 4.5, ink + ' on paper');
+}
+assert.deepEqual([tintOf({ tint: 'red;}' }), backOf({ back: 'https://example.com/a.png' })], ['', '']);
+// Undo gives back every step and leaves alone what belongs to the sending.
+{
+  const st = fresh(),
+    past = history();
+  st.title = 'one';
+  past.start(st);
+  st.title = 'two';
+  past.note(st, 1);
+  past.note(st, 1);
+  st.rewards.push(newReward());
+  past.note(st, 0);
+  st.online = 5;
+  assert.equal(past.undo(st).step, 0);
+  assert.deepEqual([st.rewards.length, st.title, st.online], [1, 'two', 5]);
+  assert.equal(past.undo(st).step, 1);
+  assert.equal(past.undo(st), undefined);
+  assert.equal(st.title, 'one');
+  past.redo(st);
+  past.redo(st);
+  assert.deepEqual([st.rewards.length, st.title, past.can()], [2, 'two', [true, false]]);
 }
 // Everything sent from an older version still opens. These files are never made anew: a new version may add its own.
 for (const f of readdirSync('test').filter((f) => f.startsWith('sent-'))) {

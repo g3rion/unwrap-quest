@@ -1,70 +1,8 @@
 // What came with 0.8: coupons, voice messages, the short link with its QR code and card, the calendar, and word back to the giver.
 import assert from 'node:assert/strict';
-import { createServer } from 'node:http';
-import { mkdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { browser } from './open.mjs';
-import { skip } from './skip.js';
-import store from '../store/worker.js';
-const tmp = process.env.OUT || '/tmp/unwrap-quest-test',
-  errors = [],
-  step = (t) => console.log('ok:', t);
-mkdirSync(tmp, { recursive: true });
-const server = createServer((q, r) => {
-  const f = 'docs/' + (new URL(q.url, 'http://x').pathname.slice(1) || 'index.html');
-  r.setHeader('content-type', f.endsWith('.js') ? 'text/javascript' : f.endsWith('.css') ? 'text/css' : 'text/html');
-  try {
-    r.end(readFileSync(f));
-  } catch (e) {
-    r.writeHead(404).end();
-  }
-}).listen(0);
-const url = `http://localhost:${server.address().port}/`,
-  STORE = /STORE = '([^']+)'/.exec(readFileSync('src/shared/online.js', 'utf8'))[1],
-  shelf = new Map(),
-  env = {
-    SITES: new URL(url).origin,
-    GIFTS: {
-      get: async (k) => shelf.get(k) ?? null,
-      getWithMetadata: async (k) => ({ value: shelf.get(k) ?? null }),
-      put: async (k, v) => void shelf.set(k, typeof v === 'string' ? v : new TextDecoder().decode(v)),
-      delete: async (k) => void shelf.delete(k),
-      list: async () => ({ keys: [], list_complete: true }),
-    },
-  };
-// Each person has a browser of their own. The store runs right here.
-async function person() {
-  const c = await browser.newContext({ viewport: { width: 900, height: 900 }, acceptDownloads: true });
-  await skip(c);
-  await c.route(STORE + '/**', async (route) => {
-    const q = route.request(),
-      body = q.postDataBuffer(),
-      r = await store.fetch(
-        new Request(q.url(), {
-          method: q.method(),
-          body,
-          headers: { ...(await q.allHeaders()), ...(body && { 'content-length': String(body.length) }) },
-        }),
-        env,
-      );
-    await route.fulfill({ status: r.status, headers: Object.fromEntries(r.headers), body: await r.text() });
-  });
-  const p = await c.newPage();
-  p.setDefaultTimeout(12000);
-  p.on('pageerror', (e) => errors.push(e.message));
-  // A second of a tone in place of a microphone, because the test computers have none
-  await p.addInitScript(() => {
-    if (navigator.mediaDevices)
-      navigator.mediaDevices.getUserMedia = async () => {
-        const c = new AudioContext(),
-          o = c.createOscillator(),
-          out = c.createMediaStreamDestination();
-        o.connect(out);
-        o.start();
-        return out.stream;
-      };
-  });
-  return p;
-}
+import { person, step, errors, server, shelf, url, tmp } from './people.mjs';
 const b = (p, name) => p.getByRole('button', { name, exact: true });
 
 const giver = await person();

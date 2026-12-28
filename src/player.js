@@ -13,6 +13,7 @@ import { every, leave } from './player/loop.js';
 import { openHash, openFile } from './shared/gift.js';
 import { STORE } from './shared/online.js';
 import { setTheme } from './shared/theme.js';
+import { sizeBtn, textSize } from './shared/size.js';
 import './shared/lively.js';
 import { get, put, del, keys } from './shared/store.js';
 import { enter } from './shared/nav.js';
@@ -97,7 +98,8 @@ async function begin(gift, found) {
   put('gift:' + gift.id, { title: gift.title, at: Date.now(), ...found });
   setLang(gift.lang);
   open(gift);
-  setTheme(gift.theme, gift.kids);
+  setTheme(gift.theme, gift);
+  textSize(gift.text);
   document.title = gift.title;
   // A soft lock: it goes by this computer's clock.
   if (gift.openAt > Date.now()) countdown(app, () => gift.openAt - Date.now(), before, remember(gift));
@@ -252,7 +254,7 @@ async function home(problem) {
     app,
     'home',
     0,
-    h('div', { className: 'row', style: 'justify-content:flex-end' }, language),
+    h('div', { className: 'row', style: 'justify-content:flex-end' }, sizeBtn(), language),
     h(
       'div',
       { className: 'welcome' },

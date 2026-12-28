@@ -56,3 +56,5 @@ jobs:
         if: always()
       - run: node test/journey.mjs
         if: always()
+      - run: node test/comfort.mjs
+        if: always()

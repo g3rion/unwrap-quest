@@ -17,6 +17,7 @@ import { steam } from '../shared/steam.js';
 import { voice } from '../shared/voice.js';
 import { coupon } from './coupon.js';
 import { notice, hello, thanks } from './answer.js';
+import { sizeBtn } from '../shared/size.js';
 import { report } from '../shared/report.js';
 import { opening } from './opening.js';
 import { play } from './play.js';
@@ -347,6 +348,7 @@ export function board(goBack = back, preview = trying) {
           },
           { className: 'quiet' },
         ),
+        sizeBtn(),
         soundBtn(),
         back ? btn(tr('Back to the creator'), () => back(), { className: 'quiet' }) : null,
       ),

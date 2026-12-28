@@ -321,7 +321,6 @@ export default {
   Send: 'Wysyłka',
   Previous: 'Wstecz',
   Next: 'Dalej',
-  'This is how it will look:': 'Tak to będzie wyglądać:',
   All: 'Wszystkie',
   'Short, six games': 'Krótki, sześć gier',
   'Without words': 'Bez słów',
@@ -1150,8 +1149,8 @@ export default {
   'Add one reward or several: a code, a letter, a link, a file, your own voice or a coupon for something you do for them. Set how many points each one needs. The slider sets how long it should take, and the points follow it. A reward can carry a message, and it can be wrapped: under a scratch card, in a sealed envelope, in a chest with a lock and more. A code can also show itself sign by sign while the points come in.':
     'Dodaj jedną nagrodę lub kilka: kod, list, link, plik, nagranie Twojego głosu albo kupon na coś, co zrobisz dla tej osoby. Ustaw, ile punktów potrzeba na każdą. Suwakiem wybierasz, ile ma trwać granie, a punkty dopasują się same. Do nagrody możesz dołączyć wiadomość, a samą nagrodę zapakować: pod zdrapkę, do zapieczętowanej koperty, do skrzyni z zamkiem i nie tylko. Kod może się też odsłaniać znak po znaku w miarę zbierania punktów.',
   '2. Look': '2. Wygląd',
-  'Pick a theme, type their name, and write a message for the start and one for the end. {name} in a text turns into their name.':
-    'Wybierz motyw, wpisz imię tej osoby i napisz wiadomość na start oraz na koniec. Wpisane w tekście {imię} zamieni się w jej imię.',
+  'Pick a theme, type their name, and write a message for the start and one for the end. {name} in a text turns into their name. You can also take a colour and a background photo of your own. On a wide screen the preview stands beside, and it changes while you type.':
+    'Wybierz motyw, wpisz imię tej osoby i napisz wiadomość na start oraz na koniec. Wpisane w tekście {imię} zamieni się w jej imię. Możesz też wybrać własny kolor i własne zdjęcie w tle. Na szerokim ekranie podgląd stoi obok i zmienia się w trakcie pisania.',
   '3. Games': '3. Gry',
   'Take a ready-made set or tick the games yourself. Then choose what they like and how well they know it, so nobody gets questions about things they have never heard of. Some topics can be narrowed down, for example to one mythology or one series. If the gift is for a child, tick that at the top, and the games, the questions and the time follow. The games lie on a map or in tiles, and three quick locks can wait before the last reward.':
     'Weź gotowy zestaw albo zaznacz gry samodzielnie. Potem wybierz, co ta osoba lubi i jak dobrze się na tym zna, żeby nie dostała pytań o rzeczy, o których nigdy nie słyszała. Niektóre tematy możesz zawęzić, na przykład do jednej mitologii albo jednego serialu. Jeśli prezent jest dla dziecka, zaznacz to na górze, a gry, pytania i czas się dopasują. Gry leżą na mapie albo w kafelkach, a przed ostatnią nagrodą mogą czekać trzy szybkie zamki.',
@@ -1336,10 +1335,10 @@ export default {
     'Schowaj coś cyfrowego za małymi grami. Dostaniesz link albo plik do wysłania. Nic nie opuszcza tej strony, dopóki nie klikniesz „Zrób link”.',
   'Send a link, and they start playing right away, or send a file they open on the start page. A small gift is in the link itself. One with songs, pictures or files is sealed first and kept online until 90 days after it can be opened. After a change, make the link again: the points they already have stay.':
     'Wyślij link, a ta osoba od razu zacznie grać, albo plik, który otworzy na stronie startowej. Mały prezent mieści się w samym linku. Prezent z piosenkami, obrazkami lub plikami zostaje najpierw zapieczętowany i leży w sieci do 90 dni po tym, jak można go otworzyć. Po zmianie zrób link jeszcze raz. Zdobyte punkty zostają.',
-  'Press Try it and play a round yourself. Then make a link, or a file they open on the start page, under Open a gift. Files, pictures and songs don’t fit into a link, so such a gift is sealed and kept online until 90 days after it can be opened. A short link comes with a QR code that you can print on a card. If you want to know when the gift is opened, tick that here: they are told, and they can write back. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well.':
-    'Naciśnij „Wypróbuj” i zagraj rundę na próbę. Potem zrób link albo plik, który otwiera się na stronie startowej pod „Otwórz prezent”. Pliki, obrazki i piosenki nie mieszczą się w linku, więc taki prezent zostaje zapieczętowany i leży w sieci do 90 dni po tym, jak można go otworzyć. Przy krótkim linku jest kod QR, który możesz wydrukować na kartce. Jeśli chcesz wiedzieć, kiedy prezent zostanie otwarty, zaznacz to tutaj. Osoba obdarowana dowie się o tym i będzie mogła odpisać. Hasło wyślij osobno. Zapisz też swoją kopię, bo tylko dzięki niej zmienisz prezent na innym komputerze. Kopia też może mieć hasło.',
-  'Everything stays in this browser until you make the link. What goes online is sealed, and only the link opens it. Whoever has the link or the file and the password can open the gift. The questions and answers in the games follow the language of the gift, and you can pick another one in the step Questions and music.':
-    'Wszystko zostaje w tej przeglądarce, dopóki nie zrobisz linku. Do sieci trafia tylko zapieczętowany prezent, a otwiera go sam link. Prezent otworzy każdy, kto ma link lub plik, a jeśli ustawisz hasło, musi znać także hasło. Pytania i odpowiedzi w grach są w języku prezentu, a inny wybierzesz w kroku „Pytania i muzyka”.',
+  'Press Try it and play a round yourself. Then make a link, or a file they open on the start page, under Open a gift. Files, pictures and songs don’t fit into a link, so such a gift is sealed and kept online until 90 days after it can be opened. A short link comes with a QR code that you can print on a card. If you want to know when the gift is opened, tick that here: they are told, and they can write back. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well. If many people should get the same gift, write a list of names: everybody gets a link of their own, and if you like, a key of their own.':
+    'Naciśnij „Wypróbuj” i zagraj rundę na próbę. Potem zrób link albo plik, który otwiera się na stronie startowej pod „Otwórz prezent”. Pliki, obrazki i piosenki nie mieszczą się w linku, więc taki prezent zostaje zapieczętowany i leży w sieci do 90 dni po tym, jak można go otworzyć. Przy krótkim linku jest kod QR, który możesz wydrukować na kartce. Jeśli chcesz wiedzieć, kiedy prezent zostanie otwarty, zaznacz to tutaj. Osoba obdarowana dowie się o tym i będzie mogła odpisać. Hasło wyślij osobno. Zapisz też swoją kopię, bo tylko dzięki niej zmienisz prezent na innym komputerze. Kopia też może mieć hasło. Jeśli ten sam prezent ma dostać wiele osób, wpisz listę imion: każdy dostanie własny link, a jeśli chcesz, także własny klucz.',
+  'Everything stays in this browser until you make the link. What goes online is sealed, and only the link opens it. Whoever has the link or the file and the password can open the gift. Every change can be undone with Ctrl+Z or the arrows at the top. The questions and answers in the games follow the language of the gift, and you can pick another one in the step Questions and music.':
+    'Wszystko zostaje w tej przeglądarce, dopóki nie zrobisz linku. Do sieci trafia tylko zapieczętowany prezent, a otwiera go sam link. Prezent otworzy każdy, kto ma link lub plik, a jeśli ustawisz hasło, musi znać także hasło. Każdą zmianę cofniesz przez Ctrl+Z albo strzałkami na górze. Pytania i odpowiedzi w grach są w języku prezentu, a inny wybierzesz w kroku „Pytania i muzyka”.',
   // Version 0.5
   Close: 'Zamknij',
   'Title | other title = speed | notes': 'Tytuł | inny tytuł = tempo | nuty',
@@ -1748,4 +1747,63 @@ export default {
   Cottage: 'Domek',
   Cap: 'Czapka z daszkiem',
   'Top hat': 'Cylinder',
+  // 0.10
+  'Undo the last change': 'Cofnij ostatnią zmianę',
+  Redo: 'Ponów',
+  Preview: 'Podgląd',
+  'The start': 'Początek',
+  'A reward': 'Nagroda',
+  'The end': 'Koniec',
+  'Your own colour': 'Własny kolor',
+  'The colour of the look': 'Kolor z motywu',
+  'Colour {0}': 'Kolor {0}',
+  'Another colour': 'Inny kolor',
+  'Your own background': 'Własne tło',
+  'A photo in place of the landscape, darkened just enough to keep the texts readable. A gift with a photo is kept online, sealed.':
+    'Zdjęcie zamiast krajobrazu, przygaszone tylko tyle, żeby dało się czytać teksty. Prezent ze zdjęciem leży w sieci, zapieczętowany.',
+  'Your background': 'Twoje tło',
+  'Choose another photo': 'Wybierz inne zdjęcie',
+  'Choose a photo': 'Wybierz zdjęcie',
+  'Back to the landscape': 'Wróć do krajobrazu',
+  'A list to paste': 'Lista do wklejenia',
+  'Ann; ABCD-1234\nBen; EFGH-5678': 'Ania; ABCD-1234\nBartek; EFGH-5678',
+  'The list holds up to {0} people.': 'Na liście zmieści się do {0} osób.',
+  'Two people have the same key. Only one of them can use it.':
+    'Dwie osoby mają ten sam klucz. Użyje go tylko jedna z nich.',
+  'Everybody gets their own': 'Każdy dostaje własną',
+  'Name {0}': 'Imię {0}',
+  'Key or link {0}': 'Klucz albo link {0}',
+  'Their own key or link, optional': 'Własny klucz albo link, opcjonalnie',
+  'Person {0}': 'Osoba {0}',
+  'Remove person {0}': 'Usuń osobę {0}',
+  'Add a person': 'Dodaj osobę',
+  'Paste a whole list': 'Wklej całą listę',
+  'One person in a line: the name, a semicolon and their key. Cells copied from a spreadsheet work too.':
+    'Jedna osoba w wierszu: imię, średnik i klucz. Komórki skopiowane z arkusza też działają.',
+  'Add them to the list': 'Dodaj do listy',
+  'Make a link for each': 'Zrób link dla każdego',
+  'Take these gifts back': 'Wycofaj te prezenty',
+  'Taken back. In a minute the links stop working.': 'Wycofane. Za minutę linki przestaną działać.',
+  'Person {0} has no name yet.': 'Osoba {0} nie ma jeszcze imienia.',
+  'Making link {0} of {1}…': 'Robię link {0} z {1}…',
+  'These gifts are too big for a link, and from here they can’t go online. Use the published page.':
+    'Te prezenty nie mieszczą się w linku, a stąd nie mogą trafić do sieci. Użyj opublikowanej strony.',
+  'Making link {0} of {1}… The online store needs a short break.':
+    'Robię link {0} z {1}… Schowek w sieci potrzebuje krótkiej przerwy.',
+  'Copying isn’t allowed here. Mark the link and press Ctrl+C.':
+    'Tu nie da się skopiować. Zaznacz link i naciśnij Ctrl+C.',
+  'Copy all links': 'Kopiuj wszystkie linki',
+  'Save the list as a file': 'Zapisz listę do pliku',
+  'Link for {0}': 'Link dla: {0}',
+  'Size of the text': 'Wielkość tekstu',
+  Larger: 'Większy',
+  Largest: 'Największy',
+  'One gift for many people': 'Jeden prezent dla wielu osób',
+  'For a team, a class or wedding guests. Write down the names, and everybody gets a link of their own, with their name in the gift. Each person can have their own key or link in it, too.':
+    'Dla zespołu, klasy albo gości weselnych. Wpisz imiona, a każdy dostanie własny link do prezentu ze swoim imieniem. Każda osoba może też mieć w nim własny klucz albo link.',
+  'Text size: normal': 'Wielkość tekstu: normalna',
+  'Text size: larger': 'Wielkość tekstu: większa',
+  'Text size: largest': 'Wielkość tekstu: największa',
+  'Ready. {0} {1}, one for each person.': (n) =>
+    `Gotowe. ${n} ${many(n, 'link', 'linki', 'linków')}, po jednym dla każdej osoby.`,
 };

@@ -25,12 +25,15 @@ export async function sendUp(text, pen, opens, on) {
     x.send(text);
   });
   if (x.status !== 200)
-    throw Error(
-      x.status === 507 || x.status === 503
-        ? tr('The online store is full for now. Try again tomorrow.')
-        : x.status === 429
-          ? tr('That was a lot of gifts at once. Wait a minute and try again.')
-          : tr`The online store didn’t take the gift (${x.status}).`,
+    throw Object.assign(
+      Error(
+        x.status === 507 || x.status === 503
+          ? tr('The online store is full for now. Try again tomorrow.')
+          : x.status === 429
+            ? tr('That was a lot of gifts at once. Wait a minute and try again.')
+            : tr`The online store didn’t take the gift (${x.status}).`,
+      ),
+      { status: x.status },
     );
   return { id, until: JSON.parse(x.responseText).until * 1000 };
 }

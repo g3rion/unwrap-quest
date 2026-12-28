@@ -30,13 +30,19 @@ export async function all() {
   return out.sort((a, b) => (b.at || 0) - (a.at || 0));
 }
 // The same gift for somebody else: a new address and key, so the two never mix.
-export const copyOf = (st) => ({
-  ...structuredClone(st),
-  id: newId(),
-  key: newKey(),
-  pen: newKey(),
-  online: 0,
-  who: '',
-  sentAt: '',
-  rewards: st.rewards.map((r) => ({ ...r, id: newId() })),
-});
+export function copyOf(st) {
+  const names = new Map(st.rewards.map((r) => [r.id, newId()]));
+  return {
+    ...structuredClone(st),
+    id: newId(),
+    key: newKey(),
+    pen: newKey(),
+    online: 0,
+    who: '',
+    sentAt: '',
+    people: (st.people || []).map((p) => ({ ...p, id: newId(), key: newKey(), pen: newKey() })),
+    sent: {},
+    rewards: st.rewards.map((r) => ({ ...r, id: names.get(r.id) })),
+    peopleFor: names.get(st.peopleFor) || '',
+  };
+}

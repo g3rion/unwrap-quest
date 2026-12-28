@@ -1,6 +1,7 @@
 import { ART, artUrl } from './art.js';
 import { h } from './dom.js';
 import { scene } from './scene.js';
+import { tintOf, backOf, shades, cover } from './own.js';
 // An occasion sets the colours (see style.css), the place behind the page (see scene.js), what drifts down it, and the texts a new gift starts with.
 export const THEMES = {
   neutral: {
@@ -104,15 +105,52 @@ export const THEMES = {
   },
 };
 let stop = () => {};
-// `kids` makes everything a bit bigger, for gifts for children.
-export function setTheme(id, kids = false) {
+// The place behind the page: the one of the look, or the giver's own picture.
+export function behind(id, own) {
+  const back = backOf(own);
+  if (!back) return scene(id);
+  const img = h('img', { alt: '' }),
+    e = h('div', { className: 'place mine' }, img);
+  e.dataset.of = 'own' + back.length + back.slice(-24);
+  e.setAttribute('aria-hidden', 'true');
+  img.src = back;
+  img.decode().then(
+    () => {
+      const css = getComputedStyle(e),
+        color = (v) => {
+          const c = h('canvas', { width: 1, height: 1 }).getContext('2d');
+          c.fillStyle = css.getPropertyValue(v).trim();
+          c.fillRect(0, 0, 1, 1);
+          return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3);
+        };
+      e.style.setProperty('--veil', Math.round(cover(img, color('--bg'), color('--mut')) * 100) + '%');
+    },
+    () => {},
+  );
+  return e;
+}
+export const paint = (e, own) => {
+  const tint = tintOf(own),
+    c = tint && shades(tint);
+  for (const [k, v] of [
+    ['--hot', c.hot],
+    ['--hot-ink', c.ink],
+  ])
+    tint ? e.style.setProperty(k, v) : e.style.removeProperty(k);
+};
+// `own` is a gift, or a draft of one: it can make everything a bit bigger, for children, and bring a colour and a picture.
+export function setTheme(id, own = {}) {
+  const { kids = false } = own;
   document.body.classList.toggle('kids', kids);
   stop();
   if (!THEMES[id]) id = 'neutral';
   const t = THEMES[id];
   document.body.dataset.theme = id;
+  paint(document.body, own);
+  const tint = tintOf(own),
+    place = backOf(own) ? 'own' + own.back.length + own.back.slice(-24) : id;
   const old = document.getElementById('scene');
-  if (old && old.dataset.of !== id) {
+  if (old && old.dataset.of !== place) {
     // The old place fades away over the new one, and the colours follow (see .turning in style.css).
     old.removeAttribute('id');
     document.body.classList.add('turning');
@@ -121,8 +159,8 @@ export function setTheme(id, kids = false) {
       document.body.classList.remove('turning');
     }, 600);
   }
-  if (old?.dataset.of !== id) {
-    const now = scene(id);
+  if (old?.dataset.of !== place) {
+    const now = behind(id, own);
     now.id = 'scene';
     document.body.prepend(now);
   }
@@ -177,7 +215,7 @@ export function setTheme(id, kids = false) {
             if (pics[k.c].complete) x.drawImage(pics[k.c], px, py - q, q, q);
             continue;
           }
-          x.fillStyle = t.tint;
+          x.fillStyle = tint || t.tint;
           x.font = `${10 + k.r * 5}px sans-serif`;
           x.fillText(k.c, px, py);
           continue;
