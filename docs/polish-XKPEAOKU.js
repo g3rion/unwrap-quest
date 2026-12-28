@@ -27,6 +27,11 @@ Wymień coś, co podłącza się do komputera: myszka | mysz, klawiatura, monito
 Wymień język programowania: Python, Java, JavaScript | JS, C++ | cpp / C, PHP, C# | c sharp, HTML, SQL, Scratch / TypeScript | TS, Pascal | Turbo Pascal, Ruby, Go | Golang, Rust, Swift, Kotlin, Basic | Visual Basic, R, Bash, Assembler | Asembler, Perl, Lua, Matlab / Delphi, Fortran, Cobol, Haskell, Scala, Lisp, Dart, Prolog, Erlang, Elixir, Julia, Objective-C, Ada, Smalltalk, Clojure, F#, Groovy, Zig, Logo, Baltie, Brainfuck, OCaml, ActionScript, PowerShell / Malbolge
 Wymień część komputera stacjonarnego: procesor | CPU, karta graficzna | GPU | grafika, płyta główna, dysk | dysk twardy | SSD | HDD | dysk SSD / pamięć RAM | RAM | pamięć, zasilacz, obudowa, wentylator | wiatrak / chłodzenie | chłodzenie procesora | chłodzenie wodne | radiator, karta dźwiękowa, karta sieciowa, napęd DVD | napęd | napęd optyczny | CD-ROM, gniazdo USB | USB | port USB, kabel | kable / pasta termoprzewodząca | pasta, stacja dyskietek, bateria | bateria BIOS, BIOS | UEFI, chipset, przycisk zasilania | włącznik, pompa, kontroler RGB, głośniczek / mostek południowy
 Wymień aplikację lub serwis społecznościowy: Facebook | FB, Instagram | Insta, TikTok, YouTube | YT / Twitter | X, Snapchat | Snap, Messenger, WhatsApp, Discord / Pinterest, LinkedIn, Reddit, Twitch, Telegram, BeReal, Threads, Tinder, Nasza Klasa | nk | nk.pl, Signal, Wykop, Tumblr, Kwejk / Mastodon, Gadu-Gadu | GG, Bluesky, Myspace, Vine, Clubhouse, WeChat, Viber, Goodreads, Letterboxd, Strava, VK | VKontakte, Flickr, Grono | grono.net, Fotka | fotka.pl, Demotywatory, Quora, Google+ | Google Plus, Foursquare, Skype, Periscope, Last.fm / Friendster
+[tech/ai]
+Wymień czatbota albo model językowy: ChatGPT | GPT | GPT-4 | GPT-5 | czat GPT, Gemini | Bard, Claude / Copilot | Bing, Grok, Siri, Alexa / Llama | Meta AI, DeepSeek, Perplexity, Mistral | Le Chat, Character.AI | Character AI, Replika / Bielik, PLLuM, Qwen, BERT, Gemma, Phi, Falcon, Kimi, Cohere, Cleverbot, Tay, Asystent Google | Google Assistant, Cortana, Bixby, PaLM, LaMDA, Mixtral, BLOOM, T5, Ernie, Alpaca, ALICE / ELIZA
+Wymień coś, co AI potrafi dziś zrobić dla ludzi: pisać teksty | pisać | napisać tekst | wypracowanie, odpowiadać na pytania | rozmawiać | czatować, tworzyć obrazy | rysować | generować obrazy | obrazki / tłumaczyć | tłumaczenie, programować | pisać kod | kod, streszczać | streszczenia | podsumować, prowadzić samochód | prowadzić auto | jeździć / rozpoznawać twarze | rozpoznawanie twarzy, polecać filmy | polecać muzykę | rekomendacje, tworzyć muzykę | komponować | muzyka, tworzyć filmy | robić filmy | wideo, grać w szachy | grać | szachy, rozpoznawać mowę | transkrypcja | spisywać nagrania, filtrować spam | spam / diagnozować | diagnozować choroby | medycyna | czytać zdjęcia rentgenowskie, wykrywać oszustwa | oszustwa, przewidywać pogodę | pogoda | prognoza pogody, wyszukiwać | szukać, uczyć | korepetycje | odrabiać lekcje | zadania domowe, planować podróże | planować wakacje | planować, poprawiać błędy | korekta | ortografia, liczyć | matematyka | rozwiązywać zadania, sterować robotami | roboty, naśladować głos | klonować głos | podrabiać głos, czytać pismo | rozpoznawać pismo, rozpoznawać rośliny | rozpoznawać zwierzęta, grać na giełdzie | giełda, nawigować | nawigacja, obrabiać zdjęcia | usuwać tło, odkurzać | sprzątać, opowiadać żarty | żarty, robić prezentacje | prezentacje, projektować leki | szukać leków / przewidywać kształt białek | składać białka | białka
+[tech/ai+]
+Wymień pojęcie z uczenia maszynowego: sieć neuronowa | sieci neuronowe | sieć, uczenie | trening | dane uczące, dane | zbiór danych, model / przeuczenie | overfitting | nadmierne dopasowanie, warstwa | warstwy, neuron | neurony, uczenie głębokie | deep learning | głębokie uczenie, prompt, token | tokeny / spadek gradientu | gradient | metoda gradientu prostego, propagacja wsteczna | wsteczna propagacja | backpropagation, transformer | transformator, uwaga | mechanizm uwagi | attention | atencja, funkcja straty | strata | funkcja kosztu, epoka | epoki, parametr | parametry | wagi | waga, dostrajanie | fine-tuning, osadzenie | embedding | embeddingi / softmax, ReLU, sigmoid | sigmoida, krok uczenia | współczynnik uczenia | learning rate, batch | wsad | paczka, dropout, regularyzacja, obciążenie | bias, niedouczenie | underfitting, klasyfikacja | klasyfikator, regresja | regresja liniowa | regresja logistyczna, klasteryzacja | grupowanie | analiza skupień | k-średnich, drzewo decyzyjne | las losowy | drzewa decyzyjne, uczenie ze wzmocnieniem | RL | RLHF, splot | sieć splotowa | sieć konwolucyjna | CNN, sieć rekurencyjna | RNN | LSTM, GAN, dyfuzja | model dyfuzyjny, autoenkoder | autokoder, uczenie nadzorowane | uczenie nienadzorowane, transfer wiedzy | transfer learning, hiperparametr | hiperparametry, funkcja aktywacji | aktywacja, optymalizator | Adam | SGD, inferencja | wnioskowanie, walidacja krzyżowa | walidacja | kroswalidacja, zbiór testowy, cecha | cechy, etykieta | etykiety, tokenizacja | tokenizer, LoRA, RAG, kwantyzacja, destylacja, temperatura, perpleksja, halucynacja | halucynacje, okno kontekstu | kontekst, precyzja, czułość, F1 | miara F1, macierz pomyłek | tablica pomyłek, perceptron, SVM | maszyna wektorów nośnych, few-shot | zero-shot, łańcuch myśli | chain of thought, mixture of experts | MoE, PCA, naiwny Bayes, KNN | najbliżsi sąsiedzi, boosting | XGBoost, bagging, przestrzeń ukryta, agent | agenci / grokking
 [gym]
 Wymień ćwiczenie na siłowni: przysiady | przysiad, wyciskanie sztangi | wyciskanie | wyciskanie na ławce, pompki, martwy ciąg / podciąganie | podciąganie na drążku, brzuszki, bieżnia | bieganie, plank | deska, uginanie ramion | biceps | uginanie na biceps, wykroki / wiosłowanie | wiosłowanie sztangą, dipy | pompki na poręczach, rozpiętki, burpees, wyciskanie żołnierskie | OHP, orbitrek, rowerek, hip thrust, ściąganie drążka | wyciąg górny, wznosy bokiem, prostowanie nóg, unoszenie nóg, ergometr | wioślarz / mountain climbers | wspinaczka, bułgarski przysiad | przysiad bułgarski, szrugsy, wspięcia na palce, rwanie, podrzut, pajacyki, swing | kettlebell swing, skakanka, francuskie wyciskanie, pullover, russian twist, face pull, good morning | dzień dobry, uginanie nóg, box jump, spacer farmera, hack przysiad / turecki wstań | turkish get-up | tureckie wstawanie
 Wymień mięsień albo grupę mięśni: biceps, triceps, brzuch | mięśnie brzucha | sześciopak, klatka piersiowa | klatka | mięsień piersiowy, plecy / łydka | łydki, pośladki | pośladkowy, barki | bark | mięsień naramienny, uda | udo, czworogłowy | mięsień czworogłowy uda | czworogłowy uda / przedramię | przedramiona, najszerszy grzbietu, dwugłowy uda | dwugłowy, przepona, kark, serce, czworoboczny | kapturowy, przywodziciele, skośne brzucha | skośne / brzuchaty łydki, prostownik grzbietu | prostowniki, zębaty przedni | zębaty, język, piszczelowy, obły większy, żwacz, płaszczkowaty, biodrowo-lędźwiowy, stożek rotatorów, dno miednicy, okrężny ust / krawiecki | mięsień krawiecki
@@ -191,6 +196,24 @@ robot ?? maszyna do zadań
 wirus ?? nie tylko w przedszkolu
 folder ?? w nim są pliki
 drukarka ?? wyczuwa pośpiech
+[tech/ai]
+robot ?? to słowo wymyślił czeski pisarz
+model ?? uczy się na danych albo chodzi po wybiegu
+token ?? kawałek słowa albo żeton
+agent ?? działa za ciebie albo ma licencję na zabijanie
+sieć ?? neuronowa albo rybacka
+czatbot ?? odpowiada nawet o trzeciej w nocy
+neuron ?? mała część mózgu i sieci
+mózg ?? na nim wzorowano sieci
+nauka ?? to robi maszyna z danymi
+[tech/ai+]
+epoka ?? jedno przejście przez wszystkie dane
+tensor ?? pudełko liczb w wielu wymiarach
+gradient ?? pokazuje, gdzie jest z górki
+warstwa ?? sieć ma ich wiele, tort też
+wektor ?? strzałka albo lista liczb
+funkcja ?? może być straty albo aktywacji
+macierz ?? tabela liczb do mnożenia
 [gym]
 ławka ?? leżysz na niej i wyciskasz
 masaż ?? ulga dla obolałych mięśni
@@ -604,6 +627,16 @@ Części komputera: Procesor, Płyta główna, Dysk, Zasilacz
 Klawisze: Enter, Shift, Escape, Tabulator
 Wersje Linuksa: Ubuntu, Debian, Fedora, Mint
 Firmy z laptopami: Dell, Lenovo, Asus, Acer
+[tech/ai]
+Czatboty: ChatGPT, Gemini, Claude, Grok
+Asystenci głosowi: Siri, Alexa, Cortana, Bixby
+Sztuczne inteligencje z filmów: Skynet, HAL 9000, Jarvis, Samantha
+[tech/ai+]
+Funkcje aktywacji: ReLU, Sigmoid, Tanh, Softplus
+Generatory obrazów: Midjourney, DALL-E, Stable Diffusion, Imagen
+Badacze AI: Hinton, LeCun, Bengio, Hassabis
+Optymalizatory: Adam, SGD, RMSprop, Adagrad
+Biblioteki Pythona do AI: PyTorch, TensorFlow, Keras, scikit-learn
 [gym]
 Ćwiczenia na nogi: Przysiad, Wykrok, Wspięcia na palce, Suwnica
 Mięśnie: Biceps, Triceps, Łydka, Czworoboczny
@@ -1054,6 +1087,13 @@ Krab, razem ze szczypcami = 10
 📧🗑️🥫 = Spam ?? nazwa pochodzi od mielonki w puszce
 🔒🔑🤔 = Zapomniane hasło | Hasło | Zapomniałem hasła ?? link do zmiany przyjdzie mailem
 🤳📸 = Selfie ?? nikt inny nie trzyma aparatu
+[tech/ai]
+🤖💬 = Czatbot | Chatbot | ChatGPT | Bot ?? zawsze ma odpowiedź
+🚗🤖 = Samochód autonomiczny | Auto autonomiczne | Autonomiczny samochód | Samochód bez kierowcy | Robotaksówka ?? nikt nie trzyma kierownicy
+🎭🎥🤥 = Deepfake ?? ta osoba nigdy tego nie powiedziała
+[tech/ai+]
+🧠🕸️ = Sieć neuronowa | Sieci neuronowe ?? neurony w warstwach
+🍄🌈🤖 = Halucynacja | Halucynacje | Halucynacja AI ?? brzmi pewnie, a jest zmyślone
 [gym]
 🏋️‍♂️🛏️ = Wyciskanie | Wyciskanie leżąc | Wyciskanie na ławce | Wyciskanie sztangi ?? w poniedziałek wszystkie ławki zajęte
 🦵🚫📅 = Dzień nóg | Pominięty dzień nóg | Opuszczony dzień nóg ?? omijany najczęściej ze wszystkich
@@ -1279,6 +1319,15 @@ Bluetooth = Nazwano mnie po wikińskim królu | Moje logo to dwie runy | Działa
 Pendrive = Zastąpiłem dyskietkę | Trzeba mnie bezpiecznie usunąć | Zawsze wkładasz mnie najpierw złą stroną | Noszę pliki w kieszeni
 Drukarka = Czuję, kiedy ci się spieszy | Atrament jest u mnie droższy niż szampan | Wciągam po dwie kartki naraz | Przenoszę ekran na papier
 Gadu-Gadu | GG = Powstałem w 2000 roku w Polsce | Miałem opisy, które coś mówiły między wierszami | Moim znakiem było słoneczko | Dawałem ci numer i pisałeś przeze mnie ze znajomymi
+[tech/ai]
+ChatGPT | GPT | Czat GPT = Wyszedłem w listopadzie 2022 roku | Milion osób wypróbowało mnie w kilka dni | Nauczyciele uczą się rozpoznawać moje wypracowania | Wpisujesz polecenie, a ja odpisuję
+Deepfake = Połowa mojej nazwy to rodzaj uczenia | Wkładam ludziom w usta słowa, których nie powiedzieli | Zdradzają mnie dłonie i mruganie | Jestem fałszywym nagraniem prawdziwej osoby
+Czatbot | Chatbot | Bot = Mój pierwszy słynny przodek udawał terapeutę w latach 60. | Nigdy nie śpię | Sklepy wstawiają mnie w róg strony | Pytasz, odpowiadam, a nikogo tu nie ma
+[tech/ai+]
+AlphaGo | Alpha Go = Mój ruch 37 zaskoczył mistrzów | Zbudowała mnie firma DeepMind | W 2016 roku pokonałem Lee Sedola | Gram w grę z czarnymi i białymi kamieniami
+Geoffrey Hinton | Hinton = Mój prapradziadek dał nazwisko pewnej algebrze | W 2023 roku odszedłem z Google, żeby mówić swobodniej | W 2024 roku dostałem Nobla z fizyki | Nazywają mnie ojcem chrzestnym AI
+Transformer | Transformator = Pokazano mnie w 2017 roku, do tłumaczenia | Nie czytam po kolei, patrzę na wszystko naraz | Wystarczy mi uwaga | Jestem literą T w skrócie GPT
+Test Turinga = Opisano mnie najpierw jako zabawę towarzyską | Pochodzę z artykułu z 1950 roku | Sędzia zadaje pytania i nie widzi, kto odpowiada | Maszyna zdaje mnie, gdy weźmiesz ją za człowieka
 [gym]
 Hantle | Hantel | Hantla = Moja angielska nazwa znaczy głuchy dzwon | Bywam z żeliwa albo w gumie | Zwykle jestem w parze | Podnosisz mnie jedną ręką
 Bieżnia = W XIX wieku byłam karą w więzieniu | Lubisz mnie w deszczowy dzień | Idę do tyłu, żebyś szedł do przodu | Biegniesz na mnie i zostajesz w miejscu
@@ -1430,6 +1479,15 @@ Jaki metal jest ciekły w temperaturze pokojowej? = Rtęć | Ołów | Cynk | Sre
 Ile graczy jest na boisku w jednej drużynie piłkarskiej? = 11 | 9 | 10 | 12
 Który miesiąc ma najmniej dni? = Luty | Kwiecień | Czerwiec | Listopad
 Z czego robi się papier? = Z drewna | Z piasku | Z ropy | Z gliny
+[general+]
+Jak nazywa się plastikowa końcówka sznurowadła? = Skuwka | Sprzączka | Klamra | Tuleja
+Ile kwadratów wszystkich rozmiarów jest na szachownicy? = 204 | 64 | 128 | 256
+Czym zajmuje się numizmatyk? = Monetami | Znaczkami | Motylami | Mapami
+Jak nazywa się lęk przed pająkami? = Arachnofobia | Klaustrofobia | Agorafobia | Akrofobia
+Które słowo jest palindromem? = Kajak | Rower | Okno | Latawiec
+Co bada etymologia? = Pochodzenie słów | Owady | Kości | Obyczaje
+Jaki rok nastąpił po 1 roku p.n.e.? = 1 n.e. | Rok zerowy | 2 n.e. | 10 n.e.
+Kto był pierwszym polskim noblistą w dziedzinie literatury? = Henryk Sienkiewicz | Władysław Reymont | Czesław Miłosz | Wisława Szymborska
 [world]
 Jaka jest stolica Australii? = Canberra | Sydney | Melbourne | Perth
 Jaka jest stolica Kanady? = Ottawa | Toronto | Montreal | Vancouver
@@ -1446,6 +1504,15 @@ Jaką walutą zapłacisz w Czechach? = Koroną | Euro | Forintem | Złotym
 Jaka jest stolica Wietnamu? = Hanoi | Bangkok | Manila | Pjongjang
 Która flaga ma smoka? = Walii | Szkocji | Irlandii | Albanii
 Jakie drzewo widnieje na fladze Libanu? = Cedr | Oliwka | Palma | Dąb
+[world+]
+Jaka jest stolica Bhutanu? = Thimphu | Katmandu | Dhaka | Kolombo
+Jaka jest stolica Kazachstanu? = Astana | Ałmaty | Taszkent | Biszkek
+Które państwo leży w całości wewnątrz RPA? = Lesotho | Eswatini | Botswana | Malawi
+Które państwo bez dostępu do morza jest największe? = Kazachstan | Mongolia | Czad | Boliwia
+Jaka jest stolica Burkina Faso? = Wagadugu | Bamako | Niamey | Lomé
+Która cieśnina oddziela Azję od Ameryki Północnej? = Beringa | Malakka | Bassa | Cooka
+Jaka jest stolica Mjanmy? = Naypyidaw | Rangun | Mandalaj | Wientian
+Flaga którego kraju ma różne obrazki po obu stronach? = Paragwaju | Peru | Ekwadoru | Boliwii
 [gaming]
 Jak nazywa się hydraulik w czerwonej czapce? = Mario | Luigi | Wario | Toad
 Kto stworzył Wiedźmina jako grę? = CD Projekt Red | Techland | 11 bit studios | Ubisoft
@@ -1489,6 +1556,15 @@ Kto jest bohaterką Silksong? = Hornet | Quirrel | Zote | Iselda
 [gaming/ror]
 Co rośnie z upływem czasu w Risk of Rain 2? = Trudność | Liczba żyć | Prędkość świata | Grawitacja
 Co trzeba uruchomić, żeby przejść dalej? = Teleporter | Windę | Statek | Most
+[gaming+]
+Kto zaprojektował pierwszą grę Super Mario Bros.? = Shigeru Miyamoto | Hideo Kojima | John Romero | Sid Meier
+Które studio zrobiło This War of Mine? = 11 bit studios | CD Projekt Red | Techland | People Can Fly
+Kto napisał opowiadania o wiedźminie? = Andrzej Sapkowski | Jacek Dukaj | Stanisław Lem | Jarosław Grzędowicz
+W którym roku wyszła pierwsza gra Wiedźmin? = 2007 | 2005 | 2011 | 2015
+Kto wymyślił Tetrisa? = Aleksiej Pażytnow | Toru Iwatani | Nolan Bushnell | Markus Persson
+Które studio stworzyło Dying Light? = Techland | 11 bit studios | Bloober Team | CD Projekt Red
+Jak nazywa się twórca Minecrafta? = Markus Persson | Gabe Newell | Todd Howard | John Carmack
+Ile kształtów klocków jest w klasycznym Tetrisie? = Siedem | Pięć | Sześć | Osiem
 [tech]
 Co oznacza skrót CPU? = Procesor | Pamięć | Dysk | Karta graficzna
 Jakie zwierzę jest maskotką Linuksa? = Pingwin | Kot | Słoń | Wieloryb
@@ -1504,6 +1580,47 @@ Co przechowuje DNS? = Adresy stron | Hasła | Zdjęcia | Kopie dysku
 Od czego nazwę wziął język Python? = Od Monty Pythona | Od węża | Od greckiego boga | Od miasta
 Ile to jest w systemie dwójkowym 101? = 5 | 3 | 6 | 101
 Która pamięć znika po wyłączeniu prądu? = RAM | SSD | HDD | Pendrive
+[tech/ai]
+Co oznacza skrót „AI”? = Sztuczną inteligencję | Automatyczny internet | Zaawansowany interfejs | Adres IP
+W jakiej grze program AlphaGo pokonał mistrza w 2016 roku? = Go | Szachy | Poker | Warcaby
+Który mistrz szachowy przegrał z Deep Blue w 1997 roku? = Garri Kasparow | Magnus Carlsen | Bobby Fischer | Anatolij Karpow
+Czym jest prompt? = Poleceniem dla modelu | Odpowiedzią modelu | Rodzajem układu | Błędem uczenia
+Jak nazywa się zmyślanie faktów przez model? = Halucynacja | Fantazja | Buforowanie | Hibernacja
+Na jakich układach uczy się większość modeli AI? = Na kartach graficznych | Na kartach dźwiękowych | Na dyskach | Na modemach
+Kto w 1950 roku zapytał, czy maszyny mogą myśleć? = Alan Turing | Isaac Newton | Steve Jobs | Nikola Tesla
+Jak nazywa się podrobione przez AI nagranie prawdziwej osoby? = Deepfake | Hologram | Awatar | Zrzut ekranu
+Co ogranicza okno kontekstu? = Ile tekstu model weźmie pod uwagę naraz | Jak szybko piszesz | Liczbę użytkowników | Rozmiar ekranu
+Co oznacza litera „G” w skrócie GPT? = Generative | Global | Graphic | General
+[tech/ai+]
+Która praca z 2017 roku wprowadziła architekturę transformer? = Attention Is All You Need | Deep Residual Learning | Playing Atari with Deep RL | ImageNet Classification
+Co oznaczają Q, K i V w mechanizmie uwagi? = Zapytanie, klucz, wartość | Ilość, jądro, wektor | Kolejkę, rodzaj, wariancję | Jakość, wiedzę, objętość
+Która sieć wygrała ImageNet w 2012 roku? = AlexNet | ResNet | VGG | LeNet
+Co robi LoRA z dużym modelem? = Dostraja go małymi macierzami | Usuwa połowę warstw | Szyfruje wagi | Przyspiesza tokenizer
+Która funkcja zamienia wyniki w prawdopodobieństwa o sumie jeden? = Softmax | ReLU | Tanh | Dropout
+Co robi dropout w czasie uczenia? = Wyłącza losowe neurony | Usuwa złe dane | Zmniejsza krok uczenia | Kończy uczenie wcześniej
+Jaki problem łagodzą głównie połączenia rezydualne? = Zanikający gradient | Przeuczenie | Wyciek danych | Tokenizację
+Który optymalizator łączy pęd z osobnym krokiem dla każdego parametru? = Adam | SGD | Metoda Newtona | Symulowane wyżarzanie
+Jak nazywa się średnia harmoniczna precyzji i czułości? = Miara F1 | AUC | Dokładność | Perpleksja
+Co mierzy perpleksja? = Jak bardzo tekst zaskakuje model językowy | Długość tekstu | Liczbę warstw | Szybkość odpowiedzi
+Która metoda tokenizacji łączy najczęstsze pary? = Byte pair encoding | One-hot | Kodowanie Huffmana | Kodowanie długości serii
+Kto dostał Nagrodę Turinga za 2018 rok razem z Hintonem i LeCunem? = Yoshua Bengio | Andrew Ng | Ilya Sutskever | Demis Hassabis
+Czego uczą się modele dyfuzyjne? = Usuwać szum krok po kroku | Sortować obrazy | Kompresować tekst | Rysować po jednym pikselu
+Co zmienia temperatura, gdy model pisze? = Losowość kolejnego słowa | Ciepło układu | Długość odpowiedzi | Liczbę języków
+Co RAG dodaje do modelu językowego? = Dokumenty wyszukane przed odpowiedzią | Drugi, mniejszy model | Więcej kroków uczenia | Głos
+Do czego prowadzi zbyt duże obciążenie modelu (bias)? = Do niedouczenia | Do przeuczenia | Do wycieku danych | Do wybuchu gradientu
+Na czym polega kwantyzacja modelu? = Na zapisie liczb na mniejszej liczbie bitów | Na podziale między komputery | Na liczeniu parametrów | Na uczeniu na samych liczbach
+Co robi z tokenem model typu mixture of experts? = Przepuszcza go tylko przez część sieci | Pyta eksperta | Najpierw go tłumaczy | Powtarza go kilka razy
+Co oznacza skrót RLHF? = Uczenie ze wzmocnieniem na podstawie ocen ludzi | Rekurencyjne warstwy ukryte | Losowe haszowanie liniowe | Regularyzację funkcji straty
+Która książka z 1969 roku pokazała ograniczenia sieci jednowarstwowej? = Perceptrons | Cybernetics | The Emotion Machine | Gödel, Escher, Bach
+[tech+]
+Na którym porcie domyślnie działa SSH? = 22 | 21 | 23 | 443
+Ile bitów ma adres IPv6? = 128 | 64 | 32 | 256
+Ile warstw ma model OSI? = 7 | 4 | 5 | 6
+Co robi DNS? = Zamienia nazwy na adresy | Szyfruje pocztę | Przydziela adresy | Mierzy prędkość
+Którzy Polacy złamali Enigmę w 1932 roku? = Rejewski, Różycki, Zygalski | Banach, Ulam, Steinhaus | Kotarbiński, Tarski, Łukasiewicz | Karpiński, Łukaszewicz, Pawlak
+Kto zaprojektował komputer K-202? = Jacek Karpiński | Marian Rejewski | Ignacy Łukasiewicz | Stefan Banach
+Który adres oznacza własny komputer? = 127.0.0.1 | 192.168.0.1 | 255.255.255.0 | 8.8.8.8
+Co oznacza liczba 755 w poleceniu chmod dla właściciela? = Pełne prawa | Tylko odczyt | Tylko zapis | Brak praw
 [gym]
 Które ćwiczenie głównie pracuje na klatkę piersiową? = Wyciskanie na ławce | Przysiad | Martwy ciąg | Podciąganie
 Ile waży zwykła sztanga olimpijska dla mężczyzn? = 20 kg | 10 kg | 15 kg | 25 kg
@@ -1516,6 +1633,12 @@ Co mierzy BMI? = Stosunek wagi do wzrostu | Tętno | Siłę chwytu | Ilość snu
 Który mięsień pracuje przy wspięciach na palce? = Łydka | Biceps | Czworoboczny | Zębaty
 Co to jest kettlebell? = Odważnik kulowy | Guma oporowa | Mata | Rower
 Jak nazywa się przerwa między seriami? = Odpoczynek | Sprint | Rozgrzewka | Powtórzenie
+[gym+]
+Ile waży męska sztanga olimpijska? = 20 kg | 15 kg | 25 kg | 10 kg
+Jakiego koloru jest talerz zawodniczy 25 kg? = Czerwony | Niebieski | Żółty | Zielony
+Który bój nie należy do trójboju siłowego? = Wyciskanie nad głowę | Przysiad | Wyciskanie leżąc | Martwy ciąg
+Który mięsień najsilniej prostuje biodro? = Pośladkowy wielki | Czworogłowy | Brzuchaty łydki | Piszczelowy przedni
+Który związek daje energię na najcięższe pojedyncze powtórzenie? = Fosfokreatyna | Tłuszcz | Białko | Kwas mlekowy
 [films]
 Kto wyreżyserował „Listę Schindlera”? = Steven Spielberg | Roman Polański | Martin Scorsese | Ridley Scott
 Który polski film dostał Oscara w 2015 roku? = Ida | Zimna wojna | Katyń | Człowiek z żelaza
@@ -1548,6 +1671,14 @@ Kto zagrał Bonda w „Casino Royale” z 2006 roku? = Daniel Craig | Pierce Bro
 Jakim autem podróżują w „Powrocie do przyszłości”? = DeLorean | Mustang | Ferrari | Trabant
 Kogo szuka T-800 w pierwszym „Terminatorze”? = Sarah Connor | Johna McClane’a | Ellen Ripley | Neo
 W jakim budynku broni się John McClane? = Nakatomi Plaza | Empire State Building | Białym Domu | Big Benie
+[films+]
+Kto wyreżyserował „Popiół i diament”? = Andrzej Wajda | Roman Polański | Krzysztof Kieślowski | Jerzy Kawalerowicz
+Który polski film dostał Oscara za najlepszy film nieanglojęzyczny? = Ida | Zimna wojna | Katyń | Nóż w wodzie
+Kto grał główną rolę w „Pianiście”? = Adrien Brody | Thomas Kretschmann | Daniel Olbrychski | Zbigniew Zamachowski
+Który film otwiera trylogię „Trzy kolory”? = Niebieski | Biały | Czerwony | Zielony
+Kto skomponował muzykę do „Dobrego, złego i brzydkiego”? = Ennio Morricone | John Williams | Hans Zimmer | Nino Rota
+Kto zrobił zdjęcia do „Listy Schindlera”? = Janusz Kamiński | Sławomir Idziak | Paweł Edelman | Łukasz Żal
+Kto wyreżyserował „Rejs”? = Marek Piwowski | Stanisław Bareja | Juliusz Machulski | Sylwester Chęciński
 [series]
 Jak nazywa się czołg z „Czterech pancernych”? = Rudy 102 | Czarny 101 | Szarik | Tygrys
 Pod jakim numerem działał Hans Kloss? = J-23 | 007 | K-2 | B-52
@@ -1579,6 +1710,12 @@ Jakie jedzenie uwielbia Jedenastka? = Gofry | Pizzę | Lody | Pączki
 [series/office]
 Czym handluje firma z „The Office”? = Papierem | Meblami | Komputerami | Ubezpieczeniami
 Kto jest szefem w amerykańskim „The Office”? = Michael Scott | Dwight Schrute | Jim Halpert | Creed Bratton
+[series+]
+Jak ma na imię pies z „Czterech pancernych”? = Szarik | Cywil | Reksio | Burek
+Kto grał Stirlitza? = Wiaczesław Tichonow | Stanisław Mikulski | Janusz Gajos | Roman Wilhelmi
+Jaki numer miał Hans Kloss jako agent? = J-23 | K-19 | X-13 | A-11
+Pod jakim numerem mieszkali bohaterowie serialu „Alternatywy”? = 4 | 7 | 13 | 1
+W jakim mieście dzieje się serial „Breaking Bad”? = Albuquerque | Phoenix | Dallas | Denver
 [music]
 Ile linii ma pięciolinia? = Pięć | Cztery | Sześć | Siedem
 Kto skomponował „Etiudę rewolucyjną”? = Fryderyk Chopin | Ludwig van Beethoven | Stanisław Moniuszko | Franz Liszt
@@ -1607,6 +1744,14 @@ Jak ma na imię Quebonafide? = Kuba | Filip | Adam | Tomek
 Kto skomponował „Cztery pory roku”? = Antonio Vivaldi | Johann Sebastian Bach | Wolfgang Amadeus Mozart | Giuseppe Verdi
 Która symfonia Beethovena ma „Odę do radości”? = Dziewiąta | Piąta | Trzecia | Szósta
 Kto napisał operę „Halka”? = Stanisław Moniuszko | Karol Szymanowski | Fryderyk Chopin | Ignacy Paderewski
+[music+]
+Kto skomponował „Poloneza wojskowego”? = Fryderyk Chopin | Stanisław Moniuszko | Karol Szymanowski | Michał Ogiński
+Kto napisał operę „Straszny dwór”? = Stanisław Moniuszko | Fryderyk Chopin | Ignacy Jan Paderewski | Krzysztof Penderecki
+Ile symfonii ukończył Beethoven? = Dziewięć | Pięć | Siedem | Czterdzieści jeden
+Jaka tonacja durowa nie ma znaków przy kluczu? = C-dur | G-dur | F-dur | D-dur
+Kto był wokalistą Dżemu? = Ryszard Riedel | Czesław Niemen | Grzegorz Ciechowski | Marek Grechuta
+Kto był wokalistą Republiki? = Grzegorz Ciechowski | Zbigniew Hołdys | Kora | Robert Gawliński
+Kto napisał „Requiem” niedokończone przed śmiercią w 1791 roku? = Wolfgang Amadeus Mozart | Johann Sebastian Bach | Giuseppe Verdi | Joseph Haydn
 [food]
 Z czego robi się żurek? = Z zakwasu z mąki żytniej | Z kapusty | Z buraków | Z ogórków
 Co jest w pierogach ruskich? = Ser i ziemniaki | Mięso | Kapusta i grzyby | Jagody
@@ -1620,6 +1765,14 @@ Co jemy w tłusty czwartek? = Pączki | Śledzie | Makowiec | Pierniki
 Jaki ser daje się do tiramisu? = Mascarpone | Mozzarella | Feta | Gouda
 Jaka przyprawa jest najdroższa na świecie? = Szafran | Wanilia | Cynamon | Kardamon
 Z czego robi się barszcz czerwony? = Z buraków | Z pomidorów | Z papryki | Z marchwi
+[food+]
+Co sprawia, że papryczka chili jest ostra? = Kapsaicyna | Piperyna | Mentol | Allicyna
+Jak nazywa się skala ostrości papryki? = Scoville'a | Richtera | Beauforta | Mohsa
+Czym jest ghee? = Klarowanym masłem | Octem ryżowym | Mąką z ciecierzycy | Cukrem palmowym
+Z czego robi się sos holenderski? = Z żółtek i masła | Z mleka i mąki | Z pomidorów | Z musztardy i miodu
+Od jakiej ryby pochodzi prawdziwy czarny kawior? = Od jesiotra | Od karpia | Od dorsza | Od pstrąga
+Co znaczy krojenie julienne? = W cienkie słupki | W grubą kostkę | Na ćwiartki | W plastry
+Z którego regionu pochodzi kwaśnica? = Z Podhala | Z Kaszub | Z Podlasia | Z Kujaw
 [nature]
 Jakie zwierzę jest największe w polskich lasach? = Żubr | Łoś | Jeleń | Dzik
 Ile nóg ma pająk? = Osiem | Sześć | Dziesięć | Dwanaście
@@ -1634,6 +1787,14 @@ Które zwierzę lądowe jest najszybsze? = Gepard | Lew | Koń | Antylopa
 Jak nazywa się samica dzika? = Locha | Łania | Klępa | Klacz
 Ile żołądków, a właściwie komór żołądka, ma krowa? = Cztery | Jedną | Dwie | Sześć
 Który grzyb jest śmiertelnie trujący? = Muchomor sromotnikowy | Borowik | Kania | Kurka
+[nature+]
+Który ssak składa jaja? = Dziobak | Pancernik | Leniwiec | Łuskowiec
+Który żyjący ptak ma największą rozpiętość skrzydeł? = Albatros wędrowny | Kondor wielki | Orzeł przedni | Bielik
+Jak nazywa się nauka o grzybach? = Mykologia | Algologia | Ekologia | Wirusologia
+Który polski park narodowy ma w herbie żubra? = Białowieski | Tatrzański | Wigierski | Słowiński
+Ile serc ma kałamarnica? = Trzy | Jedno | Dwa | Pięć
+Które zwierzę ma odciski palców bardzo podobne do ludzkich? = Koala | Szop | Leniwiec | Wydra
+Jak nazywa się samiec owcy? = Tryk | Knur | Wałach | Indor
 [sport]
 Ile złotych medali olimpijskich zdobył Kamil Stoch? = Trzy | Jeden | Dwa | Cztery
 Jak długo trwa mecz piłki ręcznej? = 60 minut | 90 minut | 40 minut | 80 minut
@@ -1666,6 +1827,13 @@ Gdzie stoi Wielka Krokiew? = W Zakopanem | W Wiśle | W Szczyrku | W Karpaczu
 Gdzie Robert Kubica wygrał wyścig Formuły 1? = W Kanadzie | W Monako | We Włoszech | W Brazylii
 Jaka flaga kończy wyścig? = W szachownicę | Czerwona | Żółta | Niebieska
 Ile tytułów mistrza świata F1 ma Michael Schumacher? = Siedem | Pięć | Osiem | Cztery
+[sport+]
+Kto pokazał publiczności słynny gest na igrzyskach w Moskwie w 1980 roku? = Władysław Kozakiewicz | Tadeusz Ślusarski | Bronisław Malinowski | Jacek Wszoła
+Kto strzelił gola Anglii na Wembley w 1973 roku? = Jan Domarski | Grzegorz Lato | Kazimierz Deyna | Robert Gadocha
+Ile metrów ma basen olimpijski? = 50 | 25 | 100 | 33
+Kto był królem strzelców mistrzostw świata w 1974 roku? = Grzegorz Lato | Gerd Müller | Johan Cruyff | Andrzej Szarmach
+Która Polka jako pierwsza wygrała turniej wielkoszlemowy w singlu? = Iga Świątek | Agnieszka Radwańska | Jadwiga Jędrzejowska | Magda Linette
+Ile kilometrów ma maraton? = 42,195 | 40 | 21,097 | 50
 [books]
 Kto napisał „Pana Tadeusza”? = Adam Mickiewicz | Juliusz Słowacki | Henryk Sienkiewicz | Bolesław Prus
 Jak ma na imię bohater „Lalki”, Wokulski? = Stanisław | Ignacy | Adam | Tomasz
@@ -1693,6 +1861,13 @@ Jakiej narodowości jest Herkules Poirot? = Belg | Francuz | Szwajcar | Anglik
 Kto napisał „Quo vadis”? = Henryk Sienkiewicz | Bolesław Prus | Stefan Żeromski | Władysław Reymont
 Z czym walczył Don Kichot? = Z wiatrakami | Ze smokami | Z wielorybem | Z cyklopem
 Kogo zabił Raskolnikow? = Lichwiarkę | Cara | Brata | Sędziego
+[books+]
+Za jaką powieść Reymont dostał Nobla? = Chłopi | Ziemia obiecana | Komediantka | Bunt
+Kto napisał „Mistrza i Małgorzatę”? = Michaił Bułhakow | Fiodor Dostojewski | Lew Tołstoj | Antoni Czechow
+Jak nazywa się kapitan w „Moby Dicku”? = Ahab | Nemo | Hak | Ishmael
+Jak nazywa się główny bohater „Lalki”? = Stanisław Wokulski | Ignacy Rzecki | Tomasz Łęcki | Julian Ochocki
+Kto napisał „Ferdydurke”? = Witold Gombrowicz | Bruno Schulz | Witkacy | Sławomir Mrożek
+Który tom otwiera „W poszukiwaniu straconego czasu”? = W stronę Swanna | Strona Guermantes | Uwięziona | Czas odnaleziony
 [science]
 Kto odkrył polon i rad? = Maria Skłodowska-Curie | Albert Einstein | Mikołaj Kopernik | Isaac Newton
 Która planeta jest największa w Układzie Słonecznym? = Jowisz | Saturn | Neptun | Ziemia
@@ -1706,6 +1881,15 @@ W jakiej jednostce mierzy się napięcie? = W woltach | W amperach | W watach | 
 Ile trwa podróż światła ze Słońca na Ziemię? = Około 8 minut | Około 8 sekund | Około godziny | Około doby
 Kto pierwszy stanął na Księżycu? = Neil Armstrong | Buzz Aldrin | Jurij Gagarin | Michael Collins
 Jaki symbol ma złoto? = Au | Ag | Zl | Go
+[science+]
+Który pierwiastek ma symbol W? = Wolfram | Wanad | Cyna | Cyrkon
+Która planeta ma najkrótszą dobę? = Jowisz | Merkury | Ziemia | Mars
+Ile wynosi zero bezwzględne w stopniach Celsjusza? = -273,15 | -100 | -459,67 | -180
+Która cząstka przenosi oddziaływanie elektromagnetyczne? = Foton | Gluon | Grawiton | Neutrino
+Na którym księżycu są jeziora ciekłego metanu? = Na Tytanie | Na Europie | Na Io | Na Ganimedesie
+Który pierwiastek nazwano na cześć Polski? = Polon | Rad | Frans | German
+Za co Maria Skłodowska-Curie dostała drugiego Nobla? = Za chemię | Za fizykę | Za medycynę | Za pokój
+Która planeta obraca się „na boku”? = Uran | Neptun | Wenus | Saturn
 [history]
 W którym roku odbył się chrzest Polski? = 966 | 1025 | 1138 | 1410
 Kto był pierwszym prezydentem USA? = George Washington | Abraham Lincoln | Thomas Jefferson | John Adams
@@ -1735,6 +1919,15 @@ Kto „zastał Polskę drewnianą, a zostawił murowaną”? = Kazimierz Wielki 
 Kiedy uchwalono Konstytucję 3 maja? = 1791 | 1772 | 1795 | 1830
 Kto pokonał Turków pod Wiedniem? = Jan III Sobieski | Stefan Batory | Władysław IV | August Mocny
 Po ilu latach Polska wróciła na mapę w 1918 roku? = Po 123 | Po 100 | Po 146 | Po 98
+[history+]
+W którym roku uchwalono Konstytucję 3 maja? = 1791 | 1795 | 1772 | 1807
+Kto dowodził pod Grunwaldem po stronie krzyżackiej? = Ulrich von Jungingen | Heinrich von Plauen | Hermann von Salza | Konrad Wallenrod
+Ile było rozbiorów Polski? = Trzy | Dwa | Cztery | Jeden
+Kto był pierwszym koronowanym królem Polski? = Bolesław Chrobry | Mieszko I | Kazimierz Wielki | Władysław Łokietek
+W którym roku Polska odzyskała niepodległość po zaborach? = 1918 | 1920 | 1914 | 1921
+Kto dowodził w odsieczy wiedeńskiej w 1683 roku? = Jan III Sobieski | Stefan Batory | Stefan Czarniecki | Jan Zamoyski
+Jak nazywał się ostatni król Polski? = Stanisław August Poniatowski | August III | Stanisław Leszczyński | Jan Kazimierz
+W którym roku upadło cesarstwo zachodniorzymskie? = 476 | 395 | 1453 | 800
 [travel]
 Które miasto leży na dwóch kontynentach? = Stambuł | Kair | Moskwa | Ateny
 W którym mieście stoi Sagrada Família? = W Barcelonie | W Madrycie | W Lizbonie | W Rzymie
@@ -1748,6 +1941,13 @@ Które jezioro jest największe w Polsce? = Śniardwy | Mamry | Hańcza | Wigry
 Na której wyspie leży Reykjavík? = Na Islandii | Na Grenlandii | Na Malcie | Na Korsyce
 Jaki środek transportu słynie w Wenecji? = Gondola | Tramwaj | Ryksza | Kolejka
 Gdzie zobaczysz ruchome wydmy w Polsce? = W Łebie | W Sopocie | Na Helu | W Ustce
+[travel+]
+Które lotnisko ma kod CDG? = Paryż-Roissy | Kopenhaga | Kapsztad | Kolonia
+W którym kraju jest skała Trolltunga? = W Norwegii | Na Islandii | W Szwecji | W Szkocji
+Na której wyspie leży Borobudur? = Na Jawie | Na Bali | Na Sumatrze | Na Borneo
+W którym kraju są Jeziora Plitwickie? = W Chorwacji | W Słowenii | W Czarnogórze | We Włoszech
+W którym kraju leży Petra? = W Jordanii | W Egipcie | W Syrii | W Izraelu
+Która kolej łączy Moskwę z Władywostokiem? = Transsyberyjska | Orient Express | Bajkalsko-Amurska | Kaukaska
 [cars]
 Gdzie produkowano poloneza? = W Warszawie | W Tychach | W Gliwicach | W Poznaniu
 Jak nazywano Fiata 126p? = Maluch | Garbus | Kaczka | Syrena
@@ -1760,6 +1960,13 @@ Jakie ograniczenie obowiązuje w Polsce w terenie zabudowanym? = 50 km/h | 40 km
 Kto produkuje model Golf? = Volkswagen | Opel | Ford | Škoda
 Który motocykl kojarzy się z Milwaukee? = Harley-Davidson | Honda | Ducati | Junak
 Do czego służy sprzęgło? = Do rozłączania napędu | Do hamowania | Do chłodzenia | Do świecenia
+[cars+]
+Przed czym chroni ABS? = Przed zablokowaniem kół | Przed przegrzaniem | Przed kradzieżą | Przed rdzą
+Która firma wprowadziła trzypunktowy pas bezpieczeństwa? = Volvo | Mercedes-Benz | Ford | Saab
+Co napędza turbosprężarkę? = Spaliny | Pasek | Akumulator | Płyn chłodzący
+Który silnik nie ma świec zapłonowych? = Diesla | Benzynowy | Wankla | Dwusuwowy benzynowy
+Po co jest mechanizm różnicowy? = Żeby koła mogły się kręcić z różną prędkością | Żeby hamować | Żeby zmieniać biegi | Żeby chłodzić silnik
+Która marka zbudowała model Miura? = Lamborghini | Ferrari | Maserati | Alfa Romeo
 [home]
 Czym wbija się gwoździe? = Młotkiem | Śrubokrętem | Piłą | Kluczem
 Który kwiat sadzi się jesienią, żeby kwitł wiosną? = Tulipan | Pelargonia | Słonecznik | Dalia
@@ -1772,6 +1979,12 @@ Jakim narzędziem przycina się żywopłot? = Nożycami | Grabiami | Łopatą | 
 Co robi kompostownik? = Zmienia odpadki w ziemię | Grzeje wodę | Kosi trawę | Zbiera deszcz
 Co najlepiej usuwa kamień z czajnika? = Ocet | Olej | Mleko | Cukier
 Z jakiego kraju pochodzi IKEA? = Ze Szwecji | Z Danii | Z Finlandii | Z Niemiec
+[home+]
+Jakiej ziemi potrzebują borówki i różaneczniki? = Kwaśnej | Zasadowej | Słonej | Piaszczystej i suchej
+Jakie połączenie trzyma rogi klasycznej szuflady? = Na jaskółczy ogon | Na zakładkę | Na styk | Na kołek rozporowy
+Przed czym chroni wyłącznik różnicowoprądowy? = Przed porażeniem prądem | Przed zalaniem | Przed włamaniem | Przed pleśnią
+Co oznacza N na nawozie? = Azot | Nikiel | Sód | Neon
+Która roślina zmienia kolor kwiatów zależnie od gleby? = Hortensja | Róża | Tulipan | Lawenda
 [fashion]
 Kto zaprojektował małą czarną? = Coco Chanel | Christian Dior | Giorgio Armani | Gianni Versace
 Z jakiego zwierzęcia jest kaszmir? = Z kozy | Z owcy | Z królika | Z lamy
@@ -1783,6 +1996,12 @@ Jaki materiał ma większość dżinsów? = Bawełnę | Wełnę | Jedwab | Len
 Co chroni skórę przed słońcem? = Filtr SPF | Peeling | Tonik | Lakier
 Który but ma wysoki cienki obcas? = Szpilka | Balerina | Trampek | Mokasyn
 Jaki strój kojarzy się z Japonią? = Kimono | Sari | Poncho | Kilt
+[fashion+]
+Z czego robi się wiskozę? = Z celulozy | Z owczej wełny | Z kokonów | Z ropy naftowej
+Kto stworzył „New Look” w 1947 roku? = Christian Dior | Coco Chanel | Yves Saint Laurent | Hubert de Givenchy
+Która nuta zapachu jest wyczuwalna najdłużej? = Nuta bazy | Nuta głowy | Nuta serca | Nuta szyi
+Który dom mody słynie z torebki Birkin? = Hermès | Chanel | Prada | Gucci
+Jak nazywa się wzór z łamanych linii jak rybie ości? = Jodełka | Pepitka | Paisley | Romby
 [cartoons]
 Kto mieszka w ananasie na dnie morza? = SpongeBob | Patryk | Nemo | Arielka
 Jak nazywa się pies z polskiej kreskówki, w brązowo-białe łatki? = Reksio | Szarik | Pluto | Scooby
@@ -1795,6 +2014,13 @@ Z czego był zrobiony trzeci domek świnek? = Z cegieł | Ze słomy | Z patyków
 Komu rósł nos od kłamstwa? = Pinokiowi | Piotrusiowi Panowi | Aladynowi | Szewczykowi Dratewce
 Kto pokonał smoka wawelskiego w legendzie? = Szewczyk Dratewka | Król Artur | Pan Twardowski | Janosik
 Czym napędza się samochód Freda Flintstone’a? = Nogami | Benzyną | Parą | Prądem
+[cartoons+]
+Który film był pierwszym w całości zrobionym komputerowo? = Toy Story | Shrek | Mrówka Z | Dawno temu w trawie
+Kto napisał „Małą Syrenkę”? = Hans Christian Andersen | Bracia Grimm | Charles Perrault | Carlo Collodi
+W którym mieście powstał „Reksio”? = W Bielsku-Białej | W Łodzi | W Krakowie | W Poznaniu
+Kto stworzył Koziołka Matołka? = Kornel Makuszyński i Marian Walentynowicz | Jan Brzechwa | Papcio Chmiel | Janusz Christa
+Kto stworzył komiks „Tytus, Romek i A'Tomek”? = Henryk Jerzy Chmielewski | Janusz Christa | Bohdan Butenko | Grzegorz Rosiński
+Które studio zrobiło „Spirited Away”? = Studio Ghibli | Pixar | DreamWorks | Toei
 [myths]
 Kogo zamieniała w kamień Meduza? = Każdego, kto na nią spojrzał | Tylko bogów | Tylko zwierzęta | Swoje siostry
 Na czym mieszka według legendy Pan Twardowski? = Na Księżycu | Na Wawelu | Na Giewoncie | Na dnie Wisły
@@ -1828,6 +2054,13 @@ Kto jest bogiem słońca w Egipcie? = Ra | Ozyrys | Set | Thot
 [myths/arthur]
 Jak nazywa się miecz króla Artura? = Excalibur | Szczerbiec | Mjölnir | Durendal
 Kto był czarodziejem króla Artura? = Merlin | Gandalf | Dumbledore | Twardowski
+[myths+]
+Jak nazywa się ośmionogi koń Odyna? = Sleipnir | Fenrir | Pegaz | Ratatosk
+Kto przewozi zmarłych przez Styks? = Charon | Hermes | Cerber | Hades
+Jak nazywa się słowiański bóg piorunów? = Perun | Weles | Swaróg | Mokosz
+Jak nazywa się słowiański bóg zaświatów i bydła? = Weles | Perun | Swarożyc | Jaryło
+Kto był żoną Hektora? = Andromacha | Penelopa | Helena | Kasandra
+Jak nazywa się egipska bogini z głową lwicy? = Sechmet | Bastet | Hathor | Izyda
 [christmas]
 Ile potraw stawia się tradycyjnie na Wigilię? = Dwanaście | Siedem | Dziesięć | Trzynaście
 Co kładzie się pod obrus? = Siano | Monety | Piernik | Igły
@@ -1841,6 +2074,11 @@ Dla kogo zostawia się puste miejsce przy stole? = Dla niespodziewanego gościa 
 Kto według tradycji mówi ludzkim głosem w Wigilię? = Zwierzęta | Choinki | Bombki | Bałwany
 Która kolęda zaczyna się od „moc truchleje”? = Bóg się rodzi | Cicha noc | Lulajże Jezuniu | Przybieżeli do Betlejem
 Który film Polsat pokazuje co roku w święta? = Kevin sam w domu | Titanic | Shrek | Seksmisja
+[christmas+]
+W którym mieście w Austrii pierwszy raz zaśpiewano „Cichą noc”? = W Oberndorfie | W Wiedniu | W Innsbrucku | W Grazu
+Kto napisał słowa kolędy „Bóg się rodzi”? = Franciszek Karpiński | Adam Mickiewicz | Jan Kochanowski | Ignacy Krasicki
+Kto napisał „Opowieść wigilijną”? = Charles Dickens | Hans Christian Andersen | Oscar Wilde | Mark Twain
+Który kraj co roku daje Londynowi choinkę na Trafalgar Square? = Norwegia | Szwecja | Finlandia | Niemcy
 [kids]
 Ile nóg ma pająk? = 8 | 6 | 4 | 10
 Co robią pszczoły? = Miód | Mleko | Dżem | Masło
@@ -2214,6 +2452,16 @@ Startuje komunikator Gadu-Gadu = 2000
 Do sklepów trafia pierwszy Macintosh = 1984
 ChatGPT otwiera się dla wszystkich = 2022
 Do sklepów trafia pierwsze Raspberry Pi = 2012
+[tech/ai]
+Deep Blue wygrywa mecz z Garrim Kasparowem = 1997
+AlphaGo pokonuje Lee Sedola = 2016
+Siri trafia do iPhone'a = 2011
+Powstaje ELIZA, pierwszy znany czatbot = 1966
+[tech/ai+]
+Alan Turing opisuje swój test = 1950
+Warsztaty w Dartmouth nadają nazwę sztucznej inteligencji = 1956
+AlexNet wygrywa ImageNet = 2012
+Powstaje architektura transformer = 2017
 [gym]
 W Atenach odbywają się pierwsze nowożytne igrzyska olimpijskie = 1896
 Arnold Schwarzenegger pierwszy raz wygrywa Mr. Olympia = 1970

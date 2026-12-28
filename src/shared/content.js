@@ -60,6 +60,7 @@ export const TOPICS = {
 };
 // Narrower choices inside a topic. None picked means all of it.
 export const SUBS = {
+  tech: { ai: 'Artificial intelligence' },
   gaming: {
     nintendo: 'Mario, Zelda and Pokémon',
     minecraft: 'Minecraft',

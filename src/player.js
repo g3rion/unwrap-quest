@@ -199,7 +199,8 @@ async function home(problem) {
       keepLang(l);
       home().then(() => fade(app));
     });
-  const msg = h('p', { className: 'msg bad', role: 'status' }),
+  const create = document.body.dataset.create,
+    msg = h('p', { className: 'msg bad', role: 'status' }),
     link = h('input', {
       ariaLabel: tr('Link to the gift'),
       placeholder: tr('Paste the link here'),
@@ -258,10 +259,15 @@ async function home(problem) {
         'div',
         { className: 'doors' },
         h(
-          'a',
-          { className: 'door', href: document.body.dataset.create },
-          h('b', { textContent: tr('Make a gift') }),
-          icon('plus'),
+          'div',
+          { className: 'entry' },
+          h('a', { className: 'door', href: create }, h('b', { textContent: tr('Make a gift') }), icon('plus')),
+          // One file for everything has its pages behind #, and there the hash is already taken.
+          h('a', {
+            className: 'peek',
+            href: create + (create[0] === '#' ? '-try' : '#try'),
+            textContent: tr('Try it'),
+          }),
         ),
         play,
       ),

@@ -48,6 +48,13 @@
 📧🗑️🥫 = Spam ?? nazwa pochodzi od mielonki w puszce
 🔒🔑🤔 = Zapomniane hasło | Hasło | Zapomniałem hasła ?? link do zmiany przyjdzie mailem
 🤳📸 = Selfie ?? nikt inny nie trzyma aparatu
+[tech/ai]
+🤖💬 = Czatbot | Chatbot | ChatGPT | Bot ?? zawsze ma odpowiedź
+🚗🤖 = Samochód autonomiczny | Auto autonomiczne | Autonomiczny samochód | Samochód bez kierowcy | Robotaksówka ?? nikt nie trzyma kierownicy
+🎭🎥🤥 = Deepfake ?? ta osoba nigdy tego nie powiedziała
+[tech/ai+]
+🧠🕸️ = Sieć neuronowa | Sieci neuronowe ?? neurony w warstwach
+🍄🌈🤖 = Halucynacja | Halucynacje | Halucynacja AI ?? brzmi pewnie, a jest zmyślone
 [gym]
 🏋️‍♂️🛏️ = Wyciskanie | Wyciskanie leżąc | Wyciskanie na ławce | Wyciskanie sztangi ?? w poniedziałek wszystkie ławki zajęte
 🦵🚫📅 = Dzień nóg | Pominięty dzień nóg | Opuszczony dzień nóg ?? omijany najczęściej ze wszystkich

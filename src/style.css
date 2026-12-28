@@ -2097,6 +2097,59 @@ details > div {
 .door:hover svg {
   transform: scale(1.1) rotate(-5deg);
 }
+/* A tab that sticks out from under the tile. A mouse over the tile pulls it out further. */
+.entry {
+  position: relative;
+  display: grid;
+}
+.entry .door {
+  z-index: 1;
+}
+.tryit {
+  position: absolute;
+  top: calc(100% - 30px);
+  left: 9%;
+  right: 9%;
+  display: grid;
+  place-items: center;
+  min-height: 74px;
+  padding: 36px 8px 6px;
+  border: 1px solid color-mix(in srgb, var(--hot) 45%, var(--line));
+  border-radius: 0 0 20px 20px;
+  background: linear-gradient(var(--card), var(--up));
+  box-shadow: 0 5px 0 var(--edge);
+  color: var(--hot);
+  font-weight: 700;
+  font-size: clamp(16px, 2.2vh, 24px);
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    translate 0.25s ease-out,
+    color 0.18s,
+    background-color 0.18s,
+    border-color 0.18s;
+}
+@media (hover: hover) {
+  .tryit {
+    translate: 0 -9px;
+  }
+  .entry:is(:hover, :focus-within) .tryit {
+    translate: 0 4px;
+    border-color: var(--hot);
+  }
+}
+.tryit:is(:hover, :focus-visible) {
+  background: var(--hot);
+  color: var(--deep);
+}
+.doors:has(.tryit) {
+  margin-bottom: calc(52px + clamp(14px, 2.6vh, 34px));
+}
+.intro.first {
+  margin: 0 auto 16px;
+  text-align: center;
+}
 .ways {
   display: grid;
   gap: 10px;

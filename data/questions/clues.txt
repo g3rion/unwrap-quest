@@ -88,6 +88,15 @@ Root = It's on every Linux system | Its user ID is 0 | You borrow its power with
 Mimikatz = It's a program | It runs on Windows | Its name includes a cat, in French slang | It pulls passwords out of memory
 Honeypot = It's used in security | It's fake on purpose | It wants to be attacked | It's named after a sweet trap
 Docker = It's software | Its logo carries boxes | It came out in 2013 | It runs apps in containers
+[tech/ai]
+ChatGPT | Chat GPT | GPT = I came out in November 2022 | A million people tried me within days | Teachers learned to spot my essays | You type a prompt and I write back
+Deepfake | Deep fake = Half my name is a kind of learning | I put words into mouths that never said them | Look at the hands and the blinking | I'm a fake video of a real person
+Chatbot | Bot | Chat bot = My first famous kind played a therapist in the 1960s | I never sleep | Shops put me in the corner of the page | You ask, I answer, and nobody is there
+[tech/ai+]
+AlphaGo | Alpha Go = My move 37 made experts gasp | I was built by DeepMind | I beat Lee Sedol in 2016 | I play a board game with black and white stones
+Geoffrey Hinton | Hinton = My great-great-grandfather gave his name to a kind of algebra | I left Google in 2023 to speak more freely | I won the Nobel Prize in Physics in 2024 | I'm often called the godfather of AI
+Transformer | Transformers | The transformer = I was first shown in 2017, for translation | I don't read in order, I look at everything at once | Attention is all I need | I'm the T in GPT
+Turing test | The Turing test | Imitation game | The imitation game = I was first described as a party game | I'm from a paper of 1950 | A judge asks questions without seeing who answers | A machine passes me if you take it for a person
 [gym]
 Bench press | Bench | Benching = It's an exercise | It's one of the three powerlifting lifts | You need a spotter for a heavy one | You do it lying down
 Pull-up | Pullup = It's an exercise | It needs almost no equipment | It trains the back | You hang from a bar and go up

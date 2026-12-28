@@ -1268,6 +1268,7 @@ export default {
   '15 minutes': '15 minut',
   Films: 'Filmy',
   Series: 'Seriale',
+  'Artificial intelligence': 'Sztuczna inteligencja',
   'Mario, Zelda and Pokémon': 'Mario, Zelda i Pokémony',
   Minecraft: 'Minecraft',
   'League of Legends': 'League of Legends',
@@ -1708,6 +1709,8 @@ export default {
   'Play it': 'Zagraj',
   'Play again': 'Zagraj jeszcze raz',
   'Make one like it': 'Zrób podobny',
+  'Somebody hid a present for you. Win some points in this game, and it opens.':
+    'Ktoś schował dla Ciebie prezent. Zdobądź parę punktów w tej grze, a się otworzy.',
   // The names of the pictures in art.js
   Apple: 'Jabłko',
   Tomato: 'Pomidor',

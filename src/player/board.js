@@ -183,7 +183,14 @@ function finale() {
           textContent: tr`Played most often: ${tr(face(top, D)[0])}.`,
         })
       : null,
-    thanks(),
+    trying?.use
+      ? h(
+          'p',
+          { className: 'row', style: 'justify-content:center' },
+          btn(tr('Make one like it'), trying.use, { className: 'main' }),
+          btn(tr('To the start page'), trying.home),
+        )
+      : thanks(),
   );
 }
 
@@ -393,7 +400,7 @@ export function board(goBack = back, preview = trying) {
     now ? '' : finale(),
     notice(),
   );
-  if (trying && now)
+  if (trying && !trying.short && now)
     app.append(
       h(
         'p',
@@ -410,7 +417,8 @@ export function board(goBack = back, preview = trying) {
       ),
     );
   let map;
-  {
+  // With the one present in sight, nothing else is left to do on the page that "Try it" leads to.
+  if (!trying?.short || (now && pts < needs(now))) {
     const g = h('div', { className: 'games' + (fresh ? '' : ' calm') });
     let i = 0;
     const tile = (id) => {
@@ -549,6 +557,7 @@ export function board(goBack = back, preview = trying) {
     fill(pts);
     if (game) app.querySelector(`[data-game="${game}"]`)?.scrollIntoView({ block: 'center' });
   }
+  if (trying?.short) return moved?.();
   app.append(
     btn(
       tr('Start over'),

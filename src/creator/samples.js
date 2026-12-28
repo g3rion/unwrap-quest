@@ -7,6 +7,21 @@ import { fresh, newReward } from './draft.js';
 // Three finished gifts to play before making one. Whoever likes one can start from the same shape, with their own things
 // inside. `rewards` holds the shape, and `inside` what is only in the sample.
 export const SAMPLES = {
+  // The one behind "Try it" on the start page: a single short game and a single present. It isn't on a card.
+  first: {
+    alone: true,
+    theme: 'birthday',
+    title: 'Happy birthday!',
+    intro: 'Your presents are locked. Play for points to open them.',
+    finale: 'Happy birthday once more. May all your wishes come true.',
+    games: 'pairs spot place jigsaw common quick',
+    plays: 'pairs',
+    final: false,
+    levels: { pairs: 'easy' },
+    rewards: [{ type: 'coupon', name: 'Something from me', wrap: 'chest' }],
+    inside: [{ text: 'One dinner, cooked by me' }],
+    need: 10,
+  },
   key: {
     pic: 'Key',
     name: 'A game key',
@@ -73,7 +88,7 @@ async function postcard() {
   const blob = await new Promise((ok) => c.toBlob(ok, 'image/png'));
   return { file: 'postcard.png', mime: 'image/png', data: b64(await blob.arrayBuffer()) };
 }
-const off = (s) => Object.keys(GAMES).filter((g) => !s.games.split(' ').includes(g)),
+const off = (games) => Object.keys(GAMES).filter((g) => !games.split(' ').includes(g)),
   texts = (s) => ({ theme: s.theme, title: tr(s.title), intro: tr(s.intro), finale: tr(s.finale) }),
   shape = (r) => ({ ...newReward(), ...r, name: tr(r.name) });
 export async function sample(id) {
@@ -84,17 +99,25 @@ export async function sample(id) {
     rewards.push({
       ...shape(r),
       ...(x.file ? await postcard() : x.text ? { text: x.url || /^DEMO/.test(x.text) ? x.text : tr(x.text) } : x),
-      need: 60 + i * 90,
+      need: s.need || 60 + i * 90,
       own: true,
     });
   }
-  return { ...fresh(), lang: getLang(), ...texts(s), off: off(s), rewards };
+  return {
+    ...fresh(),
+    lang: getLang(),
+    ...texts(s),
+    off: off(s.plays || s.games),
+    levels: s.levels || {},
+    final: s.final ?? true,
+    rewards,
+  };
 }
 // Turns the draft into one like the sample. What the giver has already put in stays.
 export function like(st, id) {
   const s = SAMPLES[id],
     full = st.rewards.filter((r) => r.text.trim() || r.url.trim() || r.data || r.voice);
-  Object.assign(st, texts(s), { off: off(s), minutes: 0, final: true, view: 'map' });
+  Object.assign(st, texts(s), { off: off(s.games), minutes: 0, final: true, view: 'map' });
   const rest = s.rewards.filter((r) => {
     const f = full.find((f) => f.type === r.type);
     if (f) Object.assign(f, { wrap: f.wrap || r.wrap || '', slow: f.slow || !!r.slow });
@@ -108,19 +131,21 @@ export const samples = (play, use) =>
   h(
     'div',
     { className: 'samples' },
-    ...Object.entries(SAMPLES).map(([id, s]) =>
-      h(
-        'div',
-        { className: 'sample' + (last === id ? ' seen' : '') },
-        art(s.pic),
-        h('b', { textContent: tr(s.name) }),
-        h('p', { textContent: tr(s.about) }),
-        btn(last === id ? tr('Play again') : tr('Play it'), async (e) => {
-          e.target.disabled = true;
-          last = id;
-          play(await sample(id));
-        }),
-        last === id ? btn(tr('Make one like it'), () => use(id), { className: 'main' }) : null,
+    ...Object.entries(SAMPLES)
+      .filter(([, s]) => !s.alone)
+      .map(([id, s]) =>
+        h(
+          'div',
+          { className: 'sample' + (last === id ? ' seen' : '') },
+          art(s.pic),
+          h('b', { textContent: tr(s.name) }),
+          h('p', { textContent: tr(s.about) }),
+          btn(last === id ? tr('Play again') : tr('Play it'), async (e) => {
+            e.target.disabled = true;
+            last = id;
+            play(await sample(id));
+          }),
+          last === id ? btn(tr('Make one like it'), () => use(id), { className: 'main' }) : null,
+        ),
       ),
-    ),
   );

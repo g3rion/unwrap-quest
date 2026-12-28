@@ -93,6 +93,13 @@
 ☕💻 = Java ?? a programming language that keeps you awake
 🦈📡 = Wireshark ?? a program that listens to networks
 🚪🔙 = Backdoor ?? a secret way in
+[tech/ai]
+🤖💬 = Chatbot | Chat bot | ChatGPT | Bot ?? it always has an answer
+🚗🤖 = Self-driving car | Driverless car | Autonomous car | Self driving car | Robotaxi ?? nobody holds the wheel
+🎭🎥🤥 = Deepfake | Deep fake ?? they never said that
+[tech/ai+]
+🧠🕸️ = Neural network | Neural net | Neural networks ?? neurons in layers
+🍄🌈🤖 = Hallucination | Hallucinations | AI hallucination ?? it sounds sure, and it's made up
 [gym]
 🏋️💀 = Deadlift ?? the lift that sounds fatal
 🦵📅 = Leg day | Leg workout ?? the workout people skip

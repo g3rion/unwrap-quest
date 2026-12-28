@@ -56,7 +56,7 @@ import { report } from '../shared/report.js';
 import { minute } from './minute.js';
 import { speak, letGo } from './voice.js';
 import { songs, hush, carry } from './songs.js';
-import { samples, like } from './samples.js';
+import { samples, sample as finished, like } from './samples.js';
 const app = document.getElementById('app');
 const BIG = 15e6;
 let st,
@@ -187,12 +187,13 @@ const fileName = (s) =>
     .toLowerCase()
     .slice(0, 40) || 'gift';
 
-export async function creator(play) {
+export async function creator(play, shape) {
   preview = play;
   const kept = await gifts.load();
   st = kept ? restored(kept) : fresh();
   past.start(st);
   await loaded(askOf(st));
+  if (shape) return take(shape);
   // The manual comes first, once. A button brings it back.
   brief = !kept || back === 'brief';
   if ((kept && !back) || back === 'brief' || (await get('manual'))) render();
@@ -207,26 +208,34 @@ const trying = () =>
     { className: 'step0 try' },
     h('h2', { textContent: tr('See what a gift can be') }),
     h('p', { className: 'mut', textContent: tr('Play a finished one first. You don’t have to fill in anything.') }),
-    samples(
-      async (s) => {
-        back = app.querySelector('.minute') ? 'brief' : 'manual';
-        await leave();
-        await loaded(askOf(s));
-        tune(s);
-        preview(toGift(s));
-      },
-      (id) => {
-        like(st, id);
-        put('manual', 1);
-        brief = true;
-        touch();
-        render();
-        scrollTo(0, 0);
-        say(tr('Your gift has the same shape now. Put your own things inside.'), 'ok');
-        app.querySelector('.minute .ask:not(.try)')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-      },
-    ),
+    samples(async (s) => {
+      back = app.querySelector('.minute') ? 'brief' : 'manual';
+      await leave();
+      await loaded(askOf(s));
+      tune(s);
+      preview(toGift(s));
+    }, take),
   );
+// The draft gets the shape of a finished gift, and the short way opens to fill it in.
+function take(id) {
+  like(st, id);
+  put('manual', 1);
+  brief = true;
+  touch();
+  render();
+  scrollTo(0, 0);
+  say(tr('Your gift has the same shape now. Put your own things inside.'), 'ok');
+  app.querySelector('.minute .ask:not(.try)')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+// "Try it" on the start page leads here: one short game with a present behind it. Afterwards `play` comes back with the
+// gift to make, or goes to the start page.
+export async function first(play) {
+  const s = await finished('first');
+  setLang(s.lang);
+  await loaded(askOf(s));
+  tune(s);
+  play(toGift(s));
+}
 function read() {
   setLang(st.lang);
   setTheme(st.theme, ownOf());

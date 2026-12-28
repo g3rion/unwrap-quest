@@ -794,8 +794,7 @@ for (const x of [
   all.add(x);
 for (const s of Object.values(SAMPLES))
   for (const x of [
-    s.name,
-    s.about,
+    ...(s.name ? [s.name, s.about] : []),
     s.title,
     s.intro,
     s.finale,

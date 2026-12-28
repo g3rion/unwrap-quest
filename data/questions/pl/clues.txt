@@ -32,6 +32,15 @@ Bluetooth = Nazwano mnie po wikińskim królu | Moje logo to dwie runy | Działa
 Pendrive = Zastąpiłem dyskietkę | Trzeba mnie bezpiecznie usunąć | Zawsze wkładasz mnie najpierw złą stroną | Noszę pliki w kieszeni
 Drukarka = Czuję, kiedy ci się spieszy | Atrament jest u mnie droższy niż szampan | Wciągam po dwie kartki naraz | Przenoszę ekran na papier
 Gadu-Gadu | GG = Powstałem w 2000 roku w Polsce | Miałem opisy, które coś mówiły między wierszami | Moim znakiem było słoneczko | Dawałem ci numer i pisałeś przeze mnie ze znajomymi
+[tech/ai]
+ChatGPT | GPT | Czat GPT = Wyszedłem w listopadzie 2022 roku | Milion osób wypróbowało mnie w kilka dni | Nauczyciele uczą się rozpoznawać moje wypracowania | Wpisujesz polecenie, a ja odpisuję
+Deepfake = Połowa mojej nazwy to rodzaj uczenia | Wkładam ludziom w usta słowa, których nie powiedzieli | Zdradzają mnie dłonie i mruganie | Jestem fałszywym nagraniem prawdziwej osoby
+Czatbot | Chatbot | Bot = Mój pierwszy słynny przodek udawał terapeutę w latach 60. | Nigdy nie śpię | Sklepy wstawiają mnie w róg strony | Pytasz, odpowiadam, a nikogo tu nie ma
+[tech/ai+]
+AlphaGo | Alpha Go = Mój ruch 37 zaskoczył mistrzów | Zbudowała mnie firma DeepMind | W 2016 roku pokonałem Lee Sedola | Gram w grę z czarnymi i białymi kamieniami
+Geoffrey Hinton | Hinton = Mój prapradziadek dał nazwisko pewnej algebrze | W 2023 roku odszedłem z Google, żeby mówić swobodniej | W 2024 roku dostałem Nobla z fizyki | Nazywają mnie ojcem chrzestnym AI
+Transformer | Transformator = Pokazano mnie w 2017 roku, do tłumaczenia | Nie czytam po kolei, patrzę na wszystko naraz | Wystarczy mi uwaga | Jestem literą T w skrócie GPT
+Test Turinga = Opisano mnie najpierw jako zabawę towarzyską | Pochodzę z artykułu z 1950 roku | Sędzia zadaje pytania i nie widzi, kto odpowiada | Maszyna zdaje mnie, gdy weźmiesz ją za człowieka
 [gym]
 Hantle | Hantel | Hantla = Moja angielska nazwa znaczy głuchy dzwon | Bywam z żeliwa albo w gumie | Zwykle jestem w parze | Podnosisz mnie jedną ręką
 Bieżnia = W XIX wieku byłam karą w więzieniu | Lubisz mnie w deszczowy dzień | Idę do tyłu, żebyś szedł do przodu | Biegniesz na mnie i zostajesz w miejscu
