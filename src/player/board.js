@@ -312,8 +312,10 @@ function folded(cards, pts) {
   const all = D.rewards,
     done = (r) => S.found[r.id] && (!r.wrap || S.seen?.[r.id]),
     wait = (r) => !S.found[r.id] && pts < needs(r);
-  if (all.length <= 6 || !next()) return cards;
-  let from = all.findIndex((r) => !done(r)) - 1,
+  if (all.length <= 6) return cards;
+  // At the end the last one stays in sight, and the words of the giver come right after it.
+  const first = all.findIndex((r) => !done(r));
+  let from = (first < 0 ? all.length : first) - 1,
     to = all.length;
   while (to && wait(all[to - 1])) to--;
   to += 2;

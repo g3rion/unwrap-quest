@@ -13,10 +13,19 @@ You decide how hard each game is, and hard now really means hard.
 - **Artificial intelligence:** a new part of the topic Computers and Linux, with easy questions for everybody and hard ones for people who call themselves experts.
 - **Try it:** a tab under **Make a gift** on the start page. One short game, one present to unwrap, and then you can make one like it.
 
+- **Any number of rewards:** one or thirty, with four games or with all of them. With more than six, the gift shows the one to play for and folds the others, and in the creator each reward is one line until you open it.
+- **A game that breaks down** ends only its own round. The points stay, the round doesn't count as a try, and you go on with that game or with another one.
+
 ### Changed
 
 - **What a level does:** until now it mostly changed the time. Now every game has something of its own, for example longer words and fewer tries, more colours in the code, more cards, a smaller target, answers that are closer together, or mistakes that cost more. On easy it's the other way round.
 - **Gifts you have already sent** stay exactly as hard as they were.
+
+### Fixed
+
+- **Recommended points:** with many rewards and few games, some of them asked for the same number of points, or for more than the games give.
+- **The map with many rewards:** long names no longer cover each other, and the pin stays large enough to see.
+- **Mini crossword:** a very long text pasted into it froze the page.
 
 ## 0.11.1
 

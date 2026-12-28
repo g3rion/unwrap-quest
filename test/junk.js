@@ -1,0 +1,28 @@
+// What nobody should type, and somebody will: numbers out of range, code, commands, names every object has, signs from
+// everywhere, and far too much of anything.
+export const JUNK = [
+  '-5',
+  '-0',
+  '1e309',
+  '99999999999999999999',
+  '0,5',
+  'NaN',
+  'Infinity',
+  '__proto__',
+  'constructor',
+  'toString',
+  'hasOwnProperty',
+  "'; DROP DATABASE gifts; --",
+  'rm -rf / --no-preserve-root',
+  '<img src=x onerror="window.pwned=1">',
+  '"><script>window.pwned=1</script>',
+  'javascript:window.pwned=1',
+  '${window.pwned=1}{{7*7}}%s%n',
+  '\\u0000\u0000\u202e\u200d',
+  '👩‍👩‍👧‍👦🏴󠁧󠁢󠁷󠁬󠁳󠁿🇵🇱',
+  'Zażółć gęślą jaźń',
+  '((((((((((((((((((((a+)+)+)+$',
+  '=|/,:;??',
+  'x'.repeat(20000),
+  '   ',
+];

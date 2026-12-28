@@ -6,7 +6,8 @@ import { gameIcon, star } from '../shared/icons.js';
 import { face } from '../shared/games.js';
 import { HOW } from '../shared/how.js';
 import { D, S, save, total, next, needs, rest, load, loaded, levelOf, by } from './state.js';
-import { leave, every, later, setKeys, now, pause } from './loop.js';
+import { leave, every, later, setKeys, now, pause, cleanup } from './loop.js';
+import { report } from '../shared/report.js';
 import { enter, back } from '../shared/nav.js';
 import { fx, move, calm, count, confetti, soundBtn, deal, cheer, rise } from './fx.js';
 import { RUN } from './games/index.js';
@@ -24,8 +25,11 @@ export function play(id, board) {
     over = true;
     save();
     board();
+    if (again) play(id, board);
   });
   let over = false,
+    again = false,
+    results = null,
     tried = [];
   const [n] = face(id, D),
     body = h('div'),
@@ -121,6 +125,53 @@ export function play(id, board) {
     tip,
     msg,
   );
+  // Whatever breaks inside a game ends only this round, and it costs nothing: earned points stay, no waiting, no try used.
+  const trouble = (e) => {
+    const x = e.error || e.reason;
+    // Not a program error, or one of an extension of the browser
+    if (!(x instanceof Error) || x instanceof DOMException || /-extension:\/\//.test(x.stack)) return;
+    // The round was finished already, so only the way to its result is broken.
+    if (over) return results?.();
+    over = true;
+    if (kind === 'Score ' && pts > (S.best[k] || 0)) S.best[k] = Math.min(100, pts);
+    S.wait[id] = 0;
+    if (begun) S.plays[k] = Math.max(0, S.plays[k] - 1);
+    save();
+    leave();
+    const b = btn(
+      tr('Try again'),
+      () => {
+        again = true;
+        back();
+      },
+      { className: 'main' },
+    );
+    screen(
+      app,
+      'result',
+      4,
+      h(
+        'div',
+        { className: 'card result broken' },
+        h('h2', {}, gameIcon(id, D), ' ' + tr(n)),
+        h('p', { textContent: tr('This game has tripped over something. That’s our fault, not yours.') }),
+        h('p', { className: 'mut', textContent: tr('Your points are safe, and this try doesn’t count.') }),
+        h(
+          'p',
+          { className: 'row' },
+          b,
+          btn(tr('Back to the games'), () => back()),
+        ),
+        h('p', {}, report(`${id}: ${x.message}`)),
+      ),
+    );
+    scrollTo(0, 0);
+    b.focus({ preventScroll: true });
+  };
+  for (const kind of ['error', 'unhandledrejection']) {
+    addEventListener(kind, trouble);
+    cleanup.push(() => removeEventListener(kind, trouble));
+  }
   const end = (score, text, delay = 0) => {
     if (over) return;
     over = true;
@@ -131,7 +182,8 @@ export function play(id, board) {
     S.best[k] = Math.max(old, score);
     S.wait[id] = Date.now() + rest() * 1000;
     save();
-    const show = () => {
+    const show = (results = () => {
+      results = null;
       leave();
       const pts = total(),
         need = next() ? needs(next()) : 0;
@@ -218,7 +270,7 @@ export function play(id, board) {
       fx(score >= 50 ? 'win' : score ? 'ok' : 'bad');
       later(() => b.focus(), 400);
       scrollTo(0, 0);
-    };
+    });
     if (!delay) return show();
     // Keep the finished board on screen until Continue is pressed.
     ui.stop && ui.stop();
@@ -367,7 +419,7 @@ export function play(id, board) {
         tried.push(g);
         f0(g);
       };
-      const inp = h('input', { autocomplete: 'off', spellcheck: false, placeholder: label });
+      const inp = h('input', { autocomplete: 'off', spellcheck: false, placeholder: label, maxLength: 80 });
       inp.setAttribute('aria-label', label);
       inp.setAttribute('autocapitalize', 'none');
       if (list) {
@@ -378,7 +430,7 @@ export function play(id, board) {
       }
       const go = () => {
         if (over || !inp.value.trim()) return;
-        const v = inp.value;
+        const v = inp.value.slice(0, 80);
         inp.value = '';
         inp.focus();
         f(v);

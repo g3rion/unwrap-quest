@@ -100,6 +100,7 @@ export default {
   File: 'Plik',
   'Kind of reward': 'Rodzaj nagrody',
   'What’s inside': 'Co jest w środku',
+  'still empty': 'jeszcze pusto',
   'a game key, voucher code, password, letter…': 'klucz do gry, kod z bonu, hasło, list…',
   'an e-ticket, album, video, gift page…': 'e-bilet, album, film, strona z prezentem…',
   '{0} is {1}. Files can be up to 15 MB, so put it online and use a link instead.':
@@ -558,6 +559,9 @@ export default {
   'Give me 100 points': 'Daj mi 100 punktów',
   'Opened already: {0}': 'Już otwarte: {0}',
   'More rewards: {0}': 'Kolejne nagrody: {0}',
+  'This game has tripped over something. That’s our fault, not yours.':
+    'Ta gra się o coś potknęła. To nasza wina, nie Twoja.',
+  'Your points are safe, and this try doesn’t count.': 'Punkty są bezpieczne, a ta próba się nie liczy.',
   'Pick a game': 'Wybierz grę',
   'Play on, just for fun': 'Graj dalej dla zabawy',
   'Each game gives up to 100 points, and only your best score counts. Points carry over to the next reward.':

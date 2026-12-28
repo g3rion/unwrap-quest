@@ -176,7 +176,8 @@ export default function cross(u) {
   inp.oninput = () => {
     if (u.over()) return;
     if (!inp.value) back();
-    else for (const c of inp.value.toLowerCase().match(/\p{L}/gu) || []) type(c);
+    // A pasted text counts as far as the longest word goes. Thousands of letters would freeze the page.
+    else for (const c of (inp.value.slice(0, 200).toLowerCase().match(/\p{L}/gu) || []).slice(0, SIZE)) type(c);
     clear();
   };
   inp.onkeydown = (e) => {

@@ -1117,6 +1117,22 @@ textarea.q {
 .item.ready {
   border-left: 3px solid var(--ok);
 }
+.item.slim {
+  padding: 0 16px;
+  margin-bottom: 8px;
+}
+.item.slim[open] {
+  padding-bottom: 16px;
+}
+.item.slim > summary {
+  padding: 13px 0;
+}
+.item.slim small {
+  color: var(--mut);
+}
+.item.slim .empty {
+  color: var(--hot);
+}
 .three {
   display: grid;
   grid-template-columns: 2fr 1.3fr 110px;
@@ -5395,6 +5411,19 @@ html.reach body {
   }
 }
 
+/* A game that broke down: its picture sways like a sign on one nail. */
+.broken h2 .ic {
+  transform-origin: 20% 0;
+  animation: loose 1.6s ease-in-out infinite alternate;
+}
+@keyframes loose {
+  from {
+    rotate: 14deg;
+  }
+  to {
+    rotate: 30deg;
+  }
+}
 /* Two lines are enough to know a reward by. A longer name would run into the next row. */
 .trail .stop b {
   display: -webkit-box;

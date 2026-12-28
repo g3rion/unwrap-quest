@@ -108,13 +108,14 @@ const tally = () => {
   tune(st);
   const n = picked(st).length,
     best = advice(st),
-    text = tr`${n} ${n === 1 ? 'game gives' : 'games give'} up to ${n * 100} points. Recommended: ${best.join(', ')}.`;
+    text = tr`${n} ${n === 1 ? 'game gives' : 'games give'} up to ${n * 100} points. Recommended: ${best.length > 6 ? [best[0], best[1], '…', best.at(-1)].join(', ') : best.join(', ')}.`;
   app.querySelectorAll('.tally').forEach((e) => (e.textContent = text));
   app.querySelectorAll('.need').forEach((e, i) => e !== document.activeElement && (e.value = st.rewards[i].need));
   const songless = app.querySelector('.songless'),
     askless = app.querySelector('.askless');
   if (songless) toggle(songless, !st.kids && !st.off.includes('tunes') && !ready(st).length);
   if (askless) toggle(askless, !st.off.includes('know') && !st.more.know?.length);
+  app.querySelectorAll('.item.slim').forEach((e) => e.paint());
   app.querySelector('.levels')?.paint();
   const auto = app.querySelector('select.rest option');
   if (auto) auto.textContent = automatic();
@@ -343,9 +344,14 @@ async function turn(way) {
   const was = values().map(([, v]) => v);
   render();
   const now = values(),
-    at = now.length === was.length ? now.find(([e, v], i) => v !== was[i] && e.offsetParent)?.[0] : null,
+    at =
+      now.length === was.length
+        ? now.find(([e, v], i) => v !== was[i] && (e.offsetParent || e.closest('.slim')))?.[0]
+        : null,
     e = at && (at.closest('.tile, .ck') || at);
   if (!e) return;
+  const slim = e.closest('.slim');
+  if (slim) slim.open = true;
   e.scrollIntoView({ block: 'nearest' });
   e.classList.add('flash');
   setTimeout(() => e.classList.remove('flash'), 1400);
@@ -893,13 +899,19 @@ function content(r, show) {
   }
   return spot('what-' + r.id, what);
 }
+const FEW = 6,
+  unfolded = new Set();
 function reward(r, i) {
   const [kind, what] = inside(r);
+  // With many of them each is one line, and the one to work on opens.
+  const slim = st.rewards.length > FEW,
+    line = slim && h('summary', {});
   const item = seen(
     r.id,
     h(
-      'div',
-      { className: 'item' },
+      slim ? 'details' : 'div',
+      { className: 'item' + (slim ? ' slim' : '') },
+      line,
       h(
         'div',
         { className: 'three' },
@@ -913,8 +925,8 @@ function reward(r, i) {
             h('input', {
               type: 'number',
               className: 'need',
-              min: 10,
-              step: 10,
+              min: 0,
+              step: r.need < 50 ? 1 : 10,
               value: r.need,
               oninput: (e) => {
                 r.need = +e.target.value;
@@ -973,6 +985,22 @@ function reward(r, i) {
   );
   item.dataset.key = 'reward-' + r.id;
   item.dataset.move = '';
+  if (slim) {
+    item.open = unfolded.has(r.id);
+    item.addEventListener('toggle', () => unfolded[item.open ? 'add' : 'delete'](r.id));
+    item.addEventListener('input', () => item.paint());
+    item.paint = () => {
+      const full = r.text.trim() || r.url.trim() || r.data || r.voice;
+      line.replaceChildren(
+        h('b', { textContent: r.name.trim() || tr`Reward ${i + 1}` }),
+        h('small', {
+          textContent: ` ${kind.selectedOptions[0].textContent}, ${tr`${r.need} points`}`,
+        }),
+        full ? '' : h('small', { className: 'empty', textContent: ' ' + tr('still empty') }),
+      );
+    };
+    item.paint();
+  }
   return item;
 }
 
@@ -1791,7 +1819,10 @@ function render() {
       time(),
       ...st.rewards.map(reward),
       btn(tr('Add a reward'), () => {
-        st.rewards.push(newReward());
+        const r = newReward();
+        st.rewards.push(r);
+        unfolded.clear();
+        unfolded.add(r.id);
         touch();
         render();
       }),

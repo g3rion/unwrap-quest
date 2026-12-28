@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { browser } from './open.mjs';
 import { readFileSync } from 'node:fs';
 import { build } from 'esbuild';
+import { JUNK } from './junk.js';
 const out = await build({
   entryPoints: ['test/arcade.js'],
   bundle: true,
@@ -164,6 +165,78 @@ async function guide() {
   }
   console.log('every game explains itself once, with the clock stopped');
 }
+// 6. Junk in every field and on every key: no error, no code that runs, and points from 0 to 100
+async function junk(lang) {
+  const { T, ids } = await page();
+  await T((gift) => T.open(gift), { lang, ask: lang });
+  const typed = [];
+  for (const id of ids) {
+    await T((id) => T.start(id), id);
+    const r = await T(async (JUNK) => {
+      let fields = 0;
+      await advance(400);
+      for (const text of JUNK) {
+        for (const e of document.querySelectorAll('.game-card :is(input, textarea)')) {
+          if (e.disabled || !e.isConnected) continue;
+          fields++;
+          e.value = text;
+          e.dispatchEvent(new InputEvent('input', { bubbles: true, data: text.slice(0, 50) }));
+          e.dispatchEvent(new Event('change', { bubbles: true }));
+          e.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+        }
+        for (const key of ['Enter', 'Backspace', 'ArrowLeft', 'Dead', 'Unidentified', '-', 'ą', '9', ' ', 'F13'])
+          document.body.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+        await advance(700);
+      }
+      const card = document.querySelector('.card');
+      return {
+        fields,
+        best: T.result().best,
+        broken: !!document.querySelector('.broken:not(.ghost, .ghost *)'),
+        bad: !!window.pwned || !!card?.querySelector('script, img[src=x]'),
+        wide: document.documentElement.scrollWidth - innerWidth,
+      };
+    }, JUNK);
+    assert.deepEqual(errors, [], id);
+    const { fields, best, ...rest } = r;
+    assert.deepEqual(rest, { broken: false, bad: false, wide: 0 }, id);
+    assert.ok((best[id] || 0) >= 0 && (best[id] || 0) <= 100, `${id}: ${best[id]}`);
+    if (fields) typed.push(id);
+  }
+  assert.ok(typed.length > 8, typed.join());
+  console.log(`junk does no harm (${lang}), typed into ${typed.join(' ')}`);
+}
+// 7. A game that breaks down ends its round, keeps the points and takes no try
+async function net() {
+  const { T, ids } = await page();
+  await T(() => T.open({}));
+  for (const id of ids) {
+    const r = await T(async (id) => {
+      T.state.S.best[id] = 37;
+      const plays = T.state.S.plays[id] || 0;
+      T.start(id);
+      await advance(300);
+      const fail = (error) => dispatchEvent(new ErrorEvent('error', { error }));
+      fail(null);
+      const calm = !document.querySelector('.broken:not(.ghost, .ghost *)');
+      fail(new TypeError('broken on purpose'));
+      const at = document.querySelector('.broken:not(.ghost, .ghost *)'),
+        text = at?.innerText;
+      await advance(5000);
+      return [
+        calm,
+        !!at?.isConnected,
+        text?.includes('points are safe'),
+        at?.querySelector('.report')?.href.includes('broken+on+purpose'),
+        T.state.S.best[id],
+        (T.state.S.plays[id] || 0) - plays,
+        T.state.resting(id),
+      ];
+    }, id);
+    assert.deepEqual(r, [true, true, true, true, 37, 0, 0], id);
+  }
+  console.log('a game that breaks down costs nothing');
+}
 const TOPICS = readFileSync('src/shared/content.js', 'utf8')
   .match(/TOPICS = \{([^}]*)/)[1]
   .match(/^ +\w+/gm)
@@ -185,6 +258,8 @@ const parts = {
   perfect: () => Promise.all(['normal', 'easy', 'hard'].map((l) => sturdy(perfect, l))),
   idle: () => sturdy(idle),
   quiet: () => sturdy(quiet),
+  junk: () => Promise.all(['en', 'pl'].map((l) => sturdy(junk, l))),
+  net: () => sturdy(net),
   // Four at a time, or the pages slow each other down
   topics: () =>
     Promise.all(
