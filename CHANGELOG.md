@@ -4,20 +4,25 @@ The number is in `package.json`, and the start page shows it.
 
 ## 0.11.1
 
-Gifts are safer on their way, and five times as many fit online.
+A link that falls into the wrong hands no longer opens the gift, if you don't want it to. And five times as many gifts fit online.
 
 ### New
 
-- **Suggest a password:** a button in the step Safety. It gives twelve signs that are easy to read out over the phone and would take ages to guess.
+- **What opens the gift:** in the step Safety you choose between just the link, or the link and a password, a question or a PIN. The page asks before it shows anything. After ten wrong answers to a question or a PIN the gift locks itself, and only you can allow more.
+- **Wrong answers so far:** the step Send shows how many there were. If they weren't theirs, somebody else has the link.
+- **A padlock:** it shakes when the answer is wrong, one of ten lights goes out, and it springs open when the answer is right. The PIN goes into boxes, digit by digit. In the creator you can try all of it before you send the gift.
+- **Suggest a password:** twelve signs that are easy to read out over the phone and would take ages to guess.
 
 ### Changed
 
 - **Gifts kept online:** there is now room for 4.5 GB instead of 0.9, still free. That is over 400 gifts of 3 MB every month, and small gifts stay in their links and take no room at all. Nobody can use up the whole day's room alone. Links you have already sent keep working.
-- **Without a password:** the step Send now says plainly that anybody who gets hold of the link or the file can open the gift.
+- **Just the link:** the step Send now says plainly that anybody who gets hold of the link or the file can open the gift.
 - **Short passwords:** from six characters on they are still fine, and the creator tells you that twelve are much safer.
 
 ### Fixed
 
+- **Recording a song in Polish:** the button that starts it was called “Początek”, which means a beginning.
+- **Polish texts:** the size of the text, optional fields, the hint about too few characters and a few more fit what they describe now, and the same things have the same names everywhere.
 - **Files in gifts:** a file that isn't a picture can only be saved, whatever it says it is. A web page hidden in somebody's gift can't open as a part of this site.
 - **Damaged or malicious gift files:** a tiny file that unpacks into gigabytes is refused and no longer freezes the browser.
 

@@ -1,3 +1,4 @@
+import { same, PIN } from '../shared/guard.js';
 import { tr, getLang } from '../shared/i18n.js';
 import { newId, newKey, openCopy } from '../shared/gift.js';
 import { THEMES } from '../shared/theme.js';
@@ -72,7 +73,11 @@ export const fresh = () => ({
   online: 0, // until when it is there
   mercy: true,
   tell: false, // the giver sees when the gift was opened, and can get an answer
+  door: '', // who can open it: anybody, or who knows the `password`, the answer (`ask`) or the `pin`, see door.js
   password: '',
+  question: '',
+  answer: '',
+  pin: '',
   openAt: '',
   teaser: '',
   theme: 'neutral',
@@ -135,7 +140,15 @@ export function forChild(st, on) {
 // The map and the final challenge came with 0.9, and older gifts stay as they were.
 // Games that came with a newer version are there to pick, but they don't join a gift by themselves. Until 0.6 there were 34.
 export function restored(d) {
-  const st = { ...fresh(), lang: 'en', ask: d.lang === 'pl' ? 'en' : '', view: '', final: false, ...d },
+  const st = {
+      ...fresh(),
+      lang: 'en',
+      ask: d.lang === 'pl' ? 'en' : '',
+      view: '',
+      final: false,
+      door: d.password?.trim() ? 'password' : '',
+      ...d,
+    },
     all = Object.keys(GAMES),
     had = d.had || all.slice(0, 34);
   st.off = [...st.off, ...all.filter((id) => !had.includes(id) && !st.off.includes(id))];
@@ -146,6 +159,7 @@ export function restored(d) {
 // shorter, for the field itself. `soon` is a hint for whoever is typing there right now, and `now` marks what is
 // wrong at once, not only when somebody has left the field empty.
 export const PASSWORD = 6,
+  ANSWER = 3,
   WAY_OUT = 4;
 const more = (n) => (n === 1 ? tr('one more') : tr`${n} more`);
 // The hint starts when somebody is about to stop, not at the first letter.
@@ -197,8 +211,22 @@ export function basics(st) {
     }
   });
   const password = st.password.trim();
-  if (password && password.length < PASSWORD)
-    add('password', tr('The password needs at least six characters.'), { soon: short(password, PASSWORD) });
+  if (st.door === 'password' && password.length < PASSWORD)
+    add('password', password ? tr('The password needs at least six characters.') : tr('There is no password yet.'), {
+      soon: short(password, PASSWORD),
+    });
+  if (st.door === 'ask') {
+    const answer = wordOf(st);
+    if (!st.question.trim()) add('question', tr('The question is empty.'));
+    if (answer.length < ANSWER)
+      add('answer', answer ? tr('The answer needs at least three letters or digits.') : tr('The answer is empty.'));
+    else if (same(st.question).includes(answer)) {
+      const text = tr('The question gives the answer away.');
+      add('answer', text, { now: true, soon: text });
+    }
+  }
+  if (st.door === 'pin' && st.pin.length < PIN[0])
+    add('pin', tr('The PIN needs at least four digits.'), { soon: short(st.pin, PIN[0]) });
   // A date that was fine when the link was made may pass. Later corrections just go out without a countdown.
   if (st.openAt && st.openAt !== st.sentAt && new Date(st.openAt) < Date.now()) {
     const text = tr('The opening date has already passed.');
@@ -209,6 +237,19 @@ export function basics(st) {
     add('word', tr('The way-out word needs at least four letters.'), { soon: short(word, WAY_OUT) });
   return e;
 }
+// The word that locks the gift, and the question that the online store asks for it (see guard.js).
+export const wordOf = (st) =>
+  ({ password: () => st.password.trim(), ask: () => same(st.answer), pin: () => st.pin })[st.door]?.() || '';
+export const guardOf = (st) =>
+  st.door === 'ask' || st.door === 'pin'
+    ? {
+        q: st.door === 'ask' ? st.question.trim() : '',
+        pin: st.door === 'pin' ? st.pin.length : 0,
+        word: wordOf(st),
+        key: st.key,
+        lang: st.lang,
+      }
+    : null;
 export const askOf = (st) => st.ask || st.lang;
 // What is wrong with the questions, songs and pictures
 export function extras(st) {

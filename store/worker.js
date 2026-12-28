@@ -7,12 +7,25 @@
 //   POST /<id>/open    the gift was opened. Only the first time counts.
 //   PUT /<id>/thanks   a short answer, sealed like the gift.
 //   GET /<id>/news     both, for the giver with the secret.
+// A gift can have a question in front of it (see src/shared/guard.js). It comes sealed too, with a mark of the right answer:
+//   GET /<id>          gives only the question, until x-proof fits the mark. After ten wrong ones the gift stays shut.
+//   POST /<id>/again   the giver allows ten more.
 // Every gift is a Durable Object of its own, which deletes itself on its last day. One more, the Shelf, knows how much room
 // is left. The free plan holds 5 GB of them: over 400 gifts of 3 MB every month, when each stays for 3 or 4 months.
 const DAY = 86400,
   MB = 1024 * 1024,
   // `day` is for everybody together and `one` for one connection, so that nobody can fill the store alone.
-  LIMIT = { gift: 25 * MB, one: 300 * MB, day: 1000 * MB, all: 4500 * MB, keep: 90, longest: 500, answer: 12000 };
+  LIMIT = {
+    gift: 25 * MB,
+    one: 300 * MB,
+    day: 1000 * MB,
+    all: 4500 * MB,
+    keep: 90,
+    longest: 500,
+    answer: 12000,
+    question: 3000,
+    tries: 10,
+  };
 const now = () => Math.floor(Date.now() / 1000),
   say = (status, text) => new Response(text, { status });
 const url64 = (b) =>
@@ -23,6 +36,8 @@ const url64 = (b) =>
 const hash = async (text) => url64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))).slice(0, 22);
 export const idOf = hash;
 
+// A short text sealed in the browser
+const SEALED = /^\["[\w+/=]+","[\w+/=]+"\]$/;
 const only = (space) => space.get(space.idFromName('all'));
 // Keeps a list of gifts: how big, since when, until when and from which connection.
 export class Shelf {
@@ -89,16 +104,17 @@ export class Gift {
     });
   }
   // In parts, because one value can't be bigger than a few MB
-  async keep(id, bytes, until) {
+  async keep(id, bytes, until, guard) {
     const old = await this.kept.get('about'),
       about = { id, size: bytes.byteLength, until, parts: Math.ceil(bytes.byteLength / MB) },
       all = { about };
     for (let k = 0; k < about.parts; k++) all['part' + k] = new Uint8Array(bytes.slice(k * MB, (k + 1) * MB));
-    const over = [];
+    if (guard) all.guard = guard;
+    const over = guard ? [] : ['guard'];
     for (let k = about.parts; k < (old?.parts || 0); k++) over.push('part' + k);
     // Without waiting in between these are saved together or not at all.
     const saved = [this.kept.put(all), this.kept.setAlarm(until * 1000)];
-    if (over.length) saved.push(this.kept.delete(over));
+    saved.push(this.kept.delete(over));
     await Promise.all(saved);
     return about;
   }
@@ -119,6 +135,7 @@ export class Gift {
       return Response.json({
         open: (await this.kept.get('open')) || 0,
         thanks: (await this.kept.get('thanks')) || '',
+        wrong: (await this.kept.get('guard'))?.wrong || 0,
       });
     if (what === 'DELETE ') {
       await this.gone(id);
@@ -127,7 +144,14 @@ export class Gift {
     }
     if (what === 'PUT ') return this.take(id, request);
     if (!about) return say(404, 'missing');
+    if (what === 'POST again') {
+      const guard = await this.kept.get('guard');
+      if (guard) await this.kept.put('guard', { ...guard, wrong: 0 });
+      return say(200, 'ok');
+    }
     if (what === 'GET ') {
+      const no = await this.stop(request.headers.get('x-proof'));
+      if (no) return no;
       const keys = Array.from({ length: about.parts }, (_, k) => 'part' + k),
         parts = await this.kept.get(keys);
       return new Response(new Blob(keys.map((k) => parts.get(k))), {
@@ -140,9 +164,19 @@ export class Gift {
     }
     const text = await request.text();
     if (text.length > LIMIT.answer) return say(413, 'big');
-    if (!/^\["[\w+/=]+","[\w+/=]+"\]$/.test(text)) return say(415, 'kind');
+    if (!SEALED.test(text)) return say(415, 'kind');
     await this.kept.put('thanks', text);
     return say(200, 'ok');
+  }
+  // Counts a wrong answer before anything else can happen, so that many guesses sent at once count too.
+  async stop(proof) {
+    const mark = proof && (await hash(proof)),
+      guard = await this.kept.get('guard');
+    if (!guard) return;
+    let { wrong } = guard;
+    if (wrong < LIMIT.tries && mark === guard.mark) return;
+    if (wrong < LIMIT.tries && mark) await this.kept.put('guard', { ...guard, wrong: ++wrong });
+    return Response.json({ ask: guard.ask, left: LIMIT.tries - wrong }, { status: wrong < LIMIT.tries ? 401 : 423 });
   }
   async take(id, request) {
     const gift = await request.arrayBuffer(),
@@ -151,6 +185,11 @@ export class Gift {
     // Only sealed gifts, not just any file. A gift with its key inside must never get here.
     const start = new TextDecoder().decode(gift.slice(0, 60));
     if (!/^\{"app":"keyhunt","v":\d+,"lock":(true|false),"box":\["/.test(start)) return say(415, 'kind');
+    const mark = request.headers.get('x-mark'),
+      ask = request.headers.get('x-ask') || '',
+      guard = mark && { mark, ask, wrong: 0 };
+    if (guard && (!/^[\w-]{22}$/.test(mark) || !SEALED.test(ask) || ask.length > LIMIT.question))
+      return say(415, 'kind');
     const opens = Math.max(now(), +request.headers.get('x-opens') || 0),
       until = Math.min(now() + LIMIT.longest * DAY, opens + LIMIT.keep * DAY),
       room = await only(this.env.SHELF).fetch('https://shelf/', {
@@ -158,24 +197,24 @@ export class Gift {
         body: JSON.stringify({ id, size, until, address: request.headers.get('cf-connecting-ip') || 'none' }),
       });
     if (!room.ok) return say(507, 'full');
-    await this.keep(id, gift, until);
-    return Response.json({ until });
+    await this.keep(id, gift, until, guard);
+    return Response.json({ until, guard: !!guard });
   }
 }
 
 const slow = async (request, env) =>
   env.PACE && !(await env.PACE.limit({ key: request.headers.get('cf-connecting-ip') || 'none' })).success;
-const WAYS = { '': ['GET', 'PUT', 'DELETE'], open: ['POST'], thanks: ['PUT'], news: ['GET'] };
+const WAYS = { '': ['GET', 'PUT', 'DELETE'], open: ['POST'], thanks: ['PUT'], news: ['GET'], again: ['POST'] };
 // Stands at the door: who may do what, and how often. The gift itself does the rest.
 async function handle(request, env, site) {
-  const [, id, part = ''] = /^\/([\w-]{22})(?:\/(open|thanks|news))?$/.exec(new URL(request.url).pathname) || [],
+  const [, id, part = ''] = /^\/([\w-]{22})(?:\/(open|thanks|news|again))?$/.exec(new URL(request.url).pathname) || [],
     { method } = request;
   if (!id) return say(404, 'missing');
   if (!WAYS[part].includes(method)) return say(405, 'method');
   const reading = !part && method === 'GET';
   if (!reading && !site) return say(403, 'site');
   // Everything the giver does needs the secret.
-  if (part === 'news' || (!part && !reading)) {
+  if (part === 'news' || part === 'again' || (!part && !reading)) {
     const pen = request.headers.get('x-pen') || '';
     if (pen.length < 40 || (await idOf(pen)) !== id) return say(403, 'pen');
   }
@@ -206,7 +245,7 @@ export default {
     if (site) r.headers.set('access-control-allow-origin', origin);
     r.headers.set('vary', 'origin');
     r.headers.set('access-control-allow-methods', 'GET, PUT, POST, DELETE');
-    r.headers.set('access-control-allow-headers', 'x-pen, x-opens');
+    r.headers.set('access-control-allow-headers', 'x-pen, x-opens, x-mark, x-ask, x-proof');
     r.headers.set('access-control-max-age', '86400');
     r.headers.set('cache-control', 'no-store');
     r.headers.set('x-content-type-options', 'nosniff');

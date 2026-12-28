@@ -36,7 +36,7 @@ If something is wrong, like a password that's too short, the creator tells you a
 - **A link, a file or a card:** send a short link, or print a card with a QR code and hand it over.
 - **One gift for many people:** paste a list of names and keys, and everybody gets a link of their own.
 - **Word back:** if you want, you see when they opened the gift, and they can write back to you. They are told about it.
-- **Password,** if the link alone isn't enough.
+- **A lock on the link:** if it could fall into the wrong hands, add a password, a question only they can answer, or a PIN.
 
 ## The app
 
@@ -50,8 +50,9 @@ If something is wrong, like a password that's too short, the creator tells you a
 
 - A small gift is in the link itself and never reaches a server. One with songs, pictures or files (up to 25 MB), or with a short link, is encrypted in your browser and kept online until 90 days after it can be opened. The key is only in the link. You can take the gift back earlier.
 - If you ask to know when it's opened, the store keeps that time and their answer next to the gift. The answer is encrypted too, and all of it is deleted together.
-- Anyone with the link or the file can open the gift, unless you set a password. Send the password separately, because nobody can recover it.
-- The games aren't a lock. Somebody technical who has the gift can read the rewards without playing, and the opening date goes by the clock on their device. Only the password really protects it.
+- Anyone with the link or the file can open the gift, unless you add a password, a question or a PIN. Tell them the password or the PIN some other way than the link. Nobody can recover a password.
+- With a question or a PIN, the store hands out the gift only after the right answer. After ten wrong ones it stays shut until you allow more, and you see how many there were. The store can't read the question or the answer.
+- The games aren't a lock. Somebody technical who has the gift can read the rewards without playing, and the opening date goes by the clock on their device. Only a password, a question or a PIN really protects it.
 - Your own copy shows the rewards. Keep it to yourself or lock it with a password.
 - Clearing the browser's data deletes points, and gifts you haven't saved as a copy.
 - Only share songs and files you're allowed to share.

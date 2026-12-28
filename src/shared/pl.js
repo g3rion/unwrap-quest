@@ -119,7 +119,7 @@ export default {
   Look: 'Wygląd',
   Title: 'Tytuł',
   'Opening message': 'Wiadomość na start',
-  optional: 'opcjonalna',
+  optional: 'opcjonalnie',
   'The hidden way out': 'Ukryte wyjście',
   'A gift shouldn’t be a chore. When they’ve had enough, tell them how: double-click or double-tap an empty spot on the page with the games, type this word and press Enter. Everything opens at once. The game never mentions it. Leave it empty to switch it off.':
     'Prezent nie ma być przykrym obowiązkiem. Gdy ta osoba będzie miała dość, powiedz jej, co zrobić: kliknąć lub stuknąć dwa razy w puste miejsce na stronie z grami, wpisać to słowo i nacisnąć Enter. Wszystko otworzy się od razu. Gra nigdzie o tym nie wspomina. Zostaw puste, żeby to wyłączyć.',
@@ -127,9 +127,73 @@ export default {
   'Another word': 'Inne słowo',
   'Quiet help: after 20 tries without a reward, the points they need slowly drop, down to 70%':
     'Cicha pomoc: po 20 próbach bez nagrody próg powoli spada, najniżej do 70%',
-  Lock: 'Zabezpieczenia',
-  'Both are optional. The password is real protection. The date is for a surprise you send early: until that day and time they only see a countdown and can’t play, then the games open by themselves. It goes by the clock on their device.':
-    'Oba są opcjonalne. Hasło naprawdę chroni prezent. Data przydaje się, gdy wysyłasz niespodziankę wcześniej: do wybranego dnia i godziny ta osoba widzi tylko odliczanie i nie może grać, a potem gry otwierają się same. Liczy się zegar na jej urządzeniu.',
+  Lock: 'Kłódka',
+  'Just the link': 'Sam link',
+  'Link and password': 'Link i hasło',
+  'Link and question': 'Link i pytanie',
+  'Link and PIN': 'Link i PIN',
+  'What opens the gift': 'Co otwiera prezent',
+  'The link alone is enough. Whoever gets hold of it on the way can open the gift, so send it only to them.':
+    'Wystarczy sam link. Kto go po drodze przejmie, ten otworzy prezent, więc wyślij go tylko tej osobie.',
+  'It locks the link and the file. Tell them the password some other way than the link, for example by phone.':
+    'Zamyka i link, i plik. Podaj hasło inną drogą niż link, na przykład przez telefon.',
+  'Your question': 'Twoje pytanie',
+  'something only they know': 'o coś, co wie tylko ta osoba',
+  'Where did we first meet?': 'Gdzie się poznaliśmy?',
+  'The right answer': 'Dobra odpowiedź',
+  'one or two words': 'jedno lub dwa słowa',
+  'Capital letters, accents and spaces don’t matter. Everything else has to match, so ask for something with one clear answer.':
+    'Wielkie litery, polskie znaki i odstępy nie mają znaczenia. Reszta musi się zgadzać, więc zapytaj o coś, na co jest jedna jasna odpowiedź.',
+  'PIN to open it': 'PIN do otwarcia',
+  'Another PIN': 'Inny PIN',
+  'Four to eight digits. Tell them the PIN some other way than the link, for example by phone.':
+    'Od czterech do ośmiu cyfr. Podaj PIN inną drogą niż link, na przykład przez telefon.',
+  'See what they will see': 'Zobacz, jak to wygląda',
+  'After {0} wrong answers the gift locks itself, and only you can let them try again. It goes online, sealed, because only there can the tries be counted.':
+    'Po {0} błędnych odpowiedziach prezent się blokuje i tylko Ty możesz dać kolejne próby. Zaszyfrowany trafia do sieci, bo tylko tam da się policzyć próby.',
+  'There is no password yet.': 'Nie ma jeszcze hasła.',
+  'The question is empty.': 'Brakuje pytania.',
+  'The answer needs at least three letters or digits.': 'Odpowiedź musi mieć co najmniej trzy litery lub cyfry.',
+  'The answer is empty.': 'Brakuje odpowiedzi.',
+  'The question gives the answer away.': 'Pytanie zdradza odpowiedź.',
+  'The PIN needs at least four digits.': 'PIN musi mieć co najmniej cztery cyfry.',
+  'A file can’t count wrong answers. Send the link, or choose a password in the step Safety.':
+    'Plik nie policzy błędnych odpowiedzi. Wyślij link albo wybierz hasło w kroku „Zabezpieczenia”.',
+  'A question or a PIN needs the online store. You can also choose a password in the step Safety.':
+    'Pytanie i PIN działają tylko ze schowkiem w sieci. Możesz też wybrać hasło w kroku „Zabezpieczenia”.',
+  'No wrong answers so far.': 'Na razie nie było błędnych odpowiedzi.',
+  'Locked after ten wrong answers. If they weren’t theirs, somebody else has the link.':
+    'Zablokowany po dziesięciu błędnych odpowiedziach. Jeśli to nie pomyłki tej osoby, link ma ktoś jeszcze.',
+  'Wrong answers so far: {0}. If they weren’t theirs, somebody else has the link.':
+    'Błędne odpowiedzi do tej pory: {0}. Jeśli to nie pomyłki tej osoby, link ma ktoś jeszcze.',
+  'Let them try again': 'Daj kolejne próby',
+  'Tell them the PIN some other way than the link.': 'PIN przekaż inną drogą niż link.',
+  'Before anything else the page asks your question.': 'Strona najpierw zada Twoje pytanie.',
+  'Here you choose whether the link is enough, or they also need to know something.':
+    'Tu wybierasz, czy do otwarcia prezentu wystarczy link, czy trzeba znać coś jeszcze.',
+  'For a surprise you send early: until that day and time they only see a countdown and can’t play, then the games open by themselves. It goes by the clock on their device.':
+    'Przydaje się, gdy wysyłasz niespodziankę wcześniej: do wybranego dnia i godziny widać tylko odliczanie i nie można grać, a potem gry otwierają się same. Liczy się zegar na urządzeniu tej osoby.',
+  'The link asks your question first. After ten wrong answers the gift locks itself.':
+    'Link najpierw zadaje Twoje pytanie. Po dziesięciu błędnych odpowiedziach prezent się blokuje.',
+  'The link asks for your PIN first. Send it some other way. After ten wrong tries the gift locks itself.':
+    'Link najpierw pyta o PIN. Przekaż go inną drogą. Po dziesięciu błędnych próbach prezent się blokuje.',
+  'Anybody who gets hold of the link or the file can open the gift. In the step Safety you can add a password, a question or a PIN.':
+    'Prezent otworzy każdy, do kogo trafi link albo plik. W kroku „Zabezpieczenia” możesz dodać hasło, pytanie albo PIN.',
+  'This gift has locked itself after ten wrong answers. The person who sent it can let you try again.':
+    'Prezent zablokował się po dziesięciu błędnych odpowiedziach. Kolejne próby może dać osoba, która go wysłała.',
+  'The online store can’t ask questions yet. Try again in a few minutes.':
+    'Schowek w sieci nie umie jeszcze zadawać pytań. Spróbuj za kilka minut.',
+  PIN: 'PIN',
+  'This is the last try.': 'To ostatnia próba.',
+  '{0} tries left': 'Pozostało prób: {0}',
+  'Type the PIN': 'Wpisz PIN',
+  'You got it from the person who sent the gift.': 'Zna go osoba, która wysłała prezent.',
+  'The person who sent the gift thinks you know this one.': 'Osoba, która wysłała prezent, wie, że znasz odpowiedź.',
+  'That isn’t the PIN.': 'To nie ten PIN.',
+  'That isn’t the answer.': 'To nie ta odpowiedź.',
+  '5. Safety: what opens the gift': '5. Zabezpieczenia: co otwiera prezent',
+  'Whoever has the link can open the gift. If it could fall into the wrong hands, choose something they also need: a password, a question only they can answer, or a PIN. After ten wrong answers to a question or a PIN the gift locks itself. You see the wrong answers in the step Send and can let them try again there. A password also works in a file.':
+    'Prezent otworzy każdy, kto ma link. Jeśli mógłby trafić w niepowołane ręce, wybierz, co jeszcze trzeba znać: hasło, odpowiedź na pytanie, które rozumie tylko ta osoba, albo PIN. Po dziesięciu błędnych odpowiedziach na pytanie lub PIN prezent się blokuje. Liczbę błędów widzisz w kroku „Wysyłka” i tam możesz dać kolejne próby. Hasło działa też w pliku.',
   'Password to open it': 'Hasło do otwarcia',
   'six characters or more': 'co najmniej sześć znaków',
   'Opening date': 'Data otwarcia',
@@ -182,10 +246,10 @@ export default {
   Duplicate: 'Powiel',
   'one more': 'brakuje jednego',
   '{0} more': 'brakuje {0}',
-  'At least {0} characters, {1}.': 'Co najmniej {0} znaków, {1}.',
+  'At least {0} characters, {1}.': (n, more) => `Co najmniej ${chars(n)}, ${more}.`,
   '✓ Long enough': '✓ Wystarczająco długie',
   '✓ Long enough. Twelve characters are much safer.': '✓ Wystarczy, ale dwanaście znaków jest dużo bezpieczniejsze.',
-  'It’s still empty. Write what they get.': 'Tu jest jeszcze pusto. Wpisz, co dostaną.',
+  'It’s still empty. Write what they get.': 'Tu jest jeszcze pusto. Wpisz, co ta osoba dostanie.',
   'Paste the whole address. It starts with https://.': 'Wklej cały adres. Zaczyna się od https://.',
   'There is no file yet.': 'Nie ma jeszcze pliku.',
   'Set the points.': 'Ustaw punkty.',
@@ -283,7 +347,7 @@ export default {
     'Wesołych Świąt! Odpoczynku, dobrego jedzenia i miłego czasu razem.',
   'All the best for Christmas and the New Year.': 'Wszystkiego dobrego na Święta i Nowy Rok.',
   'That was the last present. Leave some gingerbread for me!': 'To był ostatni prezent. Zostaw mi trochę pierników!',
-  'Something is rattling behind this door. Do you dare?': 'Coś szeleści za tymi drzwiami. Starczy Ci odwagi?',
+  'Something is rattling behind this door. Do you dare?': 'Coś hałasuje za tymi drzwiami. Starczy Ci odwagi?',
   'No tricks. Well, maybe a few.': 'Żadnych psikusów. No, może kilka.',
   'You made it out alive. Here is your treat.': 'Udało się wyjść cało. Oto cukierek.',
   'The ghosts are impressed. Happy Halloween!': 'Duchy są pod wrażeniem. Wesołego Halloween!',
@@ -434,7 +498,7 @@ export default {
   Midnight: 'Północ',
   'Something is hidden here': 'Coś się tu ukrywa',
   'Play small games, collect points and open what’s inside.':
-    'Graj w mini-gry, zbieraj punkty i otwórz to, co jest w środku.',
+    'Graj w minigry, zbieraj punkty i otwórz to, co jest w środku.',
   'Paper, light': 'Papier, jasny',
   Arcade: 'Salon gier',
   'Insert coin': 'Wrzuć monetę',
@@ -468,7 +532,6 @@ export default {
   // Opening a gift
   Password: 'Hasło',
   Open: 'Otwórz',
-  'Checking…': 'Sprawdzam…',
   'This gift has a password': 'Ten prezent ma hasło',
   'The person who sent it knows it.': 'Zna je osoba, która go wysłała.',
   'That isn’t the password.': 'To nie to hasło.',
@@ -899,7 +962,7 @@ export default {
   'That isn’t a link to a gift.': 'To nie jest link do prezentu.',
   Welcome: 'Witaj',
   'Hide something digital behind small games, or play for what somebody hid for you.':
-    'Ukryj coś cyfrowego za mini-grami albo zagraj o to, co ktoś ukrył dla Ciebie.',
+    'Ukryj coś cyfrowego za minigrami albo zagraj o to, co ktoś ukrył dla Ciebie.',
   'Open a gift': 'Otwórz prezent',
   or: 'albo',
   'Choose the file with the gift': 'Wybierz plik z prezentem',
@@ -1145,7 +1208,7 @@ export default {
   'To the games': 'Do gier',
   'What this is': 'Co to jest',
   'You hide something digital, such as a game key, a voucher, a letter, a link or a file, behind small games. The other person plays, collects points and opens your rewards. Four questions are enough for a gift, and you can change everything afterwards.':
-    'Chowasz coś cyfrowego za mini-grami: klucz do gry, bon, list, link albo plik. Druga osoba gra, zbiera punkty i otwiera Twoje nagrody. Na prezent wystarczą cztery pytania, a potem możesz wszystko zmienić.',
+    'Chowasz coś cyfrowego za minigrami: klucz do gry, bon, list, link albo plik. Druga osoba gra, zbiera punkty i otwiera Twoje nagrody. Na prezent wystarczą cztery pytania, a potem możesz wszystko zmienić.',
   '1. Rewards': '1. Nagrody',
   'Add one reward or several: a code, a letter, a link, a file, your own voice or a coupon for something you do for them. Set how many points each one needs. The slider sets how long it should take, and the points follow it. A reward can carry a message, and it can be wrapped: under a scratch card, in a sealed envelope, in a chest with a lock and more. A code can also show itself sign by sign while the points come in.':
     'Dodaj jedną nagrodę lub kilka: kod, list, link, plik, nagranie Twojego głosu albo kupon na coś, co zrobisz dla tej osoby. Ustaw, ile punktów potrzeba na każdą. Suwakiem wybierasz, ile ma trwać granie, a punkty dopasują się same. Do nagrody możesz dołączyć wiadomość, a samą nagrodę zapakować: pod zdrapkę, do zapieczętowanej koperty, do skrzyni z zamkiem i nie tylko. Kod może się też odsłaniać znak po znaku w miarę zbierania punktów.',
@@ -1156,9 +1219,6 @@ export default {
   'Take a ready-made set or tick the games yourself. Then choose what they like and how well they know it, so nobody gets questions about things they have never heard of. Some topics can be narrowed down, for example to one mythology or one series. If the gift is for a child, tick that at the top, and the games, the questions and the time follow. The games lie on a map or in tiles, and three quick locks can wait before the last reward.':
     'Weź gotowy zestaw albo zaznacz gry samodzielnie. Potem wybierz, co ta osoba lubi i jak dobrze się na tym zna, żeby nie dostała pytań o rzeczy, o których nigdy nie słyszała. Niektóre tematy możesz zawęzić, na przykład do jednej mitologii albo jednego serialu. Jeśli prezent jest dla dziecka, zaznacz to na górze, a gry, pytania i czas się dopasują. Gry leżą na mapie albo w kafelkach, a przed ostatnią nagrodą mogą czekać trzy szybkie zamki.',
   '4. Questions and music': '4. Pytania i muzyka',
-  '5. Safety: a password': '5. Zabezpieczenia: hasło',
-  'A password locks the gift for real, in the link and in the file.':
-    'Hasło naprawdę zamyka prezent, zarówno w linku, jak i w pliku.',
   '5. Safety: an opening date': '5. Zabezpieczenia: data otwarcia',
   'You can also set an opening date, for example their birthday. Then you can send the gift early: until that moment they can’t play and only see a countdown behind a wall of glass, which breaks more and more as the time comes closer. After it the games open by themselves. See the countdown shows you every stage. Without a date they can play at once.':
     'Możesz też ustawić datę otwarcia, na przykład dzień urodzin. Wtedy prezent da się wysłać wcześniej: do tej chwili ta osoba nie może grać i widzi tylko odliczanie oraz szybę, która pęka coraz bardziej, im bliżej otwarcia. Potem gry otwierają się same. Każdy etap obejrzysz pod „Zobacz odliczanie”. Bez daty można grać od razu.',
@@ -1168,7 +1228,7 @@ export default {
   '6. Send': '6. Wysyłka',
   'Good to know': 'Warto wiedzieć',
   'Somebody hid something here for you. Play small games, collect points and open it.':
-    'Ktoś coś tu dla Ciebie ukrył. Graj w mini-gry, zbieraj punkty i otwórz to.',
+    'Ktoś coś tu dla Ciebie ukrył. Graj w minigry, zbieraj punkty i otwórz to.',
   'How points work': 'Jak działają punkty',
   'Every game gives up to 100 points. Only your best try counts, so playing again can never cost you anything.':
     'Każda gra daje najwyżej 100 punktów. Liczy się tylko najlepsza próba, więc kolejna nigdy niczego nie odbierze.',
@@ -1195,8 +1255,6 @@ export default {
     'Zapisane i zamknięte. Bez hasła nikt tego nie otworzy, nawet Ty.',
   'The link and the file are locked with your password. Send it some other way.':
     'Link i plik są zamknięte Twoim hasłem. Przekaż je inną drogą.',
-  'Without a password, so anybody who gets hold of the link or the file can open the gift. You can set one in the step Safety.':
-    'Bez hasła, więc prezent otworzy każdy, do kogo trafi link albo plik. Hasło możesz ustawić w kroku „Zabezpieczenia”.',
   'Suggest a password': 'Podpowiedz hasło',
   'leave it empty and they can play at once': 'puste pole oznacza, że można grać od razu',
   'Break before the same game again': 'Przerwa przed kolejną próbą w tej samej grze',
@@ -1292,7 +1350,7 @@ export default {
   'Make the file to send': 'Zrób plik do wysłania',
   'I run my own copy of this site': 'Mam własną kopię tej strony',
   'You get a sealed file and a link. The link works only after you upload the file to the folder docs/gifts in your repository.':
-    'Dostaniesz zapieczętowany plik i link. Link zadziała dopiero, gdy wgrasz ten plik do folderu docs/gifts w swoim repozytorium.',
+    'Dostaniesz zaszyfrowany plik i link. Link zadziała dopiero, gdy wgrasz ten plik do folderu docs/gifts w swoim repozytorium.',
   'Make a link and a file to upload': 'Zrób link i plik do wgrania',
   'The Polish questions didn’t load. Check your connection and try again.':
     'Polskie pytania się nie wczytały. Sprawdź połączenie i spróbuj jeszcze raz.',
@@ -1325,7 +1383,7 @@ export default {
     'Możesz wysłać ten prezent jako jeden plik. Ta osoba otworzy go na stronie startowej pod „Otwórz prezent”.',
   'Sending {0}… {1}%': 'Wysyłam {0}… {1}%',
   'Ready. The gift is online, sealed, and this link opens it.':
-    'Gotowe. Zapieczętowany prezent jest w sieci, a ten link go otwiera.',
+    'Gotowe. Zaszyfrowany prezent jest w sieci, a ten link go otwiera.',
   'This gift is online until {0}. Then it is deleted and the link stops working.':
     'Ten prezent jest w sieci do {0}. Potem zostanie usunięty, a link przestanie działać.',
   'Take the gift back': 'Wycofaj prezent',
@@ -1337,18 +1395,18 @@ export default {
   'Hide something digital behind small games. You get a link or a file to send. Nothing leaves this page before you press “Make the link”.':
     'Schowaj coś cyfrowego za małymi grami. Dostaniesz link albo plik do wysłania. Nic nie opuszcza tej strony, dopóki nie klikniesz „Zrób link”.',
   'Send a link, and they start playing right away, or send a file they open on the start page. A small gift is in the link itself. One with songs, pictures or files is sealed first and kept online until 90 days after it can be opened. After a change, make the link again: the points they already have stay.':
-    'Wyślij link, a ta osoba od razu zacznie grać, albo plik, który otworzy na stronie startowej. Mały prezent mieści się w samym linku. Prezent z piosenkami, obrazkami lub plikami zostaje najpierw zapieczętowany i leży w sieci do 90 dni po tym, jak można go otworzyć. Po zmianie zrób link jeszcze raz. Zdobyte punkty zostają.',
+    'Wyślij link, a ta osoba od razu zacznie grać, albo plik, który otworzy na stronie startowej. Mały prezent mieści się w samym linku. Prezent z piosenkami, obrazkami lub plikami zostaje najpierw zaszyfrowany i leży w sieci do 90 dni po tym, jak można go otworzyć. Po zmianie zrób link jeszcze raz. Zdobyte punkty zostają.',
   'Press Try it and play a round yourself. Then make a link, or a file they open on the start page, under Open a gift. Files, pictures and songs don’t fit into a link, so such a gift is sealed and kept online until 90 days after it can be opened. A short link comes with a QR code that you can print on a card. If you want to know when the gift is opened, tick that here: they are told, and they can write back. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well. If many people should get the same gift, write a list of names: everybody gets a link of their own, and if you like, a key of their own.':
-    'Naciśnij „Wypróbuj” i zagraj rundę na próbę. Potem zrób link albo plik, który otwiera się na stronie startowej pod „Otwórz prezent”. Pliki, obrazki i piosenki nie mieszczą się w linku, więc taki prezent zostaje zapieczętowany i leży w sieci do 90 dni po tym, jak można go otworzyć. Przy krótkim linku jest kod QR, który możesz wydrukować na kartce. Jeśli chcesz wiedzieć, kiedy prezent zostanie otwarty, zaznacz to tutaj. Osoba obdarowana dowie się o tym i będzie mogła odpisać. Hasło wyślij osobno. Zapisz też swoją kopię, bo tylko dzięki niej zmienisz prezent na innym komputerze. Kopia też może mieć hasło. Jeśli ten sam prezent ma dostać wiele osób, wpisz listę imion: każdy dostanie własny link, a jeśli chcesz, także własny klucz.',
+    'Naciśnij „Wypróbuj” i zagraj rundę na próbę. Potem zrób link albo plik, który otwiera się na stronie startowej pod „Otwórz prezent”. Pliki, obrazki i piosenki nie mieszczą się w linku, więc taki prezent zostaje zaszyfrowany i leży w sieci do 90 dni po tym, jak można go otworzyć. Przy krótkim linku jest kod QR, który możesz wydrukować na kartce. Jeśli chcesz wiedzieć, kiedy prezent zostanie otwarty, zaznacz to tutaj. Osoba obdarowana dowie się o tym i będzie mogła odpisać. Hasło wyślij osobno. Zapisz też swoją kopię, bo tylko dzięki niej zmienisz prezent na innym komputerze. Kopia też może mieć hasło. Jeśli ten sam prezent ma dostać wiele osób, wpisz listę imion: każdy dostanie własny link, a jeśli chcesz, także własny klucz.',
   'Everything stays in this browser until you make the link. What goes online is sealed, and only the link opens it. Whoever has the link or the file and the password can open the gift. Every change can be undone with Ctrl+Z or the arrows at the top. The questions and answers in the games follow the language of the gift, and you can pick another one in the step Questions and music.':
-    'Wszystko zostaje w tej przeglądarce, dopóki nie zrobisz linku. Do sieci trafia tylko zapieczętowany prezent, a otwiera go sam link. Prezent otworzy każdy, kto ma link lub plik, a jeśli ustawisz hasło, musi znać także hasło. Każdą zmianę cofniesz przez Ctrl+Z albo strzałkami na górze. Pytania i odpowiedzi w grach są w języku prezentu, a inny wybierzesz w kroku „Pytania i muzyka”.',
+    'Wszystko zostaje w tej przeglądarce, dopóki nie zrobisz linku. Do sieci trafia tylko zaszyfrowany prezent, a otwiera go sam link. Prezent otworzy każdy, kto ma link lub plik, a jeśli ustawisz hasło, musi znać także hasło. Każdą zmianę cofniesz przez Ctrl+Z albo strzałkami na górze. Pytania i odpowiedzi w grach są w języku prezentu, a inny wybierzesz w kroku „Pytania i muzyka”.',
   // Version 0.5
   Close: 'Zamknij',
   'Title | other title = speed | notes': 'Tytuł | inny tytuł = tempo | nuty',
   'Open the song in another tab': 'Otwórz piosenkę w innej karcie',
   'Any player will do. Stop it just before the part you want.':
     'Może być dowolny odtwarzacz. Zatrzymaj ją tuż przed fragmentem, który chcesz.',
-  'Press Start here and pick that tab': 'Kliknij tutaj Start i wskaż tę kartę',
+  'Press “Start recording” and pick that tab': 'Kliknij „Zacznij nagrywać” i wskaż tę kartę',
   'Your browser asks what to share. Choose the tab with the song and leave “Also share tab audio” on.':
     'Przeglądarka zapyta, co udostępnić. Wybierz kartę z piosenką i zostaw włączone udostępnianie dźwięku z karty.',
   'Press play': 'Puść piosenkę',
@@ -1435,9 +1493,9 @@ export default {
   '{0} of {1} boxes stand.': 'Stojące pudełka: {0} z {1}.',
   'It fell off.': 'Spadło.',
   'Exactly on top!': 'Idealnie na środku!',
-  'Mini crossword': 'Mini krzyżówka',
+  'Mini crossword': 'Minikrzyżówka',
   'Seven words that cross each other.': 'Siedem haseł, które się krzyżują.',
-  'Mini golf': 'Mini golf',
+  'Mini golf': 'Minigolf',
   'Five holes, as few strokes as you can.': 'Pięć dołków w jak najmniej uderzeń.',
   'Pick a square or a clue and type the word. Tap a square again to switch between across and down.':
     'Wybierz pole albo podpowiedź i wpisz hasło. Ponowne dotknięcie pola zmienia kierunek: poziomo albo pionowo.',
@@ -1763,7 +1821,7 @@ export default {
   'Another colour': 'Inny kolor',
   'Your own background': 'Własne tło',
   'A photo in place of the landscape, darkened just enough to keep the texts readable. A gift with a photo is kept online, sealed.':
-    'Zdjęcie zamiast krajobrazu, przygaszone tylko tyle, żeby dało się czytać teksty. Prezent ze zdjęciem leży w sieci, zapieczętowany.',
+    'Zdjęcie zamiast krajobrazu, przygaszone tylko tyle, żeby dało się czytać teksty. Prezent ze zdjęciem leży w sieci, zaszyfrowany.',
   'Your background': 'Twoje tło',
   'Choose another photo': 'Wybierz inne zdjęcie',
   'Choose a photo': 'Wybierz zdjęcie',
@@ -1799,6 +1857,7 @@ export default {
   'Save the list as a file': 'Zapisz listę do pliku',
   'Link for {0}': 'Link dla: {0}',
   'Size of the text': 'Wielkość tekstu',
+  'Normal text': 'Zwykły',
   Larger: 'Większy',
   Largest: 'Największy',
   'One gift for many people': 'Jeden prezent dla wielu osób',

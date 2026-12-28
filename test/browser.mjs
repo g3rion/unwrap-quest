@@ -103,14 +103,15 @@ for (const g of ['Deep dive', 'Name that tune', 'Four groups', 'Flag peek', 'Sec
 assert.deepEqual(await need(), [1900]);
 step('recommended points follow the games');
 await at(4);
+await p.getByLabel('Link and password').check();
 await p.getByLabel('Password to open it').fill('sesame street');
 await p.getByLabel(/^Opening date/).fill('2030-05-01T18:00');
 await at(5);
 await b('Make the link').click();
-await p.getByText('Tell them the password').waitFor();
+await p.getByText('Tell them the password some other way than the link.').filter({ visible: true }).waitFor();
 const locked = await linkOf();
 await at(4);
-await p.getByLabel('Password to open it').fill('');
+await p.getByLabel('Just the link').check();
 await p.getByLabel(/^Opening date/).fill('');
 await at(0);
 await b('Add a reward').click();
@@ -193,7 +194,7 @@ if (/^(firefox|webkit)$/.test(process.env.BROWSER)) {
   await p.locator('.studio').getByRole('button', { name: 'Close' }).click();
 } else {
   await p.locator('.studio').getByLabel('Song title').fill('Third Song');
-  await b('Start').click();
+  await b('Start recording').click();
   await p.getByText(/Recording, 1[0-6]s left/).waitFor();
   await b('Stop').click();
   await p.getByText('Recorded “Third Song”').waitFor();

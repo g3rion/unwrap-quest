@@ -1,6 +1,6 @@
 # Unwrap Quest: instrukcja po polsku
 
-Prezent ukryty za mini-grami. Strona startowa ma dwie drogi:
+Prezent ukryty za minigrami. Strona startowa ma dwie drogi:
 
 - **Kreator** dla osoby, która robi prezent: nagrody, wygląd, gry, pytania i muzyka, zabezpieczenia, wysyłka.
 - **Gra** dla osoby obdarowanej: otwiera link lub plik, zbiera punkty i otwiera nagrody. Link prowadzi od razu do prezentu.
@@ -16,15 +16,26 @@ Prezent powstaje w Twojej przeglądarce. Mały nie trafia na żaden serwer, a du
 
 1. Odpowiedz na cztery pytania: co dajesz, komu, jak ma wyglądać i ile ma trwać granie. Kliknij **Prezent gotowy**. Jeśli wolisz przejść przez wszystkie kroki, wybierz **Ustawię wszystko po swojemu**. Całość sprawdzisz przyciskiem **Wypróbuj**. Na górze czekają trzy gotowe prezenty: klucz do gry, wyjazd z kuponem i list z obrazkiem. Możesz w nie zagrać, zanim cokolwiek wpiszesz, a potem wybrać **Zrób podobny**.
 2. Wybierz sposób wysłania:
-   - **Zrób link.** Mały prezent mieści się cały w linku. Prezent z muzyką, obrazkami lub plikami, do 25 MB, zostaje zapieczętowany w Twojej przeglądarce i sam trafia do sieci. Leży tam do 90 dni po tym, jak można go otworzyć. Wcześniej możesz go wycofać.
+   - **Zrób link.** Mały prezent mieści się cały w linku. Prezent z muzyką, obrazkami lub plikami, do 25 MB, zostaje zaszyfrowany w Twojej przeglądarce i sam trafia do sieci. Leży tam do 90 dni po tym, jak można go otworzyć. Wcześniej możesz go wycofać.
    - **Skróć link.** Mały prezent też możesz umieścić w sieci. Link robi się krótki, a obok pojawia się kod QR, który zapiszesz jako obrazek albo wydrukujesz na kartce.
    - **Zrób plik.** Dostajesz plik `.gift`, który wysyłasz tej osobie. Otwiera go na stronie startowej pod **Otwórz prezent**. Niczego nie wgrywasz.
-3. Ustaw hasło, jeśli chcesz, i wyślij je osobno. Bez hasła prezent otworzy każdy, kto ma link lub plik.
+3. Bez zabezpieczenia prezent otworzy każdy, kto ma link lub plik. W kroku **Zabezpieczenia** wybierasz, czy wystarczy link, czy trzeba znać coś jeszcze (więcej niżej).
 4. Kliknij **Zapisz moją kopię**. Dzięki niej poprawisz prezent na innym komputerze. Kopia też może mieć hasło.
 
 Jeśli zaznaczysz **Daj mi znać o otwarciu i pozwól odpisać**, w ostatnim kroku zobaczysz, kiedy prezent został otwarty, i przeczytasz odpowiedź. Osoba obdarowana dowie się, że to widzisz.
 
 Po poprawce zrób link lub plik jeszcze raz. Zdobyte punkty zostają.
+
+## Gdy link trafi w niepowołane ręce
+
+W kroku **Zabezpieczenia** wybierasz, co otwiera prezent:
+
+- **Sam link.** Najwygodniej, ale kto przejmie link po drodze, ten otworzy prezent.
+- **Link i hasło.** Hasło zamyka też plik. Podaj je inną drogą niż link. Kreator podpowie Ci mocne.
+- **Link i pytanie.** Strona najpierw pyta o coś, co wie tylko ta osoba. Wielkie litery, polskie znaki i odstępy nie mają znaczenia.
+- **Link i PIN.** Od czterech do ośmiu cyfr, które podasz na przykład przez telefon.
+
+Przy pytaniu i PIN-ie prezent leży w schowku w sieci, a schowek nie wyda go bez dobrej odpowiedzi. Po dziesięciu błędach prezent się blokuje. W kroku **Wysyłka** widzisz, ile było błędnych odpowiedzi, i możesz dać kolejne próby. Błędy, których ta osoba nie popełniła, znaczą, że link ma ktoś jeszcze. Wtedy najlepiej wycofaj prezent.
 
 ## Rodzaje nagród
 

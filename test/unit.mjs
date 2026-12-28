@@ -34,6 +34,7 @@ import {
   readDraft,
   toGift,
   restored,
+  guardOf,
   forChild,
 } from '../src/creator/draft.js';
 import { tr, setLang } from '../src/shared/i18n.js';
@@ -57,6 +58,7 @@ import { STAGES, gone } from '../src/player/glass.js';
 import { read, simpler, fix, follow, cmd } from '../src/player/match.js';
 import store, { idOf } from '../store/worker.js';
 import { shelfFor } from './shelf.mjs';
+import { same, markOf, proofOf } from '../src/shared/guard.js';
 import { sealText, openText, strongWord } from '../src/shared/seal.js';
 import { squeeze, unsqueeze } from '../src/shared/bytes.js';
 import { calendar } from '../src/shared/calendar.js';
@@ -321,7 +323,7 @@ assert.ok(!read('northern Ireland', ['Ireland'], [], false).ok);
   // The way back: opened once, a sealed answer, and only the giver can read them
   const back = (method, part, body, headers) => ask(method, body, headers, `/${id}/${part}`);
   const told = async () => (await back('GET', 'news')).json();
-  assert.deepEqual(await told(), { open: 0, thanks: '' });
+  assert.deepEqual(await told(), { open: 0, thanks: '', wrong: 0 });
   assert.equal((await back('POST', 'open')).status, 200);
   const { open } = await told();
   assert.ok(Math.abs(open - now) < 5);
@@ -363,6 +365,52 @@ assert.ok(!read('northern Ireland', ['Ireland'], [], false).ok);
   assert.ok(!env.SHELF.open('all').storage.data.has(id));
   await assert.rejects(openHash(`#c=${id}.${key}`, load), (e) => e.stored && e.missing === id);
   assert.equal((await ask('OPTIONS')).headers.get('access-control-allow-origin'), env.SITES);
+  // A question first. The store gives nothing away without the right answer, and after ten wrong ones not even then.
+  {
+    const word = same('Żółta Łódź 12'),
+      guard = { 'x-mark': await markOf(key, word), 'x-ask': await sealText(key, '{"q":"Which boat?","pin":0}') },
+      locked = await toFile(gift, key, word),
+      read = async (url, headers) => {
+        const r = await store.fetch(new Request(url, { headers }), env);
+        if (!r.ok) throw Object.assign(Error(String(r.status)), { body: await r.text() });
+        return r.text();
+      },
+      link = `#c=${id}.${key}`,
+      seen = [],
+      says = (...words) => {
+        seen.length = 0;
+        return async (wrong, about) => (seen.push([wrong, about.q, about.left]), words.shift());
+      };
+    assert.equal(word, 'zoltalodz12');
+    assert.equal((await ask('PUT', locked, { ...guard, 'x-ask': 'Which boat?' })).status, 415, 'the store reads it');
+    assert.equal((await (await ask('PUT', locked, guard)).json()).guard, true);
+    assert.ok(!shelf.texts().some((t) => t.includes('boat') || t.includes(word)), 'the store knows the question');
+    const first = await ask('GET');
+    assert.equal(first.status, 401);
+    assert.ok(!(await first.text()).includes('keyhunt'), 'the gift got out');
+    assert.equal((await told()).wrong, 0, 'only looking is not a try');
+    assert.equal((await openHash(link, read, says('red', 'żółta łódź  12'))).rewards[0].text, 'SECRET-KEY');
+    assert.deepEqual(seen, [
+      [false, 'Which boat?', 10],
+      [true, 'Which boat?', 9],
+    ]);
+    assert.equal((await told()).wrong, 1);
+    // Many guesses at the same moment count one by one.
+    const many = await Promise.all(Array.from({ length: 30 }, () => ask('GET', null, { 'x-proof': 'guess' })));
+    assert.equal(many.filter((r) => r.status === 401).length, 8);
+    assert.equal((await told()).wrong, 10);
+    await assert.rejects(openHash(link, read, says('żółta łódź 12')), /has locked itself/);
+    const proof = { 'x-proof': await proofOf(key, word) };
+    assert.equal((await ask('GET', null, proof)).status, 423);
+    assert.equal((await ask('POST', null, { 'x-pen': newKey() }, `/${id}/again`)).status, 403);
+    assert.equal((await ask('POST', null, {}, `/${id}/again`)).status, 200);
+    assert.equal((await ask('GET', null, proof)).status, 200);
+    // Somebody with a wrong key can't even read the question.
+    await assert.rejects(openHash(`#c=${id}.${newKey()}`, read, says('x')), /don’t fit together/);
+    // Sent again without a question
+    await ask('PUT', text);
+    assert.equal((await ask('GET')).status, 200);
+  }
   // On its last day a gift deletes itself.
   await ask('PUT', text);
   assert.equal(Math.round((env.GIFT.open(id).storage.at / 1000 - now) / 86400), 90);
@@ -829,10 +877,29 @@ assert.equal(state.resting('wordle'), 0);
   assert.match(at()[what], /whole address/);
   st.rewards[0].url = 'https://example.com';
   assert.deepEqual(at(), {});
+  st.door = 'password';
   st.password = 'abc';
   assert.match(at().password, /at least six/);
   st.password = 'abcd';
   assert.equal(at().password, 'At least 6 characters, 2 more.');
+  st.password = '';
+  assert.match(at().password, /no password yet/);
+  st.door = 'ask';
+  assert.deepEqual(Object.keys(at()), ['question', 'answer']);
+  Object.assign(st, { question: 'What is our dog Rex called?', answer: ' REX ' });
+  assert.match(at().answer, /gives the answer away/);
+  st.question = 'What is our dog called?';
+  assert.deepEqual(at(), {});
+  assert.equal(guardOf(st).word, 'rex');
+  st.door = 'pin';
+  st.pin = '123';
+  assert.equal(at().pin, 'At least 4 characters, one more.');
+  st.pin = '1234';
+  assert.deepEqual(at(), {});
+  assert.equal(guardOf(st).pin, 4);
+  assert.equal(restored({ rewards: [], password: 'abcdef' }).door, 'password', 'older drafts keep their password');
+  assert.equal(restored({ rewards: [], password: '' }).door, '');
+  st.door = 'password';
   st.password = 'abcdef';
   st.packs = { emoji: 'one line' };
   assert.deepEqual(Object.keys(at()), ['pack-emoji']);

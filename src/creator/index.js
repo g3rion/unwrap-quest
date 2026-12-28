@@ -11,8 +11,7 @@ import { THEMES, setTheme, behind, paint } from '../shared/theme.js';
 import { sizeBtn } from '../shared/size.js';
 import { listsIn, ready as load, TOPICS, SUBS } from '../shared/content.js';
 import { manual, GIVER } from '../shared/manual.js';
-import { strongWord } from '../shared/seal.js';
-import { STORE, sendUp, takeBack, news as newsOf } from '../shared/online.js';
+import { STORE, sendUp, takeBack, again, news as newsOf } from '../shared/online.js';
 import { get, put, del, keys } from '../shared/store.js';
 import { toHash, toFile, newKey, lockCopy } from '../shared/gift.js';
 import * as gifts from './gifts.js';
@@ -22,6 +21,8 @@ import { drop, forget } from './undo.js';
 import { history } from './history.js';
 import { MOST, newPerson, fromList, givable, theirs, giftOf, twice } from './people.js';
 import { field, bind, check, tile, chooser } from './form.js';
+import { door } from './door.js';
+import { TRIES } from '../shared/guard.js';
 import {
   fresh,
   newReward,
@@ -40,6 +41,8 @@ import {
   restored,
   forChild,
   PASSWORD,
+  wordOf,
+  guardOf,
 } from './draft.js';
 import { watch, held, unfold, toggle, trade, empty, refit, tell } from '../shared/unfold.js';
 import { dialog, sure } from '../shared/dialog.js';
@@ -667,10 +670,11 @@ async function toAll(out, status) {
     }
   });
   out.replaceChildren();
+  const guard = guardOf(st);
   const wait = (ms) => new Promise((f) => setTimeout(f, ms));
   for (const [i, [p, gift]] of all.entries()) {
     say(tr`Making link ${i + 1} of ${all.length}…`);
-    const hash = isBig(gift) ? '' : await toHash(gift, st.password.trim());
+    const hash = isBig(gift) || guard ? '' : await toHash(gift, wordOf(st));
     if (hash && hash.length <= LONGEST && !st.tell) {
       made.push([p, hash]);
       continue;
@@ -679,10 +683,16 @@ async function toAll(out, status) {
       throw Error(
         tr('These gifts are too big for a link, and from here they can’t go online. Use the published page.'),
       );
-    const text = await toFile(gift, p.key, st.password.trim());
+    const text = await toFile(gift, p.key, wordOf(st));
     for (let k = 0; ; k++)
       try {
-        const sent = await sendUp(text, p.pen, st.openAt && +new Date(st.openAt), () => {});
+        const sent = await sendUp(
+          text,
+          p.pen,
+          st.openAt && +new Date(st.openAt),
+          () => {},
+          guard && { ...guard, key: p.key },
+        );
         st.sent[p.id] = sent.until;
         made.push([p, `#c=${sent.id}.${p.key}`]);
         break;
@@ -740,20 +750,24 @@ async function toAll(out, status) {
         h('span'),
         h('span'),
         h('div', { className: 'row' }, inp, b),
-        st.tell ? status(p) : '',
+        st.tell || guard ? status(p) : '',
       );
     }),
   );
-  if (st.tell)
+  if (st.tell || guard)
     for (const [p] of lines)
       newsOf(p.pen, p.key).then(
-        ({ open, thanks }) => {
+        ({ open, thanks, wrong }) => {
           const e = out.querySelector(`[data-of="${CSS.escape(p.id)}"]`);
           if (e)
             e.textContent =
-              (open
-                ? tr`✓ Opened on ${new Date(open).toLocaleString(getLang(), { dateStyle: 'long', timeStyle: 'short' })}`
-                : tr('Not opened yet.')) + (thanks ? ` “${thanks}”` : '');
+              (!st.tell
+                ? ''
+                : open
+                  ? tr`✓ Opened on ${new Date(open).toLocaleString(getLang(), { dateStyle: 'long', timeStyle: 'short' })}`
+                  : tr('Not opened yet.')) +
+              (thanks ? ` “${thanks}”` : '') +
+              (guard ? ' ' + wrongOf(wrong) : '');
         },
         () => {},
       );
@@ -1302,9 +1316,11 @@ async function run(b, f) {
 const LONGEST = 8000;
 // The whole gift as one file. They open it on the start page, under Open a gift.
 async function asFile() {
+  if (guardOf(st))
+    throw Error(tr('A file can’t count wrong answers. Send the link, or choose a password in the step Safety.'));
   const gift = toGift(st),
     file = fileName(st.title) + '.gift',
-    text = await toFile(gift, newKey(), st.password.trim(), true);
+    text = await toFile(gift, newKey(), wordOf(st), true);
   save(file, text, 'application/octet-stream');
   empty(document.getElementById('link'));
   st.sentAt = st.openAt;
@@ -1318,6 +1334,11 @@ async function asFile() {
 // the site can put it there and get a link.
 function tooBig(box, why = '') {
   say(why, 'bad');
+  if (guardOf(st))
+    return say(
+      `${why} ${tr('A question or a PIN needs the online store. You can also choose a password in the step Safety.')}`.trim(),
+      'bad',
+    );
   box.replaceChildren(
     h(
       'div',
@@ -1362,19 +1383,38 @@ const online = () =>
         ),
       ]
     : [];
+// How many wrong answers there were. If they aren't theirs, somebody else has the link.
+const wrongOf = (n) =>
+  !n
+    ? tr('No wrong answers so far.')
+    : n >= TRIES
+      ? tr('Locked after ten wrong answers. If they weren’t theirs, somebody else has the link.')
+      : tr`Wrong answers so far: ${n}. If they weren’t theirs, somebody else has the link.`;
 // What came back from the person who got the gift
 function heard() {
-  const box = h('div', { className: 'heard' });
+  const box = h('div', { className: 'heard' }),
+    guard = guardOf(st);
   const look = async () => {
     try {
-      const { open, thanks } = await newsOf(st.pen, st.key);
+      const { open, thanks, wrong } = await newsOf(st.pen, st.key);
       box.replaceChildren(
-        h('p', {
-          className: open ? 'ok' : 'mut',
-          textContent: open
-            ? tr`✓ Opened on ${new Date(open).toLocaleString(getLang(), { dateStyle: 'long', timeStyle: 'short' })}`
-            : tr('Not opened yet.'),
-        }),
+        guard ? h('p', { className: wrong ? 'warn' : 'mut', textContent: wrongOf(wrong) }) : '',
+        guard && wrong >= TRIES
+          ? btn(tr('Let them try again'), (e) =>
+              run(e.target, async () => {
+                await again(st.pen);
+                await look();
+              }),
+            )
+          : '',
+        !st.tell
+          ? ''
+          : h('p', {
+              className: open ? 'ok' : 'mut',
+              textContent: open
+                ? tr`✓ Opened on ${new Date(open).toLocaleString(getLang(), { dateStyle: 'long', timeStyle: 'short' })}`
+                : tr('Not opened yet.'),
+            }),
         thanks ? h('blockquote', { textContent: thanks }) : '',
         btn(tr('Look again'), (e) => run(e.target, look), { className: 'quiet' }),
       );
@@ -1382,7 +1422,7 @@ function heard() {
       box.replaceChildren(h('p', { className: 'mut small', textContent: e.message }));
     }
   };
-  if (STORE && st.tell && st.online > Date.now()) look();
+  if (STORE && (st.tell || guard) && st.online > Date.now()) look();
   return box;
 }
 const isBig = (gift) =>
@@ -1393,20 +1433,25 @@ const isBig = (gift) =>
   gift.rewards.some((r) => r.type === 'file' || r.type === 'voice');
 // `tiny` puts a gift online that would also fit into the link, so that the link gets short.
 async function deliver(own, tiny = st.tell) {
+  const guard = guardOf(st);
   const gift = toGift(st),
     box = document.getElementById('link'),
     web = /^https?:$/.test(location.protocol);
   box.replaceChildren();
-  let hash = isBig(gift) ? '' : await toHash(gift, st.password.trim()),
+  let hash = isBig(gift) || guard ? '' : await toHash(gift, wordOf(st)),
     file = '';
   const small = hash;
   const big = !hash || hash.length > LONGEST || (tiny && STORE && web);
   if (big && !own) {
     if (!STORE || !web) return tooBig(box);
     try {
-      const text = await toFile(gift, st.key, st.password.trim()),
-        sent = await sendUp(text, st.pen, st.openAt && +new Date(st.openAt), (part) =>
-          say(tr`Sending ${size(text.length)}… ${Math.round(part * 100)}%`),
+      const text = await toFile(gift, st.key, wordOf(st)),
+        sent = await sendUp(
+          text,
+          st.pen,
+          st.openAt && +new Date(st.openAt),
+          (part) => say(tr`Sending ${size(text.length)}… ${Math.round(part * 100)}%`),
+          guard,
         );
       hash = `#c=${sent.id}.${st.key}`;
       st.online = sent.until;
@@ -1425,7 +1470,7 @@ async function deliver(own, tiny = st.tell) {
     say(tr('Ready. The gift is online, sealed, and this link opens it.'), 'ok');
   } else if (big) {
     const name = `${fileName(st.title)}-${st.id.replace(/\W/g, '').slice(0, 5)}`,
-      text = await toFile(gift, st.key, st.password.trim());
+      text = await toFile(gift, st.key, wordOf(st));
     file = name + '.keyhunt';
     hash = `#f=${name}.${st.key}`;
     save(file, text, 'application/octet-stream');
@@ -1487,9 +1532,13 @@ async function deliver(own, tiny = st.tell) {
       tr`The link has ${url.length} characters. Some chats cut messages at 2000, so send it by e-mail or shorten your texts.`,
     );
   notes.push(
-    st.password.trim()
+    st.door === 'password'
       ? tr('Tell them the password some other way than the link.')
-      : tr('Anyone with the link can open the gift, so send it only to them.'),
+      : st.door === 'pin'
+        ? tr('Tell them the PIN some other way than the link.')
+        : guard
+          ? tr('Before anything else the page asks your question.')
+          : tr('Anyone with the link can open the gift, so send it only to them.'),
   );
   box.append(
     h('p', {
@@ -1592,7 +1641,6 @@ function render() {
   setLang(st.lang);
   document.title = tr('Make a gift') + ' · Unwrap Quest';
   const y = scrollY,
-    password = bind(st, 'password', touch, { autocomplete: 'off', spellcheck: false }),
     load = h('input', {
       type: 'file',
       accept: '.json',
@@ -1816,36 +1864,22 @@ function render() {
     ),
     section(
       4,
-      tr('Lock'),
+      tr('What opens the gift'),
+      tr('Here you choose whether the link is enough, or they also need to know something.'),
+      door(st, touch, render),
+    ),
+    section(
+      4,
+      tr('Opening date'),
       tr(
-        'Both are optional. The password is real protection. The date is for a surprise you send early: until that day and time they only see a countdown and can’t play, then the games open by themselves. It goes by the clock on their device.',
+        'For a surprise you send early: until that day and time they only see a countdown and can’t play, then the games open by themselves. It goes by the clock on their device.',
       ),
-      h(
-        'div',
-        { className: 'two' },
-        spot(
-          'password',
-          h(
-            'div',
-            {},
-            field(tr('Password to open it'), tr('six characters or more'), password),
-            btn(
-              tr('Suggest a password'),
-              () => {
-                password.value = strongWord();
-                password.dispatchEvent(new Event('input', { bubbles: true }));
-              },
-              { className: 'quiet', style: 'margin-top:8px' },
-            ),
-          ),
-        ),
-        spot(
-          'openAt',
-          field(
-            tr('Opening date'),
-            tr('leave it empty and they can play at once'),
-            bind(st, 'openAt', touch, { type: 'datetime-local' }),
-          ),
+      spot(
+        'openAt',
+        field(
+          tr('Opening date'),
+          tr('leave it empty and they can play at once'),
+          bind(st, 'openAt', touch, { type: 'datetime-local' }),
         ),
       ),
       field(
@@ -1960,7 +1994,7 @@ function render() {
         field(
           tr('Size of the text'),
           tr('they can switch it'),
-          choose(st, 'text', { 0: tr('Normal'), 1: tr('Larger'), 2: tr('Largest') }, Number),
+          choose(st, 'text', { 0: tr('Normal text'), 1: tr('Larger'), 2: tr('Largest') }, Number),
         ),
       ),
       check(
@@ -2124,11 +2158,14 @@ function show() {
     b.classList.toggle('on', i === step);
     b.setAttribute('aria-current', i === step ? 'step' : 'false');
   });
-  document.getElementById('locked').textContent = st.password.trim()
-    ? tr('The link and the file are locked with your password. Send it some other way.')
-    : tr(
-        'Without a password, so anybody who gets hold of the link or the file can open the gift. You can set one in the step Safety.',
-      );
+  document.getElementById('locked').textContent = {
+    password: tr('The link and the file are locked with your password. Send it some other way.'),
+    ask: tr('The link asks your question first. After ten wrong answers the gift locks itself.'),
+    pin: tr('The link asks for your PIN first. Send it some other way. After ten wrong tries the gift locks itself.'),
+    '': tr(
+      'Anybody who gets hold of the link or the file can open the gift. In the step Safety you can add a password, a question or a PIN.',
+    ),
+  }[st.door];
   document.getElementById('prev').hidden = !step;
   document.getElementById('next').hidden = step === STEPS.length - 1;
 }

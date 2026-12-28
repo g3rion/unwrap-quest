@@ -11,6 +11,7 @@ export const ICON = {
   star: '<path d="M32 6l7.7 16.6 18.1 2.2-13.4 12.4 3.5 18L32 46.3 16.1 55.2l3.5-18L6.2 24.8l18.1-2.2z"/>',
   look: '<path d="M32 7C17 7 6 18 6 32s11 25 24 25c5 0 7-3 6-7-2-5 1-9 6-9h7c6 0 9-4 9-10C58 17 47 7 32 7z"/><g class="dots"><circle cx="18" cy="30" r="4"/><circle cx="26" cy="19" r="4"/><circle cx="39" cy="18" r="4"/><circle cx="48" cy="27" r="4"/></g>',
   note: '<path d="M24 12l30-6v36a8.5 7 0 1 1-6-6.7V19l-18 3.6V48a8.5 7 0 1 1-6-6.7z"/>',
+  pin: '<rect x="9" y="5" width="46" height="54" rx="8"/><g class="dots"><circle cx="21" cy="18" r="4"/><circle cx="32" cy="18" r="4"/><circle cx="43" cy="18" r="4"/><circle cx="21" cy="31" r="4"/><circle cx="32" cy="31" r="4"/><circle cx="43" cy="31" r="4"/><circle cx="32" cy="45" r="4"/></g>',
   lock: '<path d="M18 28v-7a14 14 0 0 1 28 0v7h-7v-7a7 7 0 0 0-14 0v7z"/><rect x="11" y="27" width="42" height="30" rx="6"/><g class="dots"><circle cx="32" cy="39" r="4.5"/><path d="M30 41h4l2 9h-8z"/></g>',
   date: '<path d="M14 11h36a6 6 0 0 1 6 6v34a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V17a6 6 0 0 1 6-6z"/><rect x="17" y="5" width="6" height="12" rx="3"/><rect x="41" y="5" width="6" height="12" rx="3"/><path class="cut" d="M8 23h48M32 31v9l7 5"/>',
   door: '<path d="M14 6h36a3 3 0 0 1 3 3v49H11V9a3 3 0 0 1 3-3z"/><path class="dots" d="M18 13h28v45H18z"/><path d="M18 13l20 7v43l-20-5z"/><circle class="dots" cx="33" cy="40" r="2.5"/>',

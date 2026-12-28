@@ -234,6 +234,7 @@ async function mistakes() {
   const said = (t) => p.locator('.flaw', { hasText: t }).filter({ visible: true }).waitFor(),
     red = () => p.locator('.steps button').evaluateAll((l) => l.map((e) => +e.classList.contains('bad')).join(''));
   await at(4);
+  await p.getByLabel('Link and password').check();
   const word = p.getByLabel('Password to open it');
   await word.pressSequentially('abc');
   await p.waitForTimeout(500);

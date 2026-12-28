@@ -226,13 +226,13 @@ export function songs(st, touch) {
       ? [
           [tr('Open the song in another tab'), tr('Any player will do. Stop it just before the part you want.')],
           [
-            tr('Press Start here and pick that tab'),
+            tr('Press “Start recording” and pick that tab'),
             tr('Your browser asks what to share. Choose the tab with the song and leave “Also share tab audio” on.'),
           ],
           [tr('Press play'), tr('Recording starts with the first sound and stops by itself after 20 seconds.')],
         ]
       : [];
-    const go = btn(tr('Start'), () => listenIn(song, title.value.trim()), { className: 'main' });
+    const go = btn(tr('Start recording'), () => listenIn(song, title.value.trim()), { className: 'main' });
     studio.replaceChildren(
       h('h3', { textContent: tr('Record a song from a tab') }),
       steps.length

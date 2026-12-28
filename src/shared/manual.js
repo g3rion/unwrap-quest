@@ -31,7 +31,11 @@ export const GIVER = [
     'You can skip this step. Name that tune needs your songs: record them from another tab or add files. Your own questions make it personal: type them into the fields, and they come up first. How well do you know me? is a game about the two of you, and your photos can become a jigsaw.',
     'note',
   ],
-  ['5. Safety: a password', 'A password locks the gift for real, in the link and in the file.', 'lock'],
+  [
+    '5. Safety: what opens the gift',
+    'Whoever has the link can open the gift. If it could fall into the wrong hands, choose something they also need: a password, a question only they can answer, or a PIN. After ten wrong answers to a question or a PIN the gift locks itself. You see the wrong answers in the step Send and can let them try again there. A password also works in a file.',
+    'lock',
+  ],
   [
     '5. Safety: an opening date',
     'You can also set an opening date, for example their birthday. Then you can send the gift early: until that moment they can’t play and only see a countdown behind a wall of glass, which breaks more and more as the time comes closer. After it the games open by themselves. See the countdown shows you every stage. Without a date they can play at once.',
