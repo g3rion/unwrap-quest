@@ -61,3 +61,5 @@ jobs:
         if: always()
       - run: node test/treats.mjs
         if: always()
+      - run: node test/memories.mjs
+        if: always()
