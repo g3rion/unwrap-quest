@@ -163,10 +163,14 @@ function plant() {
   for (let i = 0; i < n; i++) {
     const u = (i + Math.random() * 0.8) / n;
     if (clear.some(([a, b]) => u > a && u < b)) continue;
-    const front = Math.random() < 0.42;
-    // Nothing grows in front of the thing on the hill.
-    if (front && Math.abs(u - stand.u) < 0.045) continue;
-    trees.push(newTree({ u, front, s: rnd(0.7, 1.2) }));
+    const s = rnd(0.7, 1.2),
+      // How far its crown reaches to each side
+      wide = (s * (phone ? 44 : 78 * unit()) * 0.85) / W,
+      // In front of the houses nothing grows, only behind them.
+      front = Math.random() < 0.42 && !clear.some(([a, b]) => u + wide > a && u - wide < b);
+    // Nor in front of the thing on the hill.
+    if (front && Math.abs(u - stand.u) < Math.max(0.045, wide + (20 * unit()) / W)) continue;
+    trees.push(newTree({ u, front, s }));
   }
   // Those further back come first.
   trees.sort((a, b) => a.front - b.front || a.s - b.s);
@@ -394,10 +398,17 @@ export const valley = {
     for (const h of homes) this.home(h, dt, hit.home === h);
     const [ox, oy] = shift();
     x.drawImage(rows.hill.c, -70 + ox, rows.hill.top + oy, rows.hill.w, rows.hill.h);
-    this.beastly(dt);
-    this.stands(dt, !!hit.stand);
-    for (const q of trees) if (q.front) drawTree(q, this.treeAt(q));
-    for (const s of [...sprouts]) this.sprouted(s, dt);
+    // On the hill, whatever stands lower is closer and covers the rest.
+    const near = [
+      [this.spot(beast?.u ?? 0, 12 * unit())[1], () => this.beastly(dt)],
+      [this.spot(stand.u, 14)[1], () => this.stands(dt, !!hit.stand)],
+      ...sprouts.map((s) => [s.low + oy, () => this.sprouted(s, dt)]),
+    ];
+    for (const q of trees) {
+      const at = q.front && this.treeAt(q);
+      if (at) near.push([at.y + at.s * 0.2, () => drawTree(q, at)]);
+    }
+    for (const [, draw] of near.sort((a, b) => a[0] - b[0])) draw();
     air.draw(dt);
     this.wind(dt);
     if (look.fireworks && dark() && (this.show -= dt) < 0) {

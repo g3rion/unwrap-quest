@@ -15,6 +15,20 @@ The small things around a gift: a first page that says who it's from, notes on t
 - **Give something back:** the last page leads to the creator, already in the same look and with the two names the other way round.
 - **A last look before sending:** the step Send lists what they will get and see, with a way to every step. It also says what may have been forgotten, such as a signature or a try.
 
+## 0.13.1
+
+Things in the backgrounds stand in the right order: what is closer covers what is further away.
+
+### Fixed
+
+- **The sea:** the weeds no longer grow in front of the shells, the corals and the octopus. They still stand in front of the wreck.
+- **The valley:** trees, flowers, animals and presents cover each other by how close they are, and no tree stands in front of a house.
+- **The town:** the lights between the street lamps hang behind the trees on the pavement, not across them.
+- **The pond:** penguins no longer skate over the jetty, ducks and boats go around the water lilies, and the lanterns stand on the shore instead of in the water.
+- **The room and the workshop:** the string of lights hangs behind the cords of the lamps.
+- **The stars:** none of them shines through the planet.
+- **The look New home:** the two small houses stand behind the hill and no longer float on it.
+
 ## 0.13
 
 Rewards can be opened in new ways: one box out of several, or for a task instead of points. And there is a wheel of fortune.

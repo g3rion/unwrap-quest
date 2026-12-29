@@ -565,7 +565,6 @@ export const stars = {
       }
     }
     if (chain && mouse.down) this.thread();
-    this.planet(dt);
     for (const s of all) {
       if (s.wait > 0) s.wait -= dt;
       else if (!s.to) s.hold = Math.max(0, s.hold - dt * 0.62);
@@ -617,6 +616,8 @@ export const stars = {
       }
     }
     x.globalAlpha = 1;
+    // The planets are closer than any star.
+    this.planet(dt);
     this.earth(dt);
     this.visit(dt);
   },

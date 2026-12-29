@@ -23,6 +23,7 @@ import { air } from './air.js';
 let u,
   back,
   over,
+  jetty,
   mirror,
   koi,
   pads,
@@ -171,7 +172,8 @@ function paint() {
       x.fill();
       x.restore();
     }
-    // The jetty
+  });
+  jetty = layer(W, H, (x) => {
     const j = box2;
     for (const d of [0, 1]) {
       x.fillStyle = d ? lit('#a87a50') : '#00000040';
@@ -341,8 +343,8 @@ export const water = {
         ? [[0.84, 0.8]]
         : [
             [0.873, 0.62],
-            [0.045, 0.835],
-            [0.965, 0.865],
+            [0.045, 0.9],
+            [0.965, 0.89],
           ]
     ).map(([a, b], i) => ({ x: a * W, y: b * H, on: old?.[i] ? old[i].on : dark(), l: +dark(), hot: 0 }));
     paint();
@@ -541,11 +543,22 @@ export const water = {
     if (ducks) this.family(dt, hit.duck);
     for (const f of frogs) this.frog(f, dt, hit.frog === f);
     x.drawImage(over.c, 0, 0, W, H);
-    this.reeds();
-    this.gifts(dt, hit.pile);
-    for (const s of [...skaters].sort((a, b) => a.y - b.y)) this.skate(s, dt, hit.skater === s);
+    // Whatever stands lower is closer. The jetty counts from its near edge, with the present and the lamp on it.
+    const pier = box2.y + box2.h + 5 * u,
+      stands = [
+        [
+          pier,
+          () => {
+            x.drawImage(jetty.c, 0, 0, W, H);
+            this.gifts(dt, hit.pile);
+          },
+        ],
+        ...skaters.map((s) => [s.y, () => this.skate(s, dt, hit.skater === s)]),
+        ...lamps.map((l, i) => [i ? l.y : pier, () => this.lamp(l, dt, hit.lamp === l)]),
+        ...this.reeds(),
+      ];
+    for (const [, draw] of stands.sort((a, b) => a[0] - b[0])) draw();
     for (const d of dragon) this.dragonfly(d, dt, hit.dragon === d);
-    for (const l of lamps) this.lamp(l, dt, hit.lamp === l);
     for (const c of crowns) this.crown(c, dt, hit.crown === c);
     air.draw(dt);
   },
@@ -724,12 +737,23 @@ export const water = {
       f.vy = -Math.abs(f.vy) * 0.4;
     }
   },
+  // What swims goes around the pads and not across them. Moves `o` out of the way of a circle, a little at a time.
+  aside(o, px, py, r, dt) {
+    const dx = o.x - px,
+      dy = o.y - py,
+      d = Math.hypot(dx, dy) || 1;
+    if (d >= r) return;
+    const by = (r - d) * Math.min(1, dt * 7);
+    o.x += (dx / d) * by;
+    o.y += (dy / d) * by;
+  },
   pad(p, dt, hot) {
     const { x, now } = stage,
       { pad, flower } = pond();
     p.vx += (p.hx - p.x) * 0.5 * dt;
     p.vy += (p.hy - p.y) * 0.5 * dt;
     this.drift(p, dt);
+    for (const q of this.line()) this.aside(p, q.x, q.y, p.r + (q === ducks || pond().swans ? 24 : 13) * u, dt);
     p.dip = Math.max(0, p.dip - dt * 1.2);
     p.open = mix(p.open, p.bloom, Math.min(1, dt * 4));
     const c = lit(blend(pad, '#ffffff', hot ? 0.16 : 0)),
@@ -788,6 +812,8 @@ export const water = {
     f.vx += Math.sin(now * 0.3 + f.p) * 5 * dt;
     f.vy += Math.cos(now * 0.24 + f.p) * 4 * dt;
     this.drift(f, dt);
+    // Petals and leaves are light enough to lie on a pad.
+    if (kind !== 'petal' && kind !== 'leaf') for (const p of pads) this.aside(f, p.x, p.y, p.r + 15 * k, dt);
     x.save();
     x.globalAlpha = faint(f.x, f.y);
     x.translate(f.x, f.y);
@@ -860,6 +886,12 @@ export const water = {
     x.fillStyle = f.lit ? '#fff3c0' : dim('#d8d0c0');
     disc(x, 0, 0, 6 * k);
   },
+  // The duck and the young ones that swim where it swam a moment ago
+  line() {
+    if (!ducks) return [];
+    const young = Array.from({ length: ducks.n }, (_, i) => ducks.path[(pond().swans ? 15 : 11) + i * 9]);
+    return [ducks, ...young.filter(Boolean)];
+  },
   family(dt, hot) {
     const { x, W, H, now } = stage,
       d = ducks,
@@ -884,9 +916,7 @@ export const water = {
     if (!end || Math.hypot(end.x - d.x, end.y - d.y) > 4 * u) d.path.unshift({ x: d.x, y: d.y, a: d.a });
     d.path.length = Math.min(d.path.length, 90);
     if (Math.random() < dt * 1.6) ripple(d.x, d.y, 62, 0.3);
-    for (let i = d.n; i >= 0; i--) {
-      const q = i ? d.path[(swans ? 15 : 11) + (i - 1) * 9] : d;
-      if (!q) continue;
+    for (const [i, q] of [...this.line().entries()].reverse()) {
       const s = (i && !swans ? 0.52 : swans ? 1.15 : 1) * u * (hot ? 1.06 : 1);
       x.save();
       x.translate(q.x, q.y);
@@ -988,32 +1018,37 @@ export const water = {
     }
     x.restore();
   },
+  // Each reed with the line it stands on
   reeds() {
-    const { x, W, now, phone, look: l } = stage,
-      n = phone ? 8 : 22;
-    for (let i = 0; i < n; i++) {
+    const { phone, W } = stage;
+    return Array.from({ length: phone ? 8 : 22 }, (_, i) => {
       const t = i % 2 ? 0.985 - 0.012 * i * (phone ? 2 : 1) : 0.012 + 0.0095 * i * (phone ? 2.4 : 1),
-        a = t * W,
-        b = shore(t) + (14 + ((i * 7) % 11)) * u,
-        h = (72 + ((i * 29) % 46)) * u,
-        s = Math.sin(now * 0.9 + i) * 5 * u,
-        c = lit(l.white ? '#a8926a' : stage.season === 'autumn' ? '#b8924a' : blend(l.hill, '#1f5a30', 0.45));
-      x.strokeStyle = c;
-      x.lineWidth = 2.6 * u;
-      x.lineCap = 'round';
-      x.beginPath();
-      x.moveTo(a, b);
-      x.quadraticCurveTo(a, b - h * 0.6, a + s, b - h);
-      x.stroke();
-      if (i % 3) {
-        x.save();
-        x.translate(a + s * 0.95, b - h);
-        x.rotate(s * 0.02);
-        box(x, lit('#7a4c30'), -3.6 * u, -12 * u, 7.2 * u, 22 * u, 3.6 * u);
-        if (l.white) box(x, pale('#ffffff'), -3.6 * u, -13 * u, 7.2 * u, 6 * u, 3 * u);
-        x.restore();
-      } else shape(x, c, [a - 3 * u, b], [a + 3 * u, b], [a + s * 1.6 + 14 * u, b - h * 0.72]);
-    }
+        b = shore(t) + (14 + ((i * 7) % 11)) * u;
+      return [b, () => this.reed(i, t * W, b)];
+    });
+  },
+  reed(i, a, b) {
+    const { x, now, look: l } = stage,
+      tall = (72 + ((i * 29) % 46)) * u,
+      // Below the jetty they stay short, so that none stands in front of the present.
+      h = a > box2.x ? Math.min(tall, b - box2.y - box2.h - 18 * u) : tall,
+      s = Math.sin(now * 0.9 + i) * 5 * u,
+      c = lit(l.white ? '#a8926a' : stage.season === 'autumn' ? '#b8924a' : blend(l.hill, '#1f5a30', 0.45));
+    x.strokeStyle = c;
+    x.lineWidth = 2.6 * u;
+    x.lineCap = 'round';
+    x.beginPath();
+    x.moveTo(a, b);
+    x.quadraticCurveTo(a, b - h * 0.6, a + s, b - h);
+    x.stroke();
+    if (i % 3) {
+      x.save();
+      x.translate(a + s * 0.95, b - h);
+      x.rotate(s * 0.02);
+      box(x, lit('#7a4c30'), -3.6 * u, -12 * u, 7.2 * u, 22 * u, 3.6 * u);
+      if (l.white) box(x, pale('#ffffff'), -3.6 * u, -13 * u, 7.2 * u, 6 * u, 3 * u);
+      x.restore();
+    } else shape(x, c, [a - 3 * u, b], [a + 3 * u, b], [a + s * 1.6 + 14 * u, b - h * 0.72]);
   },
   gifts(dt, hot) {
     const { x, look: l, season } = stage,
