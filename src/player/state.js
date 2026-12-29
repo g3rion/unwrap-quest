@@ -113,7 +113,9 @@ export const save = (over) => {
   }
 };
 export const reset = () => {
-  S = { ...fresh(), mute: S.mute, read: S.read, guide: S.guide };
+  // A box that was chosen and a coupon that was used can't be taken back, not even by starting over.
+  const { mute, read, guide, picked, torn, spent } = S;
+  S = { ...fresh(), mute, read, guide, picked, torn, spent };
   save(true);
 };
 // The rewards that open for points, in their order. The others open for a task and stand beside.
