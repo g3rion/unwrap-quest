@@ -141,10 +141,11 @@ async function site(size, mobile) {
     await p.mouse.click(...at);
     await p.waitForTimeout(2200);
     for (let i = 0; i < 40 && !(await saved(p)); i++) {
-      const [vx, vy] = [780 + (i % 5) * 25, -640 - (i % 3) * 25],
-        from = Date.now();
+      const [vx, vy] = [780 + (i % 5) * 25, -640 - (i % 3) * 25];
       await p.mouse.move(301, 700);
       await p.mouse.down();
+      // Pressing takes a slow computer a tenth of a second, and the hand only moves after it.
+      const from = Date.now();
       for (let s = 0; s < 0.16; s = (Date.now() - from) / 1000) await p.mouse.move(301 + vx * s, 700 + vy * s);
       await p.mouse.up();
       await p.waitForTimeout(1500);
