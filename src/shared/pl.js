@@ -76,6 +76,13 @@ export default {
   'Print a card': 'Wydrukuj kartkę',
   'Save the code as a picture': 'Zapisz kod jako obrazek',
   'The long link works all the same.': 'Długi link i tak działa.',
+  'The link you made before still brings the old gift.': 'Poprzedni link nadal otwiera stary prezent.',
+  'Ready. The link is the same as before, and now it brings the changed gift.':
+    'Gotowe. Link jest ten sam co wcześniej, a teraz otwiera zmieniony prezent.',
+  'The online store can’t keep a gift that long. Choose an opening date before {0}.':
+    'Schowek w sieci nie może trzymać prezentu tak długo. Wybierz datę otwarcia przed {0}.',
+  'It will be deleted before it opens. Choose an earlier opening date in the step Safety and make the link again.':
+    'Zostanie skasowany, zanim się otworzy. W kroku „Zabezpieczenia” wybierz wcześniejszą datę otwarcia i zrób link jeszcze raz.',
   'Shorter link and QR code': 'Krótszy link i kod QR',
   'The gift goes online, sealed, and the link gets short enough for any chat and for a card to print. It stays there until 90 days after it can be opened.':
     'Prezent trafi do sieci zaszyfrowany, a link będzie dość krótki do każdego czatu i na kartkę do wydruku. Zostanie tam do 90 dni po dniu otwarcia.',
@@ -576,6 +583,8 @@ export default {
   'Polish signs are left out here: ł is l, ż is z.': 'Tu słowo jest bez polskich znaków: ł to l, ż to z.',
   'Start over': 'Zacznij od nowa',
   'Erase your points and start over?': 'Skasować punkty i zacząć od nowa?',
+  'The rewards you have won close again, and you have to win them once more. A box you chose and a coupon you used stay as they are.':
+    'Zdobyte nagrody znów się zamkną i trzeba będzie zdobyć je jeszcze raz. Wybrane pudełko i wykorzystany kupon zostają bez zmian.',
   'Turn sounds on': 'Włącz dźwięki',
   'Turn sounds off': 'Wyłącz dźwięki',
 
@@ -2290,6 +2299,8 @@ export default {
   'Try the gift': 'Wypróbuj prezent',
   Change: 'Zmień',
   'Save as a page to keep': 'Zapisz na pamiątkę',
+  'This gift won’t stay online forever. Save what you have won as a page, and it’s yours to keep.':
+    'Ten prezent nie zostanie w sieci na zawsze. Zapisz wygrane na pamiątkę, a będą Twoje na dobre.',
   'Make a gift for {0}': 'Zrób prezent dla: {0}',
   'Give something back': 'Daj coś w zamian',
   'A gift from {0}': 'Prezent od: {0}',
