@@ -1,19 +1,28 @@
+import type { Text } from './i18n.ts';
 // Polish texts. The left side is the English text from the code, see i18n.ts. Keep {0}, {1}… and spaces at the ends.
 // Where a word changes with a number, the text is a function: many(5, 'gra', 'gry', 'gier') gives 'gier'.
-const many = (n, one, few, more) =>
-  +n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : more;
-const pts = (n) => `${n} ${many(n, 'punkt', 'punkty', 'punktów')}`;
-const letters = (n) => `${n} ${many(n, 'literę', 'litery', 'liter')}`;
-const chars = (n) => `${n} ${many(n, 'znak', 'znaki', 'znaków')}`;
-const lives = (n) => `${many(n, 'Zostało', 'Zostały', 'Zostało')} ${n} ${many(n, 'życie', 'życia', 'żyć')}.`;
-const state = (s) =>
-  ({
-    flagged: 'oznaczone',
-    closed: 'zakryte',
-    empty: 'puste',
-    filled: 'zamalowane',
-    'crossed out': 'skreślone',
-  })[s] ?? (/nearby/.test(s) ? `min obok: ${parseInt(s)}` : String(s));
+// What stands in the gaps comes as a number or as text.
+type Num = number | string;
+const many = (n: Num, one: string, few: string, more: string) =>
+  +n === 1
+    ? one
+    : (n as number) % 10 >= 2 && (n as number) % 10 <= 4 && ((n as number) % 100 < 12 || (n as number) % 100 > 14)
+      ? few
+      : more;
+const pts = (n: Num) => `${n} ${many(n, 'punkt', 'punkty', 'punktów')}`;
+const letters = (n: Num) => `${n} ${many(n, 'literę', 'litery', 'liter')}`;
+const chars = (n: Num) => `${n} ${many(n, 'znak', 'znaki', 'znaków')}`;
+const lives = (n: Num) => `${many(n, 'Zostało', 'Zostały', 'Zostało')} ${n} ${many(n, 'życie', 'życia', 'żyć')}.`;
+const state = (s: string) =>
+  (
+    ({
+      flagged: 'oznaczone',
+      closed: 'zakryte',
+      empty: 'puste',
+      filled: 'zamalowane',
+      'crossed out': 'skreślone',
+    }) as Record<string, string>
+  )[s] ?? (/nearby/.test(s) ? `min obok: ${parseInt(s)}` : String(s));
 
 export default {
   // Creator
@@ -700,7 +709,7 @@ export default {
   'Everything is online.': 'Wszystko jest w sieci.',
   'The network is back up.': 'Sieć znowu działa.',
   'Tile {0}, {1}{2}': (x, y, what) =>
-    `Pole ${x}, ${y}${{ ', router': ', router', ', computer': ', komputer' }[what] || ''}`,
+    `Pole ${x}, ${y}${({ ', router': ', router', ', computer': ', komputer' } as Record<string, string>)[what] || ''}`,
   'Click tiles to turn the cables until every computer reaches the router.':
     'Klikaj pola i obracaj kable, aż każdy komputer połączy się z routerem.',
   // Decrypt
@@ -2308,4 +2317,4 @@ export default {
   'A note further along the way': 'Notatka dalej na trasie',
   'Used already': 'Już wykorzystane',
   Notes: 'Notatki',
-};
+} satisfies Record<string, Text>;

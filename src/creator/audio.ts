@@ -4,7 +4,7 @@ import { b64, un } from '../shared/bytes.ts';
 import { CLIP } from './analyze.ts';
 export const RATE = 32000;
 
-export async function mono(data) {
+export async function mono(data: ArrayBuffer) {
   const c = new AudioContext(),
     a = await c.decodeAudioData(data);
   c.close();
@@ -17,9 +17,10 @@ export async function mono(data) {
 }
 
 // One clip of a song, about 130 KB
-export const clip = (d, from) => mp3(d.subarray(Math.floor(from * RATE), Math.floor((from + CLIP) * RATE)));
+export const clip = (d: Float32Array, from: number) =>
+  mp3(d.subarray(Math.floor(from * RATE), Math.floor((from + CLIP) * RATE)));
 // As MP3, 64 kbit/s mono. Every browser can play it.
-export function mp3(x) {
+export function mp3(x: Float32Array) {
   let pk = 0.01;
   for (const v of x) pk = Math.max(pk, Math.abs(v));
   const s = Int16Array.from(x, (v) => (v / pk) * 0.9 * 32767),
@@ -35,15 +36,15 @@ export function mp3(x) {
   }
   return b64(out);
 }
-export const fromOldWav = async (wav) => clip(await mono(un(wav).buffer), 0);
+export const fromOldWav = async (wav: string) => clip(await mono(un(wav).buffer), 0);
 
 // Title and artist from an MP3's ID3v2 tag, or from a file name like "03 - Artist - Title (Official Video).mp3".
-export function nameOf(name, buf) {
+export function nameOf(name: string, buf: ArrayBuffer) {
   const b = new Uint8Array(buf),
-    tag = {};
+    tag: { TIT2?: string; TPE1?: string } = {};
   if (b[0] === 73 && b[1] === 68 && b[2] === 51 && b[3] >= 3) {
-    const big = (i) => (b[i] << 24) | (b[i + 1] << 16) | (b[i + 2] << 8) | b[i + 3],
-      sync = (i) => (b[i] << 21) | (b[i + 1] << 14) | (b[i + 2] << 7) | b[i + 3];
+    const big = (i: number) => (b[i] << 24) | (b[i + 1] << 16) | (b[i + 2] << 8) | b[i + 3],
+      sync = (i: number) => (b[i] << 21) | (b[i + 1] << 14) | (b[i + 2] << 7) | b[i + 3];
     const end = Math.min(b.length, 10 + sync(6));
     for (let i = 10; i + 10 < end && b[i];) {
       const id = String.fromCharCode(...b.subarray(i, i + 4)),
@@ -57,7 +58,7 @@ export function nameOf(name, buf) {
       i += 10 + size;
     }
   }
-  const clean = (s) =>
+  const clean = (s: string) =>
     s
       .replace(/[([][^)\]]*(official|video|audio|lyric|remaster|visuali[sz]er|hd|hq|4k)[^)\]]*[)\]]/gi, '')
       .replace(/\s+/g, ' ')
@@ -81,16 +82,16 @@ export const canRecord = () =>
   !/Android/.test(navigator.userAgent);
 // Records what a browser tab is playing. Waits for sound, then keeps 20 seconds. The picture is thrown away.
 // `status` gets the seconds left, or null while it's still quiet, and how loud it is now, from 0 to 1.
-export async function record(status, stopped) {
+export async function record(status: (left: number | null, loud: number) => void, stopped: () => boolean) {
   if (!navigator.mediaDevices?.getDisplayMedia)
     throw Error(tr('This browser can’t record. Use Chrome or Edge on a computer, or add a file.'));
-  let str;
+  let str: MediaStream;
   try {
     str = await navigator.mediaDevices.getDisplayMedia({
       video: true,
       audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
       systemAudio: 'include',
-    });
+    } as DisplayMediaStreamOptions);
   } catch (e) {
     throw Error(
       e.name === 'NotAllowedError'
@@ -110,7 +111,7 @@ export async function record(status, stopped) {
   await c.resume();
   c.createMediaStreamSource(new MediaStream(au)).connect(an);
   const rec = new MediaRecorder(new MediaStream(au)),
-    parts = [],
+    parts: Blob[] = [],
     ended = new Promise((r) => (rec.onstop = r)),
     t0 = performance.now();
   let heard = 0,

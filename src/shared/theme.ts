@@ -1,9 +1,19 @@
+import type { Style } from './types.ts';
 import { ART, artUrl } from './art.ts';
 import { h } from './dom.ts';
 import { scene } from './scene.ts';
 import { tintOf, backOf, shades, cover } from './own.ts';
 // An occasion sets the colours (see style.css), the place behind the page (see scene.ts), what drifts down it, and the texts a new gift starts with.
-export const THEMES = {
+export type Theme = {
+  name: string;
+  title: string;
+  intro: string;
+  fall?: string[];
+  confetti?: string[];
+  snow?: boolean;
+  tint?: string;
+};
+export const THEMES: Record<string, Theme> = {
   neutral: {
     name: 'Midnight',
     title: 'Something is hidden here',
@@ -106,7 +116,7 @@ export const THEMES = {
 };
 let stop = () => {};
 // The place behind the page: the one of the look, or the giver's own picture.
-export function behind(id, own) {
+export function behind(id: string, own?: Partial<Style> | null) {
   const back = backOf(own);
   if (!back) return scene(id);
   const img = h('img', { alt: '' }),
@@ -117,8 +127,8 @@ export function behind(id, own) {
   img.decode().then(
     () => {
       const css = getComputedStyle(e),
-        color = (v) => {
-          const c = h('canvas', { width: 1, height: 1 }).getContext('2d');
+        color = (v: string) => {
+          const c = h('canvas', { width: 1, height: 1 }).getContext('2d')!;
           c.fillStyle = css.getPropertyValue(v).trim();
           c.fillRect(0, 0, 1, 1);
           return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3);
@@ -129,9 +139,9 @@ export function behind(id, own) {
   );
   return e;
 }
-export const paint = (e, own) => {
+export const paint = (e: HTMLElement, own?: Partial<Style> | null) => {
   const tint = tintOf(own),
-    c = tint && shades(tint);
+    c = (tint && shades(tint)) as ReturnType<typeof shades>;
   for (const [k, v] of [
     ['--hot', c.hot],
     ['--hot-ink', c.ink],
@@ -139,7 +149,7 @@ export const paint = (e, own) => {
     tint ? e.style.setProperty(k, v) : e.style.removeProperty(k);
 };
 // `own` is a gift, or a draft of one: it can make everything a bit bigger, for children, and bring a colour and a picture.
-export function setTheme(id, own = {}) {
+export function setTheme(id: string, own: Partial<Style> = {}) {
   const { kids = false } = own;
   document.body.classList.toggle('kids', kids);
   stop();
@@ -148,7 +158,7 @@ export function setTheme(id, own = {}) {
   document.body.dataset.theme = id;
   paint(document.body, own);
   const tint = tintOf(own),
-    place = backOf(own) ? 'own' + own.back.length + own.back.slice(-24) : id;
+    place = backOf(own) ? 'own' + own.back!.length + own.back!.slice(-24) : id;
   const old = document.getElementById('scene');
   if (old && old.dataset.of !== place) {
     // The old place fades away over the new one, and the colours follow (see .turning in style.css).
@@ -167,9 +177,9 @@ export function setTheme(id, own = {}) {
   const kinds = t.fall || t.confetti || (t.snow && ['#eaf0e8']);
   if (!kinds || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const c = h('canvas', { id: 'fall' }),
-    x = c.getContext('2d');
+    x = c.getContext('2d')!;
   c.setAttribute('aria-hidden', 'true');
-  document.getElementById('scene').after(c);
+  document.getElementById('scene')!.after(c);
   const size = () => {
     // Setting the size wipes the canvas, so only when it has really changed.
     if (c.width === c.offsetWidth && c.height === c.offsetHeight) return;
@@ -215,7 +225,7 @@ export function setTheme(id, own = {}) {
             if (pics[k.c].complete) x.drawImage(pics[k.c], px, py - q, q, q);
             continue;
           }
-          x.fillStyle = tint || t.tint;
+          x.fillStyle = tint || t.tint!;
           x.font = `${10 + k.r * 5}px sans-serif`;
           x.fillText(k.c, px, py);
           continue;

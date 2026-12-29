@@ -1,3 +1,4 @@
+import type { Draft, Song } from './draft.ts';
 import { drop as takeOff } from './undo.ts';
 import { watch, toggle, refit, tell } from '../shared/unfold.ts';
 import { tr } from '../shared/i18n.ts';
@@ -10,37 +11,37 @@ import { bind, field } from './form.ts';
 import { spot } from './checks.ts';
 
 // The full sound of files added in this visit, so the clip can still be moved. Only the last one is kept decoded.
-const SOURCE = new WeakMap();
-let last = {};
-const samples = async (s) => {
-  if (last.s !== s) last = { s, d: await mono(await SOURCE.get(s).arrayBuffer()) };
-  return last.d;
+const SOURCE = new WeakMap<Song, Blob>();
+let last: { s?: Song; d?: Float32Array } = {};
+const samples = async (s: Song) => {
+  if (last.s !== s) last = { s, d: await mono(await SOURCE.get(s)!.arrayBuffer()) };
+  return last.d!;
 };
-let playing = null;
+let playing: { c: AudioContext; b: HTMLElement } | null = null;
 // Songs have no id of their own, so they get a number for as long as the page is open.
-const keys = new WeakMap();
+const keys = new WeakMap<Song, string>();
 let count = 0;
-const keyOf = (s) => {
+const keyOf = (s: Song) => {
   if (!keys.has(s)) keys.set(s, `song-${++count}`);
   return keys.get(s);
 };
 // A copy of a song for undo keeps its number and its full sound.
-export const carry = (from, to) => {
-  if (SOURCE.has(from)) SOURCE.set(to, SOURCE.get(from));
-  if (keys.has(from)) keys.set(to, keys.get(from));
+export const carry = (from: Song, to: Song) => {
+  if (SOURCE.has(from)) SOURCE.set(to, SOURCE.get(from)!);
+  if (keys.has(from)) keys.set(to, keys.get(from)!);
 };
 export const hush = () => {
   playing?.c.close();
   if (playing) playing.b.textContent = '▶';
   playing = null;
 };
-async function listen(s, i, b) {
+async function listen(s: Song, i: number, b: HTMLElement) {
   const again = playing?.b === b;
   hush();
   if (again) return;
   const c = new AudioContext(),
     me = (playing = { c, b }),
-    x = await c.decodeAudioData(un(s.clips[i]).buffer),
+    x = await c.decodeAudioData(un(s.clips![i]).buffer),
     o = c.createBufferSource();
   if (playing !== me) return;
   o.buffer = x;
@@ -49,7 +50,7 @@ async function listen(s, i, b) {
   o.start();
   b.textContent = '■';
 }
-async function prepare(s, blob) {
+async function prepare(s: Song, blob: Blob) {
   SOURCE.set(s, blob);
   const d = await samples(s);
   if (d.length < RATE * 3) throw Error(tr('That’s too short. A clip needs at least three seconds.'));
@@ -64,17 +65,17 @@ async function prepare(s, blob) {
     length: d.length / RATE,
   });
 }
-const time = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+const time = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 
-export function songs(st, touch) {
+export function songs(st: Draft, touch: () => void) {
   const box = h('div'),
     msg = h('p', { className: 'msg', role: 'status' });
-  const say = (t, bad) => {
+  const say = (t: string, bad?: boolean) => {
     msg.className = 'msg' + (bad ? ' bad' : '');
     tell(msg, t);
   };
   let busy = false;
-  const work = async (f) => {
+  const work = async (f: () => Promise<void>) => {
     if (busy) return;
     busy = true;
     try {
@@ -86,9 +87,9 @@ export function songs(st, touch) {
     draw();
     touch();
   };
-  const addFiles = (files) =>
+  const addFiles = (files: FileList) =>
     work(async () => {
-      const failed = [];
+      const failed: string[] = [];
       for (const [i, f] of [...files].entries()) {
         say(tr`Listening to ${f.name}, ${i + 1} of ${files.length}…`);
         await new Promise((r) => setTimeout(r));
@@ -112,7 +113,7 @@ export function songs(st, touch) {
         failed.length > 0,
       );
     });
-  const row = (s, i) => {
+  const row = (s: Song, i: number) => {
     const pickRow = h(
       'div',
       { className: 'row picks' },
@@ -136,14 +137,14 @@ export function songs(st, touch) {
         return both;
       }),
     );
-    let move = null;
+    let move: HTMLElement | null = null;
     if (SOURCE.has(s)) {
-      const at = s.picks[s.pick].at,
+      const at = s.picks![s.pick!].at,
         out = h('span', { className: 'mut small', textContent: time(at) });
       const range = h('input', {
         type: 'range',
         min: 0,
-        max: Math.max(0, s.length - 4),
+        max: Math.max(0, s.length! - 4),
         step: 0.5,
         ariaLabel: tr('Move the clip'),
         oninput: () => (out.textContent = time(+range.value)),
@@ -151,15 +152,15 @@ export function songs(st, touch) {
           work(async () => {
             const v = +range.value,
               c = clip(await samples(s), v);
-            let j = s.picks.findIndex((p) => p.name === 'My choice');
-            if (j < 0) j = s.picks.push({}) - 1;
-            s.picks[j] = { name: 'My choice', at: v };
-            s.clips[j] = c;
+            let j = s.picks!.findIndex((p) => p.name === 'My choice');
+            if (j < 0) j = s.picks!.push({} as { name: string; at: number }) - 1;
+            s.picks![j] = { name: 'My choice', at: v };
+            s.clips![j] = c;
             s.pick = j;
             say('');
           }),
       });
-      range.value = at;
+      range.value = at as unknown as string;
       move = h('label', { className: 'row move' }, tr('Or move it'), range, out);
     }
     const file = h('input', {
@@ -167,10 +168,10 @@ export function songs(st, touch) {
       accept: 'audio/*',
       hidden: true,
       onchange: () =>
-        file.files[0] &&
+        file.files![0] &&
         work(async () => {
           say(tr('Listening…'));
-          await prepare(s, file.files[0]);
+          await prepare(s, file.files![0]);
           say('');
         }),
     });
@@ -218,7 +219,7 @@ export function songs(st, touch) {
   };
   // Recording step by step. `song` is the one that gets the clip, or none for a new song.
   const studio = h('div', { className: 'studio', hidden: true });
-  const guide = (song) => {
+  const guide: { (song?: Song): void; again?: [Song | undefined, string] | null } = (song) => {
     if (busy) return;
     const title = h('input', { value: song?.n || '', placeholder: tr('Title | other accepted title') }),
       close = btn(tr('Close'), () => toggle(studio, false));
@@ -260,7 +261,7 @@ export function songs(st, touch) {
     toggle(studio, true);
     studio.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   };
-  const listenIn = (song, name) => {
+  const listenIn = (song: Song | undefined, name: string) => {
     let stop = false;
     const page = document.title,
       text = h('b', { textContent: tr('Pick the tab with the song') }),
@@ -311,7 +312,7 @@ export function songs(st, touch) {
       const [a, n] = guide.again;
       guide.again = null;
       guide(a);
-      if (n) studio.querySelector('input').value = n;
+      if (n) studio.querySelector('input')!.value = n;
     });
   };
   const all = h('input', {
@@ -320,7 +321,7 @@ export function songs(st, touch) {
     multiple: true,
     hidden: true,
     onchange: () => {
-      addFiles(all.files);
+      addFiles(all.files!);
     },
   });
   const drop = h(
@@ -340,7 +341,7 @@ export function songs(st, touch) {
     e.preventDefault();
     e.stopPropagation();
     drop.classList.remove('over');
-    addFiles(e.dataTransfer.files);
+    addFiles(e.dataTransfer!.files);
   };
   const draw = () => {
     const moved = watch(box);

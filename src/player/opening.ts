@@ -4,24 +4,34 @@ import { D } from './state.ts';
 import { fx, move, calm, confetti } from './fx.ts';
 // The short scene when a reward opens. Each occasion has its own thing that opens: `lid` comes off, `body` stays,
 // `back` stands behind it, and `out` flies out. All drawn on a 200 by 200 sheet, with the opening at the middle.
-const rect = (x, y, w, hh, fill, r = 4) =>
+const rect = (x: number, y: number, w: number, hh: number, fill: string, r = 4) =>
   `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="${r}" fill="${fill}"/>`;
-const path = (d, fill, more = '') => `<path d="${d}" fill="${fill}" ${more}/>`;
-const dot = (x, y, r, fill) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
-const present = (a, b) => ({
+const path = (d: string, fill: string, more = '') => `<path d="${d}" fill="${fill}" ${more}/>`;
+const dot = (x: number, y: number, r: number, fill: string) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+const present = (a: string, b: string) => ({
   body: rect(62, 112, 76, 62, a) + rect(94, 112, 12, 62, b, 0),
   lid:
     rect(56, 96, 88, 20, a) +
     rect(94, 96, 12, 20, b, 0) +
     path('M100 96c-8-18-30-20-30-8 0 9 18 9 30 8zm0 0c8-18 30-20 30-8 0 9-18 9-30 8z', b),
 });
-const envelope = (paper, edge, seal) => ({
+const envelope = (paper: string, edge: string, seal: string) => ({
   back: rect(48, 92, 104, 74, edge, 6),
   body: path('M48 98l52 40 52-40v62a6 6 0 0 1-6 6H54a6 6 0 0 1-6-6z', paper),
   lid: path('M48 96h104l-52 46z', edge, 'stroke="rgba(0,0,0,.18)"') + seal,
   flap: true,
 });
-const SCENES = {
+type Scene = {
+  body: string;
+  lid: string;
+  back?: string;
+  out: string[];
+  lift?: number;
+  flap?: boolean;
+  hinge?: boolean;
+  under?: boolean;
+};
+const SCENES: Record<string, Scene> = {
   neutral: {
     // A padlock. The bow swings up.
     lid: '<path d="M76 104V80a24 24 0 0 1 48 0v24" fill="none" stroke="#aab4c6" stroke-width="12" stroke-linecap="round"/>',
@@ -91,16 +101,18 @@ const SCENES = {
     // A jar full of hearts.
     body:
       rect(60, 96, 80, 80, '#2d5a61', 16) +
-      [
-        [80, 160, '#ff8f7a'],
-        [104, 162, '#ffd0a8'],
-        [122, 154, '#f2668b'],
-        [90, 140, '#f2668b'],
-        [114, 136, '#ff8f7a'],
-        [78, 122, '#ffd0a8'],
-        [100, 118, '#ff8f7a'],
-        [121, 116, '#ffd0a8'],
-      ]
+      (
+        [
+          [80, 160, '#ff8f7a'],
+          [104, 162, '#ffd0a8'],
+          [122, 154, '#f2668b'],
+          [90, 140, '#f2668b'],
+          [114, 136, '#ff8f7a'],
+          [78, 122, '#ffd0a8'],
+          [100, 118, '#ff8f7a'],
+          [121, 116, '#ffd0a8'],
+        ] as const
+      )
         .map(([x, y, c]) => path(`M${x} ${y + 8}c-14-9-11-18-5-18 3 0 5 3 5 4 0-1 2-4 5-4 6 0 9 9-5 18z`, c))
         .join('') +
       '<rect x="60" y="96" width="80" height="80" rx="16" fill="#cdeef2" fill-opacity=".14" stroke="#cdeef2" stroke-width="4"/>' +
@@ -168,14 +180,14 @@ Object.assign(SCENES, {
     out: ['Key', 'Plant', 'House', 'Sparkle'],
   },
 });
-const g = (inner) => {
+const g = (inner: string) => {
   const e = h('div', { className: 'part' });
   e.innerHTML = `<svg viewBox="0 0 200 200" aria-hidden="true">${inner}</svg>`;
   return e;
 };
 // Plays the scene, then calls `done`. A click or a key before the lid is off opens it at once, and after that it ends the
 // scene. So a double click can't run past the best part, nor land on whatever lies underneath. Without motion there's nothing to wait for.
-export function opening(names, done) {
+export function opening(names: string[], done: () => void) {
   if (calm) {
     fx('key');
     return done();
@@ -186,13 +198,13 @@ export function opening(names, done) {
     glow = h('div', { className: 'glow' }),
     bits = Array.from({ length: 14 }, (_, i) => h('i', {}, art(s.out[i % s.out.length]))),
     name = h('b', { textContent: names.join(', ') }),
-    thing = h('div', { className: 'thing' }, s.back && !s.under ? g(s.back) : null, glow, ...bits, body, lid),
-    stage = h('div', { className: 'stage' }, s.under ? g(s.back) : null, thing),
+    thing = h('div', { className: 'thing' }, s.back && !s.under ? g(s.back!) : null, glow, ...bits, body, lid),
+    stage = h('div', { className: 'stage' }, s.under ? g(s.back!) : null, thing),
     veil = h('div', { className: 'veil', role: 'status' }, stage, name);
   let over = false,
     wide = 0;
-  let timers = [];
-  const at = (ms, f) => timers.push(setTimeout(f, ms));
+  let timers: ReturnType<typeof setTimeout>[] = [];
+  const at = (ms: number, f: () => void) => timers.push(setTimeout(f, ms));
   const end = () => {
     if (over) return;
     over = true;
@@ -210,7 +222,7 @@ export function opening(names, done) {
     timers = [];
     burst();
   };
-  const key = (e) => {
+  const key = (e: KeyboardEvent) => {
     e.preventDefault();
     if (!e.repeat) skip();
   };
@@ -218,7 +230,7 @@ export function opening(names, done) {
   document.body.append(veil);
   addEventListener('keydown', key);
   veil.animate([{ opacity: 0 }, { opacity: 1 }], 250);
-  const late = { fill: 'both', easing: 'cubic-bezier(.3,1.3,.5,1)' };
+  const late: KeyframeAnimationOptions = { fill: 'both', easing: 'cubic-bezier(.3,1.3,.5,1)' };
   if (s.under)
     move(thing, [{ transform: 'translateY(-6px) scale(.35)' }, { transform: 'translateY(24px) scale(1.05)' }], {
       ...late,
@@ -278,11 +290,11 @@ export function opening(names, done) {
     );
     at(1500, end);
   };
-  name.style.opacity = 0;
+  name.style.opacity = 0 as unknown as string;
   at(950, burst);
 }
 // The closed thing of a theme, for the screen that waits for the opening date.
-export const sceneOf = (theme) => {
+export const sceneOf = (theme: string) => {
   const s = SCENES[theme] || SCENES.neutral;
   return { parts: [s.back ? g(s.back) : null, g(s.body), g(s.lid)] };
 };

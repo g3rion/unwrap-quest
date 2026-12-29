@@ -1,3 +1,5 @@
+import type { Block, Entry } from '../shared/types.ts';
+import type { Draft } from './draft.ts';
 import { tr } from '../shared/i18n.ts';
 import { h, btn } from '../shared/dom.ts';
 import { toggle, refit } from '../shared/unfold.ts';
@@ -6,13 +8,13 @@ import { drop } from './undo.ts';
 import { spot } from './checks.ts';
 import { FORMS } from './forms.ts';
 // The fields from forms.ts, the list of what is there already, and a switch to use nothing else.
-export const hasForm = (id) => !!FORMS[id];
-export function ownQuestions(id, st, touch) {
+export const hasForm = (id: string) => !!FORMS[id];
+export function ownQuestions(id: Block | 'know', st: Draft, touch: () => void) {
   const f = FORMS[id],
     box = h('div', { className: 'own' }),
     // The game about the giver has no ready questions to mix with.
     ready = id !== 'know',
-    mine = () => (st.more[id] ||= []),
+    mine = () => (st.more[id] ||= []) as Entry[],
     keep = () => {
       if (!mine().length) {
         delete st.more[id];
@@ -20,7 +22,7 @@ export function ownQuestions(id, st, touch) {
       }
       touch();
     };
-  const inputs = f.fields.map(([k, label, small]) => [
+  const inputs = f.fields.map(([k, label, small]): [string, HTMLInputElement, string, string] => [
       k,
       h('input', {
         ariaLabel: tr(label),
@@ -33,7 +35,7 @@ export function ownQuestions(id, st, touch) {
     bad = h('p', { className: 'flaw', role: 'status', hidden: true });
   const add = () => {
     const v = Object.fromEntries(inputs.map(([k, e]) => [k, e.value.trim()])),
-      entry = f.read(v);
+      entry = f.read(v) as Entry | false;
     if (!entry) {
       bad.textContent = tr(f.wrong || 'Fill in the fields that aren’t optional.');
       return toggle(bad, true);
@@ -54,7 +56,7 @@ export function ownQuestions(id, st, touch) {
     );
   const draw = () =>
     refit(rows, () => {
-      const all = st.more[id] || [];
+      const all = (st.more[id] || []) as Entry[];
       rows.replaceChildren(
         ...all.map((e, i) => {
           const [a, b] = f.show(e);
@@ -65,7 +67,7 @@ export function ownQuestions(id, st, touch) {
             h('span', { className: 'mut', textContent: b }),
             btn(tr('Remove'), () =>
               drop(all, i, a, () => {
-                st.more[id] = all;
+                (st.more[id] as Entry[]) = all;
                 keep();
                 draw();
               }),

@@ -10,7 +10,7 @@ export type Lang = 'en' | 'pl';
 // A block of questions, such as `quick`
 export type Block = keyof typeof FMT;
 export type Bytes = Uint8Array<ArrayBuffer>;
-export type Style = { theme: string; tint?: string; back?: string };
+export type Style = { theme: string; tint?: string; back?: string; kids?: boolean };
 
 export type Box = { name: string; text: string };
 export type Task = { what: 'games' | 'stars' | 'full'; n: number };
@@ -125,7 +125,7 @@ export type Progress = {
   used: Record<string, number[]>;
   wait: Partial<Record<GameId, number>>;
   seen?: Record<string, boolean | number>;
-  torn?: Record<string, boolean | number>;
+  torn?: Record<string, number>;
   notes?: Record<string, boolean | number>;
   spent?: Record<string, boolean | number>;
   picked?: Record<string, number>;
@@ -140,7 +140,7 @@ export type Progress = {
   mute?: boolean;
   read?: boolean;
   view?: string;
-  any?: boolean;
+  any?: GameId;
   told?: boolean;
-  thanked?: string | boolean;
+  thanked?: boolean;
 };

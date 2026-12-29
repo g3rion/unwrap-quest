@@ -2,7 +2,7 @@ import { tr } from '../shared/i18n.ts';
 import { h, btn } from '../shared/dom.ts';
 // Takes something off a list and offers to put it back for a while.
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-let bar, timer;
+let bar: HTMLElement | null | undefined, timer: ReturnType<typeof setTimeout>;
 export const forget = () => {
   clearTimeout(timer);
   const old = bar;
@@ -17,7 +17,7 @@ export const forget = () => {
   }).onfinish = () => old.remove();
 };
 // A line at the bottom that offers a way back for a while
-export function offer(text, back) {
+export function offer(text: string, back: () => void) {
   forget();
   bar = h(
     'div',
@@ -32,7 +32,7 @@ export function offer(text, back) {
   document.body.append(bar);
   timer = setTimeout(forget, 10000);
 }
-export function drop(list, i, what, redraw) {
+export function drop<T>(list: T[], i: number, what: string, redraw: () => void) {
   const [x] = list.splice(i, 1);
   offer(tr`Removed: ${what}`, () => {
     list.splice(Math.min(i, list.length), 0, x);

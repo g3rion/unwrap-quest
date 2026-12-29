@@ -1,3 +1,4 @@
+import type { XY } from '../shared/types.ts';
 import { art } from '../shared/art.ts';
 import { tr } from '../shared/i18n.ts';
 import { h } from '../shared/dom.ts';
@@ -9,8 +10,10 @@ import { winding, along, stops, reached } from './way.ts';
 const NS = 'http://www.w3.org/2000/svg';
 // Trees, houses and whatever else stands in the landscape behind the page, small enough to stand by the way
 function things() {
-  const all = [];
-  for (const e of document.querySelectorAll('#scene .land [data-act], #scene .top-row [data-act]')) {
+  const all: [SVGGraphicsElement, DOMRect][] = [];
+  for (const e of document.querySelectorAll<SVGGraphicsElement>(
+    '#scene .land [data-act], #scene .top-row [data-act]',
+  )) {
     const b = e.getBBox();
     if (b.width < 12 || b.width > 300 || b.height > 300) continue;
     const k = b.width > b.height ? b.width / b.height : 1;
@@ -22,7 +25,18 @@ function things() {
 // `tiles` are the buttons of the games, `rewards` [{ name, need, got, ready, go }]. `was` and `pts` are the points before
 // and now, so that the pin can walk.
 // `notes` are [{ need, got, read, go }], letters that lie on the way between two places.
-export function trail(tiles, rewards, who, was, pts, notes = []) {
+export type Stop = { name: string; need: number; got?: boolean; ready?: boolean; go: () => void };
+export type Mail = { need: number; got: boolean; read: boolean; go: () => void };
+// The map, with the pin and what makes it walk
+type Trail = HTMLDivElement & { pin: HTMLElement; walk: () => void };
+export function trail(
+  tiles: HTMLElement[],
+  rewards: Stop[],
+  who: string | undefined,
+  was: number,
+  pts: number,
+  notes: Mail[] = [],
+) {
   const order = stops(
       tiles.length,
       rewards.map((r) => r.need),
@@ -62,21 +76,21 @@ export function trail(tiles, rewards, who, was, pts, notes = []) {
     ),
     decor = h('div', { className: 'scenic', ariaHidden: 'true' }),
     items = order.map((i) => (i < 0 ? doors[~i] : tiles[i])),
-    box = h('div', { className: 'trail' }, land, decor, ...items, ...mail, pin);
+    box = h('div', { className: 'trail' }, land, decor, ...items, ...mail, pin) as Trail;
   land.setAttribute('class', 'path');
   land.setAttribute('aria-hidden', 'true');
   const found = things();
-  let way,
-    marks,
+  let way: ReturnType<typeof winding>,
+    marks: XY[],
     wide = 0;
-  const set = (l) => {
+  const set = (l: number) => {
     const [x, y] = along(way, l);
     // At the very start it would stand half outside.
     pin.style.left = Math.max(17, x) + 'px';
     // Next to a game it stands on the way, and at a game above it.
     const near = Math.min(...way.at.map(([a, b]) => Math.hypot(a - x, b - y)));
     pin.style.top = y - 38 * Math.max(0, Math.min(1, (62 - near) / 30)) + 'px';
-    land.querySelector('.done').style.strokeDashoffset = way.far.at(-1) - l;
+    land.querySelector<SVGElement>('.done')!.style.strokeDashoffset = (way.far.at(-1)! - l) as unknown as string;
   };
   const lay = () => {
     const w = box.clientWidth;
@@ -90,7 +104,7 @@ export function trail(tiles, rewards, who, was, pts, notes = []) {
     marks = order
       .map((i, k) => [i, way.until[k]])
       .filter(([i]) => i < 0)
-      .map(([i, l]) => [rewards[~i].need, l]);
+      .map(([i, l]) => [rewards[~i].need, l] as XY);
     box.style.height = rows * high + 14 + 'px';
     box.style.setProperty('--at', Math.min(way.gap - 6, 150) + 'px');
     items.forEach((e, i) => {
@@ -106,7 +120,7 @@ export function trail(tiles, rewards, who, was, pts, notes = []) {
       }).join('');
     land.setAttribute('viewBox', `0 0 ${w} ${rows * high + 14}`);
     land.innerHTML = `${hills}<path class="edge" d="${d}"/><path class="lane" d="${d}"/><path class="done" d="${d}"/>`;
-    land.querySelector('.done').style.strokeDasharray = `${way.far.at(-1)} ${way.far.at(-1)}`;
+    land.querySelector<SVGElement>('.done')!.style.strokeDasharray = `${way.far.at(-1)} ${way.far.at(-1)}`;
     // One thing in the gaps between four places, not in every one
     decor.replaceChildren();
     if (found.length)

@@ -1,10 +1,20 @@
 import { list } from '../shared/text.ts';
 // The giver's own questions, typed into fields instead of lines with signs in between. They are kept in st.more as the
 // games read them, and st.only names the blocks that use nothing else.
-const bar = (s) => list(s, '|'),
+const bar = (s: string) => list(s, '|'),
   HINT = ['hint', 'Hint', 'optional'],
   ANSWER = ['answer', 'Answer', 'other spellings after a |'];
-export const FORMS = {
+// `fields` are [name, label, small print]. `read` makes an entry of what was typed, or says no, and `show` turns it back
+// into two texts for the list.
+type Values = Record<string, string>;
+export type Form = {
+  fields: string[][];
+  read: (v: Values) => object | false | '' | 0;
+  show: (e: any) => string[];
+  wrong?: string;
+  ideas?: string[];
+};
+export const FORMS: Record<string, Form> = {
   wordle: {
     fields: [['word', 'Word', '4 to 10 letters'], HINT],
     read: (v) => /^[a-ząćęłńóśźż]{4,10}$/i.test(v.word) && { w: v.word.toLowerCase() },

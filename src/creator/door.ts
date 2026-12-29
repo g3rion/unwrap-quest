@@ -1,3 +1,4 @@
+import type { Draft } from './draft.ts';
 import { tr } from '../shared/i18n.ts';
 import { h, btn, rnd } from '../shared/dom.ts';
 import { icon } from '../shared/icons.ts';
@@ -10,18 +11,18 @@ import { field, bind, tile } from './form.ts';
 import { spot } from './checks.ts';
 import { wordOf } from './draft.ts';
 // Who can open the gift: anybody with the link, or only somebody who knows a password, an answer or a PIN.
-const ways = () => ({
+const ways = (): Record<string, [string, string]> => ({
   '': [tr('Just the link'), 'send'],
   password: [tr('Link and password'), 'key'],
   ask: [tr('Link and question'), 'ask'],
   pin: [tr('Link and PIN'), 'pin'],
 });
 const newPin = () => Array.from({ length: 6 }, () => rnd(10)).join('');
-const typed = (e, v) => {
+const typed = (e: HTMLInputElement, v: string) => {
   e.value = v;
   e.dispatchEvent(new Event('input', { bubbles: true }));
 };
-export function door(st, touch, render) {
+export function door(st: Draft, touch: () => void, render: () => void) {
   const pick = h(
     'div',
     { className: 'pick doors-in', role: 'radiogroup', ariaLabel: tr('What opens the gift') },
@@ -34,7 +35,7 @@ export function door(st, touch, render) {
           icon(pic),
           st.door === k,
           () => {
-            st.door = k;
+            st.door = k as Draft['door'];
             if (k === 'pin' && !st.pin) st.pin = newPin();
             touch();
             render();
@@ -43,7 +44,7 @@ export function door(st, touch, render) {
         ),
       ),
   );
-  const note = (textContent) => h('p', { className: 'mut small', style: 'margin:12px 0 0', textContent });
+  const note = (textContent: string) => h('p', { className: 'mut small', style: 'margin:12px 0 0', textContent });
   const body = {
     '': () => [
       note(
@@ -134,13 +135,17 @@ export function door(st, touch, render) {
   return h('div', {}, pick, inside);
 }
 // The lock as they will see it. It works, but nothing is counted.
-function sample(st) {
+function sample(st: Draft) {
   const word = wordOf(st);
   let left = TRIES;
   const box = h('div', { className: 'vault-sample' }),
     shut = dialog(() => {}, box),
     v = vault(
-      { q: st.door === 'ask' && st.question.trim(), pin: st.door === 'pin' && word.length, left },
+      {
+        q: (st.door === 'ask' && st.question.trim()) as string,
+        pin: (st.door === 'pin' && word.length) as number,
+        left,
+      },
       async (x) => {
         await new Promise((f) => setTimeout(f, 500));
         if (same(x) !== word) return v.fail(--left || (left = TRIES));

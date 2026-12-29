@@ -1,18 +1,20 @@
+import type { Reward } from '../shared/types.ts';
 import { tr, getLang } from '../shared/i18n.ts';
 import { h, btn, save as download } from '../shared/dom.ts';
 import { sure } from '../shared/dialog.ts';
 import { D, S, save } from './state.ts';
 import { fx, move } from './fx.ts';
 // A coupon is something the giver promises: { text, until }. The day is theirs, so it's read without a time zone.
-export const day = (s) => {
+export const day = (s: string) => {
   const [y, m, d] = s.split('-').map(Number);
   return new Date(y, m - 1, d).toLocaleDateString(getLang(), { dateStyle: 'long' });
 };
-const lines = (r) => [D.from && tr`From ${D.from}`, r.until && tr`Good until ${day(r.until)}`].filter(Boolean);
+const lines = (r: Reward) =>
+  [D.from && tr`From ${D.from}`, r.until && tr`Good until ${day(r.until)}`].filter(Boolean) as string[];
 // The same coupon as a picture, for printing or for the phone
-function picture(r) {
+function picture(r: Reward) {
   const c = h('canvas', { width: 1200, height: 600 }),
-    x = c.getContext('2d'),
+    x = c.getContext('2d')!,
     css = getComputedStyle(document.body),
     ink = '#231702',
     font = "'Segoe UI', system-ui, sans-serif";
@@ -37,12 +39,12 @@ function picture(r) {
   x.fillText(tr('Coupon').toUpperCase(), 600, 130);
   // The largest letters that still fit into four lines
   let size = 84,
-    rows;
+    rows: string[];
   do {
     size -= 6;
     x.font = `700 ${size}px ${font}`;
     rows = [''];
-    for (const w of r.text.split(/\s+/)) {
+    for (const w of r.text!.split(/\s+/)) {
       const longer = (rows.at(-1) + ' ' + w).trim();
       if (x.measureText(longer).width > 940 && rows.at(-1)) rows.push(w);
       else rows[rows.length - 1] = longer;
@@ -51,16 +53,16 @@ function picture(r) {
   rows.forEach((t, i) => x.fillText(t, 600, 310 + (i - (rows.length - 1) / 2) * size * 1.2 + size * 0.3));
   x.font = `500 32px ${font}`;
   x.fillText(lines(r).join('  ·  '), 600, 505);
-  c.toBlob((b) => download('coupon.png', b));
+  c.toBlob((b) => download('coupon.png', b!));
 }
-export function coupon(r) {
+export function coupon(r: Reward) {
   const box = h('div', { className: 'coupon' });
   const stamp = () =>
     h(
       'div',
       { className: 'stamp' },
       h('b', { textContent: tr('Used') }),
-      h('small', { textContent: new Date(S.torn[r.id]).toLocaleDateString(getLang()) }),
+      h('small', { textContent: new Date(S.torn![r.id]).toLocaleDateString(getLang()) }),
     );
   const used = () => {
     box.classList.add('used');
@@ -74,7 +76,7 @@ export function coupon(r) {
     used();
     fx('ok');
     move(
-      box.lastChild,
+      box.lastChild as Element,
       [
         { opacity: 0, scale: 2.6 },
         { opacity: 1, scale: 0.92, offset: 0.7 },

@@ -1,12 +1,13 @@
+import type { Question } from './types.ts';
 import { tr } from './i18n.ts';
 import { h, btn } from './dom.ts';
 import { TRIES, PIN } from './guard.ts';
 // The padlock in front of a gift, for a password, a question or a PIN. The player's page and the creator's preview share it.
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const wait = (ms) => new Promise((f) => setTimeout(f, still ? 0 : ms));
+const wait = (ms: number) => new Promise((f) => setTimeout(f, still ? 0 : ms));
 // The moon behind the page turns its keyhole a little with every character. style.css has the rest of its part.
-const notch = (n) => document.body.style.setProperty('--notch', Math.min(n, 8));
-const again = (e, name) => {
+const notch = (n: number) => document.body.style.setProperty('--notch', Math.min(n, 8));
+const again = (e: HTMLElement, name: string) => {
   e.classList.remove(name);
   void e.offsetWidth;
   e.classList.add(name);
@@ -14,7 +15,19 @@ const again = (e, name) => {
 
 // A box for every digit. One real field lies over them, so that keyboards, pasting and screen readers work as usual.
 // `size` is the length when it is known. Without it there is always one more empty box, up to the longest PIN.
-export function digits({ label, size, value = '', type = () => {}, full = () => {} }) {
+export function digits({
+  label,
+  size,
+  value = '',
+  type = () => {},
+  full = () => {},
+}: {
+  label: string;
+  size?: number;
+  value?: string;
+  type?: (v: string) => void;
+  full?: (v: string) => void;
+}) {
   const inp = h('input', {
       ariaLabel: label,
       inputMode: 'numeric',
@@ -27,9 +40,9 @@ export function digits({ label, size, value = '', type = () => {}, full = () => 
   const draw = () => {
     const v = inp.value,
       many = size || Math.max(PIN[0], Math.min(PIN[1], v.length + 1));
-    while (row.children.length > many) row.lastChild.remove();
+    while (row.children.length > many) row.lastChild!.remove();
     while (row.children.length < many) row.append(h('i'));
-    [...row.children].forEach((e, i) => {
+    ([...row.children] as HTMLElement[]).forEach((e, i) => {
       const c = v[i] || '';
       if (c && e.textContent !== c) again(e, 'in');
       e.textContent = c;
@@ -54,12 +67,12 @@ export function digits({ label, size, value = '', type = () => {}, full = () => 
   draw();
   return Object.assign(box, {
     inp,
-    set(v) {
+    set(v: string) {
       inp.value = v;
       draw();
     },
     // The digits run like on a slot machine and stop one after another, or at once when somebody types.
-    async roll(v) {
+    async roll(v: string) {
       const mine = ++turn;
       if (!still)
         for (let n = 0; n < 5 + v.length * 2; n++) {
@@ -72,11 +85,12 @@ export function digits({ label, size, value = '', type = () => {}, full = () => 
   });
 }
 
+type Digits = ReturnType<typeof digits>;
 const LOCK =
   '<svg viewBox="0 0 120 132" aria-hidden="true"><path class="shackle" d="M36 66V44a24 24 0 0 1 48 0v22"/><rect class="body" x="18" y="58" width="84" height="66" rx="16"/><rect class="shine" x="26" y="66" width="68" height="14" rx="7"/><g class="hole"><circle cx="60" cy="88" r="8.5"/><path d="M56 90h8l3.5 19h-15z"/></g></svg>';
 // `about` is { q, pin, left } for a gift with a question or a PIN, and nothing for a password. `go` gets what was typed.
-export function vault(about, go) {
-  const { q, pin, left } = about || {},
+export function vault(about: Omit<Question, 'lang'> | null | undefined, go: (word: string) => void) {
+  const { q, pin, left } = about || ({} as Partial<Question>),
     pic = h('div', { className: 'vault-lock', innerHTML: LOCK }),
     msg = h('p', { className: 'msg bad', role: 'status' }),
     label = !about ? tr('Password') : pin ? tr('PIN') : tr('Your answer');
@@ -85,20 +99,20 @@ export function vault(about, go) {
     spark.style.setProperty('--a', i * 36 + 'deg');
     pic.append(spark);
   }
-  const busy = (on) => {
+  const busy = (on: boolean) => {
     box.classList.toggle('busy', on);
     inp.readOnly = on;
     if (open) open.disabled = on;
   };
-  const send = (word) => {
+  const send = (word: string) => {
     if (inp.readOnly || !word.trim()) return;
     msg.textContent = '';
     busy(true);
     go(word);
   };
-  const boxes = pin && digits({ label, size: pin, type: (v) => notch(v.length), full: send }),
-    inp = pin
-      ? boxes.inp
+  const boxes = pin && digits({ label, size: pin, type: (v: string) => notch(v.length), full: send }),
+    inp: HTMLInputElement = pin
+      ? (boxes as Digits).inp
       : h('input', {
           type: about ? 'text' : 'password',
           autocomplete: 'off',
@@ -111,13 +125,13 @@ export function vault(about, go) {
   // One light for every try. They go out from the right.
   const lights = h('div', { className: 'chances', ariaHidden: 'true' }),
     count = h('p', { className: 'small mut' });
-  const tries = (n) => {
+  const tries = (n: number) => {
     [...lights.children].forEach((e, i) => e.classList.toggle('out', i >= n));
     count.textContent = n === 1 ? tr('This is the last try.') : tr`${n} tries left`;
   };
   if (about) {
     for (let i = 0; i < TRIES; i++) lights.append(h('i'));
-    tries(left);
+    tries(left!);
   }
   const box = h(
     'div',
@@ -140,7 +154,7 @@ export function vault(about, go) {
   return Object.assign(box, {
     inp,
     // Wrong: the lock shakes, a light goes out, and the field is ready again.
-    fail(n) {
+    fail(n?: number) {
       busy(false);
       again(box, 'no');
       msg.textContent = !about
@@ -148,9 +162,9 @@ export function vault(about, go) {
         : pin
           ? tr('That isn’t the PIN.')
           : tr('That isn’t the answer.');
-      if (about) tries(n);
+      if (about) tries(n!);
       notch(0);
-      if (pin) boxes.set('');
+      if (pin) (boxes as Digits).set('');
       else inp.select();
       inp.focus();
     },

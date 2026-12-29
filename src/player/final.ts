@@ -7,17 +7,22 @@ import { leave, later, cleanup, now } from './loop.ts';
 import { fx, move, calm, deal, confetti } from './fx.ts';
 // The final challenge before the last reward: three locks, each one a very short game. Nobody can fail here, a mistake
 // only costs a moment, and whoever has enough points may also skip it.
-const app = document.getElementById('app');
+const app = document.getElementById('app')!;
+type Spark = HTMLButtonElement & { x?: number; y?: number };
 
 // Catch ten sparks. Three are there at a time.
-function sparks(body, win) {
+function sparks(body: HTMLElement, win: () => void) {
   const field = h('div', { className: 'sparks' });
   let left = 10;
-  const place = (e) => {
+  const place = (e: Spark) => {
     // Not on top of another one
     for (let i = 0; i < 20; i++) {
       const [x, y] = [8 + rnd(84), 12 + rnd(76)];
-      if (i < 19 && [...field.children].some((o) => o !== e && Math.hypot(o.x - x, (o.y - y) * 0.6) < 20)) continue;
+      if (
+        i < 19 &&
+        ([...field.children] as Spark[]).some((o) => o !== e && Math.hypot(o.x! - x, (o.y! - y) * 0.6) < 20)
+      )
+        continue;
       Object.assign(e, { x, y });
       e.style.left = x + '%';
       e.style.top = y + '%';
@@ -31,7 +36,7 @@ function sparks(body, win) {
       () => {
         fx('tick');
         left--;
-        count.textContent = left;
+        count.textContent = left as unknown as string;
         if (!left) {
           field.inert = true;
           return win();
@@ -49,7 +54,7 @@ function sparks(body, win) {
   for (let i = 0; i < 3; i++) add();
 }
 // Nine numbers, from the smallest to the biggest
-function numbers(body, win) {
+function numbers(body: HTMLElement, win: () => void) {
   const nums = shuffle(Array.from({ length: 60 }, (_, i) => i + 1)).slice(0, 9),
     want = [...nums].sort((a, b) => a - b);
   const grid = h(
@@ -60,15 +65,15 @@ function numbers(body, win) {
         if (n !== want[0]) {
           fx('bad');
           return void move(
-            e.currentTarget,
+            e.currentTarget as Element,
             [0, -6, 6, -4, 0].map((x) => ({ translate: x + 'px 0' })),
             240,
           );
         }
         fx('tick');
         want.shift();
-        e.currentTarget.classList.add('got');
-        e.currentTarget.disabled = true;
+        (e.currentTarget as HTMLButtonElement).classList.add('got');
+        (e.currentTarget as HTMLButtonElement).disabled = true;
         if (!want.length) win();
       }),
     ),
@@ -76,7 +81,7 @@ function numbers(body, win) {
   body.append(h('p', { textContent: tr('Tap the numbers from the smallest to the biggest.') }), grid);
 }
 // A hand goes round, and three times it has to stop in the gold part.
-function dial(body, win) {
+function dial(body: HTMLElement, win: () => void) {
   const e = h('div', { className: 'dial' });
   let hits = 0,
     zone = rnd(360),
@@ -85,7 +90,7 @@ function dial(body, win) {
     t = now();
   const size = () => 70 - hits * 12,
     draw = () => {
-      const p = (a) => [100 + 80 * Math.sin((a * Math.PI) / 180), 100 - 80 * Math.cos((a * Math.PI) / 180)];
+      const p = (a: number) => [100 + 80 * Math.sin((a * Math.PI) / 180), 100 - 80 * Math.cos((a * Math.PI) / 180)];
       e.innerHTML = `<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80"/><path class="zone" d="M${p(zone)}A80 80 0 0 1 ${p(zone + size())}"/><path class="hand" d="M100 100V26"/><circle class="hub" cx="100" cy="100" r="9"/></svg>`;
     };
   draw();
@@ -104,7 +109,7 @@ function dial(body, win) {
       }
       hits++;
       fx('ok');
-      count.textContent = 3 - hits;
+      count.textContent = (3 - hits) as unknown as string;
       move(e, [{ scale: 1 }, { scale: 1.07 }, { scale: 1 }], 220);
       if (hits === 3) {
         live = false;
@@ -124,12 +129,12 @@ function dial(body, win) {
     const was = t;
     t = now();
     at = (at + (t - was) * (calm ? 0.09 : 0.14)) % 360;
-    e.querySelector('.hand').setAttribute('transform', `rotate(${at} 100 100)`);
+    e.querySelector('.hand')!.setAttribute('transform', `rotate(${at} 100 100)`);
     requestAnimationFrame(go);
   })();
 }
 
-export function challenge(name, open, board) {
+export function challenge(name: string, open: () => void, board: () => void) {
   // Leaving this page leads to the games, or to the reward once the locks are open or skipped.
   let passed = false;
   const done = () => {

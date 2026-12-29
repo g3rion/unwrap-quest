@@ -18,21 +18,22 @@ const R = '#e5484d',
   M = '#8d5b36',
   C = '#f8e3bb',
   A = '#dfa56a';
-const c = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,
-  e = (x, y, a, b, f, t = 0) =>
+const c = (x: number, y: number, r: number, f: string) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,
+  e = (x: number, y: number, a: number, b: number, f: string, t = 0) =>
     `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"${t ? ` transform="rotate(${t} ${x} ${y})"` : ''}/>`,
-  p = (d, f) => `<path d="${d}" fill="${f}"/>`,
-  l = (d, f, w = 3) =>
+  p = (d: string, f: string) => `<path d="${d}" fill="${f}"/>`,
+  l = (d: string, f: string, w = 3) =>
     `<path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,
-  r = (x, y, w, h, q, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}"/>`,
+  r = (x: number, y: number, w: number, h: number, q: number, f: string) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}"/>`,
   // The same thing some times around a point
-  around = (n, x, y, s, from = 0) =>
+  around = (n: number, x: number, y: number, s: string, from = 0) =>
     Array.from({ length: n }, (_, i) => `<g transform="rotate(${from + (i * 360) / n} ${x} ${y})">${s}</g>`).join(''),
-  eyes = (x, y, d, q = 3) =>
+  eyes = (x: number, y: number, d: number, q = 3) =>
     c(x - d, y, q, K) + c(x + d, y, q, K) + c(x - d + 1, y - 1, q * 0.35, W) + c(x + d + 1, y - 1, q * 0.35, W),
-  leaf = (x, y, t, f = G) => e(x, y, 8, 4, f, t),
-  shine = (x, y) => l(`M${x} ${y}c1-5 4-8 8-9`, '#ffffffa0', 3),
-  star = (x, y, q, f) =>
+  leaf = (x: number, y: number, t: number, f = G) => e(x, y, 8, 4, f, t),
+  shine = (x: number, y: number) => l(`M${x} ${y}c1-5 4-8 8-9`, '#ffffffa0', 3),
+  star = (x: number, y: number, q: number, f: string) =>
     p(
       'M' +
         Array.from({ length: 10 }, (_, i) => {
@@ -44,21 +45,22 @@ const c = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,
       f,
     ),
   heart = 'M32 56C4 38 6 12 21 12c6 0 10 4 11 9 1-5 5-9 11-9 15 0 17 26-11 44z',
-  bow = (x, y, f) => p(`M${x} ${y}c-5-13-20-12-17-4 1 5 10 5 17 4zm0 0c5-13 20-12 17-4-1 5-10 5-17 4z`, f),
-  car = (f) =>
+  bow = (x: number, y: number, f: string) =>
+    p(`M${x} ${y}c-5-13-20-12-17-4 1 5 10 5 17 4zm0 0c5-13 20-12 17-4-1 5-10 5-17 4z`, f),
+  car = (f: string) =>
     p('M6 40c0-7 4-9 9-10l6-10c1-2 3-3 5-3h12c3 0 5 1 7 3l6 9c5 1 8 4 8 9v8H6z', f) +
     p('M24 21h7v9H19zM35 21h3c2 0 3 1 4 2l5 7H35z', C) +
     c(18, 47, 7, K) +
     c(46, 47, 7, K) +
     c(18, 47, 3, L) +
     c(46, 47, 3, L),
-  ball = (f) => c(32, 32, 25, f),
-  mug = (f) => r(12, 22, 32, 32, 6, f) + l('M44 29h4a7 7 0 0 1 0 15h-4', f, 5),
-  tulip = (f) =>
+  ball = (f: string) => c(32, 32, 25, f),
+  mug = (f: string) => r(12, 22, 32, 32, 6, f) + l('M44 29h4a7 7 0 0 1 0 15h-4', f, 5),
+  tulip = (f: string) =>
     l('M32 32v26', D, 4) +
     p('M32 58c-2-10-10-14-16-14 1 9 8 14 16 14zm0-4c2-9 9-13 15-13-1 9-7 13-15 13z', G) +
     p('M17 10l8 7 7-11 7 11 8-7c3 16-2 26-15 26S14 26 17 10z', f),
-  house = (roof, wall) =>
+  house = (roof: string, wall: string) =>
     r(13, 29, 38, 28, 2, wall) +
     p('M32 6L5 31l4 4 23-20 23 20 4-4z', roof) +
     p('M32 13L13 30v3h38v-3z', wall) +
@@ -540,7 +542,7 @@ export const ART: Record<string, string> = {
       [G, 13.5],
       [B, 9],
     ]
-      .map(([f, q]) => l(`M${32 - q} 46a${q} ${q} 0 0 1 ${q * 2} 0`, f, 4.6))
+      .map(([f, q]) => l(`M${32 - (q as number)} 46a${q} ${q} 0 0 1 ${(q as number) * 2} 0`, f as string, 4.6))
       .join('') +
     c(7, 48, 6, W) +
     c(14, 47, 7, W) +

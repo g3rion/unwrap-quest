@@ -1,12 +1,14 @@
 import { h } from './dom.ts';
 // The place a theme plays in: something big in the sky, and three rows of land in front of each other, on a sheet of
 // 1600 by 500 that stands on the bottom of the window. The colours come from the theme: a, b and c in style.css.
-const p = (c, d, more = '') => `<path class="${c}" d="${d}" ${more}/>`;
-const o = (c, x, y, r) => `<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`;
-const r = (c, x, y, w, hh, rx = 0) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${hh}" rx="${rx}"/>`;
+const p = (c: string, d: string, more = '') => `<path class="${c}" d="${d}" ${more}/>`;
+const o = (c: string, x: number, y: number, r: number) => `<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`;
+const r = (c: string, x: number, y: number, w: number, hh: number, rx = 0) =>
+  `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${hh}" rx="${rx}"/>`;
 // Something that reacts to a click. What it does is in lively.ts.
-const act = (how, inner) => `<g data-act="${how}">${inner}</g>`;
-const put = (x, y, s, inner) => `<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
+const act = (how: string, inner: string) => `<g data-act="${how}">${inner}</g>`;
+const put = (x: number, y: number, s: number, inner: string) =>
+  `<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
 const HILLS = [
   'M0 250C200 170 380 190 560 240S900 330 1100 230s360-70 500-20v290H0z',
   'M0 340c180-60 360-40 540 10s380 60 560-10 340-70 500-20v180H0z',
@@ -17,11 +19,11 @@ const PEAKS = [
   'M0 380l210-110 170 100 200-130 230 150 180-90 210 90 200-120 200 110v120H0z',
   HILLS[2],
 ];
-const land = (rows, ...on) => rows.map((d, i) => p('abc'[i], d) + (on[i] || '')).join('');
-const fir = (x, y, s, c) =>
+const land = (rows: string[], ...on: string[]) => rows.map((d, i) => p('abc'[i], d) + (on[i] || '')).join('');
+const fir = (x: number, y: number, s: number, c: string) =>
   act('shake', put(x, y, s, p(c, 'M0-120l34 46H20l30 42H28l32 44H-60l32-44h-22l30-42h-14z') + r(c, -7, 10, 14, 22)));
 const HEART = 'M0 34C-60-6-40-44-20-44-8-44 0-34 0-26 0-34 8-44 20-44 40-44 60-6 0 34z';
-const flower = (x, y, s, c) =>
+const flower = (x: number, y: number, s: number, c: string) =>
   act(
     'shake',
     put(
@@ -33,7 +35,7 @@ const flower = (x, y, s, c) =>
         o('glow', 0, 0, 6),
     ),
   );
-const balloon = (x, y, s, c) =>
+const balloon = (x: number, y: number, s: number, c: string) =>
   act(
     'pop',
     put(
@@ -53,7 +55,8 @@ const MOON = act(
   'spin',
   `<g class="rays">${RAYS.join('')}</g>${o('disc', 100, 100, 92)}<g class="latch">${KEYHOLE}</g>`,
 );
-const SCENES = {
+type Scene = { sky?: string; stars?: number; top?: string; land: string };
+const SCENES: Record<string, Scene> = {
   neutral: {
     sky: MOON,
     stars: 60,
@@ -88,10 +91,12 @@ const SCENES = {
           put(1470, 400, 1.1, p('three', 'M0-120l40 46-40 60-40-60z') + p('string', 'M0-120v106M-40-74h80')),
         ),
       // Pinwheels and a paper boat
-      [
-        [190, 1.2, 'two'],
-        [290, 0.9, 'one'],
-      ]
+      (
+        [
+          [190, 1.2, 'two'],
+          [290, 0.9, 'one'],
+        ] as const
+      )
         .map(
           ([x, s, c]) =>
             r('string', x - 2, 380, 4, 90) +
@@ -128,12 +133,14 @@ const SCENES = {
     ),
     stars: 40,
     // Visitors from an old machine
-    top: [
-      [1120, 130, 'two'],
-      [1260, 210, 'one'],
-      [1410, 120, 'three'],
-      [250, 150, 'one'],
-    ]
+    top: (
+      [
+        [1120, 130, 'two'],
+        [1260, 210, 'one'],
+        [1410, 120, 'three'],
+        [250, 150, 'one'],
+      ] as const
+    )
       .map(([x, y, c]) =>
         act(
           'toss',
@@ -181,7 +188,7 @@ const SCENES = {
   },
   birthday: {
     top: Array.from({ length: 20 }, (_, i) => {
-      const y = (x) => 14 + 70 * (1 - ((x - 800) / 800) ** 2);
+      const y = (x: number) => 14 + 70 * (1 - ((x - 800) / 800) ** 2);
       return act(
         'swing',
         p(
@@ -329,11 +336,13 @@ const SCENES = {
       [60, 150, 230, 330, 420, 1130, 1230, 1330, 1420, 1530]
         .map((x, i) => flower(x, 380 + (i % 3) * 14, 1 + (i % 2) * 0.4, ['one', 'two', 'three'][i % 3]))
         .join('') +
-        [
-          [290, 440, 'one'],
-          [1290, 430, 'two'],
-          [1480, 440, 'three'],
-        ]
+        (
+          [
+            [290, 440, 'one'],
+            [1290, 430, 'two'],
+            [1480, 440, 'three'],
+          ] as const
+        )
           .map(([x, y, c]) => act('hop', `<ellipse class="${c}" cx="${x}" cy="${y}" rx="20" ry="27"/>`))
           .join(''),
     ),
@@ -394,7 +403,7 @@ const SCENES = {
     ),
   },
 };
-const house = (x, y, s, w, tall, c, roof, lit) =>
+const house = (x: number, y: number, s: number, w: number, tall: number, c: string, roof: string, lit: number[][]) =>
   act(
     'light',
     put(
@@ -410,7 +419,7 @@ const house = (x, y, s, w, tall, c, roof, lit) =>
         r('hole', -10, -38, 22, 38, 3),
     ),
   );
-const cloud = (x, y, s, c) =>
+const cloud = (x: number, y: number, s: number, c: string) =>
   act('rain', put(x, y, s, p(c, 'M-70 20a26 26 0 0 1 6-51 38 38 0 0 1 72-8 30 30 0 0 1 52 22 20 20 0 0 1 4 37z')));
 Object.assign(SCENES, {
   wedding: {
@@ -650,11 +659,13 @@ Object.assign(SCENES, {
           ]) +
           fir(1160, 400, 0.9, 'c'),
         // Boxes that nobody has unpacked yet
-        [
-          [250, 446, 1.1, 'one'],
-          [340, 454, 0.8, 'two'],
-          [262, 380, 0.75, 'three'],
-        ]
+        (
+          [
+            [250, 446, 1.1, 'one'],
+            [340, 454, 0.8, 'two'],
+            [262, 380, 0.75, 'three'],
+          ] as const
+        )
           .map(([x, y, s, c]) =>
             act('hop', put(x, y, s, r(c, -36, -58, 72, 62, 3) + r('hole', -7, -58, 14, 24) + r('b', -36, -58, 72, 4))),
           )
@@ -662,14 +673,14 @@ Object.assign(SCENES, {
       ),
   },
 });
-const svg = (box, how, inner, name) =>
+const svg = (box: string, how: string, inner: string, name: string) =>
   `<svg class="${name}" viewBox="${box}" preserveAspectRatio="${how}">${inner}</svg>`;
 // The same stars every time, spread by the golden ratio.
-const stars = (n) =>
+const stars = (n: number) =>
   Array.from({ length: n }, (_, i) =>
     o('star', ((i * 0.618034) % 1) * 1600, ((i * 0.754878) % 1) * 620, 1 + (i % 4) * 0.6),
   ).join('');
-export function scene(theme) {
+export function scene(theme: string) {
   const s = SCENES[theme],
     e = h('div', { className: 'place' });
   e.dataset.of = theme;

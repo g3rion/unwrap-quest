@@ -1,8 +1,9 @@
+import type { Draft } from './draft.ts';
 import { get, put, del, keys } from '../shared/store.ts';
 import { newId, newKey } from '../shared/gift.ts';
 // Every gift the giver works on is kept on its own as draft:<id>. `current` is the one on screen.
 const K = 'draft:';
-export async function load(id) {
+export async function load(id?: string): Promise<Draft | undefined> {
   // The first version kept a single draft.
   const one = await get('draft');
   if (one && (await put(K + one.id, one))) {
@@ -15,13 +16,14 @@ export async function load(id) {
   if (d) await put('current', d.id);
   return d;
 }
-export async function store(st) {
+export async function store(st: Draft) {
   st.at = Date.now();
   return (await put(K + st.id, st)) && (await put('current', st.id));
 }
-export const drop = (id) => del(K + id);
+export const drop = (id: string) => del(K + id);
+export type Kept = Pick<Draft, 'id' | 'title' | 'who' | 'at'>;
 export async function all() {
-  const out = [];
+  const out: Kept[] = [];
   for (const k of await keys())
     if (String(k).startsWith(K)) {
       const { id, title, who, at } = await get(k);
@@ -30,7 +32,7 @@ export async function all() {
   return out.sort((a, b) => (b.at || 0) - (a.at || 0));
 }
 // The same gift for somebody else: a new address and key, so the two never mix.
-export function copyOf(st) {
+export function copyOf(st: Draft): Draft {
   const names = new Map(st.rewards.map((r) => [r.id, newId()]));
   return {
     ...structuredClone(st),
@@ -42,7 +44,7 @@ export function copyOf(st) {
     sentAt: '',
     people: (st.people || []).map((p) => ({ ...p, id: newId(), key: newKey(), pen: newKey() })),
     sent: {},
-    rewards: st.rewards.map((r) => ({ ...r, id: names.get(r.id) })),
+    rewards: st.rewards.map((r) => ({ ...r, id: names.get(r.id)! })),
     peopleFor: names.get(st.peopleFor) || '',
   };
 }

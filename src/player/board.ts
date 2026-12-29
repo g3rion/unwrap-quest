@@ -1,3 +1,5 @@
+import type { Probe } from './play.ts';
+import type { GameId, Gift, Reward } from '../shared/types.ts';
 import { art } from '../shared/art.ts';
 import { tr, getLang } from '../shared/i18n.ts';
 import { h, btn, rnd, shuffle } from '../shared/dom.ts';
@@ -28,7 +30,7 @@ import {
 } from './state.ts';
 import { leave, every, later } from './loop.ts';
 import { fx, move, calm, confetti, soundBtn } from './fx.ts';
-import { manual, PLAYER } from '../shared/manual.ts';
+import { type Part, manual, PLAYER } from '../shared/manual.ts';
 import { steam } from '../shared/steam.ts';
 import { voice } from '../shared/voice.ts';
 import { coupon } from './coupon.ts';
@@ -47,7 +49,9 @@ import { trail } from './trail.ts';
 import { challenge } from './final.ts';
 import { slow, peek } from './peek.ts';
 import { wrapped } from './wraps.ts';
-const app = document.getElementById('app');
+const app = document.getElementById('app')!;
+// The creator, while somebody tries the gift out there
+type Trying = { short?: boolean; use?: () => void; home?: () => void };
 
 // An arrow that drops into a tray, and a tick once it was pressed
 const saveIcon = () => {
@@ -57,21 +61,21 @@ const saveIcon = () => {
   return e;
 };
 // A reward is { id, name, need, type, ... }: text (a key, code or message), link (url) or file (file, mime, data).
-function contents(r) {
-  if (r.type === 'voice') return voice(r.voice, r.secs);
+function contents(r: Reward): HTMLElement {
+  if (r.type === 'voice') return voice(r.voice!, r.secs!);
   if (r.type === 'coupon') return coupon(r);
   if (r.type === 'pick') return choice(r, contents);
   if (r.type === 'link') {
-    const url = safeUrl(r.url);
+    const url = safeUrl(r.url!);
     return url
       ? h('p', {}, h('a', { href: url, target: '_blank', rel: 'noopener noreferrer', textContent: url }))
       : h('div', { className: 'big', textContent: r.url });
   }
   if (r.type === 'file') {
-    const picture = /^image\/(png|jpeg|gif|webp)$/.test(r.mime),
+    const picture = /^image\/(png|jpeg|gif|webp)$/.test(r.mime!),
       // Anything but a picture can only be saved. A page inside a gift must never open as if it belonged to this site.
       type = picture ? r.mime : 'application/octet-stream',
-      url = URL.createObjectURL(new Blob([un(r.data)], { type }));
+      url = URL.createObjectURL(new Blob([un(r.data!)], { type }));
     return h(
       'div',
       {},
@@ -86,10 +90,10 @@ function contents(r) {
             download: r.file,
             className: 'save',
             onclick: (e) => {
-              const a = e.currentTarget;
-              a.classList.remove('done');
-              void a.offsetWidth;
-              a.classList.add('done');
+              const a = e.currentTarget as HTMLElement;
+              a!.classList.remove('done');
+              void a!.offsetWidth;
+              a!.classList.add('done');
             },
           },
           saveIcon(),
@@ -101,7 +105,7 @@ function contents(r) {
   const shop = steam(r);
   const copy = btn(tr('Copy'), async () => {
     try {
-      await navigator.clipboard.writeText(r.text);
+      await navigator.clipboard.writeText(r.text!);
       copy.textContent = tr('Copied');
     } catch (e) {
       copy.textContent = tr('Select it and press Ctrl+C');
@@ -125,7 +129,7 @@ function contents(r) {
   );
 }
 
-const wrapping = (r) =>
+const wrapping = (r: Reward) =>
   wrapped(r, contents, () => {
     S.seen = { ...S.seen, [r.id]: true };
     save();
@@ -135,14 +139,14 @@ const wrapping = (r) =>
   });
 
 // A code that shows itself while the points come in. `was` are the points from before, so that new signs can turn over.
-function showing(r, was, pts) {
-  if (!r.slow || r.type !== 'text' || !slow(r.text)) return null;
-  const [old, now] = [was, pts].map((p) => peek(r.text, r.id, p / needs(r))),
+function showing(r: Reward, was: number, pts: number) {
+  if (!r.slow || r.type !== 'text' || !slow(r.text!)) return null;
+  const [old, now] = [was, pts].map((p) => peek(r.text!, r.id, p / needs(r))),
     e = h('p', { className: 'peek', role: 'img' }, h('u'));
   // The line breaks after a dash, not inside a group.
   now.forEach((c, i) => {
     const gap = c && !/[\p{L}\p{N}]/u.test(c);
-    e.lastChild.append(
+    (e.lastChild as Element).append(
       h('span', {
         textContent: c ?? '',
         className: c === null ? 'hid' : gap ? 'sep' : old[i] === null ? 'new' : '',
@@ -155,7 +159,7 @@ function showing(r, was, pts) {
 }
 
 // The last reward can have three locks of its own, see final.ts.
-const opens = (r) =>
+const opens = (r: Reward) =>
   D.final && r === line().at(-1)
     ? challenge(
         r.name,
@@ -164,7 +168,7 @@ const opens = (r) =>
       )
     : unlock([r]);
 
-function unlock(rewards) {
+function unlock(rewards: Reward[]) {
   const from = rewards[0],
     fresh = rewards.filter((r) => !S.found[r.id]);
   opened(rewards);
@@ -188,9 +192,9 @@ const inReturn = () => {
 function finale() {
   const played = D.games.filter((id) => S.plays[id]),
     tries = Object.values(S.plays).reduce((a, b) => a + b, 0),
-    full = D.games.filter((id) => S.best[id] >= 100).length,
-    [top, second] = [...played].sort((a, b) => S.plays[b] - S.plays[a]),
-    fact = (n, t) => h('div', {}, h('span', { textContent: t }), h('b', { textContent: n }));
+    full = D.games.filter((id) => S.best[id]! >= 100).length,
+    [top, second] = [...played].sort((a, b) => S.plays[b]! - S.plays[a]!),
+    fact = (n: string | number, t: string) => h('div', {}, h('span', { textContent: t }), h('b', { textContent: n }));
   return h(
     'section',
     { className: 'finale card in' },
@@ -206,7 +210,7 @@ function finale() {
       fact(full, tr('Full hundreds')),
     ),
     // Only when one game really leads
-    second && S.plays[top] > S.plays[second]
+    second && S.plays[top]! > S.plays[second]!
       ? h('p', {
           className: 'mut',
           textContent: tr`Played most often: ${tr(face(top, D)[0])}.`,
@@ -217,7 +221,7 @@ function finale() {
           'p',
           { className: 'row', style: 'justify-content:center' },
           btn(tr('Make one like it'), trying.use, { className: 'main' }),
-          btn(tr('To the start page'), trying.home),
+          btn(tr('To the start page'), trying.home!),
         )
       : thanks(),
     trying
@@ -236,7 +240,7 @@ function finale() {
 }
 
 // The points on their way from the game to the bar.
-function fly(from, bar, n) {
+function fly(from: Element, bar: Element, n: number) {
   const a = from.getBoundingClientRect(),
     b = bar.getBoundingClientRect(),
     e = h('div', { className: 'fly', textContent: '+' + n });
@@ -262,14 +266,14 @@ function fly(from, bar, n) {
 
 // The hidden way out: a double click or double tap on empty space on this page opens a blank box for the giver's word.
 // Taps are counted here because phones don't all send dblclick. A wrong word just closes the box.
-let box = null,
-  tap = { t: 0 };
+let box: HTMLInputElement | null = null,
+  tap: { t: number; x?: number; y?: number } = { t: 0 };
 addEventListener('pointerup', (e) => {
   const blank =
-    [document.documentElement, document.body, app].includes(e.target) ||
-    e.target.matches?.('.games, .band, .gamegrid, .trail');
+    [document.documentElement, document.body, app].includes(e.target as HTMLElement) ||
+    (e.target as Element).matches?.('.games, .band, .gamegrid, .trail');
   if (box || !blank || !D?.word || !left() || !app.querySelector('.games')) return;
-  const twice = e.timeStamp - tap.t < 450 && Math.hypot(e.pageX - tap.x, e.pageY - tap.y) < 30;
+  const twice = e.timeStamp - tap.t < 450 && Math.hypot(e.pageX - tap.x!, e.pageY - tap.y!) < 30;
   tap = { t: twice ? 0 : e.timeStamp, x: e.pageX, y: e.pageY };
   if (!twice) return;
   const shut = () => {
@@ -287,7 +291,7 @@ addEventListener('pointerup', (e) => {
   box.onkeydown = (k) => {
     if (k.key === 'Escape') return shut();
     if (k.key !== 'Enter') return;
-    const hit = norm(box.value) === norm(D.word);
+    const hit = norm(box!.value) === norm(D.word!);
     shut();
     if (hit) unlock(D.rewards);
   };
@@ -297,7 +301,7 @@ addEventListener('pointerup', (e) => {
 });
 
 // The first thing they see: who it's from, and what will never be asked of them. A link out of nowhere could be anything.
-const trust = () => [
+const trust = (): Part => [
   D.from ? tr`A gift from ${D.from}` : tr('A gift for you'),
   'Somebody hid something here for you. Play small games, collect points and open it.',
   'gift',
@@ -329,20 +333,20 @@ export function before() {
   scrollTo(0, 0);
 }
 // A light runs over the tiles, slows down and stops on a game. New games come before the ones they have played.
-let rolling = 0;
-function anyGame(g) {
+let rolling: HTMLElement | 0 = 0;
+function anyGame(g: HTMLElement) {
   if (rolling && g.contains(rolling)) return;
-  const open = [...g.querySelectorAll('.game:not(:disabled)')],
-    fresh = open.filter((e) => !S.plays[e.dataset.game]),
+  const open = [...g.querySelectorAll<HTMLButtonElement>('.game:not(:disabled)')],
+    fresh = open.filter((e) => !S.plays[e.dataset.game as GameId]),
     all = fresh.length ? fresh : open.length > 1 ? open.filter((e) => e.dataset.game !== S.any) : open;
   if (!all.length) return;
   const it = all[rnd(all.length)];
-  S.any = it.dataset.game;
+  S.any = it.dataset.game as GameId;
   if (calm) return it.click();
   rolling = it;
   const way = [...shuffle(open.filter((e) => e !== it)).slice(0, 9), it];
   it.scrollIntoView({ block: 'center', behavior: 'smooth' });
-  let on,
+  let on: HTMLButtonElement | undefined,
     i = 0;
   const hop = () => {
     on?.classList.remove('lit');
@@ -355,19 +359,23 @@ function anyGame(g) {
     later(() => {
       rolling = 0;
       // Somebody may have started another tab or game meanwhile.
-      if (g.isConnected && !on.disabled) on.click();
+      if (g.isConnected && !on!.disabled) on!.click();
     }, 620);
   };
   hop();
 }
-let back, trying, gift, was, last;
+let back: (() => void) | null | undefined,
+  trying: Trying | undefined,
+  gift: Gift,
+  was: number,
+  last: GameId | null | undefined;
 // With many rewards only the ones that matter now stand there: the last one opened, the ones to open and the next two.
 // The rest folds up, so that the games stay close. `cards` are in the order of the rewards.
-let spread = {};
-function folded(cards, pts) {
+let spread: Record<string, boolean> = {};
+function folded(cards: HTMLElement[], pts: number) {
   const all = line(),
-    done = (r) => S.found[r.id] && (!r.wrap || S.seen?.[r.id]),
-    wait = (r) => !S.found[r.id] && pts < needs(r);
+    done = (r: Reward) => S.found[r.id] && (!r.wrap || S.seen?.[r.id]),
+    wait = (r: Reward) => !S.found[r.id] && pts < needs(r);
   if (all.length <= 6) return cards;
   // At the end the last one stays in sight, and the words of the giver come right after it.
   const first = all.findIndex((r) => !done(r));
@@ -377,7 +385,7 @@ function folded(cards, pts) {
   to += 2;
   if (from < 2) from = 0;
   if (all.length - to < 2) to = all.length;
-  const fold = (key, name, list) => {
+  const fold = (key: string, name: string, list: HTMLElement[]) => {
     if (!list.length) return [];
     const e = h(
       'details',
@@ -395,7 +403,7 @@ function folded(cards, pts) {
     ...fold('later', tr`More rewards: ${all.length - to}`, cards.slice(to)),
   ];
 }
-export function board(goBack = back, preview = trying) {
+export function board(goBack: (() => void) | null | undefined = back, preview = trying) {
   back = goBack;
   trying = preview;
   leave();
@@ -415,7 +423,8 @@ export function board(goBack = back, preview = trying) {
         return m;
       }),
     ),
-    fill = (p) => (bar.firstChild.style.transform = `scaleX(${now ? Math.min(1, p / most) : 1})`);
+    fill = (p: number) =>
+      ((bar.firstChild as HTMLElement).style.transform = `scaleX(${now ? Math.min(1, p / most) : 1})`);
   const fresh = gift !== D;
   if (fresh) {
     spread = {};
@@ -429,14 +438,14 @@ export function board(goBack = back, preview = trying) {
   was = pts;
   last = null;
   // The card of one reward
-  const card = (r) => {
+  const card = (r: Reward) => {
     const got = S.found[r.id],
       open = ready(r),
       closed = got && r.wrap && !S.seen?.[r.id];
     const inside = h(
       'div',
       {},
-      got ? null : r.task ? stamps(r, gain > 0 && game) : showing(r, pts - gain, pts),
+      got ? null : r.task ? stamps(r, (gain > 0 && game) as GameId) : showing(r, pts - gain, pts),
       got
         ? closed
           ? wrapping(r)
@@ -494,7 +503,7 @@ export function board(goBack = back, preview = trying) {
           : '',
         sizeBtn(),
         soundBtn(),
-        back ? btn(tr('Back to the creator'), () => back(), { className: 'quiet' }) : null,
+        back ? btn(tr('Back to the creator'), () => back!(), { className: 'quiet' }) : null,
       ),
       h('h1', { textContent: D.title }),
     ),
@@ -522,12 +531,12 @@ export function board(goBack = back, preview = trying) {
         }),
       ),
     );
-  let map;
+  let map: ReturnType<typeof trail> | undefined;
   // With the one present in sight, nothing else is left to do on the page that "Try it" leads to.
   if (!trying?.short || (now && pts < needs(now))) {
     const g = h('div', { className: 'games' + (fresh ? '' : ' calm') });
     let i = 0;
-    const tile = (id) => {
+    const tile = (id: GameId) => {
       const [n, d] = face(id, D),
         best = S.best[id],
         pt = h('span', { className: 'pt' });
@@ -556,7 +565,7 @@ export function board(goBack = back, preview = trying) {
         if (e.disabled && !w)
           move(e, [{ scale: 1 }, { scale: 1.05 }, { scale: 1 }], { duration: 380, easing: 'ease-out' });
         e.disabled = w > 0;
-        pt.textContent = w > 0 ? clock(w) : (best ?? '');
+        pt.textContent = w > 0 ? clock(w) : ((best ?? '') as string);
         e.style.setProperty('--w', Math.max(0, Math.min(1, w / rest())));
       };
       tick();
@@ -575,9 +584,9 @@ export function board(goBack = back, preview = trying) {
           ready: pts >= needs(r),
           go: () => {
             const e = app.querySelector(`[data-id="${CSS.escape(r.id)}"]`),
-              fold = e.closest('details');
+              fold = e!.closest('details');
             if (fold) fold.open = true;
-            e.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+            e!.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
           },
         })),
         D.who,
@@ -633,13 +642,13 @@ export function board(goBack = back, preview = trying) {
           (e) => {
             S.view = mapped ? 'tiles' : 'map';
             save();
-            const y = e.target.getBoundingClientRect().top;
+            const y = (e.target as Element).getBoundingClientRect().top;
             board();
             // The button stays under the finger.
-            const b = app.querySelector('.any .view');
-            scrollBy(0, b.getBoundingClientRect().top - y);
-            b.focus({ preventScroll: true });
-            move(app.querySelector('.games'), [{ opacity: 0 }, { opacity: 1 }], 260);
+            const b = app.querySelector<HTMLElement>('.any .view');
+            scrollBy(0, b!.getBoundingClientRect().top - y);
+            b!.focus({ preventScroll: true });
+            move(app.querySelector('.games')!, [{ opacity: 0 }, { opacity: 1 }], 260);
           },
           { className: 'view' },
         ),

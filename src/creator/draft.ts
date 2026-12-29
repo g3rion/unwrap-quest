@@ -1,3 +1,5 @@
+import type { Person } from './people.ts';
+import type { Ask, Block, Box, GameId, Gift, Guard, Lang, Level, Own, Quiz, Reward, Task } from '../shared/types.ts';
 import { same, PIN } from '../shared/guard.ts';
 import { tr, getLang } from '../shared/i18n.ts';
 import { newId, newKey, openCopy } from '../shared/gift.ts';
@@ -17,6 +19,104 @@ const SLOWA =
   'latarnia ogórek mors borsuk gofry czajnik kamyk wydra wstążka sokół młotek kurtka magnes makaron ostryga pieprz rakieta skrzypce jogurt kotwica wiadro kaktus osiołek silnik piórko czosnek hełm wyspa drabina serwetka mandarynka kałuża królik orzech czarodziej żołądź kocyk miedź smok lodowiec latawiec dżungla cytryna łąka piernik kamizelka'.split(
     ' ',
   );
+// A reward while the giver fills it in. All fields are there, also those that its kind doesn't use.
+export type DraftReward = {
+  id: string;
+  name: string;
+  need: number;
+  own: boolean;
+  type: Reward['type'];
+  text: string;
+  url: string;
+  file: string;
+  mime: string;
+  data: string;
+  note: string;
+  wrap: string;
+  slow: boolean;
+  voice: string;
+  secs: number;
+  until: string;
+  boxes: Box[];
+  task: Task['what'] | '';
+  times: number;
+};
+// `clips` are the suggestions as MP3, `picks` say where they start, and `pick` is the chosen one.
+export type Song = {
+  n: string;
+  hint?: string;
+  find?: string;
+  clips?: string[];
+  picks?: { name: string; at: number }[];
+  pick?: number;
+  length?: number;
+};
+// What the giver works on, before it becomes a gift
+export type Draft = {
+  app: string;
+  who: string;
+  from: string;
+  finale: string;
+  notes: string[];
+  tried: boolean;
+  guide: string;
+  v: number;
+  id: string;
+  key: string;
+  pen: string;
+  online: number;
+  mercy: boolean;
+  tell: boolean;
+  door: '' | 'password' | 'ask' | 'pin';
+  password: string;
+  question: string;
+  answer: string;
+  pin: string;
+  openAt: string;
+  teaser: string;
+  theme: string;
+  lang: Lang;
+  title: string;
+  intro: string;
+  word: string;
+  rewards: DraftReward[];
+  topics: string[];
+  easy: string[];
+  subs: Record<string, string[]>;
+  level: Level;
+  levels: Partial<Record<GameId, Level>>;
+  hints: 'free' | 'normal' | 'off';
+  rest: string | number;
+  minutes: number;
+  off: GameId[];
+  had: GameId[];
+  packs: Partial<Record<Block, string>>;
+  more: Own;
+  only: string[];
+  ask: Lang | '';
+  songs: Song[];
+  pics: { n: string; img: string }[];
+  ownPics: boolean;
+  photos: string[];
+  tint: string;
+  back: string;
+  text: number;
+  people: Person[];
+  peopleFor: string;
+  sent: Record<string, number>;
+  view: string;
+  final: boolean;
+  wheel: boolean;
+  kids: boolean;
+  // The rest comes later: what was picked before the gift became one for a child, whether the topics follow the look, the
+  // opening date when it was sent, and when it was kept last.
+  before?: Partial<Draft>;
+  autoTopic?: boolean | string;
+  sentAt?: string;
+  at?: number;
+};
+// A mistake, see basics()
+export type Flaw = { at: string; text: string; note?: string; soon?: string; now?: boolean; aside?: boolean };
 export const newWord = () => {
   const w = getLang() === 'pl' ? SLOWA : WORDS;
   return w[rnd(w.length)] + ' ' + w[rnd(w.length)];
@@ -24,7 +124,7 @@ export const newWord = () => {
 // Recommended targets: about a third of all the points there are, a bit more with several rewards, in even steps.
 // Twenty games and one reward make 700, as in the first version.
 // With `goal` they lead up to that many points instead, as far as the games allow.
-export function recommended(games, rewards, goal) {
+export function recommended(games: number, rewards: number, goal?: number) {
   const last = goal ? Math.min(goal, games * 60) : games * 100 * Math.min(0.5, 0.35 + 0.05 * (rewards - 1)),
     // Many rewards behind few games stand closer together, so that even the last one can be reached.
     step = [50, 10, 5].find((s) => s <= last / rewards && (s < 50 || last >= 500)) || 1;
@@ -33,19 +133,19 @@ export function recommended(games, rewards, goal) {
   );
 }
 // The rewards that open for points. Those for a task stand beside them.
-export const inLine = (st) => st.rewards.filter((r) => !r.task);
-export const advice = (st) => {
+export const inLine = (st: Draft) => st.rewards.filter((r) => !r.task);
+export const advice = (st: Draft) => {
   const games = picked(st);
   return recommended(games.length, inLine(st).length, st.minutes && pointsIn(games, st.minutes));
 };
 // Fills in the recommended points wherever the giver hasn't typed a number of their own.
-export function tune(st) {
+export function tune(st: Draft) {
   const r = advice(st);
   inLine(st).forEach((x, i, all) => {
     if (!x.own) x.need = Math.max(r[i], all[i - 1]?.need || 0);
   });
 }
-export const newReward = (need = 0) => ({
+export const newReward = (need = 0): DraftReward => ({
   id: newId(),
   name: '',
   need,
@@ -66,7 +166,7 @@ export const newReward = (need = 0) => ({
   task: '', // what opens it instead of points: `games`, `stars` or `full`, in `times` games
   times: 0,
 });
-export const fresh = () => ({
+export const fresh = (): Draft => ({
   app: 'keyhunt-draft',
   who: '', // the name of the person who gets it
   from: '',
@@ -103,7 +203,7 @@ export const fresh = () => ({
   rest: '',
   minutes: 0, // how long they should play, 0 leaves it to the number of games
   off: [],
-  had: Object.keys(GAMES), // the games there were when this gift was opened last
+  had: Object.keys(GAMES) as GameId[], // the games there were when this gift was opened last
   packs: {},
   more: {}, // own questions, see own.ts
   only: [],
@@ -124,14 +224,14 @@ export const fresh = () => ({
   kids: false, // for a child, see forChild()
 });
 // Fewer games, easy questions and more time. What was picked before comes back when the giver changes their mind.
-const CHOICES = ['off', 'topics', 'easy', 'subs', 'level', 'levels', 'hints', 'autoTopic'];
-export function forChild(st, on) {
+const CHOICES = ['off', 'topics', 'easy', 'subs', 'level', 'levels', 'hints', 'autoTopic'] as const;
+export function forChild(st: Draft, on: boolean) {
   if (on === st.kids) return;
   st.kids = on;
   if (on) {
     st.before = Object.fromEntries(CHOICES.map((k) => [k, st[k]]));
     Object.assign(st, {
-      off: Object.keys(GAMES).filter((id) => !KIDS.includes(id)),
+      off: (Object.keys(GAMES) as GameId[]).filter((id) => !KIDS.includes(id)),
       topics: ['kids'],
       easy: ['kids'],
       subs: {},
@@ -150,8 +250,8 @@ export function forChild(st, on) {
 // already has to keep them.
 // The map and the final challenge came with 0.9, and older gifts stay as they were.
 // Games that came with a newer version are there to pick, but they don't join a gift by themselves. Until 0.6 there were 34.
-export function restored(d) {
-  const st = {
+export function restored(d: Partial<Draft>): Draft {
+  const st: Draft = {
       ...fresh(),
       lang: 'en',
       ask: d.lang === 'pl' ? 'en' : '',
@@ -161,7 +261,7 @@ export function restored(d) {
       door: d.password?.trim() ? 'password' : '',
       ...d,
     },
-    all = Object.keys(GAMES),
+    all = Object.keys(GAMES) as GameId[],
     had = d.had || all.slice(0, 34);
   st.off = [...st.off, ...all.filter((id) => !had.includes(id) && !st.off.includes(id))];
   st.had = all;
@@ -173,21 +273,21 @@ export function restored(d) {
 export const PASSWORD = 6,
   ANSWER = 3,
   WAY_OUT = 4;
-const more = (n) => (n === 1 ? tr('one more') : tr`${n} more`);
+const more = (n: number) => (n === 1 ? tr('one more') : tr`${n} more`);
 // The hint starts when somebody is about to stop, not at the first letter.
-export const short = (word, min) =>
+export const short = (word: string, min: number) =>
   word.length >= Math.min(4, min - 2) && word.length < min
     ? tr`At least ${min} characters, ${more(min - word.length)}.`
     : undefined;
-export const filled = (r) => !!(r.text.trim() || r.url.trim() || r.data || r.voice || boxesOf(r).length);
-export const boxesOf = (r) => (r.boxes || []).filter((b) => b.text.trim());
-const isLink = (s) => /^https?:\/\/\S+\.\S+/.test(s);
-export function basics(st) {
-  const e = [],
+export const filled = (r: DraftReward) => !!(r.text.trim() || r.url.trim() || r.data || r.voice || boxesOf(r).length);
+export const boxesOf = (r: DraftReward) => (r.boxes || []).filter((b) => b.text.trim());
+const isLink = (s: string) => /^https?:\/\/\S+\.\S+/.test(s);
+export function basics(st: Draft) {
+  const e: Flaw[] = [],
     games = picked(st),
     most = games.length * 100,
     line = inLine(st),
-    add = (at, text, rest) => e.push({ at, text, ...rest });
+    add = (at: string, text: string, rest?: Partial<Flaw>) => e.push({ at, text, ...rest });
   if (!games.length) add('games', tr('Pick at least one game.'), { now: true });
   if (!st.topics.length) add('topics', tr('Pick at least one topic.'), { now: true });
   if (!st.rewards.length) add('rewards', tr('Add at least one reward.'), { now: true });
@@ -257,7 +357,7 @@ export function basics(st) {
   if (st.door === 'pin' && st.pin.length < PIN[0])
     add('pin', tr('The PIN needs at least four digits.'), { soon: short(st.pin, PIN[0]) });
   // A date that was fine when the link was made may pass. Later corrections just go out without a countdown.
-  if (st.openAt && st.openAt !== st.sentAt && new Date(st.openAt) < Date.now()) {
+  if (st.openAt && st.openAt !== st.sentAt && new Date(st.openAt) < (Date.now() as unknown as Date)) {
     const text = tr('The opening date has already passed.');
     add('openAt', text, { now: true, soon: text });
   }
@@ -267,9 +367,14 @@ export function basics(st) {
   return e;
 }
 // The word that locks the gift, and the question that the online store asks for it (see guard.ts).
-export const wordOf = (st) =>
-  ({ password: () => st.password.trim(), ask: () => same(st.answer), pin: () => st.pin })[st.door]?.() || '';
-export const guardOf = (st) =>
+export const wordOf = (st: Draft) =>
+  (
+    ({ password: () => st.password.trim(), ask: () => same(st.answer), pin: () => st.pin }) as Record<
+      string,
+      () => string
+    >
+  )[st.door]?.() || '';
+export const guardOf = (st: Draft): Guard | null =>
   st.door === 'ask' || st.door === 'pin'
     ? {
         q: st.door === 'ask' ? st.question.trim() : '',
@@ -279,27 +384,30 @@ export const guardOf = (st) =>
         lang: st.lang,
       }
     : null;
-export const askOf = (st) => st.ask || st.lang;
+export const askOf = (st: Draft) => st.ask || st.lang;
 // What is wrong with the questions, songs and pictures
-export function extras(st) {
-  const e = [],
-    add = (at, text) => e.push({ at, text, soon: text, now: true }),
+export function extras(st: Draft) {
+  const e: Flaw[] = [],
+    add = (at: string, text: string) => e.push({ at, text, soon: text, now: true }),
     { errors: bad, questions } = questionsFor(st.topics, st.packs, st.easy, st.subs, askOf(st)),
     games = picked(st);
-  for (const id of Object.keys(FMT))
-    if ((USES[id] || [id]).some((g) => games.includes(g))) bad[id].forEach((text) => add('pack-' + id, text));
+  for (const id of Object.keys(FMT) as Block[])
+    if ((USES[id] || [id as GameId]).some((g) => games.includes(g))) bad[id].forEach((text) => add('pack-' + id, text));
   const words = withOwn('wordle', questions.wordle, st);
-  if (games.includes('know') && st.more.know.length < KNOW)
+  if (games.includes('know') && st.more.know!.length < KNOW)
     add('more-know', tr`How well do you know me? needs ${KNOW} questions or more.`);
   for (const id in st.more) {
-    if (!FMT[id]) continue;
-    const min = FMT[id][2];
-    if ((USES[id] || [id]).some((g) => games.includes(g)) && withOwn(id, questions[id], st).length < min)
-      add('more-' + id, tr`${tr(FMT[id][0])}: needs at least ${min} entries.`);
+    if (!FMT[id as Block]) continue;
+    const min = FMT[id as Block][2];
+    if (
+      (USES[id] || [id as GameId]).some((g) => games.includes(g)) &&
+      withOwn(id as Block, questions[id as Block], st).length < min
+    )
+      add('more-' + id, tr`${tr(FMT[id as Block][0])}: needs at least ${min} entries.`);
   }
-  const nameless = (s) => !list(s.n, '|').length;
+  const nameless = (s: { n: string }) => !list(s.n, '|').length;
   st.songs.forEach((s, i) => {
-    if (s.clips?.[s.pick] && nameless(s)) add('song-' + i, tr('One of your songs has no title.'));
+    if (s.clips?.[s.pick!] && nameless(s)) add('song-' + i, tr('One of your songs has no title.'));
   });
   st.pics.forEach((p, i) => nameless(p) && add('pic-' + i, tr('One of your pictures has no answer.')));
   // Word search needs six words that fit its grid.
@@ -308,32 +416,32 @@ export function extras(st) {
   return e;
 }
 // Songs with a clip. Name that tune is only in the gift when there are some.
-export const ready = (st) => st.songs.filter((s) => s.clips?.[s.pick]);
+export const ready = (st: Draft) => st.songs.filter((s) => s.clips?.[s.pick!]);
 const KNOW = 3;
-export const picked = (st) =>
-  Object.keys(GAMES).filter(
+export const picked = (st: Draft) =>
+  (Object.keys(GAMES) as GameId[]).filter(
     (g) =>
       !st.off.includes(g) &&
       (g !== 'shell' || st.topics.includes('tech') || st.packs.shell !== undefined || st.more?.shell?.length) &&
       (g !== 'tunes' || ready(st).length) &&
       (g !== 'know' || st.more?.know?.length),
   );
-const USES = {
+const USES: Partial<Record<string, GameId[]>> = {
   wordle: ['wordle', 'scramble', 'cipher', 'search', 'cross'],
   ranks: ['ranks', 'order'],
   groups: ['groups', 'odd'],
 };
 // {name} in any text turns into the name, and disappears neatly when there is none.
-const named = (st) => (s) =>
+const named = (st: Draft) => (s: string) =>
   s.replace(st.who.trim() ? /\{(name|imi[eę])\}/gi : /,? *\{(name|imi[eę])\}/gi, () => st.who.trim()).trim();
-const early = (st) => ({
-  ...(new Date(st.openAt) > Date.now() && {
+const early = (st: Draft) => ({
+  ...(new Date(st.openAt) > (Date.now() as unknown as Date) && {
     openAt: new Date(st.openAt).getTime(),
   }),
   ...(st.teaser?.trim() && { teaser: named(st)(st.teaser) }),
 });
 // Just enough of a gift to look at the countdown before the rest is filled in.
-export const waitOnly = (st) => ({
+export const waitOnly = (st: Draft): Gift => ({
   id: st.id,
   title: named(st)(st.title) || 'Unwrap Quest',
   theme: st.theme,
@@ -344,10 +452,10 @@ export const waitOnly = (st) => ({
   rewards: [],
   ...early(st),
 });
-export function toGift(st) {
+export function toGift(st: Draft): Gift {
   const flaws = [...basics(st), ...extras(st)];
   if (flaws.length) throw Object.assign(Error(flaws.map((x) => x.text).join('\n')), { flaws });
-  const bar = (s) => list(s, '|'),
+  const bar = (s: string) => list(s, '|'),
     games = picked(st),
     songs = ready(st);
   const name = named(st),
@@ -373,7 +481,7 @@ export function toGift(st) {
           ? { ...b, file: r.file, mime: r.mime, data: r.data }
           : { ...b, text: r.text.trim(), ...(r.type === 'coupon' && r.until && { until: r.until }) };
   });
-  const gift = {
+  const gift: Gift = {
     id: st.id,
     ...(st.lang !== 'en' && { lang: st.lang }),
     ...(askOf(st) !== 'en' && { ask: askOf(st) }),
@@ -410,7 +518,7 @@ export function toGift(st) {
   };
   if (st.openAt) Object.assign(gift, early(st));
   const packs = Object.fromEntries(
-    Object.entries(st.packs).filter(([k, v]) => k !== 'tunes' && v.trim() !== listsIn(askOf(st))[k]),
+    Object.entries(st.packs).filter(([k, v]) => k !== 'tunes' && v.trim() !== listsIn(askOf(st))[k as Block]),
   );
   if (Object.keys(packs).length) gift.packs = packs;
   const more = Object.fromEntries(Object.entries(st.more).filter(([, v]) => v.length));
@@ -419,7 +527,7 @@ export function toGift(st) {
   if (songs.length && games.includes('tunes'))
     Object.assign(gift, {
       ownSongs: true,
-      songs: songs.map((s) => ({ n: bar(s.n), hint: s.hint.trim(), wav: s.clips[s.pick] })),
+      songs: songs.map((s) => ({ n: bar(s.n), hint: s.hint!.trim(), wav: s.clips![s.pick!] })),
     });
   if (st.photos.length && games.includes('jigsaw')) gift.photos = st.photos;
   if (st.pics.length && games.includes('pixel'))
@@ -428,8 +536,8 @@ export function toGift(st) {
 }
 
 // Songs added to the ones already there. A song with the same title is kept once, and gains a clip if it had none.
-export function mergeSongs(have, more) {
-  const key = (s) => norm(s.n.split('|')[0]);
+export function mergeSongs(have: Song[], more: Song[]) {
+  const key = (s: Song) => norm(s.n.split('|')[0]);
   for (const s of more) {
     const old = have.find((x) => key(x) === key(s));
     if (!old) have.push(s);
@@ -437,7 +545,7 @@ export function mergeSongs(have, more) {
   }
 }
 // Deep dive lines from the first version had three levels; the new scale has five.
-const fiveLevels = (text) =>
+const fiveLevels = (text: string) =>
   text
     .split('\n')
     .map((l) => {
@@ -454,29 +562,29 @@ const fiveLevels = (text) =>
         gem = c.length > 1 ? c.pop() : b.pop(),
         half = Math.max(1, Math.floor(a.length / 2)),
         low = a.splice(0, half);
-      if (!a.length) a.push(b.shift());
+      if (!a.length) a.push(b.shift()!);
       return b.length ? `${l.slice(0, i)}: ${[low, a, b, c, [gem]].map((x) => x.join(', ')).join(' / ')}` : l;
     })
     .join('\n');
 
 // Reads a creator copy, or a draft or song list from the first version of the app.
-export async function readDraft(text, st, status = () => {}, ask) {
-  let d;
+export async function readDraft(text: string, st: Draft, status: (text: string) => void = () => {}, ask?: Ask) {
+  let d: any;
   try {
     d = JSON.parse(text);
   } catch (e) {
     throw Error(tr('That file can’t be read.'));
   }
-  if (d?.app === 'keyhunt-draft' && d.locked) d = await openCopy(d, ask);
+  if (d?.app === 'keyhunt-draft' && d.locked) d = await openCopy(d, ask!);
   if (d?.app === 'keyhunt') throw Error(tr('That’s a finished gift. To change it, load your own copy instead.'));
   if (d?.app === 'keyhunt-draft' && d.v === 3) return { st: restored(d), text: tr('Your copy is loaded.') };
   if (d?.v !== 2 || (!Array.isArray(d.keys) && !Array.isArray(d.songs)))
     throw Error(tr('That isn’t a copy from this app.'));
-  const songs = [];
+  const songs: Song[] = [];
   for (const [i, s] of (d.songs || []).entries()) {
     status(tr`Reading songs, ${i + 1} of ${d.songs.length}…`);
     const [n, hint] = tipOff(s.n),
-      out = { n, hint, find: s.find };
+      out: Song = { n, hint, find: s.find };
     if (s.wav)
       Object.assign(out, { clips: [await fromOldWav(s.wav)], picks: [{ name: 'Saved clip', at: 0 }], pick: 0 });
     songs.push(out);
@@ -499,9 +607,11 @@ export async function readDraft(text, st, status = () => {}, ask) {
       pics: d.pics || [],
       ownPics: !!d.ownPics,
       songs,
-      packs: Object.fromEntries(Object.entries(old).map(([k, v]) => [k, k === 'dive' ? fiveLevels(v) : v])),
-      rewards: d.keys.map((k) => ({ ...newReward(k.need), name: k.name, text: k.key })),
-      word: d.keys.find((k) => k.safe)?.safe || newWord(),
+      packs: Object.fromEntries(
+        Object.entries(old as Record<string, string>).map(([k, v]) => [k, k === 'dive' ? fiveLevels(v) : v]),
+      ),
+      rewards: d.keys.map((k: any) => ({ ...newReward(k.need), name: k.name, text: k.key })),
+      word: d.keys.find((k: any) => k.safe)?.safe || newWord(),
     },
     text: tr('Draft from the first version loaded.'),
   };

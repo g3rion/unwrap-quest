@@ -1,7 +1,7 @@
 // Suggests where a song clip could start. Pure functions on mono samples, so they can be tested without a browser.
 export const CLIP = 16; // seconds in a clip
 
-function fft(re, im) {
+function fft(re: Float64Array, im: Float64Array) {
   const n = re.length;
   for (let i = 1, j = 0; i < n; i++) {
     let b = n >> 1;
@@ -35,13 +35,15 @@ function fft(re, im) {
   }
 }
 
+// Half a second of a song
+type Beat = { rms: number; chroma: Float64Array };
 // Loudness and the strength of each of the 12 notes, twice a second.
-export function features(d, sr) {
+export function features(d: Float32Array, sr: number) {
   const step = Math.max(1, Math.round(sr / 8000)),
     rate = sr / step,
     N = 4096,
     hop = rate / 2,
-    out = [];
+    out: Beat[] = [];
   const x = new Float32Array(Math.floor(d.length / step));
   for (let i = 0; i < x.length; i++) {
     let s = 0;
@@ -72,10 +74,10 @@ export function features(d, sr) {
   return out;
 }
 
-const round = (s) => Math.round(s * 10) / 10;
+const round = (s: number) => Math.round(s * 10) / 10;
 
 // The start, skipping silence.
-export function findStart(d, sr) {
+export function findStart(d: Float32Array, sr: number) {
   let pk = 0.01;
   for (const v of d) pk = Math.max(pk, Math.abs(v));
   const i = d.findIndex((v) => Math.abs(v) > pk * 0.03);
@@ -83,11 +85,11 @@ export function findStart(d, sr) {
 }
 
 // The biggest entrance: where the four seconds after are louder than the four before by the widest margin. Starts two seconds early.
-export function findDrop(f) {
+export function findDrop(f: Beat[]) {
   const s = [0];
   f.forEach((v, i) => s.push(s[i] + v.rms));
   let best = 0,
-    at = null;
+    at: number | null = null;
   for (let i = 8; i + 8 <= f.length; i++) {
     const k = s[i + 8] - 2 * s[i] + s[i - 8];
     if (k > best) {
@@ -99,11 +101,11 @@ export function findDrop(f) {
 }
 
 // The chorus is a guess: ten seconds that come back later with the same notes, and that are loud for this song.
-export function findChorus(f) {
+export function findChorus(f: Beat[]) {
   const L = 20,
     n = f.length;
   if (n < L * 3) return null;
-  const loud = [];
+  const loud: number[] = [];
   for (let i = 0; i + L <= n; i++) {
     let e = 0;
     for (let j = i; j < i + L; j++) e += f[j].rms;
@@ -111,7 +113,7 @@ export function findChorus(f) {
   }
   const top = Math.max(...loud) || 1,
     score = new Float64Array(loud.length),
-    dot = (a, b) => {
+    dot = (a: Float64Array, b: Float64Array) => {
       let s = 0;
       for (let k = 0; k < 12; k++) s += a[k] * b[k];
       return s;
@@ -144,15 +146,15 @@ export function findChorus(f) {
   return most > 0.15 * top ? rise / 2 : i / 2;
 }
 
-export function suggest(d, sr) {
+export function suggest(d: Float32Array, sr: number) {
   const f = features(d, sr),
     end = Math.max(0, d.length / sr - 4),
-    out = [
+    out: [string, number | null][] = [
       ['Start', findStart(d, sr)],
       ['Chorus', findChorus(f)],
       ['Big moment', findDrop(f)],
     ];
-  return out
+  return (out as [string, number][])
     .filter(([, at]) => at !== null && at <= end)
     .filter(([, at], i, a) => !a.slice(0, i).some(([, b]) => Math.abs(at - b) < 1))
     .map(([name, at]) => ({ name, at }));

@@ -1,3 +1,4 @@
+import type { Gift, Question } from './shared/types.ts';
 // The page for the person who gets the gift. They arrive with a link and start playing.
 import { tr, setLang, keptLang, keepLang } from './shared/i18n.ts';
 import { version } from '../package.json';
@@ -20,8 +21,11 @@ import { get, put, del, keys } from './shared/store.ts';
 import { enter } from './shared/nav.ts';
 import { report } from './shared/report.ts';
 import { refresh, outdated } from './shared/newest.ts';
-const app = document.getElementById('app');
-const load = async (path, headers) => {
+const app = document.getElementById('app')!;
+// How a gift is found again: by its link, or by the file itself
+type Found = { hash?: string; file?: string };
+type Kept = Found & { title: string; at: number };
+const load = async (path: string, headers?: Record<string, string>) => {
   const r = await fetch(path, { cache: 'no-cache', headers });
   if (!r.ok) throw Object.assign(Error(String(r.status)), { body: await r.text() });
   return r.text();
@@ -29,18 +33,18 @@ const load = async (path, headers) => {
 
 // The lock in front of a gift: a password, a question or a PIN. The word that worked is kept in this browser, so a reload
 // doesn't ask again.
-const passwords = (hash) => {
+const passwords = (hash: string) => {
   let tried = false,
-    lock,
-    word,
-    ok;
+    lock: ReturnType<typeof vault> | undefined,
+    word: string,
+    ok: (word: string) => void;
   return {
     async done() {
       if (!lock) return;
       put('pass:' + hash, word);
       await lock.win();
     },
-    async ask(wrong, about) {
+    async ask(wrong: boolean, about?: Question): Promise<string> {
       if (!tried) {
         tried = true;
         const kept = await get('pass:' + hash);
@@ -60,7 +64,7 @@ const passwords = (hash) => {
   };
 };
 // The opening date for their calendar. The link goes in too, so the reminder leads straight to the gift.
-const remember = (gift) =>
+const remember = (gift: Gift) =>
   btn(
     tr('Add to my calendar'),
     () =>
@@ -69,7 +73,7 @@ const remember = (gift) =>
         calendar({
           id: gift.id,
           title: tr`Open ${gift.title}`,
-          at: gift.openAt,
+          at: gift.openAt!,
           url: /^https?:$/.test(location.protocol) && location.hash ? location.href : '',
         }),
         'text/calendar',
@@ -78,7 +82,7 @@ const remember = (gift) =>
   );
 // Puts an opened gift on screen and remembers how to find it again without the message it came in.
 const games = () => import('./player/all.ts');
-async function begin(gift, found) {
+async function begin(gift: Gift, found: Found) {
   const { ready, open, before, countdown } = await games();
   await ready(gift.ask);
   put('gift:' + gift.id, { title: gift.title, at: Date.now(), ...found });
@@ -88,11 +92,11 @@ async function begin(gift, found) {
   textSize(gift.text);
   document.title = gift.title;
   // A soft lock: it goes by this computer's clock.
-  if (gift.openAt > Date.now()) countdown(app, () => gift.openAt - Date.now(), before, remember(gift));
+  if (gift.openAt! > Date.now()) countdown(app, () => gift.openAt! - Date.now(), before, remember(gift));
   else before();
   scrollTo(0, 0);
 }
-let looking;
+let looking: ReturnType<typeof setInterval>;
 async function start(from = load) {
   if (!/^#[gpfc]=/.test(location.hash)) return home();
   clearInterval(looking);
@@ -114,7 +118,7 @@ async function start(from = load) {
   }
 }
 // The link is right, but its file isn't on the site. The page keeps looking for it, so there is nothing to press.
-async function notYet(name, stored) {
+async function notYet(name: string, stored?: boolean) {
   setLang(keptLang());
   setTheme('neutral');
   const made = await get('made:' + name),
@@ -165,7 +169,7 @@ async function notYet(name, stored) {
   clearInterval(looking);
   looking = setInterval(look, 20000);
 }
-async function fromFile(text) {
+async function fromFile(text: string) {
   try {
     const pass = passwords('file:' + text.slice(-60)),
       gift = await openFile(text, pass.ask);
@@ -176,30 +180,30 @@ async function fromFile(text) {
     home(e.message);
   }
 }
-const keyed = (key, ...parts) => {
+const keyed = (key: string, ...parts: Parameters<typeof h>) => {
   const e = h(...parts);
   e.dataset.key = key;
   return e;
 };
 // The start page: make a gift, or play one that came as a file. A link goes straight to the game instead.
-async function home(problem) {
+async function home(problem?: string) {
   setLang(keptLang());
   setTheme('neutral');
   document.title = 'Unwrap Quest';
-  const old = [];
+  const old: [string, Kept][] = [];
   for (const k of (await keys()).filter((k) => k.startsWith('gift:'))) old.push([k, await get(k)]);
   old.sort((a, b) => b[1].at - a[1].at);
   const moved = watch(app);
   const file = h('input', {
       type: 'file',
       hidden: true,
-      onchange: async () => file.files[0] && fromFile(await file.files[0].text()),
+      onchange: async () => file.files![0] && fromFile(await file.files![0].text()),
     }),
     language = flags((l) => {
       keepLang(l);
       home().then(() => fade(app));
     });
-  const create = document.body.dataset.create,
+  const create = document.body.dataset.create!,
     msg = h('p', { className: 'msg bad', role: 'status' }),
     link = h('input', {
       ariaLabel: tr('Link to the gift'),
@@ -280,7 +284,7 @@ async function home(problem) {
                 k,
                 'div',
                 { className: 'row', style: 'margin-bottom:8px' },
-                btn(g.title, () => (g.file ? fromFile(g.file) : (location.hash = g.hash))),
+                btn(g.title, () => (g.file ? fromFile(g.file) : (location.hash = g.hash!))),
                 btn(
                   tr('Forget'),
                   async () => {
@@ -314,12 +318,12 @@ async function home(problem) {
   import('./start/index.ts').then((m) => document.querySelector('#app .doors') && m.show());
 }
 // A gift file can also be dropped on the start page.
-const drops = (e) =>
+const drops = (e: DragEvent) =>
   document.querySelector('.welcome') && e.dataTransfer?.types.includes('Files') && (e.preventDefault(), true);
 addEventListener('dragover', drops);
 addEventListener(
   'drop',
-  async (e) => drops(e) && e.dataTransfer.files[0] && fromFile(await e.dataTransfer.files[0].text()),
+  async (e) => drops(e) && e.dataTransfer!.files[0] && fromFile(await e.dataTransfer!.files[0].text()),
 );
 addEventListener('hashchange', () => location.reload());
 refresh();

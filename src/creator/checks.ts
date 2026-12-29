@@ -1,3 +1,5 @@
+import type { Flaw } from './draft.ts';
+import type { Child } from '../shared/dom.ts';
 import { tr } from '../shared/i18n.ts';
 import { h, btn } from '../shared/dom.ts';
 import { toggle } from '../shared/unfold.ts';
@@ -5,53 +7,66 @@ import { toggle } from '../shared/unfold.ts';
 // spot(). A mistake (see draft.ts) names its place in `at`. While somebody types there is at most a yellow hint, which the
 // mistake brings as `soon`. Red comes once they leave the field or the step, and everywhere after a try to send.
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-export const spot = (key, e) => {
+export const spot = <E extends HTMLElement>(key: string, e: E) => {
   e.dataset.check = key;
   return e;
 };
-const stepOf = (e) => +/\bstep(\d)/.exec(e.closest('section[class*=step]').className)[1];
-const wait = (ms) => new Promise((f) => setTimeout(f, ms));
+const stepOf = (e: Element) => +/\bstep(\d)/.exec(e.closest('section[class*=step]')!.className)![1];
+const wait = (ms: number) => new Promise((f) => setTimeout(f, ms));
 
 // `find` returns the mistakes, `praise` a good word for a field that is fine, `go` opens a step, and `news` is the line at
 // the bottom of the page.
-export function checks(app, { find, praise, go, news }) {
-  let left = new Set(), // places somebody has already been to
-    typed = new Set(),
+export function checks(
+  app: HTMLElement,
+  {
+    find,
+    praise,
+    go,
+    news,
+  }: {
+    find: (quick?: boolean) => Flaw[];
+    praise: (key?: string) => string | false | undefined;
+    go: (step: number) => void;
+    news: (nodes: Child[], kind: string) => void;
+  },
+) {
+  let left = new Set<string>(), // places somebody has already been to
+    typed = new Set<string>(),
     strict = false,
-    shown = new Map(),
+    shown = new Map<string, string>(),
     down = false,
     waits = false,
-    timer;
-  const spots = () => [...app.querySelectorAll('[data-check]')];
-  const reach = async (key) => {
+    timer: ReturnType<typeof setTimeout>;
+  const spots = () => [...app.querySelectorAll<HTMLElement>('[data-check]')];
+  const reach = async (key: string) => {
     const e = spots().find((x) => x.dataset.check === key);
     if (!e) return;
     go(stepOf(e));
-    for (let d = e.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+    for (let d = e.closest('details'); d; d = d.parentElement!.closest('details')) d.open = true;
     e.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
-    e.querySelector('input:not([hidden]), textarea, button')?.focus({ preventScroll: true });
+    e.querySelector<HTMLElement>('input:not([hidden]), textarea, button')?.focus({ preventScroll: true });
     if (still) return;
     await wait(250);
     e.classList.add('look');
     setTimeout(() => e.classList.remove('look'), 1500);
   };
-  const paint = (quick) => {
+  const paint = (quick?: boolean) => {
     clearTimeout(timer);
     waits = false;
     const all = find(quick),
-      at = document.activeElement?.closest?.('[data-check]')?.dataset.check,
-      now = new Map(),
-      red = new Set();
+      at = document.activeElement?.closest?.<HTMLElement>('[data-check]')?.dataset.check,
+      now = new Map<string, string>(),
+      red = new Set<number>();
     for (const e of spots()) {
-      const key = e.dataset.check,
+      const key = e.dataset.check!,
         m = all.find((x) => x.at === key),
         good = !m && at === key && praise(key);
       let state = '';
       if (m && ((strict && !m.aside) || (at !== key && (m.now || left.has(key))))) state = 'bad';
       else if (m && at === key && m.soon) state = 'soon';
       else if (good) state = 'fine';
-      const host = e.localName === 'details' ? e.lastElementChild : e;
-      let note = host.querySelector(':scope > [id^=flaw-]');
+      const host = e.localName === 'details' ? e.lastElementChild! : e;
+      let note = host.querySelector<HTMLElement>(':scope > [id^=flaw-]');
       if (!note && !state) continue;
       if (!note) {
         note = h('span', { className: 'flaw', id: 'flaw-' + key, hidden: true });
@@ -64,7 +79,7 @@ export function checks(app, { find, praise, go, news }) {
       else field?.removeAttribute('aria-invalid');
       if (state) {
         field?.setAttribute('aria-describedby', note.id);
-        const text = state === 'fine' ? good : state === 'soon' ? m.soon : m.note || m.text;
+        const text: string = state === 'fine' ? (good as string) : state === 'soon' ? m!.soon! : m!.note || m!.text;
         if (note.textContent !== text) note.textContent = text;
         now.set(key, state);
       } else field?.removeAttribute('aria-describedby');
@@ -74,7 +89,7 @@ export function checks(app, { find, praise, go, news }) {
       if (state === 'bad') red.add(stepOf(e));
     }
     shown = now;
-    app.querySelectorAll('.steps button').forEach((b, i) => {
+    app.querySelectorAll<HTMLElement>('.steps button').forEach((b, i) => {
       b.classList.toggle('bad', red.has(i));
       b.title = red.has(i) ? tr('Something here needs a fix') : '';
     });
@@ -112,7 +127,7 @@ export function checks(app, { find, praise, go, news }) {
     clearTimeout(timer);
     timer = setTimeout(calm, 400);
   };
-  const place = (e) => e.target.closest?.('[data-check]')?.dataset.check;
+  const place = (e: Event) => (e.target as Element).closest?.<HTMLElement>('[data-check]')?.dataset.check;
   app.addEventListener('input', (e) => {
     const key = place(e);
     if (key) typed.add(key);
@@ -121,28 +136,28 @@ export function checks(app, { find, praise, go, news }) {
   });
   app.addEventListener('focusout', (e) => {
     const key = place(e);
-    if (typed.has(key)) left.add(key);
+    if (typed.has(key!)) left.add(key!);
     if (key) setTimeout(calm);
   });
   return {
     paint,
     later,
     // Whoever leaves a step has seen its fields, so what is missing there turns red.
-    leave(step) {
-      for (const e of spots()) if (stepOf(e) === step) left.add(e.dataset.check);
+    leave(step: number) {
+      for (const e of spots()) if (stepOf(e) === step) left.add(e.dataset.check!);
       paint();
     },
     forget() {
-      left = new Set();
-      typed = new Set();
-      shown = new Map();
+      left = new Set<string>();
+      typed = new Set<string>();
+      shown = new Map<string, string>();
       strict = false;
     },
     // A try to send with mistakes in it: the page shakes its head, then leads to the first one.
-    async refuse(only) {
+    async refuse(only?: string) {
       if (!only) strict = true;
       else left.add(only);
-      document.activeElement?.blur?.();
+      (document.activeElement as HTMLElement | null)?.blur?.();
       paint();
       if (!still) {
         app.animate(
@@ -154,7 +169,7 @@ export function checks(app, { find, praise, go, news }) {
       const first = spots()
         .filter((e) => (only ? e.dataset.check === only : e.classList.contains('bad')))
         .sort((a, b) => stepOf(a) - stepOf(b))[0];
-      if (first) await reach(first.dataset.check);
+      if (first) await reach(first.dataset.check!);
     },
   };
 }

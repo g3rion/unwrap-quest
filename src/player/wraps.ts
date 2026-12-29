@@ -1,26 +1,28 @@
+import type { Reward, XY } from '../shared/types.ts';
 import { art } from '../shared/art.ts';
 import { tr } from '../shared/i18n.ts';
-import { h, btn, rnd, shuffle } from '../shared/dom.ts';
+import { type Child, h, btn, rnd, shuffle } from '../shared/dom.ts';
 import { fx, move, calm } from './fx.ts';
 import { later } from './loop.ts';
 // What a reward is wrapped in. Each one takes a few taps and works from the keyboard too, because the thing to tap is a
 // button. `done` shows what was inside.
 
 // A drawing in a button
-const thing = (kind, name, box, inner, onclick) => {
+const thing = (kind: string, name: string, box: string, inner: string, onclick: (e: MouseEvent) => void) => {
   const b = h('button', { type: 'button', className: 'parcel ' + kind, ariaLabel: name, onclick });
   b.innerHTML = `<svg viewBox="${box}">${inner}</svg>`;
   return b;
 };
-const shown = (b, tip) => h('div', { className: 'center' }, b, h('p', { className: 'mut small', textContent: tip }));
-const wobble = (e, by = 9) =>
+const shown = (b: HTMLElement, tip: string) =>
+  h('div', { className: 'center' }, b, h('p', { className: 'mut small', textContent: tip }));
+const wobble = (e: Element, by = 9) =>
   move(
     e,
     [0, -by, by - 1, 3 - by, 4, 0].map((d) => ({ transform: `rotate(${d}deg)` })),
     300,
   );
 // Pieces that fly apart
-const burst = (b, all, reach = 70) =>
+const burst = (b: HTMLElement, all: string, reach = 70) =>
   b.querySelectorAll(all).forEach((e) => {
     const a = (rnd(360) * Math.PI) / 180;
     move(
@@ -36,7 +38,7 @@ const burst = (b, all, reach = 70) =>
     );
   });
 
-function box(r, done) {
+function box(r: Reward, done: () => void) {
   let knocks = 0;
   const b = h('button', {
     type: 'button',
@@ -54,7 +56,7 @@ function box(r, done) {
 }
 
 // The seal breaks in two, the flap goes up and the letter comes out.
-function envelope(r, done) {
+function envelope(r: Reward, done: () => void) {
   let taps = 0;
   const b = thing(
     'envelope',
@@ -77,7 +79,7 @@ function envelope(r, done) {
       for (const [e, d] of [
         [p, -1],
         [q, 1],
-      ])
+      ] as const)
         move(
           e,
           [
@@ -94,7 +96,7 @@ function envelope(r, done) {
 }
 
 // Every tap blows it up a little more, until it bursts.
-function balloon(r, done) {
+function balloon(r: Reward, done: () => void) {
   let air = 0;
   const b = thing(
     'balloon',
@@ -111,7 +113,7 @@ function balloon(r, done) {
        .join('')}<path class="shard" d="M92 148l8-10 8 10z"/><path class="shine" d="M70 50c4-10 10-15 18-18"/></g>`,
     () => {
       if (air > 4) return;
-      const g = b.querySelector('.air');
+      const g = b.querySelector<SVGElement>('.air')!;
       if (++air > 4) {
         fx('bad');
         b.classList.add('gone');
@@ -119,7 +121,7 @@ function balloon(r, done) {
         return void later(done, calm ? 0 : 560);
       }
       fx('tick');
-      g.style.scale = 1 + air * 0.09;
+      g.style.scale = (1 + air * 0.09) as unknown as string;
       move(g, [{ transform: 'scale(1)' }, { transform: 'scale(1.09, .95)' }, { transform: 'scale(1)' }], 260);
     },
   );
@@ -128,7 +130,7 @@ function balloon(r, done) {
 
 // The label shows three signs, and the wheels of the lock have to show the same.
 const SIGNS = ['★', '♥', '◆', '●'];
-function chest(r, done) {
+function chest(r: Reward, done: () => void) {
   const want = shuffle(SIGNS).slice(0, 3),
     at = want.map((s) => (SIGNS.indexOf(s) + 1 + rnd(3)) % 4),
     pic = h('div', { className: 'parcel chest', ariaHidden: 'true' });
@@ -179,7 +181,7 @@ const CUBE = [
   'M64 134l58-14-22 40z',
   'M122 120l38 8-60 32z',
 ];
-function ice(r, done) {
+function ice(r: Reward, done: () => void) {
   let hits = 0;
   const b = thing(
     'ice',
@@ -189,7 +191,7 @@ function ice(r, done) {
      ${CUBE.map((d) => `<path class="shard" d="${d}"/>`).join('')}<path class="shine" d="M52 66l40-20M52 78l18-9"/><g class="cracks"></g>`,
     (e) => {
       if (hits > 4) return;
-      const svg = b.firstChild,
+      const svg = b.firstChild as Element,
         q = svg.getBoundingClientRect(),
         // From the keyboard there is no place, so any will do.
         [x, y] = e.detail
@@ -216,7 +218,7 @@ function ice(r, done) {
           d += `L${u.toFixed(1)} ${v.toFixed(1)}`;
         }
       }
-      b.querySelector('.cracks').insertAdjacentHTML('beforeend', `<path d="${d}"/>`);
+      b.querySelector('.cracks')!.insertAdjacentHTML('beforeend', `<path d="${d}"/>`);
       wobble(b, 4);
     },
   );
@@ -224,12 +226,12 @@ function ice(r, done) {
 }
 
 // The foil comes off under a finger. There is a plain button too, for keyboards and shaky hands.
-function scratch(r, contents, done) {
+function scratch(r: Reward, contents: (r: Reward) => Child, done: () => void) {
   const under = h('div', { inert: true }, contents(r)),
     c = h('canvas', { ariaHidden: 'true' }),
-    x = c.getContext('2d', { willReadFrequently: true });
+    x = c.getContext('2d', { willReadFrequently: true })!;
   let begun = false,
-    last = null;
+    last: number[] | null = null;
   const cover = new ResizeObserver(() => {
     if (begun || !under.offsetWidth) return;
     c.width = under.offsetWidth;
@@ -246,7 +248,7 @@ function scratch(r, contents, done) {
     c.setPointerCapture(e.pointerId);
     begun = true;
     last = null;
-    c.onpointermove(e);
+    c.onpointermove!(e);
   };
   c.onpointermove = (e) => {
     if (!e.buttons) return;
@@ -255,7 +257,7 @@ function scratch(r, contents, done) {
     x.lineWidth = 38;
     x.lineCap = 'round';
     x.beginPath();
-    x.moveTo(...(last || at));
+    x.moveTo(...((last || at) as XY));
     x.lineTo(at[0] + 0.1, at[1]);
     x.stroke();
     last = at;
@@ -292,6 +294,6 @@ function scratch(r, contents, done) {
   );
 }
 
-const WRAPS = { box, envelope, balloon, chest, ice };
-export const wrapped = (r, contents, done) =>
-  Object.hasOwn(WRAPS, r.wrap) ? WRAPS[r.wrap](r, done) : scratch(r, contents, done);
+const WRAPS: Record<string, (r: Reward, done: () => void) => HTMLElement> = { box, envelope, balloon, chest, ice };
+export const wrapped = (r: Reward, contents: (r: Reward) => Child, done: () => void) =>
+  Object.hasOwn(WRAPS, r.wrap!) ? WRAPS[r.wrap!](r, done) : scratch(r, contents, done);

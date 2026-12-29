@@ -7,9 +7,9 @@ import { fx, move } from './fx.ts';
 // Short notes from the giver. They lie along the way, evenly between the start and the last reward, and whoever has walked
 // that far can read them.
 const all = () => D.notes || [],
-  need = (i) => ((i + 1) * needs(line().at(-1))) / (all().length + 1);
-const there = (i) => total() >= need(i) || !!S.notes?.[i];
-export function read(i, then) {
+  need = (i: number) => ((i + 1) * needs(line().at(-1)!)) / (all().length + 1);
+const there = (i: number) => total() >= need(i) || !!S.notes?.[i];
+export function read(i: number, then?: () => void) {
   const first = !S.notes?.[i];
   S.notes = { ...S.notes, [i]: true };
   save();
@@ -39,10 +39,10 @@ export function read(i, then) {
   );
 }
 // For the map: where they lie, and whether somebody has come that far
-export const spots = (then) =>
+export const spots = (then?: () => void) =>
   all().map((_, i) => ({ need: need(i), got: there(i), read: !!S.notes?.[i], go: () => read(i, then) }));
 // The line above the games: a note that hasn't been read yet
-export function found(then) {
+export function found(then?: () => void) {
   const i = all().findIndex((_, i) => there(i) && !S.notes?.[i]);
   if (i < 0) return '';
   const e = h(

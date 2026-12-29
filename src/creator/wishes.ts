@@ -11,7 +11,8 @@ const ANY = {
     'Well played. Now go and use what you’ve won.',
   ],
 };
-const SETS = {
+type Texts = { intro: string[]; finale: string[] };
+const SETS: Record<string, Texts> = {
   arcade: {
     intro: ['Player one, are you ready? The loot is waiting.', 'Every game brings you closer to the final chest.'],
     finale: ['Game over, and you won.', 'All loot collected. Good game!', 'New high score. The prize is yours.'],
@@ -128,5 +129,7 @@ const NOTES = [
   'This one is my favourite.',
 ];
 export const allTexts = [ANY, ...Object.values(SETS)].flatMap((x) => [...x.intro, ...x.finale]).concat(NOTES);
-export const texts = (theme, field) =>
-  field === 'note' ? NOTES : [...(field === 'intro' ? [THEMES[theme].intro] : []), ...(SETS[theme] || ANY)[field]];
+export const texts = (theme: string, field: string) =>
+  field === 'note'
+    ? NOTES
+    : [...(field === 'intro' ? [THEMES[theme].intro] : []), ...(SETS[theme] || ANY)[field as keyof Texts]];

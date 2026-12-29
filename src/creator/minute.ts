@@ -1,8 +1,36 @@
 import { tr } from '../shared/i18n.ts';
-import { h, btn } from '../shared/dom.ts';
+import { type Child, h, btn } from '../shared/dom.ts';
 // The short way to a gift: what, for whom, in what look and for how long. Everything else is filled in already.
-export function minute({ inside, name, child, looks, time, language, manual, make, all, samples, tools, beside }) {
-  const ask = (title, ...c) => h('section', { className: 'step0 ask' }, h('h2', { textContent: title }), ...c);
+type Parts = {
+  inside: Child[];
+  name: Child;
+  child: Child;
+  looks: Child;
+  time: Child;
+  language: Child;
+  manual: () => void;
+  make: () => void;
+  all: () => void;
+  samples: Child;
+  tools: Child[];
+  beside: Child;
+};
+export function minute({
+  inside,
+  name,
+  child,
+  looks,
+  time,
+  language,
+  manual,
+  make,
+  all,
+  samples,
+  tools,
+  beside,
+}: Parts) {
+  const ask = (title: string, ...c: Child[]) =>
+    h('section', { className: 'step0 ask' }, h('h2', { textContent: title }), ...c);
   return [
     beside,
     h(

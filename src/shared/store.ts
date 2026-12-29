@@ -22,4 +22,5 @@ export const put = (k: string, v: unknown) =>
     () => false,
   );
 export const del = (k: string) => run('readwrite', (s) => s.delete(k)).catch(() => {});
-export const keys = (): Promise<IDBValidKey[]> => run('readonly', (s) => s.getAllKeys()).catch(() => []);
+export const keys = (): Promise<string[]> =>
+  run('readonly', (s) => s.getAllKeys() as IDBRequest<string[]>).catch(() => []);

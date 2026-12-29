@@ -1,11 +1,13 @@
 import { sizeBtn } from './size.ts';
 import { tr } from './i18n.ts';
-import { h, btn } from './dom.ts';
+import { type Child, h, btn } from './dom.ts';
 import { icon } from './icons.ts';
 // The two manuals: one before the creator for the giver, one before the games for the player. Each part is a screen of its own:
 // a heading, a text and an icon.
 // The player's one must never mention the hidden way out or the quiet help.
-export const GIVER = [
+// A heading, a text, an icon, and what else stands there
+export type Part = [string, string, string, Child?];
+export const GIVER: Part[] = [
   [
     'What this is',
     'You hide something digital, such as a game key, a voucher, a letter, a link or a file, behind small games. The other person plays, collects points and opens your rewards. Four questions are enough for a gift, and you can change everything afterwards.',
@@ -57,7 +59,7 @@ export const GIVER = [
     'key',
   ],
 ];
-export const PLAYER = [
+export const PLAYER: Part[] = [
   ['What this is', 'Somebody hid something here for you. Play small games, collect points and open it.', 'gift'],
   [
     'How points work',
@@ -87,7 +89,7 @@ export const PLAYER = [
 ];
 // One part at a time, with Next and Back, the arrow keys, a swipe or the dots. `start` is the label of the button that leads on.
 // `extra` stands above the parts.
-export const manual = (title, parts, start, go, extra) => {
+export const manual = (title: string, parts: Part[], start: string, go: () => void, extra?: Child) => {
   let at = 0;
   const slides = parts.map(([a, b, i, more]) =>
       h('div', { className: 'slide' }, icon(i), h('h2', { textContent: tr(a) }), h('p', { textContent: tr(b) }), more),
@@ -96,7 +98,7 @@ export const manual = (title, parts, start, go, extra) => {
     prev = btn(tr('Previous'), () => show(at - 1), { className: 'quiet' }),
     next = btn('', () => (at === parts.length - 1 ? go() : show(at + 1)), { className: 'main' }),
     skip = btn(tr('Skip'), go, { className: 'quiet skip' });
-  const show = (i) => {
+  const show = (i: number) => {
     if (!parts[i]) return;
     at = i;
     slides.forEach((e, k) => {
@@ -108,7 +110,7 @@ export const manual = (title, parts, start, go, extra) => {
     next.textContent = i === parts.length - 1 ? start : tr('Next');
   };
   show(0);
-  let from;
+  let from: Touch;
   const box = h(
     'div',
     {

@@ -1,17 +1,21 @@
+import type { Season } from '../start/season.ts';
 import { tr, getLang } from '../shared/i18n.ts';
 import { screen } from '../shared/screen.ts';
-import { h, btn } from '../shared/dom.ts';
+import { type Child, h, btn } from '../shared/dom.ts';
 import { every, leave, cleanup } from './loop.ts';
 import { sceneOf } from './opening.ts';
 import { D } from './state.ts';
 import { backOf } from '../shared/own.ts';
 import { fx, move, calm, confetti } from './fx.ts';
-import { MIN, HOUR, DAY, CX, CY, STAGES, gone, line, splinters } from './glass.ts';
+import { type Splinter, MIN, HOUR, DAY, CX, CY, STAGES, gone, line, splinters } from './glass.ts';
 // The wait before an opening date. A wall of glass hides a scene from the gift's theme. The closer the date, the more of
 // it has cracked and fallen, and what is behind it wakes up. Nothing behind the glass comes from the rewards: it's one of
 // the living pictures of the start page that suits the theme, the thing that opens, and a teaser if the giver wrote one.
 // A birthday in December is still no Christmas, so these have `of` and only follow the seasons of the year.
-export const BEHIND = {
+// A splinter with its own piece of the drawing. `off` is one that has fallen.
+type Shard = Splinter & { e: SVGElement; off?: boolean };
+type Behind = { season?: Season; of?: string[] };
+export const BEHIND: Record<string, Behind> = {
   christmas: { season: 'christmas' },
   halloween: { season: 'halloween' },
   spring: { season: 'spring' },
@@ -28,18 +32,18 @@ export const BEHIND = {
   arcade: { of: ['stars', 'city', 'factory', 'sea'] },
 };
 // The same gift shows the same place on every visit.
-const place = ({ NAMES }) => {
-  const { season, of } = BEHIND[D.theme] || {},
+const place = ({ NAMES }: { NAMES: string[] }) => {
+  const { season, of } = BEHIND[D.theme] || ({} as Behind),
     all = of || NAMES,
     n = [...(D.id || 'gift')].reduce((s, c) => (s * 31 + c.charCodeAt(0)) % 9973, 7);
   return { season, plain: !!of, scene: all[n % all.length] };
 };
-const two = (n) => String(n).padStart(2, '0');
+const two = (n: number) => String(n).padStart(2, '0');
 // `left` tells how many milliseconds there are to go, and `done` comes after the burst. `extra` stands under the clock.
-export function countdown(app, left, done, extra) {
+export function countdown(app: HTMLElement, left: () => number, done: () => void, extra?: Child) {
   const s = sceneOf(D.theme),
     glass = document.createElementNS('http://www.w3.org/2000/svg', 'svg'),
-    all = splinters(D.id || 'gift'),
+    all = splinters(D.id || 'gift') as Shard[],
     thing = h('div', { className: 'thing' }, h('div', { className: 'glow' }), ...s.parts),
     tease = D.teaser ? h('p', { className: 'tease', textContent: D.teaser }) : null,
     // Hidden from screen readers too, until it can be seen.
@@ -51,12 +55,12 @@ export function countdown(app, left, done, extra) {
   glass.setAttribute('preserveAspectRatio', 'none');
   glass.setAttribute('aria-hidden', 'true');
   for (const p of all) {
-    p.e = document.createElementNS(glass.namespaceURI, 'polygon');
+    p.e = document.createElementNS(glass.namespaceURI, 'polygon') as SVGElement;
     p.e.setAttribute('points', p.p.map((q) => q.map((v) => v.toFixed(2)).join()).join(' '));
     p.e.style.setProperty('--s', (p.shade * 16).toFixed(1) + '%');
     glass.append(p.e);
   }
-  const fall = (p) =>
+  const fall = (p: Shard) =>
     move(
       p.e,
       [
@@ -121,7 +125,7 @@ export function countdown(app, left, done, extra) {
     wall.classList.toggle('now', sec <= MIN);
     if (sec <= MIN) back.removeAttribute('aria-hidden');
     for (const p of all) {
-      const off = p.at <= g;
+      const off = p.at! <= g;
       if (off !== !!p.off) {
         p.off = off;
         // It keeps falling for a moment after it has let go.
@@ -136,7 +140,7 @@ export function countdown(app, left, done, extra) {
     clock.classList.toggle('huge', sec <= MIN);
     clock.textContent =
       sec <= MIN
-        ? sec
+        ? (sec as unknown as string)
         : `${d ? tr`${d} ${d === 1 ? 'day' : 'days'} ` : ''}${two(Math.floor(sec / HOUR) % 24)}:${two(Math.floor(sec / MIN) % 60)}:${two(sec % 60)}`;
     const now = tr(line(sec));
     if (say.textContent !== now) say.textContent = now;
@@ -170,9 +174,9 @@ export function countdown(app, left, done, extra) {
 }
 
 // For the creator: every stage at the press of a button, with a clock that runs on from there.
-export function rehearse(app, back) {
+export function rehearse(app: HTMLElement, back: () => void) {
   let target = Date.now() + STAGES[0][0] * 1000;
-  const names = [
+  const names: [string, number][] = [
     [tr('2 weeks'), 14 * DAY],
     [tr('1 week'), 7 * DAY],
     [tr('3 days'), 3 * DAY],

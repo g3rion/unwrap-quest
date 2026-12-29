@@ -4,14 +4,17 @@ import { h, btn, rnd } from '../shared/dom.ts';
 import { screen } from '../shared/screen.ts';
 import { enter, back } from '../shared/nav.ts';
 import { D, S, save, sync, next } from './state.ts';
-import { turns, until, most, prizes } from './fortune-rules.ts';
+import { type Prize, turns, until, most, prizes } from './fortune-rules.ts';
 import { leave, cleanup, later } from './loop.ts';
 import { fx, move, calm, confetti, rise } from './fx.ts';
 // What the wheel gives and how often it turns is in fortune-rules.ts.
-const app = document.getElementById('app');
+const app = document.getElementById('app')!;
 const TURN = 45,
-  at = (deg, r) => [100 + r * Math.sin((deg * Math.PI) / 180), 100 - r * Math.cos((deg * Math.PI) / 180)];
-const drawn = (all) =>
+  at = (deg: number, r: number) => [
+    100 + r * Math.sin((deg * Math.PI) / 180),
+    100 - r * Math.cos((deg * Math.PI) / 180),
+  ];
+const drawn = (all: { text?: string; pic?: string; n?: number }[]) =>
   `<svg viewBox="0 0 200 200" aria-hidden="true">${all
     .map((p, i) => {
       const [a, b] = [at(i * TURN - 22.5, 94), at(i * TURN + 22.5, 94)],
@@ -27,7 +30,7 @@ const drawn = (all) =>
       '',
     )}${all.map((_, i) => `<circle class="peg" cx="${at(i * TURN + 22.5, 94)[0]}" cy="${at(i * TURN + 22.5, 94)[1]}" r="3.4"/>`).join('')}<circle class="hub" cx="100" cy="100" r="17"/><path class="hub-star" d="M100 89l3.3 7 7.7.9-5.700 5.300 1.500 7.600-6.800-3.800-6.800 3.800 1.500-7.600-5.700-5.300 7.700-.9z"/></svg>`;
 
-export function spin(board) {
+export function spin(board: () => void) {
   leave();
   enter(board);
   const draw = () => {
@@ -69,7 +72,7 @@ export function spin(board) {
         const t = ms ? Math.min(1, (performance.now() - t0) / ms) : 1,
           a = end * (1 - (1 - t) ** soft),
           n = Math.floor((a + 22.5) / TURN);
-        disc.firstChild.style.rotate = a + 'deg';
+        (disc.firstChild as SVGElement).style.rotate = a + 'deg';
         if (n !== peg) {
           peg = n;
           if (t < 1) fx('tick');
@@ -80,9 +83,9 @@ export function spin(board) {
       };
       step();
     };
-    const landed = (p) => {
+    const landed = (p: Prize) => {
       fx('win');
-      app.querySelector('.fortune .top button').hidden = true;
+      app.querySelector<HTMLElement>('.fortune .top button')!.hidden = true;
       out.replaceChildren(
         h('p', { className: 'won' }, p.pic ? art(p.pic) : '', ' ' + p.say),
         h(
@@ -94,7 +97,7 @@ export function spin(board) {
       );
       rise(out);
       confetti(p.text === all[4].text ? 130 : 60, out);
-      later(() => out.querySelector('.main').focus(), 300);
+      later(() => out.querySelector<HTMLElement>('.main')!.focus(), 300);
     };
     out.append(h('p', {}, start));
     screen(
@@ -120,7 +123,7 @@ export function spin(board) {
   draw();
 }
 // The line on the page with the games: a turn to take, or how far the next one is
-export function wheel(board) {
+export function wheel(board: () => void) {
   if (!D.wheel || !next() || most() < 1) return '';
   const n = turns();
   if (n < 1 && !until()) return '';

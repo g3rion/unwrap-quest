@@ -1,3 +1,6 @@
+import type { Painted } from './form.ts';
+import type { Draft } from './draft.ts';
+import type { GameId, Level } from '../shared/types.ts';
 import { tr } from '../shared/i18n.ts';
 import { h, btn } from '../shared/dom.ts';
 import { GROUPS, face } from '../shared/games.ts';
@@ -6,9 +9,9 @@ import { LEVELS, CHANGES } from '../shared/levels.ts';
 import { toggle } from '../shared/unfold.ts';
 import { picked } from './draft.ts';
 // How hard the games are: all of them, a group, or each one. st.level is for all, and st.levels holds the exceptions.
-export function levels(st, changed) {
-  const of = (id) => st.levels[id] || st.level,
-    give = (ids, l) => {
+export function levels(st: Draft, changed: () => void) {
+  const of = (id: GameId) => st.levels[id] || st.level,
+    give = (ids: GameId[], l: Level) => {
       for (const id of ids) {
         if (l === st.level) delete st.levels[id];
         else st.levels[id] = l;
@@ -17,13 +20,13 @@ export function levels(st, changed) {
       changed();
     };
   // Three buttons, one of them pressed. None is when the games in it differ.
-  const three = (label, now, pick) => {
+  const three = (label: string, now: () => string, pick: (l: Level) => void) => {
     const all = Object.entries(LEVELS()).map(([l, name]) => {
-        const b = btn(name, () => pick(l));
+        const b = btn(name, () => pick(l as Level));
         b.dataset.level = l;
         return b;
       }),
-      e = h('div', { className: 'trio', role: 'group', ariaLabel: label }, ...all);
+      e = h('div', { className: 'trio', role: 'group', ariaLabel: label }, ...all) as Painted;
     e.paint = () => {
       const l = now();
       all.forEach((b) => b.setAttribute('aria-pressed', b.dataset.level === l));
@@ -31,14 +34,15 @@ export function levels(st, changed) {
     };
     return e;
   };
-  const same = (ids) => {
+  const same = (ids: GameId[]) => {
     const l = new Set(ids.map(of));
     return l.size === 1 ? [...l][0] : '';
   };
-  const rows = [],
-    open = new Set();
-  const row = (cls, name, what, control) => {
-    const e = h('div', { className: 'level ' + cls }, name, what, control);
+  const rows: { paint?: () => void }[] = [],
+    open = new Set<string>();
+  const row = (cls: string, name: Node, what: Node, control: Node) => {
+    const e = h('div', { className: 'level ' + cls }, name, what, control) as Partial<Painted> &
+      HTMLElement & { game?: GameId; control?: Painted };
     rows.push(e);
     return e;
   };
@@ -53,7 +57,7 @@ export function levels(st, changed) {
         changed();
       },
     );
-  const groups = Object.entries(GROUPS).map(([g, [name, ids]]) => {
+  const groups = (Object.entries(GROUPS) as [string, [string, GameId[]]][]).map(([g, [name, ids]]) => {
     const mine = () => ids.filter((id) => on().includes(id)),
       control = three(
         tr`${tr(name)}: how hard`,
@@ -97,8 +101,8 @@ export function levels(st, changed) {
       mixed.textContent = same(m) ? '' : tr('mixed');
       control.paint();
       games.forEach((e) => {
-        e.hidden = !m.includes(e.game);
-        e.control.paint();
+        e.hidden = !m.includes(e.game!);
+        e.control!.paint();
       });
     };
     return h('div', {}, head, list);
@@ -114,7 +118,7 @@ export function levels(st, changed) {
     }),
     row('all', h('b', { textContent: tr('All games') }), h('span'), all),
     ...groups,
-  );
+  ) as Painted;
   box.paint = () => {
     all.paint();
     rows.forEach((e) => e.paint?.());

@@ -1,3 +1,5 @@
+import type { Gift } from './shared/types.ts';
+import type { Draft } from './creator/draft.ts';
 // The page for the person who makes the gift.
 import { tr } from './shared/i18n.ts';
 import './style.css';
@@ -10,26 +12,26 @@ import { creator, first } from './creator/index.ts';
 import { refresh, outdated } from './shared/newest.ts';
 import { h, btn } from './shared/dom.ts';
 import { dec, fromUrl } from './shared/bytes.ts';
-const make = async (shape) => {
+const make = async (shape?: string | Partial<Draft>) => {
   leave();
   textSize();
   await creator(tryOut, shape);
 };
-const tryOut = async (gift, waiting) => {
+const tryOut = async (gift: Gift, waiting?: boolean) => {
   const { open, board, rehearse } = await import('./player/all.ts');
   open(gift, { preview: true });
   setTheme(gift.theme, gift);
   textSize(gift.text);
   enter(() => make());
-  if (waiting) return rehearse(document.getElementById('app'), back);
-  board(back, true);
+  if (waiting) return rehearse(document.getElementById('app')!, back);
+  board(back, true as {});
   scrollTo(0, 0);
 };
 // From "Try it" on the start page: straight into a game, then the present, then a gift of their own.
 const look = async () => {
   history.replaceState(history.state, '', location.hash === '#create-try' ? '#create' : location.pathname);
   textSize();
-  await first(async (gift) => {
+  await first(async (gift: Gift) => {
     const { open, board, play } = await import('./player/all.ts'),
       home = () => (location.href = document.body.dataset.play || location.pathname),
       show = () => board(null, { short: true, home, use: () => make('first') });
@@ -37,7 +39,7 @@ const look = async () => {
     setTheme(gift.theme, gift);
     enter(home);
     play('pairs', show);
-    document.getElementById('app').prepend(
+    document.getElementById('app')!.prepend(
       h('p', {
         className: 'intro first',
         textContent: tr('Somebody hid a present for you. Win some points in this game, and it opens.'),
@@ -47,7 +49,7 @@ const look = async () => {
 };
 refresh();
 // Everything typed is kept in the browser, so loading again loses nothing. It still waits for the giver to say so.
-let told;
+let told: HTMLElement | undefined;
 outdated(() => {
   if (told) return;
   told = h(
@@ -74,4 +76,5 @@ const answer = () => {
   }
 };
 if (crypto.subtle) /^#(create-)?try$/.test(location.hash) ? look() : answer();
-else document.getElementById('app').textContent = tr('This page needs a secure address (https) and a current browser.');
+else
+  document.getElementById('app')!.textContent = tr('This page needs a secure address (https) and a current browser.');

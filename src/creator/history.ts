@@ -1,11 +1,14 @@
+import type { Draft } from './draft.ts';
 // Ctrl+Z for the whole gift. Every change leaves a copy of how things were before it. Texts, pictures and sounds are long
 // strings, which the copies share, so a copy costs next to nothing.
 // What belongs to the sending stays as it is: a link that went out must keep working.
 const KEEP = ['id', 'key', 'pen', 'online', 'sentAt', 'sent', 'at', 'had', 'tried'];
 const LONG = 100;
-const plain = (v) => v && typeof v === 'object';
+const plain = (v: unknown) => v && typeof v === 'object';
+type Carry = (from: any, to: any) => void;
+type Step = { state: any; step: string };
 // `carry` takes over what the page knows about a thing besides what is in it, such as the full sound of a song.
-const copy = (v, carry) => {
+const copy = (v: any, carry: Carry): any => {
   if (!plain(v)) return v;
   const c = Array.isArray(v)
     ? v.map((x) => copy(x, carry))
@@ -13,18 +16,18 @@ const copy = (v, carry) => {
   carry(v, c);
   return c;
 };
-const same = (a, b) => {
+const same = (a: any, b: any): boolean => {
   if (!plain(a) || !plain(b)) return a === b;
   const k = Object.keys(a);
   return k.length === Object.keys(b).length && k.every((x) => Object.hasOwn(b, x) && same(a[x], b[x]));
 };
-export function history(carry = () => {}) {
-  let past = [],
-    future = [],
-    now,
-    typing = null,
+export function history(carry: Carry = () => {}) {
+  let past: Step[] = [],
+    future: Step[] = [],
+    now: any,
+    typing: string | null = null,
     last = 0;
-  const shot = (st) => {
+  const shot = (st: Draft) => {
     const c = copy(
       Object.fromEntries(Object.entries(st).filter(([k, v]) => !KEEP.includes(k) && v !== undefined)),
       carry,
@@ -33,11 +36,11 @@ export function history(carry = () => {}) {
     for (const r of c.rewards) if (!r.own) delete r.need;
     return c;
   };
-  const put = (st, state) => {
-    for (const k of Object.keys(st)) if (!KEEP.includes(k)) delete st[k];
+  const put = (st: Draft, state: object) => {
+    for (const k of Object.keys(st)) if (!KEEP.includes(k)) delete (st as Record<string, unknown>)[k];
     Object.assign(st, copy(state, carry));
   };
-  const turn = (from, to) => (st) => {
+  const turn = (from: Step[], to: Step[]) => (st: Draft) => {
     const one = from.pop();
     if (!one) return;
     to.push({ state: now, step: one.step });
@@ -48,14 +51,14 @@ export function history(carry = () => {}) {
   };
   return {
     // Another gift
-    start(st) {
+    start(st: Draft) {
       past = [];
       future = [];
       typing = null;
       now = shot(st);
     },
     // After every change. A word typed into a `field` in one go is one change.
-    note(st, step, field = null) {
+    note(st: Draft, step: string, field: string | null = null) {
       const next = shot(st),
         t = Date.now();
       if (same(next, now)) return;
@@ -66,8 +69,8 @@ export function history(carry = () => {}) {
       typing = field;
       last = t;
     },
-    undo: (st) => turn(past, future)(st),
-    redo: (st) => turn(future, past)(st),
+    undo: (st: Draft) => turn(past, future)(st),
+    redo: (st: Draft) => turn(future, past)(st),
     can: () => [past.length > 0, future.length > 0],
   };
 }

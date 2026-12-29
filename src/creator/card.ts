@@ -6,35 +6,36 @@ import { icon } from '../shared/icons.ts';
 // A code for a longer link has such small squares that phones can't read it from paper.
 export const FITS = 420;
 const QUIET = 4;
-function squares(url) {
+type About = { title: string; who?: string; from?: string };
+function squares(url: string) {
   const q = qrcode(0, 'M');
   q.addData(url);
   q.make();
   const n = q.getModuleCount(),
-    dark = [];
+    dark: number[][] = [];
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) dark.push([x + QUIET, y + QUIET]);
   return { n: n + 2 * QUIET, dark };
 }
-function code(url) {
+function code(url: string) {
   const { n, dark } = squares(url),
     e = h('div', { className: 'qr', ariaLabel: tr('QR code of the link') });
   e.setAttribute('role', 'img');
   e.innerHTML = `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${n}v${n}H0z"/><path fill="#000" d="${dark.map(([x, y]) => `M${x} ${y}h1v1h-1z`).join('')}"/></svg>`;
   return e;
 }
-function picture(url, name) {
+function picture(url: string, name: string) {
   const { n, dark } = squares(url),
     k = Math.ceil(1000 / n),
     c = h('canvas', { width: n * k, height: n * k }),
-    x = c.getContext('2d');
+    x = c.getContext('2d')!;
   x.fillStyle = '#fff';
   x.fillRect(0, 0, c.width, c.height);
   x.fillStyle = '#000';
   for (const [a, b] of dark) x.fillRect(a * k, b * k, k, k);
-  c.toBlob((b) => save(name, b));
+  c.toBlob((b) => save(name, b!));
 }
 // The page itself stays off the paper (see @media print).
-function print(url, { title, who, from }) {
+function print(url: string, { title, who, from }: About) {
   document.querySelector('.paper-card')?.remove();
   const card = h(
     'section',
@@ -62,7 +63,7 @@ function print(url, { title, who, from }) {
   );
   window.print();
 }
-export const share = (url, about) =>
+export const share = (url: string, about: About) =>
   h(
     'div',
     { className: 'share' },

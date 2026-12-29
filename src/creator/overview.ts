@@ -1,10 +1,13 @@
+import type { Painted } from './form.ts';
+import type { Draft } from './draft.ts';
 import { tr, getLang } from '../shared/i18n.ts';
 import { h, btn } from '../shared/dom.ts';
 import { picked, basics, extras } from './draft.ts';
 import { inWords } from './time.ts';
 // A last look before the gift goes out: what they will get and see, with a way to each step. `at` is the step.
 // A row is `ok`, `bad` when it stops the gift, or `hint` for what is fine too but may have been forgotten.
-export function rows(st) {
+type Row = { state: 'ok' | 'bad' | 'hint'; at?: number; text: string };
+export function rows(st: Draft): Row[] {
   const flaws = [...basics(st), ...extras(st)].filter((x) => !x.aside).length,
     who = st.who.trim(),
     from = st.from.trim(),
@@ -39,8 +42,8 @@ export function rows(st) {
       state: 'ok',
       at: 4,
       text:
-        date > Date.now()
-          ? tr`It opens on ${date.toLocaleString(getLang(), { dateStyle: 'long', timeStyle: 'short' })}`
+        (date as Date) > (Date.now() as unknown as Date)
+          ? tr`It opens on ${(date as Date).toLocaleString(getLang(), { dateStyle: 'long', timeStyle: 'short' })}`
           : tr('They can play at once'),
     },
     st.tried
@@ -49,8 +52,11 @@ export function rows(st) {
   ];
 }
 // `go` opens a step, `fix` leads to the first mistake and `play` starts the gift for a try.
-export function overview(st, { go, fix, play }) {
-  const list = h('ul', { className: 'overview' });
+export function overview(
+  st: Draft,
+  { go, fix, play }: { go: (step: number) => void; fix: () => void; play: () => void },
+) {
+  const list = h('ul', { className: 'overview' }) as Painted<HTMLUListElement>;
   list.paint = () =>
     list.replaceChildren(
       ...rows(st).map(({ state, at, text }) =>
