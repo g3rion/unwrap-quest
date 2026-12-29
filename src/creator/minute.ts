@@ -13,7 +13,7 @@ type Parts = {
   all: () => void;
   samples: Child;
   tools: Child[];
-  beside: Child;
+  beside: Node;
 };
 export function minute({
   inside,

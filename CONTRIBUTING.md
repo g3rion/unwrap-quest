@@ -18,11 +18,12 @@ Never upload `.gift` files, your own copies or links to gifts.
 
 ## Change the code
 
-Plain JavaScript modules, bundled with esbuild. There is no framework.
+TypeScript modules, bundled with esbuild. There is no framework. esbuild only takes the types off, and `npm run types` checks them. The tests are plain JavaScript.
 
 ```
 npm install
 npm run build         # docs/ and unwrap-quest-try.html, the whole app in one file that opens from disk
+npm run types         # the types in src/ and store/, nothing is written
 npm run test:unit
 npm run test:games    # robots play every game
 npm run test:browser  # from the creator to the reward, in both languages

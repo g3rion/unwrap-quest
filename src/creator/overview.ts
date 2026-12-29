@@ -54,7 +54,7 @@ export function rows(st: Draft): Row[] {
 // `go` opens a step, `fix` leads to the first mistake and `play` starts the gift for a try.
 export function overview(
   st: Draft,
-  { go, fix, play }: { go: (step: number) => void; fix: () => void; play: () => void },
+  { go, fix, play }: { go: (step: number) => void; fix: () => void; play: (e: PointerEvent) => void },
 ) {
   const list = h('ul', { className: 'overview' }) as Painted<HTMLUListElement>;
   list.paint = () =>

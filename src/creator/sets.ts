@@ -9,7 +9,7 @@ export const KIDS =
   'memory simon pairs spot common jigsaw tower pest crit snake parking pour cable sums quick odd emoji pixel scramble search know golf stroke bricks bubbles maze ships four hanoi shade tones'.split(
     ' ',
   );
-export const SETS = {
+export const SETS: Record<string, string[]> = {
   All: Object.keys(GAMES),
   'Short, six games': 'wordle flags pairs crit quick code'.split(' '),
   'Without words': PLAIN,

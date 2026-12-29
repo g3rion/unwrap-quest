@@ -6,7 +6,7 @@ const KEEP = ['id', 'key', 'pen', 'online', 'sentAt', 'sent', 'at', 'had', 'trie
 const LONG = 100;
 const plain = (v: unknown) => v && typeof v === 'object';
 type Carry = (from: any, to: any) => void;
-type Step = { state: any; step: string };
+type Step = { state: any; step: number };
 // `carry` takes over what the page knows about a thing besides what is in it, such as the full sound of a song.
 const copy = (v: any, carry: Carry): any => {
   if (!plain(v)) return v;
@@ -25,7 +25,7 @@ export function history(carry: Carry = () => {}) {
   let past: Step[] = [],
     future: Step[] = [],
     now: any,
-    typing: string | null = null,
+    typing: Element | null = null,
     last = 0;
   const shot = (st: Draft) => {
     const c = copy(
@@ -58,7 +58,7 @@ export function history(carry: Carry = () => {}) {
       now = shot(st);
     },
     // After every change. A word typed into a `field` in one go is one change.
-    note(st: Draft, step: string, field: string | null = null) {
+    note(st: Draft, step: number, field: Element | null = null) {
       const next = shot(st),
         t = Date.now();
       if (same(next, now)) return;

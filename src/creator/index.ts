@@ -1,8 +1,12 @@
+import type { Painted, Typed } from './form.ts';
+import type { Person } from './people.ts';
+import type { Draft, DraftReward, Flaw } from './draft.ts';
+import type { Block, GameId, Gift, Lang, Reward } from '../shared/types.ts';
 import { levels } from './levels.ts';
 import { tr, setLang, keepLang, getLang } from '../shared/i18n.ts';
 import { screen, slide, fade } from '../shared/screen.ts';
 import { flags } from '../shared/flags.ts';
-import { h, btn, save } from '../shared/dom.ts';
+import { type Child, h, btn, save } from '../shared/dom.ts';
 import { b64 } from '../shared/bytes.ts';
 import { GAMES, GROUPS, face, restOf, clock } from '../shared/games.ts';
 import { gameIcon, topicIcon } from '../shared/icons.ts';
@@ -63,16 +67,18 @@ import { minute } from './minute.ts';
 import { speak, letGo } from './voice.ts';
 import { songs, hush, carry } from './songs.ts';
 import { samples, sample as finished, like } from './samples.ts';
-const app = document.getElementById('app');
+const app = document.getElementById('app')!;
 const BIG = 15e6;
-let st,
-  preview,
-  timer,
+// Shows a gift to try out, or only the countdown
+type Preview = (gift: Gift, waiting?: boolean) => void;
+let st: Draft,
+  preview: Preview,
+  timer: ReturnType<typeof setTimeout> | 0 | undefined,
   step = 0,
   // The short way (minute.ts) or the whole creator
   brief = false,
   // Back from a finished gift: the page it was started from
-  back = false;
+  back: string | false = false;
 const past = history(carry);
 const mark = h('span', { className: 'mut small mark', role: 'status' });
 
@@ -101,13 +107,13 @@ const changed = () => {
   const link = document.getElementById('link');
   const all = document.getElementById('links');
   if (link?.firstChild || all?.firstChild) {
-    if (link.firstChild) empty(link);
+    if (link!.firstChild) empty(link!);
     if (all?.firstChild) empty(all);
     say(tr('You changed something, so make the link again.'));
   }
   demo();
   flaws.later();
-  app.querySelector('.overview')?.paint();
+  app.querySelector<Painted>('.overview')?.paint();
 };
 // The points follow the games until the giver types their own.
 const automatic = () => tr`Automatic, now ${clock(restOf(picked(st).length))}`;
@@ -117,16 +123,18 @@ const tally = () => {
     best = advice(st),
     text = tr`${n} ${n === 1 ? 'game gives' : 'games give'} up to ${n * 100} points. Recommended: ${best.length > 6 ? [best[0], best[1], '…', best.at(-1)].join(', ') : best.join(', ')}.`;
   app.querySelectorAll('.tally').forEach((e) => (e.textContent = text));
-  app.querySelectorAll('.need').forEach((e, i) => e !== document.activeElement && (e.value = inLine(st)[i].need));
-  const songless = app.querySelector('.songless'),
-    askless = app.querySelector('.askless');
+  app
+    .querySelectorAll<HTMLInputElement>('.need')
+    .forEach((e, i) => e !== document.activeElement && (e.value = inLine(st)[i].need as unknown as string));
+  const songless = app.querySelector<HTMLElement>('.songless'),
+    askless = app.querySelector<HTMLElement>('.askless');
   if (songless) toggle(songless, !st.kids && !st.off.includes('tunes') && !ready(st).length);
   if (askless) toggle(askless, !st.off.includes('know') && !st.more.know?.length);
-  app.querySelectorAll('.item.slim').forEach((e) => e.paint());
-  app.querySelector('.levels')?.paint();
+  app.querySelectorAll<Painted>('.item.slim').forEach((e) => e.paint());
+  app.querySelector<Painted>('.levels')?.paint();
   const auto = app.querySelector('select.rest option');
   if (auto) auto.textContent = automatic();
-  app.querySelectorAll('.takes').forEach((e) => e.paint());
+  app.querySelectorAll<Painted>('.takes').forEach((e) => e.paint());
   const sum = app.querySelector('.sum');
   if (sum)
     sum.textContent = tr`${n} ${n === 1 ? 'game' : 'games'}, ${st.rewards.length} ${st.rewards.length === 1 ? 'reward' : 'rewards'}. ${inWords(st)} of play.`;
@@ -138,26 +146,26 @@ const leave = async () => {
   hush();
   if (timer) await keep();
 };
-const say = (t, c = '') => {
-  const o = document.getElementById('out');
+const say = (t: string, c = '') => {
+  const o = document.getElementById('out')!;
   o.className = 'msg ' + c;
   tell(o, t);
 };
 // The same line with buttons in it
-const news = (parts, c) => {
-  const o = document.getElementById('out'),
+const news = (parts: Child[], c: string) => {
+  const o = document.getElementById('out')!,
     was = o.textContent;
   o.className = 'msg ' + c;
-  const text = parts.map((x) => x.textContent ?? x).join('');
+  const text = parts.map((x) => (x as Node).textContent ?? x).join('');
   if (text === was) return;
-  o.replaceChildren(...parts);
+  o.replaceChildren(...(parts as Node[]));
   if (!was) unfold(o);
 };
 // The password for the giver's own copy isn't part of the gift, so it is looked at apart.
-let secret,
-  rest = [];
+let secret: HTMLInputElement,
+  rest: Flaw[] = [];
 const TOO_SHORT = () => tr('The password needs at least six characters.');
-const enough = (word) =>
+const enough = (word: string) =>
   word.length >= PASSWORD &&
   (word.length < 12 ? tr('✓ Long enough. Twelve characters are much safer.') : tr('✓ Long enough'));
 const flaws = checks(app, {
@@ -181,11 +189,11 @@ const flaws = checks(app, {
         : key === 'word'
           ? ''
           : undefined,
-  go: (i) => i !== step && go(i),
+  go: (i: number) => i !== step && go(i),
   news,
 });
-const size = (n) => (n > 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.ceil(n / 1000) + ' KB');
-const fileName = (s) =>
+const size = (n: number) => (n > 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.ceil(n / 1000) + ' KB');
+const fileName = (s: string) =>
   s
     .normalize('NFKD')
     .replace(/ł/g, 'l')
@@ -195,14 +203,14 @@ const fileName = (s) =>
     .toLowerCase()
     .slice(0, 40) || 'gift';
 
-export async function creator(play, shape) {
+export async function creator(play: Preview, shape?: string | Partial<Draft>) {
   preview = play;
   const kept = await gifts.load();
   st = kept ? restored(kept) : fresh();
   past.start(st);
   await loaded(askOf(st));
-  if (shape?.theme) return reply(shape);
-  if (shape) return take(shape);
+  if ((shape as Partial<Draft>)?.theme) return reply(shape as Partial<Draft>);
+  if (shape) return take(shape as string);
   // The manual comes first, once. A button brings it back.
   brief = !kept || back === 'brief';
   if ((kept && !back) || back === 'brief' || (await get('manual'))) render();
@@ -226,7 +234,7 @@ const trying = () =>
     }, take),
   );
 // The draft gets the shape of a finished gift, and the short way opens to fill it in.
-function take(id) {
+function take(id: string) {
   like(st, id);
   put('manual', 1);
   brief = true;
@@ -238,12 +246,12 @@ function take(id) {
 }
 // "Give something back" at the end of a gift: a new one in the same look, from the one who got it. What they were working on
 // stays on the shelf.
-async function reply({ theme, tint, lang, who, from }) {
-  setLang(lang);
+async function reply({ theme, tint, lang, who, from }: Partial<Draft>) {
+  setLang(lang!);
   st = fresh();
   Object.assign(st, {
-    theme: Object.hasOwn(THEMES, theme) ? theme : 'neutral',
-    tint: /^#[\da-f]{6}$/i.test(tint) ? tint : '',
+    theme: Object.hasOwn(THEMES, theme!) ? theme : 'neutral',
+    tint: /^#[\da-f]{6}$/i.test(tint!) ? tint : '',
     who: String(who || '').slice(0, 80),
     from: String(from || '').slice(0, 80),
   });
@@ -259,7 +267,7 @@ async function reply({ theme, tint, lang, who, from }) {
 }
 // "Try it" on the start page leads here: one short game with a present behind it. Afterwards `play` comes back with the
 // gift to make, or goes to the start page.
-export async function first(play) {
+export async function first(play: (gift: Gift) => void) {
   const s = await finished('first');
   setLang(s.lang);
   await loaded(askOf(s));
@@ -289,7 +297,7 @@ function read() {
   scrollTo(0, 0);
 }
 // Asks for the password of a locked copy, again after a wrong one.
-const askPass = (wrong) =>
+const askPass = (wrong: boolean): Promise<string> =>
   new Promise((ok, no) => {
     const inp = h('input', {
         type: 'password',
@@ -301,7 +309,7 @@ const askPass = (wrong) =>
         h(
           'form',
           {
-            onsubmit: (e) => {
+            onsubmit: (e: Event) => {
               e.preventDefault();
               if (inp.value.trim()) ok(inp.value);
               shut();
@@ -316,7 +324,7 @@ const askPass = (wrong) =>
     inp.focus();
   });
 // Puts another gift on screen, after the one there is safe.
-async function open(next, quickly = false) {
+async function open(next: Draft, quickly = false) {
   if (timer) await keep();
   await loaded(askOf(next));
   forget();
@@ -330,7 +338,7 @@ async function open(next, quickly = false) {
 }
 
 // Undo and redo for everything in the gift
-const arrow = (label, path, f) =>
+const arrow = (label: string, path: string, f: () => void) =>
   btn('', f, {
     className: 'snd turn',
     title: label,
@@ -347,15 +355,15 @@ const turns = () => {
   arrows(box);
   return box;
 };
-function arrows(box = app.querySelector('.turns')) {
+function arrows(box: Element | null = app.querySelector('.turns')) {
   const can = past.can();
   box?.querySelectorAll('button').forEach((b, i) => (b.disabled = !can[i]));
 }
 const values = () =>
-  [...app.querySelectorAll('input:not([type=file]), textarea, select')]
+  [...app.querySelectorAll<HTMLInputElement>('input:not([type=file]), textarea, select')]
     .filter((e) => !e.closest('[inert]'))
-    .map((e) => [e, e.type === 'checkbox' || e.type === 'radio' ? e.checked : e.value]);
-async function turn(way) {
+    .map((e) => [e, e.type === 'checkbox' || e.type === 'radio' ? e.checked : e.value] as const);
+async function turn(way: 'undo' | 'redo') {
   const one = past[way](st);
   if (!one) return arrows();
   tune(st);
@@ -379,7 +387,7 @@ async function turn(way) {
         : null,
     e = at && (at.closest('.tile, .ck') || at);
   if (!e) return;
-  const slim = e.closest('.slim');
+  const slim = e.closest<HTMLDetailsElement>('.slim');
   if (slim) slim.open = true;
   e.scrollIntoView({ block: 'nearest' });
   e.classList.add('flash');
@@ -390,9 +398,9 @@ addEventListener('keydown', (e) => {
   const k = e.key.toLowerCase(),
     way = k === 'z' ? (e.shiftKey ? 'redo' : 'undo') : k === 'y' && !e.shiftKey ? 'redo' : '';
   // The password for the giver's own copy and a pasted list aren't in the gift, so the browser looks after them.
-  if (!way || e.target === secret || e.target.matches?.('[data-loose]')) return;
+  if (!way || e.target === secret || (e.target as Element).matches?.('[data-loose]')) return;
   e.preventDefault();
-  turn(way);
+  turn(way as 'undo' | 'redo');
 });
 
 // What the other person will see, in small. It follows everything as it is typed. On a wide screen it stands beside the
@@ -405,28 +413,28 @@ const previewBox = () =>
   h('div', { className: 'preview' }, h('div', { className: 'row' }), h('div', { id: 'demo', inert: true }));
 const beside = () => h('aside', { className: 'beside', ariaLabel: tr('Preview') }, wide.matches ? previewBox() : '');
 wide.addEventListener('change', () => app.querySelector('.beside') && render());
-const see = (what) => {
+const see = (what: string) => {
   if (sight === what) return;
   sight = what;
   demo();
 };
 app.addEventListener('focusin', (e) => {
-  const at = e.target.closest?.('[data-see]')?.dataset.see;
+  const at = (e.target as Element).closest?.<HTMLElement>('[data-see]')?.dataset.see;
   if (at) see(at);
 });
-const seen = (what, e) => {
+const seen = <E extends HTMLElement>(what: string, e: E) => {
   e.dataset.see = what;
   return e;
 };
 function demo() {
   const box = document.getElementById('demo');
   if (!box) return;
-  const fill = (s) =>
+  const fill = (s: string) =>
       s.replace(/,? *\{(name|imi[eę])\}/gi, (m) => (st.who.trim() ? m.replace(/\{.*\}/, st.who.trim()) : '')),
     r = st.rewards.find((x) => x.id === sight) || (sight === 'reward' ? st.rewards[0] : null);
   if (sight !== 'start' && sight !== 'end' && !r) sight = 'start';
   const bar = h('div', { className: 'bar' }, h('div'));
-  bar.firstChild.style.transform = 'scaleX(.35)';
+  (bar.firstChild as HTMLElement).style.transform = 'scaleX(.35)';
   const start = () => [
       h('h1', { textContent: fill(st.title).trim() || 'Unwrap Quest' }),
       st.who.trim() ? h('p', { className: 'hello', textContent: tr`Hi ${st.who.trim()}!` }) : '',
@@ -439,7 +447,7 @@ function demo() {
           h('b', { textContent: r.name.trim() || tr`Reward ${i + 1}` }),
           h('small', {
             textContent: r.task
-              ? ' ' + taskName({ task: { what: r.task, n: r.times } })
+              ? ' ' + taskName({ task: { what: r.task, n: r.times } } as Reward)
               : tr` ${0} of ${r.need} points`,
           }),
         ),
@@ -462,25 +470,25 @@ function demo() {
       h(
         'div',
         { className: 'key got' },
-        h('b', { textContent: r.name.trim() || tr`Reward ${st.rewards.indexOf(r) + 1}` }),
+        h('b', { textContent: r!.name.trim() || tr`Reward ${st.rewards.indexOf(r!) + 1}` }),
         h('small', { textContent: tr(' Opened') }),
-        r.type === 'file' && /^image\/(png|jpe?g|gif|webp)$/.test(r.mime) && r.data
-          ? h('img', { className: 'gift-pic', src: `data:${r.mime};base64,${r.data}`, alt: '' })
+        r!.type === 'file' && /^image\/(png|jpe?g|gif|webp)$/.test(r!.mime) && r!.data
+          ? h('img', { className: 'gift-pic', src: `data:${r!.mime};base64,${r!.data}`, alt: '' })
           : h('div', {
               className: 'big',
               textContent:
-                (r.type === 'pick'
-                  ? boxesOf(r)[0]?.text
-                  : r.type === 'link'
-                    ? r.url
-                    : r.type === 'file'
-                      ? r.file
-                      : r.type === 'voice'
+                (r!.type === 'pick'
+                  ? boxesOf(r!)[0]?.text
+                  : r!.type === 'link'
+                    ? r!.url
+                    : r!.type === 'file'
+                      ? r!.file
+                      : r!.type === 'voice'
                         ? ''
-                        : r.text
+                        : r!.text
                 )?.trim() || '…',
             }),
-        r.note?.trim() ? h('p', { className: 'note', textContent: fill(r.note) }) : '',
+        r!.note?.trim() ? h('p', { className: 'note', textContent: fill(r!.note) }) : '',
       ),
     ],
     end = () => [
@@ -489,18 +497,18 @@ function demo() {
       st.from.trim() ? h('p', { className: 'letter sign', textContent: st.from }) : '',
     ];
   const key = st.theme + st.tint + st.back.length + st.back.slice(-24);
-  let place = box.querySelector(':scope > .place');
+  let place = box.querySelector<HTMLElement>(':scope > .place');
   if (!place || inFrame !== key) place = behind(st.theme, ownOf());
   inFrame = key;
   box.dataset.theme = st.theme;
   paint(box, ownOf());
   box.replaceChildren(place, ...(sight === 'end' ? end() : r ? opened() : start()));
-  const tab = (what, label, on) => {
+  const tab = (what: string, label: string, on: boolean) => {
     const b = btn(label, () => see(what));
     b.setAttribute('aria-pressed', on);
     return b;
   };
-  box.previousElementSibling.replaceChildren(
+  box.previousElementSibling!.replaceChildren(
     h('b', { textContent: tr('Preview') }),
     tab('start', tr('The start'), sight === 'start'),
     tab('reward', tr('A reward'), !!r),
@@ -517,7 +525,7 @@ function ownLook() {
       draw();
     },
     box = h('div'),
-    dot = (c, name) => {
+    dot = (c: string, name: string) => {
       const b = btn('', () => ((st.tint = c), wearing()), { className: 'dot', ariaLabel: name, title: name });
       b.style.setProperty('--dot', c || 'conic-gradient(var(--ink) 50%, var(--up) 0)');
       b.setAttribute('aria-pressed', st.tint === c);
@@ -537,7 +545,7 @@ function ownLook() {
             ariaLabel: tr('Another colour'),
             title: tr('Another colour'),
             oninput: (e) => {
-              st.tint = e.target.value;
+              st.tint = (e.target as HTMLInputElement).value;
               touch();
               paint(document.body, ownOf());
             },
@@ -579,7 +587,7 @@ function ownLook() {
 function crowd() {
   const box = h('div', { className: 'crowd' }),
     out = h('div', { id: 'links' }),
-    status = (p) => {
+    status = (p: Person) => {
       const e = h('p', { className: 'mut small', role: 'status' });
       e.dataset.of = p.id;
       return e;
@@ -587,7 +595,7 @@ function crowd() {
   const back = btn(
       tr('Take these gifts back'),
       (e) =>
-        run(e.target, async () => {
+        run(e.target as HTMLButtonElement, async () => {
           for (const p of st.people)
             if (st.sent[p.id] > Date.now()) {
               await takeBack(p.pen);
@@ -677,7 +685,7 @@ function crowd() {
           st.people.push(newPerson());
           touch();
           refit(box, draw);
-          [...box.querySelectorAll('.person')].at(-1).querySelector('input').focus();
+          [...box.querySelectorAll('.person')].at(-1)!.querySelector('input')!.focus();
         }),
       ),
       h(
@@ -697,9 +705,13 @@ function crowd() {
         ? h(
             'div',
             { className: 'row', style: 'margin-top:14px' },
-            btn(tr('Make a link for each'), (e) => run(e.target, () => toAll(out, status).finally(online)), {
-              className: 'main',
-            }),
+            btn(
+              tr('Make a link for each'),
+              (e) => run(e.target as HTMLButtonElement, () => toAll(out, status).finally(online)),
+              {
+                className: 'main',
+              },
+            ),
             back,
           )
         : '',
@@ -710,15 +722,15 @@ function crowd() {
   draw();
   return box;
 }
-async function toAll(out, status) {
+async function toAll(out: HTMLElement, status: (p: Person) => HTMLElement) {
   const web = /^https?:$/.test(location.protocol),
-    made = [];
+    made: [Person, string][] = [];
   // Everything is looked at before the first gift goes out.
   const all = st.people.map((p, i) => {
     const n = p.who.trim();
     if (!n) throw Error(tr`Person ${i + 1} has no name yet.`);
     try {
-      return [p, toGift(giftOf(st, p))];
+      return [p, toGift(giftOf(st, p))] as const;
     } catch (e) {
       // A flaw of the gift itself is shown at its field, one of this person here.
       if (!e.flaws || basics(st).length + extras(st).length) throw e;
@@ -727,7 +739,7 @@ async function toAll(out, status) {
   });
   out.replaceChildren();
   const guard = guardOf(st);
-  const wait = (ms) => new Promise((f) => setTimeout(f, ms));
+  const wait = (ms: number) => new Promise((f) => setTimeout(f, ms));
   for (const [i, [p, gift]] of all.entries()) {
     say(tr`Making link ${i + 1} of ${all.length}…`);
     const hash = isBig(gift) || guard ? '' : await toHash(gift, wordOf(st));
@@ -745,7 +757,7 @@ async function toAll(out, status) {
         const sent = await sendUp(
           text,
           p.pen,
-          st.openAt && +new Date(st.openAt),
+          (st.openAt && +new Date(st.openAt)) as number,
           () => {},
           guard && { ...guard, key: p.key },
         );
@@ -761,9 +773,9 @@ async function toAll(out, status) {
   }
   st.sentAt = st.openAt;
   keep();
-  const base = new URL(document.body.dataset.play, location.href).href.split('#')[0],
-    lines = made.map(([p, hash]) => [p, base + hash]);
-  const copied = (b, text) => async () => {
+  const base = new URL(document.body.dataset.play!, location.href).href.split('#')[0],
+    lines = made.map(([p, hash]) => [p, base + hash] as const);
+  const copied = (b: () => HTMLElement, text: string) => async () => {
     try {
       await navigator.clipboard.writeText(text);
       b().textContent = tr('Copied');
@@ -771,7 +783,7 @@ async function toAll(out, status) {
       say(tr('Copying isn’t allowed here. Mark the link and press Ctrl+C.'), 'bad');
     }
   };
-  let whole;
+  let whole: HTMLElement;
   out.replaceChildren(
     h(
       'div',
@@ -832,7 +844,7 @@ async function toAll(out, status) {
 }
 
 // The kind of a reward and the field for what is in it
-function inside(r) {
+function inside(r: DraftReward) {
   const KIND = {
     text: tr('Code or message'),
     link: tr('Link'),
@@ -846,7 +858,7 @@ function inside(r) {
     {
       ariaLabel: tr('Kind of reward'),
       onchange: () => {
-        r.type = kind.value;
+        r.type = kind.value as Reward['type'];
         show();
       },
     },
@@ -866,8 +878,8 @@ function inside(r) {
     };
   return [kind, slot];
 }
-function content(r, show) {
-  let what;
+function content(r: DraftReward, show: () => void) {
+  let what: HTMLElement;
   if (r.type === 'text')
     what = h(
       'div',
@@ -906,13 +918,13 @@ function content(r, show) {
         onblur: (e) => {
           const v = r.url.trim();
           if (!/^[\w-]+(\.[\w-]+)+([/?#]\S*)?$/.test(v)) return;
-          e.target.value = r.url = 'https://' + v;
+          (e.target as HTMLInputElement).value = r.url = 'https://' + v;
           touch();
         },
       }),
     );
   else {
-    const take = async ([x]) => {
+    const take = async ([x]: File[]) => {
       if (x.size > BIG)
         return say(
           tr`${x.name} is ${size(x.size)}. Files can be up to 15 MB, so put it online and use a link instead.`,
@@ -941,7 +953,7 @@ function content(r, show) {
   return spot('what-' + r.id, what);
 }
 // The boxes of which they open one: two at least, six at most
-function several(r) {
+function several(r: DraftReward) {
   if (!r.boxes?.length) r.boxes = Array.from({ length: 3 }, () => ({ name: '', text: '' }));
   const all = h('div', { className: 'crates' });
   const draw = () => {
@@ -979,7 +991,7 @@ function several(r) {
             r.boxes.push({ name: '', text: '' });
             touch();
             draw();
-            all.querySelectorAll('.crate:last-of-type input')[0]?.focus();
+            all.querySelectorAll<HTMLElement>('.crate:last-of-type input')[0]?.focus();
           })
         : '',
     );
@@ -993,8 +1005,8 @@ function several(r) {
   );
 }
 const FEW = 6,
-  unfolded = new Set();
-function reward(r, i) {
+  unfolded = new Set<string>();
+function reward(r: DraftReward, i: number) {
   const [kind, what] = inside(r);
   // With many of them each is one line, and the one to work on opens.
   const slim = st.rewards.length > FEW,
@@ -1003,7 +1015,7 @@ function reward(r, i) {
   const item = seen(
     r.id,
     h(
-      slim ? 'details' : 'div',
+      (slim ? 'details' : 'div') as 'details',
       { className: 'item' + (slim ? ' slim' : '') },
       line,
       h(
@@ -1048,7 +1060,7 @@ function reward(r, i) {
                   step: r.need < 50 ? 1 : 10,
                   value: r.need,
                   oninput: (e) => {
-                    r.need = +e.target.value;
+                    r.need = +(e.target as HTMLInputElement).value;
                     r.own = r.need > 0; // an empty field goes back to the recommended number
                     tally();
                     touch();
@@ -1101,7 +1113,7 @@ function reward(r, i) {
           )
         : null,
     ),
-  );
+  ) as Painted<HTMLDetailsElement>;
   item.dataset.key = 'reward-' + r.id;
   item.dataset.move = '';
   if (slim) {
@@ -1110,10 +1122,10 @@ function reward(r, i) {
     item.addEventListener('input', () => item.paint());
     item.paint = () => {
       const full = filled(r);
-      line.replaceChildren(
+      line!.replaceChildren(
         h('b', { textContent: r.name.trim() || tr`Reward ${i + 1}` }),
         h('small', {
-          textContent: ` ${kind.selectedOptions[0].textContent}, ${r.task ? taskName({ task: { what: r.task, n: r.times } }) : tr`${r.need} points`}`,
+          textContent: ` ${(kind as HTMLSelectElement).selectedOptions[0].textContent}, ${r.task ? taskName({ task: { what: r.task, n: r.times } } as Reward) : tr`${r.need} points`}`,
         }),
         full ? '' : h('small', { className: 'empty', textContent: ' ' + tr('still empty') }),
       );
@@ -1124,9 +1136,9 @@ function reward(r, i) {
 }
 
 // Rewards change places, but the points belong to the place.
-function swap(i, j) {
+function swap(i: number, j: number) {
   const [a, b] = [st.rewards[i], st.rewards[j]],
-    points = ({ need, own }) => ({ need, own }),
+    points = ({ need, own }: DraftReward) => ({ need, own }),
     [pa, pb] = [points(a), points(b)];
   // One that opens for a task has no place in the line of points.
   const plain = !a.task && !b.task;
@@ -1137,7 +1149,7 @@ function swap(i, j) {
 }
 
 // A topic is a tile. Under the row of a picked one lies a strip: how well they know it, and which parts of it to use.
-function topic(id) {
+function topic(id: string) {
   const on = st.topics.includes(id),
     e = tile('topic-' + id, tr(TOPICS[id]), topicIcon(id), on, (v) => {
       st.autoTopic = false;
@@ -1149,7 +1161,12 @@ function topic(id) {
     });
   if (!on || id === 'general') return [e];
   // Buttons of which some are pressed. `is` says which, and `f` changes it.
-  const chips = (label, all, is, f) => {
+  const chips = <K extends string | boolean>(
+    label: string,
+    all: [K, string][],
+    is: (k: K) => boolean,
+    f: (k: K) => void,
+  ) => {
     const box = h('div', {
         className: 'chips',
         role: 'group',
@@ -1216,7 +1233,7 @@ function letters() {
             ariaLabel: tr`Note ${i + 1}`,
             placeholder: [tr('You’re doing great!'), tr('Remember our trip?'), tr('Almost there…')][i % 3],
             oninput: (e) => {
-              st.notes[i] = e.target.value;
+              st.notes[i] = (e.target as HTMLInputElement).value;
               touch();
             },
           }),
@@ -1243,12 +1260,12 @@ function letters() {
   draw();
   return box;
 }
-function look(id) {
+function look(id: string) {
   const small = h('span', { className: 'mini' }, scene(id));
   small.dataset.theme = id;
   return tile('look-' + id, tr(THEMES[id].name), small, st.theme === id, () => wear(id), 'look');
 }
-function wear(id) {
+function wear(id: string) {
   const old = THEMES[st.theme],
     now = THEMES[id];
   if (st.title === tr(old.title)) st.title = tr(now.title);
@@ -1266,32 +1283,37 @@ function wear(id) {
   render();
 }
 
-function choose(o, k, options, as = String) {
+function choose<T extends object>(
+  o: T,
+  k: Typed<T> & string,
+  options: Record<string, string>,
+  as: (v: string) => unknown = String,
+) {
   const s = h(
     'select',
     {
       onchange: () => {
-        o[k] = as(s.value);
+        o[k] = as(s.value) as T[typeof k];
         touch();
       },
     },
     // The empty one is the usual choice, so it comes first, also before numbers.
     ...Object.entries(options)
-      .sort(([a], [b]) => !!a - !!b)
+      .sort(([a], [b]) => (!!a as unknown as number) - (!!b as unknown as number))
       .map(([value, textContent]) => h('option', { value, textContent })),
   );
   s.className = k;
-  s.value = o[k] ?? '';
+  s.value = (o[k] ?? '') as string;
   return s;
 }
-async function picture(f) {
+async function picture(f: File) {
   const u = URL.createObjectURL(f),
     i = new Image();
   i.src = u;
   await i.decode();
   const s = Math.min(i.naturalWidth, i.naturalHeight),
     c = h('canvas', { width: 480, height: 480 });
-  c.getContext('2d').drawImage(i, (i.naturalWidth - s) / 2, (i.naturalHeight - s) / 2, s, s, 0, 0, 480, 480);
+  c.getContext('2d')!.drawImage(i, (i.naturalWidth - s) / 2, (i.naturalHeight - s) / 2, s, s, 0, 0, 480, 480);
   URL.revokeObjectURL(u);
   return c.toDataURL('image/jpeg', 0.85);
 }
@@ -1349,19 +1371,19 @@ function aboutUs() {
       tally();
       touch();
     }),
-    first = box.querySelector('.ownform input'),
+    first = box.querySelector<HTMLInputElement>('.ownform input')!,
     ideas = h(
       'div',
       { className: 'chips ideas', role: 'group', ariaLabel: tr('Ideas for questions') },
-      ...FORMS.know.ideas.map((t) =>
+      ...FORMS.know.ideas!.map((t) =>
         btn(tr(t), () => {
           first.value = tr(t);
-          box.querySelectorAll('.ownform input')[1].focus();
+          box.querySelectorAll<HTMLInputElement>('.ownform input')[1].focus();
         }),
       ),
     );
   box
-    .querySelector('.ownform')
+    .querySelector('.ownform')!
     .before(
       h('p', { className: 'mut small', style: 'margin:0 0 6px', textContent: tr('Ideas, press one to use it:') }),
       ideas,
@@ -1369,7 +1391,7 @@ function aboutUs() {
   return box;
 }
 // Whole photos, small enough to travel
-async function photo(f, longest = 1100, quality = 0.82) {
+async function photo(f: File, longest = 1100, quality = 0.82) {
   const u = URL.createObjectURL(f),
     i = new Image();
   try {
@@ -1377,7 +1399,7 @@ async function photo(f, longest = 1100, quality = 0.82) {
     await i.decode();
     const k = Math.min(1, longest / Math.max(i.naturalWidth, i.naturalHeight)),
       c = h('canvas', { width: Math.round(i.naturalWidth * k), height: Math.round(i.naturalHeight * k) });
-    c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
+    c.getContext('2d')!.drawImage(i, 0, 0, c.width, c.height);
     return c.toDataURL('image/jpeg', quality);
   } finally {
     URL.revokeObjectURL(u);
@@ -1445,8 +1467,8 @@ const child = () =>
       ),
     }),
   );
-function questions(id) {
-  const [label, how] = FMT[id].slice(0, 2).map((x) => tr(x)),
+function questions(id: Block) {
+  const [label, how] = FMT[id].slice(0, 2).map((x) => tr(x as string)),
     d = h('details'),
     t = h('textarea', {
       className: 'q',
@@ -1511,7 +1533,7 @@ async function attempt() {
   await leave();
   preview(g);
 }
-async function run(b, f) {
+async function run(b: HTMLButtonElement | HTMLInputElement, f: () => unknown) {
   b.disabled = true;
   try {
     await f();
@@ -1532,7 +1554,7 @@ async function asFile() {
     file = fileName(st.title) + '.gift',
     text = await toFile(gift, newKey(), wordOf(st), true);
   save(file, text, 'application/octet-stream');
-  empty(document.getElementById('link'));
+  empty(document.getElementById('link')!);
   st.sentAt = st.openAt;
   keep();
   say(
@@ -1542,7 +1564,7 @@ async function asFile() {
 }
 // What to do with a big gift when the online store can't take it. Most people send a file; somebody with their own copy of
 // the site can put it there and get a link.
-function tooBig(box, why = '') {
+function tooBig(box: HTMLElement, why = '') {
   say(why, 'bad');
   if (guardOf(st))
     return say(
@@ -1556,7 +1578,7 @@ function tooBig(box, why = '') {
       h('p', {
         textContent: tr('You can still send this gift as one file. They open it on the start page, under Open a gift.'),
       }),
-      btn(tr('Make the file to send'), (e) => run(e.target, asFile), { className: 'main' }),
+      btn(tr('Make the file to send'), (e) => run(e.target as HTMLButtonElement, asFile), { className: 'main' }),
       h(
         'details',
         {},
@@ -1567,7 +1589,7 @@ function tooBig(box, why = '') {
             'You get a sealed file and a link. The link works only after you upload the file to the folder docs/gifts in your repository.',
           ),
         }),
-        btn(tr('Make a link and a file to upload'), (e) => run(e.target, () => deliver(true))),
+        btn(tr('Make a link and a file to upload'), (e) => run(e.target as HTMLButtonElement, () => deliver(true))),
       ),
     ),
   );
@@ -1582,19 +1604,19 @@ const online = () =>
           textContent: tr`This gift is online until ${new Date(st.online).toLocaleDateString(getLang(), { dateStyle: 'long' })}. Then it is deleted and the link stops working.`,
         }),
         btn(tr('Take the gift back'), (e) =>
-          run(e.target, async () => {
+          run(e.target as HTMLButtonElement, async () => {
             await takeBack(st.pen);
             st.online = 0;
             keep();
-            empty(document.getElementById('link'));
-            empty(document.getElementById('online'));
+            empty(document.getElementById('link')!);
+            empty(document.getElementById('online')!);
             say(tr('Taken back. In a minute the link stops working. To send it again, make the link again.'), 'ok');
           }),
         ),
       ]
     : [];
 // How many wrong answers there were. If they aren't theirs, somebody else has the link.
-const wrongOf = (n) =>
+const wrongOf = (n: number) =>
   !n
     ? tr('No wrong answers so far.')
     : n >= TRIES
@@ -1611,7 +1633,7 @@ function heard() {
         guard ? h('p', { className: wrong ? 'warn' : 'mut', textContent: wrongOf(wrong) }) : '',
         guard && wrong >= TRIES
           ? btn(tr('Let them try again'), (e) =>
-              run(e.target, async () => {
+              run(e.target as HTMLButtonElement, async () => {
                 await again(st.pen);
                 await look();
               }),
@@ -1626,7 +1648,7 @@ function heard() {
                 : tr('Not opened yet.'),
             }),
         thanks ? h('blockquote', { textContent: thanks }) : '',
-        btn(tr('Look again'), (e) => run(e.target, look), { className: 'quiet' }),
+        btn(tr('Look again'), (e) => run(e.target as HTMLButtonElement, look), { className: 'quiet' }),
       );
     } catch (e) {
       box.replaceChildren(h('p', { className: 'mut small', textContent: e.message }));
@@ -1635,17 +1657,17 @@ function heard() {
   if (STORE && (st.tell || guard) && st.online > Date.now()) look();
   return box;
 }
-const isBig = (gift) =>
+const isBig = (gift: Gift) =>
   gift.songs ||
   gift.pics ||
   gift.photos ||
   gift.back ||
   gift.rewards.some((r) => r.type === 'file' || r.type === 'voice');
 // `tiny` puts a gift online that would also fit into the link, so that the link gets short.
-async function deliver(own, tiny = st.tell) {
+async function deliver(own?: boolean, tiny = st.tell) {
   const guard = guardOf(st);
   const gift = toGift(st),
-    box = document.getElementById('link'),
+    box = document.getElementById('link')!,
     web = /^https?:$/.test(location.protocol);
   box.replaceChildren();
   let hash = isBig(gift) || guard ? '' : await toHash(gift, wordOf(st)),
@@ -1659,7 +1681,7 @@ async function deliver(own, tiny = st.tell) {
         sent = await sendUp(
           text,
           st.pen,
-          st.openAt && +new Date(st.openAt),
+          (st.openAt && +new Date(st.openAt)) as number,
           (part) => say(tr`Sending ${size(text.length)}… ${Math.round(part * 100)}%`),
           guard,
         );
@@ -1694,7 +1716,7 @@ async function deliver(own, tiny = st.tell) {
   } else say(tr('Ready. The whole gift is in this link.'), 'ok');
   st.sentAt = st.openAt;
   keep();
-  const url = new URL(document.body.dataset.play, location.href).href.split('#')[0] + hash,
+  const url = new URL(document.body.dataset.play!, location.href).href.split('#')[0] + hash,
     inp = h('input', { value: url, readOnly: true, ariaLabel: tr('Link to send'), onfocus: () => inp.select() });
   const copy = btn(
     tr('Copy the link'),
@@ -1726,11 +1748,11 @@ async function deliver(own, tiny = st.tell) {
               'The gift goes online, sealed, and the link gets short enough for any chat and for a card to print. It stays there until 90 days after it can be opened.',
             ),
           }),
-          btn(tr('Make it short'), (e) => run(e.target, () => deliver(false, true))),
+          btn(tr('Make it short'), (e) => run(e.target as HTMLButtonElement, () => deliver(false, true))),
         ),
       ),
     );
-  const notes = [];
+  const notes: string[] = [];
   if (!web)
     notes.push(
       tr(
@@ -1757,13 +1779,13 @@ async function deliver(own, tiny = st.tell) {
       textContent: notes.join('\n'),
     }),
   );
-  document.getElementById('online').replaceChildren(...online());
+  document.getElementById('online')!.replaceChildren(...online());
   app.querySelector('.heard')?.replaceWith(heard());
   unfold(box);
 }
 
 // The questions can be in another language than the page. Without them the English ones stay in the fields.
-const loaded = (ask) => load(ask).catch((e) => document.getElementById('out') && say(e.message, 'bad'));
+const loaded = (ask: Lang) => load(ask).catch((e) => document.getElementById('out') && say(e.message, 'bad'));
 const asking = () => {
   const e = choose(st, 'ask', { '': tr('Like the rest of the gift'), en: tr('English'), pl: tr('Polish') });
   e.addEventListener('change', () => loaded(askOf(st)).then(render));
@@ -1777,7 +1799,7 @@ const language = () =>
       same = { title: st.title === tr(t.title), intro: st.intro === tr(t.intro) };
     st.lang = l;
     keepLang(l);
-    for (const k in same) if (same[k]) st[k] = tr(t[k]);
+    for (const k in same) if (same[k as 'title']) st[k as 'title'] = tr(t[k as 'title']);
     mark.textContent = '';
     touch();
     render();
@@ -1799,7 +1821,7 @@ function quick() {
   setTheme(st.theme, ownOf());
   tune(st);
   document.title = tr('Make a gift') + ' · Unwrap Quest';
-  const on = (at) => {
+  const on = (at: number) => {
     brief = false;
     step = at;
     touch();
@@ -1856,10 +1878,10 @@ function render() {
       accept: '.json',
       hidden: true,
       onchange: () =>
-        load.files[0] &&
+        load.files![0] &&
         run(load, async () => {
           say(tr('Reading…'));
-          const r = await readDraft(await load.files[0].text(), st, say, askPass);
+          const r = await readDraft(await load.files![0].text(), st, say, askPass);
           // A copy of a gift that is already here replaces it, so ask first. Any other copy becomes one more gift.
           if (r.st !== st) {
             const same = (await gifts.all()).some((g) => g.id === r.st.id);
@@ -1881,7 +1903,7 @@ function render() {
     placeholder: tr('Password, optional'),
   });
   setTheme(st.theme, ownOf());
-  const section = (at, title, text, ...c) =>
+  const section = (at: number, title: string, text: string, ...c: Child[]) =>
     h(
       'section',
       { className: 'step' + at },
@@ -1892,9 +1914,9 @@ function render() {
   // One gift at a time is on screen, the others wait here.
   const list = h('select', {
       ariaLabel: tr('Your gifts'),
-      onchange: async () => open(restored(await gifts.load(list.value))),
+      onchange: async () => open(restored((await gifts.load(list.value))!)),
     }),
-    label = (g) => (g.who ? g.who + ': ' : '') + (g.title || 'Unwrap Quest'),
+    label = (g: gifts.Kept) => (g.who ? g.who + ': ' : '') + (g.title || 'Unwrap Quest'),
     fill = async () => {
       const saved = (await gifts.all()).filter((g) => g.id !== st.id);
       list.replaceChildren(...[st, ...saved].map((g) => h('option', { value: g.id, textContent: label(g) })));
@@ -1918,7 +1940,7 @@ function render() {
     h(
       'div',
       { className: 'whose' },
-      bind(st, 'who', () => (touch(), (list.firstChild.textContent = label(st))), {
+      bind(st, 'who', () => (touch(), (list.firstChild!.textContent = label(st))), {
         ariaLabel: tr('Who is it for'),
         placeholder: tr('Their name, shown in the gift'),
       }),
@@ -2131,7 +2153,7 @@ function render() {
         { className: 'row sets' },
         ...Object.entries(SETS).map(([n, on]) =>
           btn(tr(n), () => {
-            st.off = Object.keys(GAMES).filter((id) => !on.includes(id));
+            st.off = (Object.keys(GAMES) as GameId[]).filter((id) => !on.includes(id));
             touch();
             render();
           }),
@@ -2151,7 +2173,7 @@ function render() {
         tr('How well do you know me? joins in once you write questions about the two of you.') + ' ',
         btn(tr('Write questions'), () => go(3)),
       ),
-      ...Object.values(GROUPS).map(([name, ids]) =>
+      ...(Object.values(GROUPS) as [string, GameId[]][]).map(([name, ids]) =>
         h(
           'div',
           { className: 'pick-games' },
@@ -2269,9 +2291,7 @@ function render() {
       tr('Questions'),
       tr('Everything is filled in already. Open a block to add questions of your own.'),
       field(tr('Language of the questions'), tr('the page itself follows the flags at the top'), asking()),
-      ...Object.keys(FMT)
-        .filter((id) => id !== 'tunes')
-        .map(questions),
+      ...(Object.keys(FMT) as Block[]).filter((id) => id !== 'tunes').map(questions),
     ),
     section(
       5,
@@ -2280,13 +2300,13 @@ function render() {
         'Send a link, and they start playing right away, or send a file they open on the start page. A small gift is in the link itself. One with songs, pictures or files is sealed first and kept online until 90 days after it can be opened. After a change, make the link again: the points they already have stay.',
       ),
       h('p', { className: 'tip sum' }),
-      overview(st, { go, fix: () => flaws.refuse(), play: (e) => run(e.target, attempt) }),
+      overview(st, { go, fix: () => flaws.refuse(), play: (e) => run(e.target as HTMLButtonElement, attempt) }),
       h(
         'div',
         { className: 'row', style: 'margin-top:14px' },
-        btn(tr('Make the link'), (e) => run(e.target, () => deliver()), { className: 'main' }),
-        btn(tr('Make a file'), (e) => run(e.target, asFile), { className: 'main' }),
-        btn(tr('Try it'), (e) => run(e.target, attempt)),
+        btn(tr('Make the link'), (e) => run(e.target as HTMLButtonElement, () => deliver()), { className: 'main' }),
+        btn(tr('Make a file'), (e) => run(e.target as HTMLButtonElement, asFile), { className: 'main' }),
+        btn(tr('Try it'), (e) => run(e.target as HTMLButtonElement, attempt)),
       ),
       h('p', {
         className: 'mut small',
@@ -2329,7 +2349,7 @@ function render() {
         { className: 'row' },
         spot('secret', h('div', { style: 'flex:0 1 260px' }, secret)),
         btn(tr('Save my copy'), (e) =>
-          run(e.target, async () => {
+          run(e.target as HTMLButtonElement, async () => {
             const word = secret.value.trim();
             if (word && word.length < PASSWORD) return flaws.refuse('secret');
             save(fileName(st.title) + '-MY-COPY.json', await lockCopy(st, word), 'application/json');
@@ -2367,7 +2387,7 @@ function render() {
 const STEPS = ['Rewards', 'Look', 'Games', 'Questions and music', 'Safety', 'Send'];
 // Every step stays on the page, only one is on show.
 function show() {
-  app.querySelectorAll('[class*=step]').forEach((e) => {
+  app.querySelectorAll<HTMLElement>('[class*=step]').forEach((e) => {
     const at = /\bstep(\d)/.exec(e.className);
     if (at) e.hidden = +at[1] !== step;
   });
@@ -2375,7 +2395,7 @@ function show() {
     b.classList.toggle('on', i === step);
     b.setAttribute('aria-current', i === step ? 'step' : 'false');
   });
-  document.getElementById('locked').textContent = {
+  document.getElementById('locked')!.textContent = {
     password: tr('The link and the file are locked with your password. Send it some other way.'),
     ask: tr('The link asks your question first. After ten wrong answers the gift locks itself.'),
     pin: tr('The link asks for your PIN first. Send it some other way. After ten wrong tries the gift locks itself.'),
@@ -2383,10 +2403,10 @@ function show() {
       'Anybody who gets hold of the link or the file can open the gift. In the step Safety you can add a password, a question or a PIN.',
     ),
   }[st.door];
-  document.getElementById('prev').hidden = !step;
-  document.getElementById('next').hidden = step === STEPS.length - 1;
+  document.getElementById('prev')!.hidden = !step;
+  document.getElementById('next')!.hidden = step === STEPS.length - 1;
 }
-function go(i) {
+function go(i: number) {
   const way = i < step ? -1 : 1,
     same = i === step;
   if (!same) flaws.leave(step);
@@ -2394,6 +2414,6 @@ function go(i) {
   hush();
   show();
   if (!same) app.querySelectorAll('.step' + i).forEach((e) => slide(e, way));
-  const top = app.querySelector('.steps').getBoundingClientRect().top;
+  const top = app.querySelector('.steps')!.getBoundingClientRect().top;
   if (top < 0) scrollBy(0, top - 10);
 }

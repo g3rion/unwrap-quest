@@ -12,6 +12,40 @@
 //   POST /<id>/again   the giver allows ten more.
 // Every gift is a Durable Object of its own, which deletes itself on its last day. One more, the Shelf, knows how much room
 // is left. The free plan holds 5 GB of them: over 400 gifts of 3 MB every month, when each stays for 3 or 4 months.
+// What it uses of Cloudflare: only the few calls that are needed here.
+type Kept = {
+  get<T = any>(key: string): Promise<T | undefined>;
+  get<T = any>(keys: string[]): Promise<Map<string, T>>;
+  put(key: string, value: unknown): Promise<void>;
+  put(all: Record<string, unknown>): Promise<void>;
+  delete(key: string | string[]): Promise<unknown>;
+  deleteAll(): Promise<void>;
+  list<T = any>(): Promise<Map<string, T>>;
+  setAlarm(at: number): Promise<void>;
+  deleteAlarm(): Promise<void>;
+};
+type State = { storage: Kept; blockConcurrencyWhile<T>(f: () => Promise<T>): Promise<T> };
+type Space = {
+  idFromName(name: string): object;
+  get(id: object): { fetch(request: Request | string, init?: RequestInit): Promise<Response> };
+};
+type Old = {
+  get(key: string): Promise<string | null>;
+  getWithMetadata(
+    key: string,
+    type: 'arrayBuffer',
+  ): Promise<{ value: ArrayBuffer | null; metadata: { until?: number } | null }>;
+  delete(key: string): Promise<void>;
+};
+type Env = {
+  GIFT: Space;
+  SHELF: Space;
+  SITES: string;
+  GIFTS?: Old;
+  PACE?: { limit(who: { key: string }): Promise<{ success: boolean }> };
+};
+type About = { id: string; size: number; until: number; parts: number };
+type Guard = { mark: string; ask: string; wrong: number };
 const DAY = 86400,
   MB = 1024 * 1024,
   // `day` is for everybody together and `one` for one connection, so that nobody can fill the store alone.
@@ -27,25 +61,27 @@ const DAY = 86400,
     tries: 10,
   };
 const now = () => Math.floor(Date.now() / 1000),
-  say = (status, text) => new Response(text, { status });
-const url64 = (b) =>
+  say = (status: number, text: string) => new Response(text, { status });
+const url64 = (b: ArrayBuffer) =>
   btoa(String.fromCharCode(...new Uint8Array(b)))
     .replaceAll('+', '-')
     .replaceAll('/', '_')
     .replaceAll('=', '');
-const hash = async (text) => url64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))).slice(0, 22);
+const hash = async (text: string) =>
+  url64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))).slice(0, 22);
 export const idOf = hash;
 
 // A short text sealed in the browser
 const SEALED = /^\["[\w+/=]+","[\w+/=]+"\]$/;
-const only = (space) => space.get(space.idFromName('all'));
+const only = (space: Space) => space.get(space.idFromName('all'));
 // Keeps a list of gifts: how big, since when, until when and from which connection.
 export class Shelf {
-  constructor(state) {
+  declare kept: Kept;
+  constructor(state: State) {
     this.kept = state.storage;
   }
   // A connection is only a scrambled word that changes every day. Its address is not written down.
-  async from(address) {
+  async from(address: string) {
     const today = Math.floor(now() / DAY);
     let salt = await this.kept.get('salt');
     if (salt?.today !== today) {
@@ -54,7 +90,7 @@ export class Shelf {
     }
     return hash(salt.word + address);
   }
-  async fetch(request) {
+  async fetch(request: Request) {
     const { id, size, until, address } = await request.json();
     if (!size) {
       await this.kept.delete(id);
@@ -84,13 +120,16 @@ export class Shelf {
 }
 
 export class Gift {
-  constructor(state, env) {
+  declare kept: Kept;
+  declare env: Env;
+  declare moving: State['blockConcurrencyWhile'];
+  constructor(state: State, env: Env) {
     this.kept = state.storage;
     this.env = env;
     // Up to 0.11 gifts were in Workers KV. One from there moves here the first time somebody asks for it.
     this.moving = state.blockConcurrencyWhile.bind(state);
   }
-  about(id) {
+  about(id: string): Promise<About | undefined> {
     return this.moving(async () => {
       const here = await this.kept.get('about');
       if (here || !this.env.GIFTS) return here;
@@ -104,21 +143,21 @@ export class Gift {
     });
   }
   // In parts, because one value can't be bigger than a few MB
-  async keep(id, bytes, until, guard) {
+  async keep(id: string, bytes: ArrayBuffer, until: number, guard?: Guard | '' | null) {
     const old = await this.kept.get('about'),
       about = { id, size: bytes.byteLength, until, parts: Math.ceil(bytes.byteLength / MB) },
-      all = { about };
+      all: Record<string, unknown> = { about };
     for (let k = 0; k < about.parts; k++) all['part' + k] = new Uint8Array(bytes.slice(k * MB, (k + 1) * MB));
     if (guard) all.guard = guard;
     const over = guard ? [] : ['guard'];
     for (let k = about.parts; k < (old?.parts || 0); k++) over.push('part' + k);
     // Without waiting in between these are saved together or not at all.
-    const saved = [this.kept.put(all), this.kept.setAlarm(until * 1000)];
+    const saved: Promise<unknown>[] = [this.kept.put(all), this.kept.setAlarm(until * 1000)];
     saved.push(this.kept.delete(over));
     await Promise.all(saved);
     return about;
   }
-  async gone(id) {
+  async gone(id: string) {
     await this.kept.deleteAlarm();
     await this.kept.deleteAll();
     await only(this.env.SHELF).fetch('https://shelf/', { method: 'POST', body: JSON.stringify({ id }) });
@@ -127,7 +166,7 @@ export class Gift {
     const about = await this.kept.get('about');
     if (about) await this.gone(about.id);
   }
-  async fetch(request) {
+  async fetch(request: Request) {
     const [, id, part] = new URL(request.url).pathname.split('/'),
       what = request.method + ' ' + (part || ''),
       about = await this.about(id);
@@ -153,8 +192,8 @@ export class Gift {
       const no = await this.stop(request.headers.get('x-proof'));
       if (no) return no;
       const keys = Array.from({ length: about.parts }, (_, k) => 'part' + k),
-        parts = await this.kept.get(keys);
-      return new Response(new Blob(keys.map((k) => parts.get(k))), {
+        parts = await this.kept.get<BlobPart>(keys);
+      return new Response(new Blob(keys.map((k) => parts.get(k)!)), {
         headers: { 'content-type': 'text/plain; charset=utf-8' },
       });
     }
@@ -169,7 +208,7 @@ export class Gift {
     return say(200, 'ok');
   }
   // Counts a wrong answer before anything else can happen, so that many guesses sent at once count too.
-  async stop(proof) {
+  async stop(proof: string | null) {
     const mark = proof && (await hash(proof)),
       guard = await this.kept.get('guard');
     if (!guard) return;
@@ -178,7 +217,7 @@ export class Gift {
     if (wrong < LIMIT.tries && mark) await this.kept.put('guard', { ...guard, wrong: ++wrong });
     return Response.json({ ask: guard.ask, left: LIMIT.tries - wrong }, { status: wrong < LIMIT.tries ? 401 : 423 });
   }
-  async take(id, request) {
+  async take(id: string, request: Request) {
     const gift = await request.arrayBuffer(),
       size = gift.byteLength;
     if (size > LIMIT.gift) return say(413, 'big');
@@ -188,9 +227,9 @@ export class Gift {
     const mark = request.headers.get('x-mark'),
       ask = request.headers.get('x-ask') || '',
       guard = mark && { mark, ask, wrong: 0 };
-    if (guard && (!/^[\w-]{22}$/.test(mark) || !SEALED.test(ask) || ask.length > LIMIT.question))
+    if (guard && (!/^[\w-]{22}$/.test(mark!) || !SEALED.test(ask) || ask.length > LIMIT.question))
       return say(415, 'kind');
-    const opens = Math.max(now(), +request.headers.get('x-opens') || 0),
+    const opens = Math.max(now(), +request.headers.get('x-opens')! || 0),
       until = Math.min(now() + LIMIT.longest * DAY, opens + LIMIT.keep * DAY),
       room = await only(this.env.SHELF).fetch('https://shelf/', {
         method: 'POST',
@@ -202,11 +241,17 @@ export class Gift {
   }
 }
 
-const slow = async (request, env) =>
+const slow = async (request: Request, env: Env) =>
   env.PACE && !(await env.PACE.limit({ key: request.headers.get('cf-connecting-ip') || 'none' })).success;
-const WAYS = { '': ['GET', 'PUT', 'DELETE'], open: ['POST'], thanks: ['PUT'], news: ['GET'], again: ['POST'] };
+const WAYS: Record<string, string[]> = {
+  '': ['GET', 'PUT', 'DELETE'],
+  open: ['POST'],
+  thanks: ['PUT'],
+  news: ['GET'],
+  again: ['POST'],
+};
 // Stands at the door: who may do what, and how often. The gift itself does the rest.
-async function handle(request, env, site) {
+async function handle(request: Request, env: Env, site: boolean) {
   const [, id, part = ''] = /^\/([\w-]{22})(?:\/(open|thanks|news|again))?$/.exec(new URL(request.url).pathname) || [],
     { method } = request;
   if (!id) return say(404, 'missing');
@@ -220,7 +265,7 @@ async function handle(request, env, site) {
   }
   if (!reading && part !== 'news' && (await slow(request, env))) return say(429, 'slow');
   if (method === 'PUT') {
-    const size = +request.headers.get('content-length');
+    const size = +request.headers.get('content-length')!;
     if (!size) return say(411, 'length');
     if (size > LIMIT.gift || (part && size > LIMIT.answer)) return say(413, 'big');
   }
@@ -228,7 +273,7 @@ async function handle(request, env, site) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request: Request, env: Env) {
     const origin = request.headers.get('origin') || '',
       site = env.SITES.split(' ').includes(origin);
     let r;
