@@ -182,7 +182,7 @@ export const sea = {
       c: one(look().weed),
       p: rnd(0, 9),
       kick: 0,
-      low: rnd(4, 26),
+      low: rnd(4, 15) * k,
       wide: Math.random() < 0.3,
     })).filter((w) => Math.abs(w.u - (phone ? 0.3 : 0.2)) > 0.055);
     corals = Array.from({ length: phone ? 6 : 13 }, (_, i) => ({
@@ -190,10 +190,15 @@ export const sea = {
       s: rnd(0.8, 1.4) * k,
       kind: i % 4,
       c: look().coral[i % 3],
-      low: rnd(16, 46) * k,
+      low: rnd(16, 42) * k,
       glow: 0,
       p: rnd(0, 9),
     })).filter((c) => Math.abs(c.u - (phone ? 0.3 : 0.2)) > 0.05);
+    chest = { u: phone ? 0.3 : 0.2, low: 24 * k, open: 0, goal: 0, hot: 0 };
+    octopus = { u: phone ? 0.72 : 0.655, low: 20 * k, ink: 0, hot: 0, blush: 0 };
+    crab = { u: 0.5, low: 44 * k, way: 1, claw: 0, hot: 0 };
+    // Nothing grows in front of the octopus.
+    for (const c of corals) if (Math.abs(c.u - octopus.u) * W < 60 * k + 30 * c.s) c.low = Math.min(c.low, 18 * k);
     corals.sort((a, b) => a.low - b.low);
     fish = [
       ...Array.from({ length: phone ? 6 : 13 }, () => swim('fish', true)),
@@ -227,9 +232,6 @@ export const sea = {
       p: rnd(0, 9),
       z: rnd(0.6, 1.3),
     }));
-    chest = { u: phone ? 0.3 : 0.2, open: 0, goal: 0, hot: 0 };
-    octopus = { u: phone ? 0.72 : 0.655, ink: 0, hot: 0, blush: 0 };
-    crab = { u: 0.5, way: 1, claw: 0, hot: 0 };
     sub = { x: -200, y: H * 0.3, way: 1, hot: 0, wait: rnd(3, 7), beam: 0, on: false };
   },
   paint,
@@ -247,11 +249,11 @@ export const sea = {
     if (f) return { fish: f };
     const j = jellies.find((q) => near(q.x, q.y, q.s * 1.4));
     if (j) return { jelly: j };
-    let [a, b2] = this.spot(chest.u, 24 * k);
+    let [a, b2] = this.spot(chest.u, chest.low);
     if (near(a, b2 - 26 * k, 48 * k)) return { chest };
-    [a, b2] = this.spot(octopus.u, 20 * k);
+    [a, b2] = this.spot(octopus.u, octopus.low);
     if (near(a, b2 - 38 * k, 46 * k)) return { octopus };
-    [a, b2] = this.spot(crab.u, 44 * k);
+    [a, b2] = this.spot(crab.u, crab.low);
     if (near(a, b2 - 8 * k, 26 * k)) return { crab };
     const c = [...corals].reverse().find((q) => {
       const [m, n] = this.spot(q.u, q.low);
@@ -289,14 +291,14 @@ export const sea = {
       ring(hit.jelly.x, hit.jelly.y, hit.jelly.c, hit.jelly.s * 3);
     } else if (hit.chest) {
       chest.goal = chest.goal ? 0 : 1;
-      const [a, b] = this.spot(chest.u, 24 * k);
+      const [a, b] = this.spot(chest.u, chest.low);
       if (chest.goal) {
         burst(a, b - 40 * k, 30, ['#f2c14e', '#ffe9a0', '#ffffff'], 0.8);
         for (let i = 0; i < 6; i++)
           bubbles.push(bubble(a + rnd(-22, 22) * k, b - 36 * k - i * 9, rnd(9, 17), one(Object.keys(PRIZES))));
       }
     } else if (hit.octopus) {
-      const [a, b] = this.spot(octopus.u, 20 * k);
+      const [a, b] = this.spot(octopus.u, octopus.low);
       octopus.ink = 1;
       octopus.blush = 1;
       octopus.c = one(['#e0708f', '#f0a03c', '#8f7fe0', '#4fb8a5', '#e0563f'].filter((c) => c !== octopus.c));
@@ -349,28 +351,36 @@ export const sea = {
     this.surface();
     this.drift(dt);
     this.submarine(dt, hit.sub);
-    for (const q of weeds) if (q.low < 14) this.weed(q, dt, hit.weed === q);
+    for (const q of weeds) if (q.low < 9 * k) this.weed(q, dt, hit.weed === q);
     for (const j of jellies) this.jelly(j, dt, hit.jelly === j);
     this.swarm(dt);
     for (const f of fish) this.fish(f, dt, hit.fish === f);
-    this.octopus(dt, hit.octopus);
-    for (const c of corals) this.coral(c, dt, hit.coral === c);
-    this.chest(dt, hit.chest);
-    this.crab(dt, hit.crab);
-    for (const q of weeds) if (q.low >= 14) this.weed(q, dt, hit.weed === q);
-    // Presents that the submarine let go
+    // The weeds grow behind everything that lies on the sand, and in front of the wreck.
+    for (const q of weeds) if (q.low >= 9 * k) this.weed(q, dt, hit.weed === q);
     this.drops = (this.drops || []).filter((g) => (g.t += dt) < 9);
-    for (const g of this.drops) {
-      const low = floor(g.x / W) + 26 * k;
-      g.y = Math.min(low, g.y + 60 * dt);
-      x.save();
-      x.globalAlpha = Math.min(1, 9 - g.t);
-      x.translate(g.x + (g.y < low ? Math.sin(g.t * 2) * 9 : 0), g.y);
-      x.rotate(g.y < low ? Math.sin(g.t * 2) * 0.2 : 0);
-      gift(x, 32 * k, deep(g.c));
-      x.restore();
-    }
+    // On the sand, whatever is closer covers what is further back.
+    const sand = [
+      [octopus.low, () => this.octopus(dt, hit.octopus)],
+      [chest.low, () => this.chest(dt, hit.chest)],
+      [crab.low, () => this.crab(dt, hit.crab)],
+      ...corals.map((c) => [c.low, () => this.coral(c, dt, hit.coral === c)]),
+      ...this.drops.map((g) => [26 * k, () => this.drop(g, dt)]),
+    ];
+    for (const [, draw] of sand.sort((a, b) => a[0] - b[0])) draw();
     this.bubbles(dt, hit.bubble);
+  },
+  // A present that the submarine let go
+  drop(g, dt) {
+    const { x, W } = stage,
+      k = unit(),
+      low = floor(g.x / W) + 26 * k;
+    g.y = Math.min(low, g.y + 60 * dt);
+    x.save();
+    x.globalAlpha = Math.min(1, 9 - g.t);
+    x.translate(g.x + (g.y < low ? Math.sin(g.t * 2) * 9 : 0), g.y);
+    x.rotate(g.y < low ? Math.sin(g.t * 2) * 0.2 : 0);
+    gift(x, 32 * k, deep(g.c));
+    x.restore();
   },
   surface() {
     const { x, W, H, now } = stage,
@@ -803,7 +813,7 @@ export const sea = {
   chest(dt, hot) {
     const { x, now } = stage,
       k = unit(),
-      [a, b] = this.spot(chest.u, 24 * k);
+      [a, b] = this.spot(chest.u, chest.low);
     chest.hot = mix(chest.hot, hot ? 1 : 0, Math.min(1, dt * 8));
     chest.open = mix(chest.open, chest.goal, Math.min(1, dt * 6));
     const o = Math.max(chest.open, chest.hot * 0.14),
@@ -849,7 +859,7 @@ export const sea = {
     const { x, now, mouse } = stage,
       o = octopus,
       k = unit() * (1 + o.hot * 0.05),
-      [a, b] = this.spot(o.u, 20 * k);
+      [a, b] = this.spot(o.u, o.low);
     o.hot = mix(o.hot, hot ? 1 : 0, Math.min(1, dt * 8));
     o.c ||= '#e0708f';
     o.now = blend(o.now || o.c, o.c, Math.min(1, dt * 4));
@@ -912,11 +922,11 @@ export const sea = {
     const { x, W, now } = stage,
       k = unit() * 0.95;
     crab.claw = Math.max(0, crab.claw - dt);
-    const fast = crab.claw ? 4 : near(...this.spot(crab.u, 44 * k), 90) ? 2.4 : 1;
+    const fast = crab.claw ? 4 : near(...this.spot(crab.u, crab.low), 90) ? 2.4 : 1;
     crab.u += (crab.way * 15 * fast * dt) / W;
     if (crab.u > 0.58) crab.way = -1;
     if (crab.u < 0.36) crab.way = 1;
-    const [a, b] = this.spot(crab.u, 44 * k),
+    const [a, b] = this.spot(crab.u, crab.low),
       c = blend(deep('#e8593f'), '#e8593f', hot ? 0.7 : 0.35),
       s = Math.sin(now * 9 * fast);
     x.save();

@@ -376,14 +376,15 @@ export const city = {
       } else if (!w.who) w.on = 0;
     }
     for (const h of houses) this.house(h, dt, hit);
+    // The trees stand closer than the lamps and what hangs between them.
+    this.garland();
+    for (const l of lamps) this.lamp(l, dt, hit.lamp === l);
     for (const t of trees) {
       t.shake = Math.max(0, t.shake - dt * 0.9);
       t.hot = mix(t.hot, hit.tree === t ? 1 : 0, Math.min(1, dt * 8));
       t.load = Math.min(1, t.load + dt / 45);
       drawTree(t, this.treeAt(t));
     }
-    this.garland();
-    for (const l of lamps) this.lamp(l, dt, hit.lamp === l);
     this.traffic(dt, hit.car);
     air.draw(dt);
     if (look.fireworks && dark() && (this.show -= dt) < 0) {
