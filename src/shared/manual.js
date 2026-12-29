@@ -18,7 +18,7 @@ export const GIVER = [
   ],
   [
     '2. Look',
-    'Pick a theme, type their name, and write a message for the start and one for the end. {name} in a text turns into their name. You can also take a colour and a background photo of your own. Up to five short notes can lie on the map between the games. On a wide screen the preview stands beside, and it changes while you type.',
+    'Pick a theme, type their name, and write a message for the start and one for the end. {name} in a text turns into their name. You can also take a colour and a background photo of your own. Up to five short notes can lie on the map between the games. In every landscape something sleeps that can be woken with a click and played with, for a few extra points. The gift never says so, so it’s theirs to find. With a photo of your own there is no landscape. On a wide screen the preview stands beside, and it changes while you type.',
     'look',
   ],
   [

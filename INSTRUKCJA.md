@@ -60,6 +60,8 @@ Przy nagrodzie z kodem możesz zaznaczyć **Odsłaniaj kod znak po znaku**. Kod 
 
 W kroku **Wygląd** możesz wybrać własny kolor i wgrać zdjęcie zamiast krajobrazu. Zdjęcie jest lekko przyciemnione, żeby napisy dało się przeczytać. Widać je też za szybą przy odliczaniu.
 
+W każdym krajobrazie coś śpi. Można to obudzić kliknięciem i trochę się tym pobawić, a pięć trafień daje razem około 5% punktów na ostatnią nagrodę. Prezent nigdzie o tym nie wspomina, więc ta osoba może to odkryć sama. Przy własnym zdjęciu krajobrazu nie ma, więc zabawy też nie.
+
 ## Wygoda w kreatorze
 
 - **Cofanie:** Ctrl+Z albo strzałki u góry cofają każdą zmianę, a Ctrl+Y ją przywraca.
