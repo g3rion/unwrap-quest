@@ -2,6 +2,19 @@
 
 The number is in `package.json`, and the start page shows it.
 
+## 0.14
+
+The small things around a gift: a first page that says who it's from, notes on the way, and something to keep at the end.
+
+### New
+
+- **Who it's from:** the first page of a gift says who made it, and that it never asks for an account, a payment or an installation.
+- **Notes on the way:** in the step Look you can write up to five short notes. They lie on the map between the games, and whoever has collected enough points can pick them up.
+- **What you have won:** a button at the top opens all rewards in one place, and a tick marks the codes that are used up.
+- **A page to keep:** at the end everything can be saved as one page, with the rewards, the notes, your last words and the results. It opens in any browser, also without the internet.
+- **Give something back:** the last page leads to the creator, already in the same look and with the two names the other way round.
+- **A last look before sending:** the step Send lists what they will get and see, with a way to every step. It also says what may have been forgotten, such as a signature or a try.
+
 ## 0.13.1
 
 Things in the backgrounds stand in the right order: what is closer covers what is further away.

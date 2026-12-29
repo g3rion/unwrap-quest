@@ -71,6 +71,8 @@ export const fresh = () => ({
   who: '', // the name of the person who gets it
   from: '',
   finale: '',
+  notes: [], // short texts that lie along the way
+  tried: false,
   guide: '',
   v: 3,
   id: newId(),
@@ -380,6 +382,7 @@ export function toGift(st) {
     ...(st.who.trim() && { who: st.who.trim() }),
     ...(st.from.trim() && { from: st.from.trim() }),
     ...(st.finale.trim() && { finale: name(st.finale) }),
+    ...(st.notes?.some((t) => t.trim()) && { notes: st.notes.filter((t) => t.trim()).map((t) => name(t)) }),
     ...(st.guide && { guide: st.guide }),
     theme: st.theme,
     word: st.word.trim(),

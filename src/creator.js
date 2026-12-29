@@ -9,6 +9,7 @@ import { enter, back } from './shared/nav.js';
 import { creator, first } from './creator/index.js';
 import { refresh, outdated } from './shared/newest.js';
 import { h, btn } from './shared/dom.js';
+import { dec, fromUrl } from './shared/bytes.js';
 const make = async (shape) => {
   leave();
   textSize();
@@ -61,5 +62,16 @@ outdated(() => {
   told.setAttribute('role', 'status');
   document.body.append(told);
 });
-if (crypto.subtle) /^#(create-)?try$/.test(location.hash) ? look() : make();
+// From the end of a gift: what to take over is in the address.
+const answer = () => {
+  const from = /^#(?:create-)?back=([\w-]+)$/.exec(location.hash);
+  if (!from) return make();
+  history.replaceState(history.state, '', /^#create/.test(location.hash) ? '#create' : location.pathname);
+  try {
+    return make(JSON.parse(dec.decode(fromUrl(from[1]))));
+  } catch (e) {
+    return make();
+  }
+};
+if (crypto.subtle) /^#(create-)?try$/.test(location.hash) ? look() : answer();
 else document.getElementById('app').textContent = tr('This page needs a secure address (https) and a current browser.');

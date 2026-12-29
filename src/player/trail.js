@@ -21,7 +21,8 @@ function things() {
 }
 // `tiles` are the buttons of the games, `rewards` [{ name, need, got, ready, go }]. `was` and `pts` are the points before
 // and now, so that the pin can walk.
-export function trail(tiles, rewards, who, was, pts) {
+// `notes` are [{ need, got, read, go }], letters that lie on the way between two places.
+export function trail(tiles, rewards, who, was, pts, notes = []) {
   const order = stops(
       tiles.length,
       rewards.map((r) => r.need),
@@ -46,9 +47,22 @@ export function trail(tiles, rewards, who, was, pts) {
       );
       return e;
     }),
+    mail = notes.map((n) =>
+      h(
+        'button',
+        {
+          type: 'button',
+          className: 'mail' + (n.read ? ' read' : n.got ? ' here' : ''),
+          disabled: !n.got,
+          ariaLabel: n.got ? tr('A note') : tr('A note further along the way'),
+          onclick: n.go,
+        },
+        art('Letter'),
+      ),
+    ),
     decor = h('div', { className: 'scenic', ariaHidden: 'true' }),
     items = order.map((i) => (i < 0 ? doors[~i] : tiles[i])),
-    box = h('div', { className: 'trail' }, land, decor, ...items, pin);
+    box = h('div', { className: 'trail' }, land, decor, ...items, ...mail, pin);
   land.setAttribute('class', 'path');
   land.setAttribute('aria-hidden', 'true');
   const found = things();
@@ -110,6 +124,15 @@ export function trail(tiles, rewards, who, was, pts) {
           decor.append(s);
           k++;
         }
+    // Halfway between the two places next to where its points are reached
+    mail.forEach((e, i) => {
+      const l = reached(marks, notes[i].need),
+        next = way.until.findIndex((x) => x > l),
+        k = next < 0 ? way.until.length - 1 : Math.max(1, next),
+        [x, y] = along(way, k < 1 ? l : (way.until[k - 1] + way.until[k]) / 2);
+      e.style.left = x + 'px';
+      e.style.top = y + 'px';
+    });
     set(reached(marks, was));
   };
   const seen = new ResizeObserver(() => requestAnimationFrame(lay));

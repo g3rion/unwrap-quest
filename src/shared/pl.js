@@ -1220,8 +1220,8 @@ export default {
   'Add one reward or several: a code, a letter, a link, a file, your own voice, a coupon for something you do for them, or a few boxes of which they can open only one. Set how many points each one needs. The slider sets how long it should take, and the points follow it. A reward can carry a message, and it can be wrapped: under a scratch card, in a sealed envelope, in a chest with a lock and more. A code can also show itself sign by sign while the points come in. If there are more rewards, some of them can open for a task instead of points, for example for five different games.':
     'Dodaj jedną nagrodę lub kilka: kod, list, link, plik, nagranie Twojego głosu, kupon na coś, co zrobisz dla tej osoby, albo kilka pudełek, z których da się otworzyć tylko jedno. Ustaw, ile punktów potrzeba na każdą. Suwakiem wybierasz, ile ma trwać granie, a punkty dopasują się same. Do nagrody możesz dołączyć wiadomość, a samą nagrodę zapakować: pod zdrapkę, do zapieczętowanej koperty, do skrzyni z zamkiem i nie tylko. Kod może się też odsłaniać znak po znaku w miarę zbierania punktów. Gdy nagród jest więcej, część z nich może otwierać się za zadanie zamiast za punkty, na przykład za pięć różnych gier.',
   '2. Look': '2. Wygląd',
-  'Pick a theme, type their name, and write a message for the start and one for the end. {name} in a text turns into their name. You can also take a colour and a background photo of your own. On a wide screen the preview stands beside, and it changes while you type.':
-    'Wybierz motyw, wpisz imię tej osoby i napisz wiadomość na start oraz na koniec. Wpisane w tekście {imię} zamieni się w jej imię. Możesz też wybrać własny kolor i własne zdjęcie w tle. Na szerokim ekranie podgląd stoi obok i zmienia się w trakcie pisania.',
+  'Pick a theme, type their name, and write a message for the start and one for the end. {name} in a text turns into their name. You can also take a colour and a background photo of your own. Up to five short notes can lie on the map between the games. On a wide screen the preview stands beside, and it changes while you type.':
+    'Wybierz motyw, wpisz imię tej osoby i napisz wiadomość na start oraz na koniec. Wpisane w tekście {imię} zamieni się w jej imię. Możesz też wybrać własny kolor i własne zdjęcie w tle. Na mapie między grami może leżeć do pięciu krótkich notatek. Na szerokim ekranie podgląd stoi obok i zmienia się w trakcie pisania.',
   '3. Games': '3. Gry',
   'Take a ready-made set or tick the games yourself. Then choose what they like and how well they know it, so nobody gets questions about things they have never heard of. Some topics can be narrowed down, for example to one mythology or one series. How hard it is you set for all games, for a group or for each game, and next to a game you see what the level changes. If the gift is for a child, tick that at the top, and the games, the questions and the time follow. The games lie on a map or in tiles, and three quick locks can wait before the last reward. A wheel of fortune gives a small extra every few games, unless you turn it off.':
     'Weź gotowy zestaw albo zaznacz gry samodzielnie. Potem wybierz, co ta osoba lubi i jak dobrze się na tym zna, żeby nie dostała pytań o rzeczy, o których nigdy nie słyszała. Niektóre tematy możesz zawęzić, na przykład do jednej mitologii albo jednego serialu. Jak trudno ma być, ustawiasz dla wszystkich gier, dla grupy albo dla każdej gry, a obok widać, co poziom w niej zmienia. Jeśli prezent jest dla dziecka, zaznacz to na górze, a gry, pytania i czas się dopasują. Gry leżą na mapie albo w kafelkach, a przed ostatnią nagrodą mogą czekać trzy szybkie zamki. Koło fortuny co kilka gier daje mały dodatek, chyba że je wyłączysz.',
@@ -1249,8 +1249,8 @@ export default {
   'A few short steps come up before your first try. The question mark brings them back, and the clock stops while you read. Most games also have a hint.':
     'Przed pierwszą próbą możesz zobaczyć kilka krótkich kroków. Znajdziesz je też pod znakiem zapytania, a na czas czytania zegar się zatrzymuje. W większości gier jest też podpowiedź.',
   'Taking a break': 'Przerwa',
-  'Your points are kept in this browser. Come back on the same device, and you carry on where you stopped.':
-    'Punkty zapisują się w tej przeglądarce. Wróć na tym samym urządzeniu, a zaczniesz tam, gdzie była przerwa.',
+  'Your points are kept in this browser. Come back on the same device, and you carry on where you stopped. What you have won waits under the button at the top, and at the end you can save it all as one page.':
+    'Punkty zapisują się w tej przeglądarce. Wróć na tym samym urządzeniu, a zaczniesz tam, gdzie była przerwa. Wygrane czekają pod przyciskiem u góry, a na koniec możesz zapisać wszystko jako jedną stronę.',
   'This copy has a password': 'Ta kopia ma hasło',
   'The copy stays closed.': 'Kopia pozostaje zamknięta.',
   'Your own copy': 'Twoja kopia',
@@ -1404,8 +1404,8 @@ export default {
     'Schowaj coś cyfrowego za małymi grami. Dostaniesz link albo plik do wysłania. Nic nie opuszcza tej strony, dopóki nie klikniesz „Zrób link”.',
   'Send a link, and they start playing right away, or send a file they open on the start page. A small gift is in the link itself. One with songs, pictures or files is sealed first and kept online until 90 days after it can be opened. After a change, make the link again: the points they already have stay.':
     'Wyślij link, a ta osoba od razu zacznie grać, albo plik, który otworzy na stronie startowej. Mały prezent mieści się w samym linku. Prezent z piosenkami, obrazkami lub plikami zostaje najpierw zaszyfrowany i leży w sieci do 90 dni po tym, jak można go otworzyć. Po zmianie zrób link jeszcze raz. Zdobyte punkty zostają.',
-  'Press Try it and play a round yourself. Then make a link, or a file they open on the start page, under Open a gift. Files, pictures and songs don’t fit into a link, so such a gift is sealed and kept online until 90 days after it can be opened. A short link comes with a QR code that you can print on a card. If you want to know when the gift is opened, tick that here: they are told, and they can write back. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well. If many people should get the same gift, write a list of names: everybody gets a link of their own, and if you like, a key of their own.':
-    'Naciśnij „Wypróbuj” i zagraj rundę na próbę. Potem zrób link albo plik, który otwiera się na stronie startowej pod „Otwórz prezent”. Pliki, obrazki i piosenki nie mieszczą się w linku, więc taki prezent zostaje zaszyfrowany i leży w sieci do 90 dni po tym, jak można go otworzyć. Przy krótkim linku jest kod QR, który możesz wydrukować na kartce. Jeśli chcesz wiedzieć, kiedy prezent zostanie otwarty, zaznacz to tutaj. Osoba obdarowana dowie się o tym i będzie mogła odpisać. Hasło wyślij osobno. Zapisz też swoją kopię, bo tylko dzięki niej zmienisz prezent na innym komputerze. Kopia też może mieć hasło. Jeśli ten sam prezent ma dostać wiele osób, wpisz listę imion: każdy dostanie własny link, a jeśli chcesz, także własny klucz.',
+  'Press Try it and play a round yourself. The list above the buttons shows what they will get and what may be missing. Then make a link, or a file they open on the start page, under Open a gift. Files, pictures and songs don’t fit into a link, so such a gift is sealed and kept online until 90 days after it can be opened. A short link comes with a QR code that you can print on a card. If you want to know when the gift is opened, tick that here: they are told, and they can write back. Send the password separately. Save your own copy too, because only that lets you change the gift on another computer. The copy can have a password as well. If many people should get the same gift, write a list of names: everybody gets a link of their own, and if you like, a key of their own.':
+    'Naciśnij „Wypróbuj” i zagraj rundę na próbę. Lista nad przyciskami pokazuje, co będzie w prezencie i czego może brakować. Potem zrób link albo plik, który otwiera się na stronie startowej pod „Otwórz prezent”. Pliki, obrazki i piosenki nie mieszczą się w linku, więc taki prezent zostaje zaszyfrowany i leży w sieci do 90 dni po tym, jak można go otworzyć. Przy krótkim linku jest kod QR, który możesz wydrukować na kartce. Jeśli chcesz wiedzieć, kiedy prezent zostanie otwarty, zaznacz to tutaj. Osoba obdarowana dowie się o tym i będzie mogła odpisać. Hasło wyślij osobno. Zapisz też swoją kopię, bo tylko dzięki niej zmienisz prezent na innym komputerze. Kopia też może mieć hasło. Jeśli ten sam prezent ma dostać wiele osób, wpisz listę imion: każdy dostanie własny link, a jeśli chcesz, także własny klucz.',
   'Everything stays in this browser until you make the link. What goes online is sealed, and only the link opens it. Whoever has the link or the file and the password can open the gift. Every change can be undone with Ctrl+Z or the arrows at the top. The questions and answers in the games follow the language of the gift, and you can pick another one in the step Questions and music.':
     'Wszystko zostaje w tej przeglądarce, dopóki nie zrobisz linku. Do sieci trafia tylko zaszyfrowany prezent, a otwiera go sam link. Prezent otworzy każdy, kto ma link lub plik, a jeśli ustawisz hasło, musi znać także hasło. Każdą zmianę cofniesz przez Ctrl+Z albo strzałkami na górze. Pytania i odpowiedzi w grach są w języku prezentu, a inny wybierzesz w kroku „Pytania i muzyka”.',
   // Version 0.5
@@ -2259,4 +2259,53 @@ export default {
   'Hint (free this time)': 'Podpowiedź (tym razem gratis)',
   'A wheel of fortune: a spin for every few games, with a few extra points, a free hint or no waiting':
     'Koło fortuny: co kilka gier jeden obrót, a w nim kilka punktów, darmowa podpowiedź albo koniec czekania',
+  'A new gift in the same look, this time from you.': 'Nowy prezent w tym samym stylu, tym razem od Ciebie.',
+  'Note {0}': 'Notatka {0}',
+  'You’re doing great!': 'Świetnie Ci idzie!',
+  'Remember our trip?': 'Pamiętasz nasz wyjazd?',
+  'Almost there…': 'Już prawie…',
+  'Add a note': 'Dodaj notatkę',
+  'Notes on the way': 'Notatki po drodze',
+  'A few words that lie between the games. They find one after another as the points come in, up to five.':
+    'Kilka słów, które leżą między grami. Odnajdują się po kolei w miarę zbierania punktów. Najwyżej pięć.',
+  'One thing has to be fixed first': 'Najpierw trzeba poprawić jedną rzecz',
+  '{0} things have to be fixed first': 'Najpierw trzeba coś poprawić. Liczba miejsc: {0}',
+  'One reward, filled in': 'Jedna nagroda, wypełniona',
+  'Rewards: {0}, all filled in': 'Nagrody: {0}, wszystkie wypełnione',
+  'It greets them by name: {0}': 'Wita po imieniu: {0}',
+  'No name yet, so it greets nobody': 'Nie ma imienia, więc prezent nikogo nie wita',
+  'They see who it’s from: {0}': 'Widać, od kogo jest: {0}',
+  'It isn’t signed. A link from nobody can look like spam':
+    'Brakuje podpisu. Link nie wiadomo od kogo może wyglądać jak spam',
+  'Games: {0}. {1} of play': 'Gry: {0}. {1} grania',
+  'The link needs your password': 'Do linku potrzebne jest hasło',
+  'The link needs the answer to your question': 'Do linku potrzebna jest odpowiedź na pytanie',
+  'The link needs your PIN': 'Do linku potrzebny jest PIN',
+  'Anybody with the link can open it': 'Otworzy go każdy, kto ma link',
+  'It opens on {0}': 'Otworzy się: {0}',
+  'They can play at once': 'Grać można od razu',
+  'You have tried it yourself': 'Prezent jest już przez Ciebie wypróbowany',
+  'You haven’t tried it yet. One round is enough': 'Jeszcze niewypróbowany. Wystarczy jedna runda',
+  'Show me': 'Pokaż',
+  'Try the gift': 'Wypróbuj prezent',
+  Change: 'Zmień',
+  'Save as a page to keep': 'Zapisz na pamiątkę',
+  'Make a gift for {0}': 'Zrób prezent dla: {0}',
+  'Give something back': 'Daj coś w zamian',
+  'A gift from {0}': 'Prezent od: {0}',
+  'A gift for you': 'Prezent dla Ciebie',
+  '{0} made it for you': 'Ułożony specjalnie dla Ciebie. Nadawca: {0}',
+  'Somebody made it for you. Ask them if you aren’t sure':
+    'Ktoś ułożył go dla Ciebie. W razie wątpliwości zapytaj nadawcę',
+  'No account, no payment, nothing to install': 'Bez konta, bez płacenia i bez instalowania',
+  'What you type in the games stays on this device': 'To, co wpisujesz w grach, zostaje na tym urządzeniu',
+  'Won: {0}': 'Wygrane: {0}',
+  'What you have won': 'Twoje wygrane',
+  'Fold it up': 'Złóż notatkę',
+  'A note from {0}': 'Notatka od: {0}',
+  'You found a note': 'Znaleziona notatka',
+  'A note': 'Notatka',
+  'A note further along the way': 'Notatka dalej na trasie',
+  'Used already': 'Już wykorzystane',
+  Notes: 'Notatki',
 };
