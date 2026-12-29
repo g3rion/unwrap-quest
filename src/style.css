@@ -2684,7 +2684,7 @@ dialog::backdrop {
   font-size: calc(14px * var(--big, 1));
 }
 
-/* The place behind the page, see scene.js. a is the farthest row of land and c the nearest. */
+/* The place behind the page, see scene.ts. a is the farthest row of land and c the nearest. */
 [data-theme] {
   --edge: color-mix(in srgb, var(--deep) 70%, #000);
   --a: color-mix(in srgb, var(--hot) 9%, var(--bg));
@@ -3102,7 +3102,7 @@ section[class*='step'] {
   pointer-events: none;
 }
 
-/* The creator moves too. What comes and goes with a change is in unfold.js. */
+/* The creator moves too. What comes and goes with a change is in unfold.ts. */
 :is([type='checkbox'], [type='radio']) {
   appearance: none;
   display: grid;
@@ -4583,7 +4583,7 @@ a.save {
   }
 }
 
-/* The landscape behind the page: its things react to a click, see lively.js. */
+/* The landscape behind the page: its things react to a click, see lively.ts. */
 .place svg {
   overflow: visible;
 }
@@ -5603,7 +5603,7 @@ html.reach body {
   margin: 10px 0 14px;
 }
 
-/* The app's own pictures, see art.js. They are as big as the text around them. */
+/* The app's own pictures, see art.ts. They are as big as the text around them. */
 .art {
   display: inline-block;
   width: 1.1em;
@@ -5719,7 +5719,7 @@ html.reach body {
   opacity: 0.45;
 }
 
-/* A game that is played with swipes: the page doesn't scroll under the finger, see swipe.js. */
+/* A game that is played with swipes: the page doesn't scroll under the finger, see swipe.ts. */
 .swiped,
 .swiped *,
 .steady:not(:has(.asking)),
@@ -5735,7 +5735,7 @@ html.reach body {
   -webkit-user-select: none;
 }
 
-/* Larger text, picked with the two letters A (see size.js). Boards of games are pictures, and their letters fit them. */
+/* Larger text, picked with the two letters A (see size.ts). Boards of games are pictures, and their letters fit them. */
 [data-text='1'] {
   --big: 1.18;
 }

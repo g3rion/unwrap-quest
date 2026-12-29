@@ -1,3 +1,4 @@
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, btn } from '../../shared/dom.ts';
 import { move, fx } from '../fx.ts';
@@ -8,7 +9,7 @@ const FLOORS = 15,
   SEEN = 9,
   RAINBOW = ['var(--hot)', 'var(--ice)', 'var(--red)', 'var(--ok)'];
 
-export default function tower(u) {
+export default function tower(u: Ui) {
   const stack = h('div', { className: 'stack' }),
     sky = h('div', { className: 'tower' }, stack),
     lab = h('p', { className: 'mut' });
@@ -16,13 +17,13 @@ export default function tower(u) {
     sum = 0,
     streak = 0,
     below = { x: 0.3, w: 0.4 },
-    box,
+    box: HTMLDivElement,
     x = 0,
     t0 = 0,
     frozen = false,
     side = 1;
-  const speed = () => (0.42 + 0.03 * n) * ({ easy: 0.7, hard: 1.3 }[u.level] || 1);
-  const block = (at, w, i, cls = '') => {
+  const speed = () => (0.42 + 0.03 * n) * (({ easy: 0.7, hard: 1.3 } as Record<string, number>)[u.level] || 1);
+  const block = (at: number, w: number, i: number, cls = '') => {
     const e = h('div', { className: 'floor ' + cls });
     e.style.cssText = `left:${at * 100}%;width:${w * 100}%;bottom:${i * TALL}px;--c:${RAINBOW[i % RAINBOW.length]}`;
     return e;
@@ -39,11 +40,11 @@ export default function tower(u) {
     // Whoever has fallen asleep keeps what they have.
     u.timer(12, () => over(tr('Out of time.')));
   };
-  const over = (text) => u.end(sum, `${text} ${tr`${n} of ${FLOORS} boxes stand.`}`, 900);
+  const over = (text: string) => u.end(sum, `${text} ${tr`${n} of ${FLOORS} boxes stand.`}`, 900);
   const drop = () => {
     if (frozen || u.over()) return;
     frozen = true;
-    u.stop();
+    u.stop!();
     const off = x - below.x,
       near = Math.abs(off) <= 0.012,
       left = near ? below.x : Math.max(x, below.x),
@@ -98,7 +99,7 @@ export default function tower(u) {
       onpointerdown: (e) => e.button === 0 && drop(),
     }),
   );
-  document.activeElement?.blur();
+  (document.activeElement as HTMLElement | null)?.blur();
   setKeys((e) => {
     if (e.code !== 'Space') return;
     e.preventDefault();
@@ -115,7 +116,7 @@ export default function tower(u) {
         p = (((now() - t0) / 1000) * speed()) / room,
         k = p % 2 < 1 ? p % 2 : 2 - (p % 2);
       x = (side < 0 ? k : 1 - k) * room;
-      box.style.left = x * 100 + '%';
+      box!.style.left = x * 100 + '%';
     }
     requestAnimationFrame(f);
   })();

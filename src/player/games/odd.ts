@@ -1,9 +1,11 @@
+import type { Group } from '../../shared/types.ts';
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, btn, rnd, shuffle } from '../../shared/dom.ts';
 import { P, draw, fitting } from '../state.ts';
 import { later } from '../loop.ts';
 
-export default function odd(u) {
+export default function odd(u: Ui) {
   const N = u.by(6, 8, 10),
     LOSS = u.by(0, 0, 0.5);
   let n = 0,
@@ -18,26 +20,26 @@ export default function odd(u) {
     const all = P.groups.filter((x) => x !== g && !x.t.some((t) => g.t.includes(t))),
       near = all.filter(
         u.by(
-          (x) => x.topic !== g.topic,
+          (x: Group) => x.topic !== g.topic,
           () => true,
-          (x) => x.topic === g.topic,
+          (x: Group) => x.topic === g.topic,
         ),
       ),
       others = near.length ? near : all,
-      o = others[rnd(others.length)] || P.groups.find((x) => x !== g);
+      o = others[rnd(others.length)] || P.groups.find((x) => x !== g)!;
     let done = false;
     u.say('');
     const it = shuffle([
         ...shuffle(g.t)
           .slice(0, 3)
-          .map((t) => ({ t })),
+          .map((t): { t: string; odd?: boolean } => ({ t })),
         { t: o.t[rnd(4)], odd: true },
       ]),
       bs = it.map((x) => btn(x.t, () => pick(x)));
-    const pick = (x) => {
+    const pick = (x: { t: string; odd?: boolean } | null) => {
       if (done || u.over()) return;
       done = true;
-      u.stop();
+      u.stop!();
       const ok = !!(x && x.odd);
       if (ok) sc++;
       else if (x) bad++;

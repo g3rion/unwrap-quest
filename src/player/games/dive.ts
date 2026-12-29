@@ -1,3 +1,4 @@
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, rnd } from '../../shared/dom.ts';
 import { draw, fitting } from '../state.ts';
@@ -7,7 +8,7 @@ import { later } from '../loop.ts';
 import { art } from '../../shared/art.ts';
 import { norm } from '../../shared/text.ts';
 
-export default function dive(u) {
+export default function dive(u: Ui) {
   const ps = draw('dive', 5, fitting('dive', 'dive', 5)),
     PT = [10, 30, 60, 85, 100],
     // What each answer is worth to the score out of 100. Chosen so that no answer pays less than under the old 8/14/20 scale.
@@ -17,7 +18,7 @@ export default function dive(u) {
   let i = 0,
     sum = 0,
     score = 0;
-  const log = [];
+  const log: string[] = [];
   const left = h('div'),
     sub = h('div', { className: 'sub' }, art('Submarine')),
     dep = h('b', { textContent: '0' }),
@@ -44,10 +45,10 @@ export default function dive(u) {
     let cost = 0,
       busy = false;
     u.say('');
-    const go = (t, k, typo) => {
+    const go = (t: string, k: number, typo?: string) => {
       if (busy || u.over()) return;
       busy = true;
-      u.stop();
+      u.stop!();
       const v = k < 0 ? 0 : PT[k],
         w = k < 0 ? 0 : WORTH[k] - cost,
         d0 = (sum * 10) / ps.length;
@@ -96,7 +97,7 @@ export default function dive(u) {
         go(
           f.e[0],
           p.t.findIndex((x) => x.includes(f.e)),
-          same ? was(g, { typo: f.typo && f.e[0] }) : tr`Counted “${g}” as ${f.e[0]}. `,
+          same ? was(g, { typo: (f.typo && f.e[0]) as string }) : tr`Counted “${g}” as ${f.e[0]}. `,
         );
       }),
       h(

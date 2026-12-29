@@ -1,8 +1,9 @@
+import type { XY } from '../shared/types.ts';
 import { shuffle, rnd } from '../shared/dom.ts';
 // A short solitaire: three peaks of cards. A card that nothing lies on can go onto the pile when it is one higher or one
 // lower than the top one there. Aces fit onto kings.
 export const ROWS = [3, 6, 9, 10];
-const SEATS = [];
+const SEATS: XY[] = [];
 [
   [3, 9, 15],
   [2, 4, 8, 10, 14, 16],
@@ -14,12 +15,12 @@ export { SEATS };
 export const OVER = SEATS.map(([x, y]) =>
   SEATS.flatMap(([a, b], i) => (b === y + 1 && Math.abs(a - x) === 1 ? [i] : [])),
 );
-export const free = (gone, i) => !gone.includes(i) && OVER[i].every((k) => gone.includes(k));
-export const fits = (a, b) => [1, 12].includes(Math.abs((a % 13) - (b % 13)));
+export const free = (gone: number[], i: number) => !gone.includes(i) && OVER[i].every((k) => gone.includes(k));
+export const fits = (a: number, b: number) => [1, 12].includes(Math.abs((a % 13) - (b % 13)));
 // Plays by itself: a card to clear when there is one, the one that opens the most, and otherwise a new one from the stock.
-function attempt(cards, stock) {
-  const gone = [],
-    way = [];
+function attempt(cards: number[], stock: number[]) {
+  const gone: number[] = [],
+    way: number[] = [];
   let top = stock[0],
     s = 1;
   for (;;) {

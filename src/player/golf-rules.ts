@@ -1,3 +1,16 @@
+import type { XY } from '../shared/types.ts';
+type Rect = [x: number, y: number, w: number, h: number];
+export type Course = {
+  par: number;
+  ball: XY;
+  hole: XY;
+  walls?: Rect[];
+  sand?: Rect[];
+  water?: Rect[];
+  slope?: [...Rect, right: number, down: number][];
+  posts?: [x: number, y: number, r: number][];
+};
+export type Ball = { x: number; y: number; vx: number; vy: number; hit?: boolean };
 // Mini golf on a lawn of 100 by 140. Everything here is plain arithmetic, so the same shot always rolls the same way.
 export const W = 100,
   H = 140,
@@ -11,7 +24,7 @@ const DT = 1 / 240,
   CATCH = 78;
 // ball, hole: [x, y]. walls, sand, water: [x, y, w, h]. slope: [x, y, w, h, pull to the right, pull down].
 // posts: [x, y, r], round and springy. `par` is how many strokes a good round needs.
-export const COURSES = [
+export const COURSES: Course[] = [
   { par: 2, ball: [50, 124], hole: [50, 18], walls: [[30, 66, 40, 8]] },
   {
     par: 3,
@@ -79,23 +92,24 @@ export const COURSES = [
   },
   { par: 2, ball: [18, 126], hole: [80, 34], slope: [[40, 0, 60, 60, -20, 20]], walls: [[40, 82, 60, 6]] },
 ];
-export const mirrored = (c) => ({
+export const mirrored = (c: Course): Course => ({
   ...c,
   ball: [W - c.ball[0], c.ball[1]],
   hole: [W - c.hole[0], c.hole[1]],
   ...Object.fromEntries(
-    ['walls', 'sand', 'water'].map((k) => [k, (c[k] || []).map(([x, y, w, h]) => [W - x - w, y, w, h])]),
+    ['walls', 'sand', 'water'].map((k) => [k, (c[k as 'walls'] || []).map(([x, y, w, h]) => [W - x - w, y, w, h])]),
   ),
   posts: (c.posts || []).map(([x, y, r]) => [W - x, y, r]),
   slope: (c.slope || []).map(([x, y, w, h, a, b]) => [W - x - w, y, w, h, -a, b]),
 });
-const inside = (list, x, y) => list?.find((r) => x > r[0] && y > r[1] && x < r[0] + r[2] && y < r[1] + r[3]);
+const inside = <T extends number[]>(list: T[] | undefined, x: number, y: number) =>
+  list?.find((r) => x > r[0] && y > r[1] && x < r[0] + r[2] && y < r[1] + r[3]);
 // A ball is { x, y, vx, vy }. One step gives 'roll', 'rest', 'in' or 'wet', and says in `hit` if it touched something.
-export function step(c, b) {
+export function step(c: Course, b: Ball) {
   b.hit = false;
   b.x += b.vx * DT;
   b.y += b.vy * DT;
-  const bump = (nx, ny, deep, spring = BOUNCE) => {
+  const bump = (nx: number, ny: number, deep: number, spring = BOUNCE) => {
     b.x += nx * deep;
     b.y += ny * deep;
     const into = b.vx * nx + b.vy * ny;
@@ -132,7 +146,7 @@ export function step(c, b) {
   return 'roll';
 }
 // The whole way of one shot: angle in radians, power from 0 to 1.
-export function shoot(c, [x, y], angle, power) {
+export function shoot(c: Course, [x, y]: XY, angle: number, power: number): { end: string; at: XY } {
   const b = { x, y, vx: Math.cos(angle) * power * FAST, vy: Math.sin(angle) * power * FAST };
   for (let k = 0; k < 4000; k++) {
     const s = step(c, b);

@@ -179,9 +179,9 @@ Eyeshadow: eye shadow, naked palette
 Lip balm: labello, carmex, blistex, nivea, burts bees
 Nail polish: gel polish, shellac, base coat, top coat
 `;
-const KIND = new Map();
+const KIND = new Map<string, string[]>();
 for (const l of LIST.trim().split('\n')) {
   const [to, from] = l.split(': ');
   for (const x of from.split(', ')) KIND.set(norm(x), [...(KIND.get(norm(x)) ?? []), ...to.split(', ').map(norm)]);
 }
-export const kinds = (g) => KIND.get(norm(g)) ?? [];
+export const kinds = (g: string) => KIND.get(norm(g)) ?? [];

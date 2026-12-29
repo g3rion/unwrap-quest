@@ -1,17 +1,18 @@
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, rnd } from '../../shared/dom.ts';
 import { D } from '../state.ts';
 import { move } from '../fx.ts';
 
-export default function sums(u) {
+export default function sums(u: Ui) {
   // Children only add and take away, up to twenty.
   const GOAL = D.kids ? 8 : u.by(12, 16, 16);
   let done = 0,
-    a,
-    text;
+    a: number,
+    text: string;
   const next = () => {
     const k = D.kids ? 0 : u.by(Math.min(1, done >> 3), Math.min(3, done >> 2), Math.min(4, 1 + (done >> 2))),
-      n = (lo, hi) => lo + rnd(hi - lo + 1),
+      n = (lo: number, hi: number) => lo + rnd(hi - lo + 1),
       kind = rnd(k < 1 ? 2 : 4);
     if (kind === 0) {
       const x = D.kids ? n(1, 10) : n(3, 15 + k * 20),
@@ -51,7 +52,7 @@ export default function sums(u) {
     u.say(tr('Right.'), 'ok');
     next();
   });
-  row.querySelector('input').inputMode = 'numeric';
+  row.querySelector('input')!.inputMode = 'numeric';
   u.body.append(q, row);
   next();
   u.timer(60, () => u.end((done / GOAL) * 100, tr`${done} right in a minute.`));

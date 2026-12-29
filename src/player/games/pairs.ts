@@ -1,8 +1,9 @@
+import type { Ui } from '../play.ts';
 import { art } from '../../shared/art.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, shuffle } from '../../shared/dom.ts';
 import { fx, move } from '../fx.ts';
-const turn = (e) =>
+const turn = (e: HTMLButtonElement) =>
   move(e, [{ transform: 'rotateY(90deg)' }, { transform: 'none' }], { duration: 200, easing: 'ease-out' });
 import { later } from '../loop.ts';
 const PICS =
@@ -10,7 +11,7 @@ const PICS =
     ',',
   );
 
-export default function pairs(u) {
+export default function pairs(u: Ui) {
   const N = u.by(6, 8, 10),
     // Perfect memory takes about this many turns, so that still pays full points.
     PAR = u.by(10, 13, 16),
@@ -21,7 +22,7 @@ export default function pairs(u) {
         .flatMap((a) => [a, a]),
     ),
     info = h('p', { className: 'mut' });
-  let up = [],
+  let up: number[] = [],
     turns = 0,
     found = 0;
   const worth = () => Math.max(20, 100 - Math.max(0, turns - PAR) * COST);

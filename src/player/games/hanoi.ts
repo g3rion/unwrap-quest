@@ -1,21 +1,23 @@
+import type { Pegs } from '../hanoi-rules.ts';
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, btn } from '../../shared/dom.ts';
 import { fx, glide, move as animate } from '../fx.ts';
 import { start, can, move, next, left } from '../hanoi-rules.ts';
 const NAMES = ['1', '2', '3'];
-export default function hanoi(u) {
-  const n = { easy: 3, hard: 5 }[u.level] || 4,
+export default function hanoi(u: Ui) {
+  const n = ({ easy: 3, hard: 5 } as Record<string, number>)[u.level] || 4,
     best = left(start(n));
   let pegs = start(n),
     from = -1,
-    past = [],
+    past: Pegs[] = [],
     moves = 0,
     cost = 0;
   const worth = () => Math.max(30, 100 - Math.max(0, moves - best - 3) * (n > 4 ? 1.5 : 3)) - cost;
   const info = h('p', { className: 'mut' }),
     discs = Array.from({ length: n }, (_, i) => {
       const e = h('i', { textContent: i + 1 });
-      e.dataset.d = i + 1;
+      e.dataset.d = (i + 1) as unknown as string;
       e.style.cssText = `--w:${34 + (62 * (i + 1)) / n}%;--c:${['#f7c948', '#7fd0dc', '#ef6a6a', '#6bcb77', '#b9c2cf'][i]}`;
       return e;
     }),
@@ -29,7 +31,7 @@ export default function hanoi(u) {
     });
     info.textContent = tr`${moves} ${moves === 1 ? 'move' : 'moves'}, ${best} are enough.`;
   };
-  const tap = (i) => {
+  const tap = (i: number) => {
     if (u.over()) return;
     u.say('');
     if (from < 0) {
@@ -75,7 +77,7 @@ export default function hanoi(u) {
       { className: 'row' },
       btn(tr('Undo'), () => {
         if (u.over() || !past.length) return;
-        pegs = past.pop();
+        pegs = past.pop()!;
         from = -1;
         moves--;
         paint();
@@ -84,7 +86,7 @@ export default function hanoi(u) {
       u.hint(
         10,
         () => {
-          const [a, b] = next(pegs);
+          const [a, b] = next(pegs)!;
           return tr`Move the top disc from peg ${a + 1} to peg ${b + 1}.`;
         },
         () => (cost = 10),

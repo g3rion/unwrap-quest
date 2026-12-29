@@ -1,3 +1,4 @@
+import type { Ui } from '../play.ts';
 import { art } from '../../shared/art.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, rnd, shuffle } from '../../shared/dom.ts';
@@ -9,7 +10,7 @@ const PICS =
     ',',
   );
 // Where the pictures lie on a round card: one in the middle, when there are many, and the others around it.
-const seats = (k) => {
+const seats = (k: number) => {
   const core = k > 6 ? 1 : 0,
     ring = k - core,
     turn = rnd(360);
@@ -23,9 +24,9 @@ const seats = (k) => {
   ];
 };
 
-export default function common(u) {
+export default function common(u: Ui) {
   const N = 12,
-    n = { easy: 3, hard: 7 }[u.level] || 5,
+    n = ({ easy: 3, hard: 7 } as Record<string, number>)[u.level] || 5,
     pics = shuffle(PICS),
     cards = shuffle(deck(n));
   let i = 0,
@@ -33,7 +34,7 @@ export default function common(u) {
     slips = 0,
     done = false;
   const worth = () => Math.max(0, (good * 100) / N - slips * 4);
-  const card = (all, both) => {
+  const card = (all: number[], both: number | undefined) => {
     const at = seats(all.length),
       size = all.length > 6 ? 15 : all.length > 4 ? 18 : 23;
     return h(
@@ -41,7 +42,7 @@ export default function common(u) {
       { className: 'disc' },
       ...shuffle(all).map((k, j) => {
         const b = h('button', {
-          type: 'button',
+          type: 'button' as const,
           ariaLabel: tr(pics[k]),
           onclick: () => pick(b, k === both),
         });
@@ -52,7 +53,7 @@ export default function common(u) {
       }),
     );
   };
-  const pick = (b, right) => {
+  const pick = (b: HTMLButtonElement, right: boolean) => {
     if (done || u.over()) return;
     if (!right) {
       slips++;
@@ -66,7 +67,9 @@ export default function common(u) {
     }
     done = true;
     good++;
-    u.body.querySelectorAll('.disc button').forEach((e) => e.classList.toggle('hit', e.dataset.pic === b.dataset.pic));
+    u.body
+      .querySelectorAll<HTMLElement>('.disc button')
+      .forEach((e) => e.classList.toggle('hit', e.dataset.pic === b.dataset.pic));
     fx('ok');
     u.say('');
     u.pip('full');

@@ -1,3 +1,4 @@
+import type { Entry } from '../shared/types.ts';
 import { tr } from '../shared/i18n.ts';
 import { norm } from '../shared/text.ts';
 import { TOPICS, SUBS } from '../shared/content.ts';
@@ -27,23 +28,25 @@ const SORTS = {
   mind: 'heart|smile|dream|happy|lucky|sleep|sekret|Sen|Pomysł|radio|stack|green|sunny',
   art: 'Mona Lisa',
 };
-export const NAMES = {
+export const NAMES: Record<string, string> = {
   sayings: 'Sayings',
   play: 'Fun and games',
   mind: 'Feelings, ideas and words from every day',
   art: 'Art',
 };
-let sorted;
-const find = (word) => {
-  sorted ||= new Map(Object.entries(SORTS).flatMap(([k, v]) => v.split('|').map((w) => [norm(w), k])));
+let sorted: Map<string, string> | undefined;
+const find = (word: string) => {
+  sorted ||= new Map(
+    Object.entries(SORTS).flatMap(([k, v]) => v.split('|').map((w) => [norm(w), k] as [string, string])),
+  );
   return sorted.get(norm(word));
 };
 // `e` is a question, `word` its answer.
-export function about(e, word) {
+export function about(e: Entry, word: string) {
   if (e.mine || !e.topic) return '';
   const loose = e.topic === 'general' || e.topic === 'kids',
     id = (loose && find(word)) || (e.topic === 'general' ? '' : e.topic),
     name = NAMES[id] || TOPICS[id],
-    part = !loose && SUBS[id]?.[e.sub];
+    part = !loose && SUBS[id]?.[e.sub!];
   return name ? tr`Category: ${tr(name) + (part ? ', ' + tr(part) : '')}.` : '';
 }

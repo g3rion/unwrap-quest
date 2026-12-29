@@ -1,8 +1,9 @@
+import type { GameId, Gift } from './types.ts';
 import { h } from './dom.ts';
 import { lookOf, groupOf } from './games.ts';
 // Pictures in one colour on a 64 by 64 sheet. `cut` is a line and `dots` a shape in the colour of the ground, `line` a line
 // in the colour of the picture, and `soft` is paler.
-export const ICON = {
+export const ICON: Record<string, string> = {
   plus: '<path d="M26 8h12v18h18v12H38v18H26V38H8V26h18z"/>',
   pad: '<path d="M20 15h24c9 0 13 7 15 18 2 10 1 18-5 18-5 0-7-4-10-9-1-2-3-3-5-3H25c-2 0-4 1-5 3-3 5-5 9-10 9-6 0-7-8-5-18 2-11 6-18 15-18z"/><path class="cut" d="M20 22v10M15 27h10"/><g class="dots"><circle cx="44" cy="22.5" r="2.2"/><circle cx="44" cy="31.5" r="2.2"/><circle cx="39.5" cy="27" r="2.2"/><circle cx="48.5" cy="27" r="2.2"/></g>',
   loud: '<path d="M8 24h10l16-13v42L18 40H8z"/><path class="line" d="M42 23c5 5 5 13 0 18M48 15c10 9 10 25 0 34"/>',
@@ -20,7 +21,7 @@ export const ICON = {
   ask: '<circle cx="32" cy="32" r="26"/><path class="cut" style="stroke-width:5.5" d="M24 25c0-11 17-10 16 0-1 6-8 6-8 12M32 46v.1"/>',
   cup: '<path d="M9 24h38v5h3a9 9 0 0 1 0 18h-5c-3 6-8 9-17 9C15 56 9 48 9 38zm38 11v6h2a3 3 0 0 0 0-6z"/><path d="M20 18c-4-5 4-6 0-12h4c4 6-4 7 0 12zm12 0c-4-5 4-6 0-12h4c4 6-4 7 0 12z"/>',
   key: '<path d="M44 6a14 14 0 0 0-13.3 18.3L6 49v9h11v-7h7v-7h7l5.7-5.7A14 14 0 1 0 44 6z"/><circle class="dots" cx="47" cy="17" r="4"/>',
-  // The games, and three of them in other clothes (see LOOKS in games.js).
+  // The games, and three of them in other clothes (see LOOKS in games.ts).
   wordle:
     '<rect class="soft" x="5" y="5" width="16" height="16" rx="3"/><rect x="24" y="5" width="16" height="16" rx="3"/><rect class="soft" x="43" y="5" width="16" height="16" rx="3"/><rect x="5" y="24" width="16" height="16" rx="3"/><rect x="24" y="24" width="16" height="16" rx="3"/><rect class="soft" x="43" y="24" width="16" height="16" rx="3"/><rect x="5" y="43" width="16" height="16" rx="3"/><rect x="24" y="43" width="16" height="16" rx="3"/><rect x="43" y="43" width="16" height="16" rx="3"/>',
   dive: '<path d="M27 4h10v15h10L32 35 17 19h10z"/><path d="M4 40c8-7 13-6 19 0s12 6 18 0 12-6 19 0v7c-7-6-13-6-19 0s-12 6-18 0-11-6-19 0z"/><path class="soft" d="M4 53c8-7 13-6 19 0s12 6 18 0 12-6 19 0v7c-7-6-13-6-19 0s-12 6-18 0-11-6-19 0z"/>',
@@ -162,22 +163,23 @@ export const ICON = {
   't-christmas':
     '<path d="M32 3l15 17h-7l12 14h-8l15 16H5l15-16h-8l12-14h-7z"/><rect class="soft" x="27" y="52" width="10" height="9" rx="2"/><g class="dots"><circle cx="31" cy="19" r="2.5"/><circle cx="37" cy="30" r="2.5"/><circle cx="25" cy="41" r="2.5"/><circle cx="42" cy="44" r="2.5"/></g>',
 };
-export const icon = (k) => {
+export const icon = (k: string) => {
   const e = h('span', { className: 'ico' });
   e.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true">${ICON[k]}</svg>`;
   return e;
 };
 // The icon of a game as this gift shows it, and of a topic. Each group of games has its own colour, see style.css.
-const small = (k) => {
+const small = (k: string) => {
   const e = h('span', { className: 'ic' });
   e.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true">${ICON[k]}</svg>`;
   return e;
 };
-export const gameIcon = (id, gift) => {
+export const gameIcon = (id: GameId, gift: Pick<Gift, 'topics' | 'theme'>) => {
   const own = `${id}-${lookOf(id, gift)}`,
     e = small(own in ICON ? own : id === 'tunes' ? 'note' : id);
-  e.dataset.group = groupOf(id);
+  e.dataset.group = groupOf(id)!;
   return e;
 };
-export const topicIcon = (id) => small({ general: 'star', gaming: 'pad' }[id] || 't-' + id);
-export const star = () => small('star').firstChild;
+export const topicIcon = (id: string) =>
+  small(({ general: 'star', gaming: 'pad' } as Record<string, string>)[id] || 't-' + id);
+export const star = () => small('star').firstChild as SVGElement;

@@ -1,3 +1,4 @@
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, btn } from '../../shared/dom.ts';
 import PIECES from '../../../data/chess-pieces.json';
@@ -12,20 +13,25 @@ const ALL = puzzles.trim().split('\n'),
   TWO = ALL.filter((l) => l.split(' ').length > 2),
   PAY = [1, 0.7, 0.4];
 
-const man = (p) => {
+const man = (p: string) => {
   const i = h('img', {
     alt: '',
     draggable: false,
-    src: 'data:image/svg+xml,' + encodeURIComponent(PIECES[(white(p) ? 'w' : 'b') + p.toUpperCase()]),
+    src:
+      'data:image/svg+xml,' +
+      encodeURIComponent((PIECES as Record<string, string>)[(white(p) ? 'w' : 'b') + p.toUpperCase()]),
   });
   i.dataset.man = p;
   return i;
 };
 
-export default function chess(u) {
-  const twos = { easy: 0, hard: 2 }[u.level] ?? 1,
-    list = [...draw('chess1', 3 - twos, ONE, 0), ...(twos ? draw('chess2', twos, TWO, 0) : [])],
-    NAMES = {
+export default function chess(u: Ui) {
+  const twos = ({ easy: 0, hard: 2 } as Record<string, number>)[u.level] ?? 1,
+    list = [
+      ...draw('chess1', 3 - twos, ONE as unknown as object[], 0),
+      ...(twos ? draw('chess2', twos, TWO as unknown as object[], 0) : []),
+    ] as unknown as string[],
+    NAMES: Record<string, string> = {
       k: tr('king'),
       q: tr('queen'),
       r: tr('rook'),
@@ -46,17 +52,18 @@ export default function chess(u) {
       cost = 0,
       second = false,
       busy = false;
-    const last = [];
+    const last: number[] = [];
     const cells = b.map((_, i) =>
         h('button', { type: 'button', className: ((i >> 3) + i) % 2 ? 'dark' : '', onclick: () => tap(i) }),
       ),
-      name = (i) => 'abcdefgh'[i % 8] + (8 - (i >> 3));
+      name = (i: number) => 'abcdefgh'[i % 8] + (8 - (i >> 3));
     const paint = () => {
       const to = from < 0 ? [] : moves(b, from);
       cells.forEach((c, i) => {
         const p = b[i];
         // A piece that stays where it is isn't drawn again.
-        if ((c.firstChild?.dataset.man || '.') !== p) c.replaceChildren(...(p === '.' ? [] : [man(p)]));
+        if (((c.firstChild as HTMLElement)?.dataset.man || '.') !== p)
+          c.replaceChildren(...(p === '.' ? [] : [man(p)]));
         c.className =
           (((i >> 3) + i) % 2 ? 'dark' : '') +
           (p !== '.' ? (white(p) ? ' white' : ' black') : '') +
@@ -69,16 +76,16 @@ export default function chess(u) {
         );
       });
     };
-    const move = (a, c) => {
+    const move = (a: number, c: number) => {
       b = after(b, a, c);
       last.splice(0, 2, a, c);
       from = -1;
       paint();
       const [x, y] = [(a % 8) - (c % 8), (a >> 3) - (c >> 3)].map((v) => v * cells[c].offsetWidth);
       const e = cells[c].firstChild;
-      e.style.zIndex = 2;
+      (e as HTMLElement).style.zIndex = 2 as unknown as string;
       const run = animate(
-        e,
+        e as Element,
         [
           { transform: `translate(${x}px, ${y}px) scale(1.12)` },
           { transform: 'scale(1.12)', offset: 0.8 },
@@ -86,7 +93,7 @@ export default function chess(u) {
         ],
         { duration: 300, easing: 'cubic-bezier(.3,.7,.3,1)' },
       );
-      if (run) run.onfinish = () => (e.style.zIndex = '');
+      if (run) run.onfinish = () => ((e as HTMLElement).style.zIndex = '');
     };
     const right = () => {
       const v = V * Math.max(0, PAY[tries] - cost);
@@ -97,7 +104,7 @@ export default function chess(u) {
       busy = true;
       later(next, 1300);
     };
-    const wrong = (back) => {
+    const wrong = (back: string[]) => {
       busy = true;
       tries++;
       const out = tries >= 3;
@@ -109,12 +116,12 @@ export default function chess(u) {
         paint();
         if (!out) return (busy = false);
         u.add(0, V);
-        const [x, y] = second ? mates.split(',')[0].match(/../g).map(square) : key.match(/../g).map(square);
+        const [x, y] = second ? mates.split(',')[0].match(/../g)!.map(square) : key.match(/../g)!.map(square);
         move(x, y);
         later(next, 2200);
       }, 900);
     };
-    const tap = (i) => {
+    const tap = (i: number) => {
       if (busy || u.over()) return;
       if (from >= 0 && moves(b, from).includes(i)) {
         const was = b,
@@ -127,7 +134,7 @@ export default function chess(u) {
         busy = true;
         u.say(tr('Good. Black answers, and now it’s mate in one.'), 'ok');
         later(() => {
-          move(...reply.match(/../g).map(square));
+          move(...(reply.match(/../g)!.map(square) as [number, number]));
           second = true;
           busy = false;
         }, 900);

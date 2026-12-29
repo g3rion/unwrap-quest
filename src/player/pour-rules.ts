@@ -1,18 +1,19 @@
 import { shuffle } from '../shared/dom.ts';
+export type Tubes = number[][];
 // Glasses hold up to four layers, the top one last. A pour moves every layer of the top colour that fits.
 export const HIGH = 4;
-export const fits = (a, b) => a.length && b.length < HIGH && (!b.length || b.at(-1) === a.at(-1));
-export function pour(tubes, i, j) {
+export const fits = (a: number[], b: number[]) => a.length && b.length < HIGH && (!b.length || b.at(-1) === a.at(-1));
+export function pour(tubes: Tubes, i: number, j: number) {
   const t = tubes.map((x) => [...x]),
     c = t[i].at(-1);
-  while (t[i].at(-1) === c && t[j].length < HIGH) t[j].push(t[i].pop());
+  while (t[i].at(-1) === c && t[j].length < HIGH) t[j].push(t[i].pop()!);
   return t;
 }
-export const done = (t) => t.every((x) => !x.length || (x.length === HIGH && x.every((c) => c === x[0])));
-export function solve(start, limit = 20000) {
-  const seen = new Set(),
-    path = [];
-  const go = (t) => {
+export const done = (t: Tubes) => t.every((x) => !x.length || (x.length === HIGH && x.every((c) => c === x[0])));
+export function solve(start: Tubes, limit = 20000) {
+  const seen = new Set<string>(),
+    path: [number, number][] = [];
+  const go = (t: Tubes): boolean => {
     if (done(t)) return true;
     const key = t
       .map((x) => x.join(''))
@@ -33,7 +34,7 @@ export function solve(start, limit = 20000) {
   };
   return go(start) ? path : null;
 }
-export function deal(colours) {
+export function deal(colours: number): Tubes {
   for (;;) {
     const all = shuffle(Array.from({ length: colours * HIGH }, (_, i) => i % colours)),
       t = [...Array.from({ length: colours }, (_, i) => all.slice(i * HIGH, i * HIGH + HIGH)), [], []];

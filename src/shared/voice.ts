@@ -2,15 +2,15 @@ import { tr } from './i18n.ts';
 import { h, btn } from './dom.ts';
 import { un } from './bytes.ts';
 // A voice message: a button and a line that fills. Only one plays at a time.
-let now;
+let now: (() => void) | null;
 export const quiet = () => now?.();
-export const mins = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
-export function voice(data, secs) {
-  let ctx, tick;
+export const mins = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+export function voice(data: string, secs: number) {
+  let ctx: AudioContext | null, tick: ReturnType<typeof setInterval>;
   const bar = h('div', { className: 'bar' }, h('div')),
     clock = h('small', { textContent: mins(secs) }),
     go = btn('▶', () => (ctx ? stop() : play()), { className: 'main', ariaLabel: tr('Play the message') }),
-    fill = (p) => (bar.firstChild.style.transform = `scaleX(${p})`);
+    fill = (p: number) => ((bar.firstChild as HTMLElement).style.transform = `scaleX(${p})`);
   const stop = () => {
     clearInterval(tick);
     ctx?.close();

@@ -1,3 +1,4 @@
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, btn, shuffle } from '../../shared/dom.ts';
 import { P, draw, fitting } from '../state.ts';
@@ -11,13 +12,13 @@ const TWINS = [
   ['Indonesia', 'Monaco'],
 ];
 
-export default function flags(u) {
-  const seen = (f) => KNOWN.includes(f.n[0]),
-    suits = u.by(seen, null, (f) => !seen(f)),
+export default function flags(u: Ui) {
+  const seen = (f: { n: string[] }) => KNOWN.includes(f.n[0]),
+    suits = u.by(seen, null, (f: { n: string[] }) => !seen(f)),
     fs = draw('flags', 5, suits ? fitting('flags', 'flags', 5, suits) : P.flags, 0);
   let i = 0,
     sum = 0;
-  const log = [],
+  const log: string[] = [],
     V = u.by([20, 19, 18, 16, 14, 10], [20, 18, 16, 13, 10, 6], [20, 15, 11, 7, 4, 2]);
   u.rounds(5);
   const next = () => {
@@ -28,7 +29,7 @@ export default function flags(u) {
     const order = shuffle([0, 1, 2, 3, 4, 5]),
       cover = h('div', {}, ...order.map(() => h('i')));
     cover.children[order[0]].className = 'off';
-    const go = (v) => {
+    const go = (v: number) => {
       v = Math.max(0, v - cost);
       sum += v;
       u.add((v * 5) / fs.length, 20);
@@ -40,7 +41,7 @@ export default function flags(u) {
         next();
       }, 750);
     };
-    const miss = (t) => {
+    const miss = (t: string) => {
       if (++r > 5) {
         go(0);
         return u.say(tr`That was ${local(f.n[0])}.`, 'bad');

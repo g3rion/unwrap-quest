@@ -1,6 +1,6 @@
 # Working on this repository
 
-- English is the main language, Polish comes second. README, CHANGELOG, releases, commit messages, pull requests and comments in the code are in English. The app starts in English, and its texts are written in English first, with the Polish ones in `src/shared/pl.js`.
+- English is the main language, Polish comes second. README, CHANGELOG, releases, commit messages, pull requests and comments in the code are in English. The app starts in English, and its texts are written in English first, with the Polish ones in `src/shared/pl.ts`.
 - Every change to the app gets a version of its own, in the same pull request:
   1. The size of the change decides. `npm version patch --no-git-tag-version` (0.4 to 0.4.1) for fixes and for making something that exists better, even with something new in it. `minor` (0.4 to 0.5) for big additions, such as a set of new games or a large new feature. 1.0 only when the owner says so.
   2. A section `## 0.2` on top of `CHANGELOG.md`, in words a user understands.

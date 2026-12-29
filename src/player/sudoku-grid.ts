@@ -9,9 +9,9 @@ export const near = Array.from({ length: 36 }, (_, i) => {
     return k !== i && (a === x || b === y || (((a / 3) | 0) === ((x / 3) | 0) && b >> 1 === y >> 1));
   });
 });
-export function solve(g, fill) {
+export function solve(g: number[], fill?: boolean) {
   let best = -1,
-    can = null;
+    can: number[] | null = null;
   for (let i = 0; i < 36; i++)
     if (!g[i]) {
       const c = [1, 2, 3, 4, 5, 6].filter((v) => near[i].every((k) => g[k] !== v));
@@ -28,8 +28,8 @@ export function solve(g, fill) {
   }
   return n;
 }
-export function make(givens) {
-  const full = Array(36).fill(0);
+export function make(givens: number) {
+  const full: number[] = Array(36).fill(0);
   full[rnd(36)] = 1 + rnd(6);
   solve(full, true);
   const g = [...full];

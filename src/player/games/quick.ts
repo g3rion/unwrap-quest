@@ -1,10 +1,11 @@
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, btn, shuffle } from '../../shared/dom.ts';
 import { D, draw, fitting } from '../state.ts';
 import { fx } from '../fx.ts';
 import { later } from '../loop.ts';
 
-export default function quick(u) {
+export default function quick(u: Ui) {
   const n = u.by(8, 10, 12),
     qs = draw('quick', n, fitting('quick', 'quick', n)),
     // On the hard level a wrong answer takes something away. No answer never does.
@@ -23,10 +24,10 @@ export default function quick(u) {
     u.say('');
     const o = shuffle(q.a.slice(0, u.by(3, 9, 9)).map((t, j) => ({ t, ok: !j }))),
       bs = o.map((x) => btn(x.t, () => pick(x)));
-    const pick = (x) => {
+    const pick = (x: { t: string; ok: boolean } | null) => {
       if (done || u.over()) return;
       done = true;
-      u.stop();
+      u.stop!();
       const good = !!(x && x.ok);
       if (good) sc++;
       else if (x) bad++;

@@ -24,7 +24,7 @@ export async function refresh() {
   location.reload();
 }
 // `f` runs when somebody comes back to a page that was left open and there is a new version by now.
-export const outdated = (f) =>
+export const outdated = (f: () => void) =>
   document.addEventListener('visibilitychange', async () => {
     if (!document.hidden && (await newer())) f();
   });

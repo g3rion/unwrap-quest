@@ -1,3 +1,4 @@
+import type { Ui, Probe } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, rnd } from '../../shared/dom.ts';
 import { cleanup, now, setKeys } from '../loop.ts';
@@ -6,18 +7,35 @@ import { play, note } from '../sound.ts';
 // Notes fall down four lanes in time with a drum. Press the lane when a note is on the line.
 const LANES = 4,
   FALL = 1700,
-  KEYS = { d: 0, f: 1, j: 2, k: 3, ArrowLeft: 0, ArrowDown: 1, ArrowUp: 2, ArrowRight: 3, 1: 0, 2: 1, 3: 2, 4: 3 },
+  KEYS: Record<string, number> = {
+    d: 0,
+    f: 1,
+    j: 2,
+    k: 3,
+    ArrowLeft: 0,
+    ArrowDown: 1,
+    ArrowUp: 2,
+    ArrowRight: 3,
+    1: 0,
+    2: 1,
+    3: 2,
+    4: 3,
+  },
   // Bars of eight half beats. x is a note.
   EASY = ['x...x...', 'x...x.x.', 'x.x.x...', 'x...x...'],
   FULL = ['x.x.x...', 'x.xxx.x.', 'x..x..x.', 'xxx.x.x.', 'x.x.xx.x', 'x.xx..xx'];
-export default function beat(u) {
-  const { bpm, bars, set, good } = {
-      easy: { bpm: 84, bars: 8, set: EASY, good: 220 },
-      hard: { bpm: 122, bars: 14, set: FULL, good: 130 },
-    }[u.level] || { bpm: 104, bars: 12, set: FULL.slice(0, 4), good: 170 },
+// `e` is what shows it, and `done` says whether it was hit
+type Note = { at: number; lane: number; pitch: number; done: number; e?: HTMLElement };
+export default function beat(u: Ui) {
+  const { bpm, bars, set, good } = (
+      {
+        easy: { bpm: 84, bars: 8, set: EASY, good: 220 },
+        hard: { bpm: 122, bars: 14, set: FULL, good: 130 },
+      } as Record<string, { bpm: number; bars: number; set: string[]; good: number }>
+    )[u.level] || { bpm: 104, bars: 12, set: FULL.slice(0, 4), good: 170 },
     half = 30000 / bpm,
     lead = 8,
-    notes = [];
+    notes: Note[] = [];
   let lane = rnd(LANES);
   // A tune goes up and down by a step or two, and every second bar repeats the rhythm of the one before.
   let form = '';
@@ -29,7 +47,7 @@ export default function beat(u) {
       notes.push({ at: (lead + b * 8 + i) * half, lane, pitch: lane + rnd(3), done: 0 });
     });
   }
-  const last = notes.at(-1).at,
+  const last = notes.at(-1)!.at,
     t0 = now();
   let sum = 0,
     row = 0,
@@ -67,10 +85,10 @@ export default function beat(u) {
     });
   for (const n of notes) {
     n.e = h('i');
-    n.e.dataset.p = n.lane;
+    n.e!.dataset.p = n.lane as unknown as string;
   }
-  pen.due = () => notes.filter((n) => !n.done && Math.abs(n.at - time()) < 14).map((n) => n.lane);
-  const tell = (text, cls) => {
+  (pen as Probe).due = () => notes.filter((n) => !n.done && Math.abs(n.at - time()) < 14).map((n) => n.lane);
+  const tell = (text: string, cls: string) => {
     said.textContent = text;
     said.className = 'said ' + cls;
     move(
@@ -86,7 +104,7 @@ export default function beat(u) {
       },
     );
   };
-  const hit = (i) => {
+  const hit = (i: number) => {
     if (u.over()) return;
     move(pads[i], [{ scale: 0.92 }, { scale: 1 }], 130);
     const t = time(),
@@ -102,10 +120,10 @@ export default function beat(u) {
     sum += off < good * 0.5 ? 1 : 0.6;
     most = Math.max(most, ++row);
     note(n.pitch);
-    n.e.classList.add('hit');
+    n.e!.classList.add('hit');
     lanes[i].classList.add('lit');
     setTimeout(() => lanes[i].classList.remove('lit'), 120);
-    setTimeout(() => n.e.remove(), 160);
+    setTimeout(() => n.e!.remove(), 160);
     tell(off < good * 0.5 ? tr('Perfect') : tr('Good'), off < good * 0.5 ? 'top' : '');
     info.textContent = row > 4 ? tr`${row} in a row` : '';
     u.set(worth(), 'Score ', true);
@@ -117,7 +135,7 @@ export default function beat(u) {
     if (!e.repeat) hit(i);
   });
   u.body.append(info, pen);
-  document.activeElement?.blur();
+  (document.activeElement as HTMLElement | null)?.blur();
   u.set(0, 'Score ');
   cleanup.push(() => (live = false));
   (function f() {
@@ -132,13 +150,13 @@ export default function beat(u) {
     }
     for (const n of notes) {
       if (n.done || n.at - t > FALL) continue;
-      if (!n.e.isConnected) lanes[n.lane].append(n.e);
-      n.e.style.top = (1 - (n.at - t) / FALL) * 86 + '%';
+      if (!n.e!.isConnected) lanes[n.lane].append(n.e!);
+      n.e!.style.top = (1 - (n.at - t) / FALL) * 86 + '%';
       if (t - n.at <= good) continue;
       n.done = 2;
       row = 0;
-      n.e.classList.add('gone');
-      setTimeout(() => n.e.remove(), 300);
+      n.e!.classList.add('gone');
+      setTimeout(() => n.e!.remove(), 300);
       info.textContent = '';
     }
     if (t > last + 900) {

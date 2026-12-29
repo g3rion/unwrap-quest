@@ -2,7 +2,7 @@ import { ART, artUrl } from './art.ts';
 import { h } from './dom.ts';
 import { scene } from './scene.ts';
 import { tintOf, backOf, shades, cover } from './own.ts';
-// An occasion sets the colours (see style.css), the place behind the page (see scene.js), what drifts down it, and the texts a new gift starts with.
+// An occasion sets the colours (see style.css), the place behind the page (see scene.ts), what drifts down it, and the texts a new gift starts with.
 export const THEMES = {
   neutral: {
     name: 'Midnight',

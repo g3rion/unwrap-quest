@@ -1,3 +1,6 @@
+import type { Shape } from '../stroke-shapes.ts';
+import type { XY } from '../../shared/types.ts';
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, btn, shuffle } from '../../shared/dom.ts';
 import { later } from '../loop.ts';
@@ -5,12 +8,14 @@ import { fx, move } from '../fx.ts';
 import { SHAPES, finish, free } from '../stroke-shapes.ts';
 const NS = 'http://www.w3.org/2000/svg',
   ROUNDS = 4;
-const el = (t, at) => {
+const el = (t: 'svg' | 'g' | 'line' | 'circle', at: Record<string, string | number>): SVGElement => {
   const e = document.createElementNS(NS, t);
   for (const k in at) e.setAttribute(k, at[k]);
   return e;
 };
-export default function stroke(u) {
+// For the robots in test/arcade.js
+type Figure = SVGElement & { figure: Shape; reach: (k: number) => void };
+export default function stroke(u: Ui) {
   // The larger figures come later, and only the small ones when the pace is relaxed.
   const all = [...SHAPES].sort((a, b) => a.lines.length - b.lines.length),
     some = u.level === 'easy' ? all.slice(0, 7) : u.level === 'hard' ? all.slice(4) : all,
@@ -36,21 +41,21 @@ export default function stroke(u) {
         return g;
       }),
       info = h('p', { className: 'mut' });
-    let used = [],
+    let used: number[] = [],
       at = -1,
       again = 0,
       cost = 0,
       down = false,
       done = false;
-    svg.figure = shape;
-    svg.reach = (k) => reach(k);
+    (svg as Figure).figure = shape;
+    (svg as Figure).reach = (k: number) => reach(k);
     const worth = () => Math.max(5, 100 / ROUNDS - again * 3 - cost);
     const paint = () => {
       lines.forEach((e, k) => e.classList.toggle('done', used.includes(k)));
       dots.forEach((e, k) => e.classList.toggle('at', k === at));
       info.textContent = tr`Figure ${i + 1} of ${ROUNDS}. Lines left: ${shape.lines.length - used.length}`;
     };
-    const reach = (k) => {
+    const reach = (k: number) => {
       if (done || u.over() || k === at) return;
       if (at >= 0) {
         const line = free(shape.lines, used, at, k);
@@ -67,7 +72,7 @@ export default function stroke(u) {
         svg.classList.add('whole');
         pen.style.display = 'none';
         fx('ok');
-        u.stop();
+        u.stop!();
         u.add(worth(), 100 / ROUNDS);
         return later(next, 800);
       }
@@ -83,16 +88,16 @@ export default function stroke(u) {
       paint();
     };
     // Where the finger is, in the measures of the figure
-    const spot = (e) => {
-      const m = svg.getScreenCTM().inverse();
+    const spot = (e: PointerEvent): XY => {
+      const m = (svg as SVGSVGElement).getScreenCTM()!.inverse();
       return [e.clientX * m.a + m.e, e.clientY * m.d + m.f];
     };
-    const near = ([x, y], far) => {
+    const near = ([x, y]: XY, far: number) => {
       const d = shape.at.map(([a, b]) => Math.hypot(a - x, b - y)),
         k = d.indexOf(Math.min(...d));
       return d[k] < far ? k : -1;
     };
-    const trace = (e) => {
+    const trace = (e: PointerEvent) => {
       if (!down || done) return;
       const p = spot(e),
         k = near(p, 8);
@@ -103,7 +108,7 @@ export default function stroke(u) {
         ['y1', shape.at[at][1]],
         ['x2', p[0]],
         ['y2', p[1]],
-      ])
+      ] as [string, number][])
         pen.setAttribute(n, v);
       pen.style.display = '';
     };

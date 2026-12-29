@@ -1,18 +1,18 @@
 import { rnd } from '../shared/dom.ts';
 // Ships on a sea of n × n. They never touch, not even at a corner.
-export const ring = (i, n) => {
+export const ring = (i: number, n: number) => {
   const x = i % n,
     y = (i / n) | 0,
-    out = [];
+    out: number[] = [];
   for (let a = -1; a < 2; a++)
     for (let b = -1; b < 2; b++)
       if ((a || b) && x + a >= 0 && y + b >= 0 && x + a < n && y + b < n) out.push((y + b) * n + x + a);
   return out;
 };
-export function fleet(n, lengths) {
+export function fleet(n: number, lengths: number[]) {
   for (;;) {
-    const ships = [],
-      no = new Set();
+    const ships: number[][] = [],
+      no = new Set<number>();
     for (const len of lengths)
       for (let k = 0; k < 60; k++) {
         const down = rnd(2),

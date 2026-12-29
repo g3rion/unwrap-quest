@@ -4,7 +4,7 @@ import { h } from './dom.ts';
 const p = (c, d, more = '') => `<path class="${c}" d="${d}" ${more}/>`;
 const o = (c, x, y, r) => `<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`;
 const r = (c, x, y, w, hh, rx = 0) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${hh}" rx="${rx}"/>`;
-// Something that reacts to a click. What it does is in lively.js.
+// Something that reacts to a click. What it does is in lively.ts.
 const act = (how, inner) => `<g data-act="${how}">${inner}</g>`;
 const put = (x, y, s, inner) => `<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
 const HILLS = [

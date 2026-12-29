@@ -1,11 +1,12 @@
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, btn } from '../../shared/dom.ts';
 import { every, now, setKeys } from '../loop.ts';
 import { move as animate, fx } from '../fx.ts';
 import { make, near } from '../sudoku-grid.ts';
 
-export default function sudoku(u) {
-  const { g, full } = make({ easy: 22, hard: 13 }[u.level] || 17),
+export default function sudoku(u: Ui) {
+  const { g, full } = make(({ easy: 22, hard: 13 } as Record<string, number>)[u.level] || 17),
     at = [...g],
     t0 = now();
   let on = g.indexOf(0),
@@ -23,7 +24,7 @@ export default function sudoku(u) {
   const paint = () => {
     cells.forEach((c, i) => {
       const bad = at[i] && near[i].some((k) => at[k] === at[i]);
-      c.textContent = at[i] || '';
+      c.textContent = (at[i] || '') as string;
       c.className =
         (g[i] ? 'given' : '') +
         (i === on ? ' on' : at[on] && at[i] === at[on] ? ' same' : '') +
@@ -33,7 +34,7 @@ export default function sudoku(u) {
       c.setAttribute('aria-label', tr`Row ${((i / 6) | 0) + 1}, column ${(i % 6) + 1}, ${at[i] || 'empty'}`);
     });
   };
-  const put = (v) => {
+  const put = (v: number) => {
     if (u.over() || g[on]) return;
     at[on] = v;
     fx('tick');
@@ -42,8 +43,12 @@ export default function sudoku(u) {
     // A row, column or box that has just been finished lights up.
     const row = (on / 6) | 0,
       col = on % 6,
-      part = (k) => ((k / 12) | 0) * 2 + (((k % 6) / 3) | 0);
-    for (const same of [(k) => ((k / 6) | 0) === row, (k) => k % 6 === col, (k) => part(k) === part(on)]) {
+      part = (k: number) => ((k / 12) | 0) * 2 + (((k % 6) / 3) | 0);
+    for (const same of [
+      (k: number) => ((k / 6) | 0) === row,
+      (k: number) => k % 6 === col,
+      (k: number) => part(k) === part(on),
+    ]) {
       const all = [...at.keys()].filter(same);
       if (v && new Set(all.map((k) => at[k])).size === 6 && all.every((k) => at[k]))
         all.forEach((k, i) =>

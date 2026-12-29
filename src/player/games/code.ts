@@ -1,10 +1,11 @@
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, btn, shuffle } from '../../shared/dom.ts';
 import { P } from '../state.ts';
 import { was } from '../match.ts';
 import { move, fx } from '../fx.ts';
 
-export default function code(u) {
+export default function code(u: Ui) {
   const COL = [
       [tr('R'), '#ef6b7b'],
       [tr('G'), '#6fcf97'],
@@ -23,21 +24,21 @@ export default function code(u) {
       [100, 100, 100, 100, 100, 95, 85, 72, 58, 44],
     ),
     sec = shuffle(COL.map((_, i) => i)).slice(0, N),
-    hist = [];
-  let cur = [];
-  const ball = (i) => {
+    hist: { g: number[]; a: number; b: number }[] = [];
+  let cur: number[] = [];
+  const ball = (i: number) => {
     const b = h('span', { className: 'ball', textContent: COL[i][0] });
     b.style.background = COL[i][1];
     return b;
   };
-  const pop = (i, from) =>
+  const pop = (i: number, from: number) =>
     move(
       u.body.querySelectorAll('.bau')[hist.length].children[i],
       [{ transform: `scale(${from})` }, { transform: 'scale(1.12)', offset: 0.7 }, { transform: 'none' }],
       { duration: 200, easing: 'ease-out' },
     );
   const show = () => {
-    const row = (a, t) =>
+    const row = (a: number[], t?: string) =>
       h(
         'div',
         { className: 'bau' },
@@ -82,7 +83,7 @@ export default function code(u) {
               b = 0;
             for (let c = 0; c < COL.length; c++)
               b += Math.min(g.filter((x) => x === c).length, sec.filter((x) => x === c).length);
-            g.forEach((x, i) => (a += x === sec[i]));
+            g.forEach((x, i) => (a += (x === sec[i]) as unknown as number));
             hist.push({ g, a, b: b - a });
             cur = [];
             show();

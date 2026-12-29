@@ -1,9 +1,10 @@
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, rnd } from '../../shared/dom.ts';
 import { fx } from '../fx.ts';
 import { later } from '../loop.ts';
 
-export default function simon(u) {
+export default function simon(u: Ui) {
   // What so many lights are worth. The last one ends the game.
   const SCORE = u.by(
       [0, 0, 20, 40, 60, 80, 100],
@@ -24,12 +25,12 @@ export default function simon(u) {
       }),
     );
   const info = h('p', { className: 'mut' });
-  let seq = [],
+  let seq: number[] = [],
     at = 0,
     lives = u.by(3, 2, 1),
     open = false,
     best = 0;
-  const flash = (i, ms) => {
+  const flash = (i: number, ms: number) => {
     pads[i].classList.add('lit');
     fx('pad' + i);
     setTimeout(() => pads[i].classList.remove('lit'), ms);
@@ -48,7 +49,7 @@ export default function simon(u) {
       600 + seq.length * gap,
     );
   };
-  const press = (i) => {
+  const press = (i: number) => {
     if (!open || u.over()) return;
     flash(i, 160);
     if (i !== seq[at]) {

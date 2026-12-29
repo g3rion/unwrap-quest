@@ -1,3 +1,5 @@
+import type { Tune } from '../../shared/types.ts';
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, btn, shuffle } from '../../shared/dom.ts';
 import { P, draw } from '../state.ts';
@@ -5,14 +7,16 @@ import { read, was, start } from '../match.ts';
 import { cleanup } from '../loop.ts';
 import { un } from '../../shared/bytes.ts';
 
-export default function tunes(u) {
+// A song that has been unpacked
+type Heard = Tune & { buf?: AudioBuffer };
+export default function tunes(u: Ui) {
   const t = draw('tunes', 1, P.tunes)[0],
     LEN = u.by([2, 3, 5, 8, 12, 16], [1, 2, 4, 7, 11, 16], [0.5, 1, 2, 3, 5, 8]),
     STEP = u.by([100, 95, 85, 75, 60, 40], [100, 90, 80, 65, 50, 30], [100, 80, 60, 45, 30, 15]);
   let r = 0,
     cost = 0,
-    ctx,
-    nodes = [];
+    ctx: AudioContext,
+    nodes: (AudioBufferSourceNode | OscillatorNode)[] = [];
   const stop = () => {
     nodes.forEach((x) => {
       try {
@@ -40,25 +44,25 @@ export default function tunes(u) {
     const t0 = ctx.currentTime + 0.08,
       end = t0 + LEN[r];
     if (t.wav) {
-      if (!t.buf) {
-        t.buf = await ctx.decodeAudioData(un(t.wav).buffer);
+      if (!(t as Heard).buf) {
+        (t as Heard).buf = await ctx.decodeAudioData(un(t.wav).buffer);
       }
       const s = ctx.createBufferSource();
-      s.buffer = t.buf;
+      s.buffer = (t as Heard).buf!;
       s.connect(ctx.destination);
       s.start(ctx.currentTime + 0.05, 0, LEN[r]);
       nodes.push(s);
       return;
     }
     let at = t0;
-    for (const [f, b] of t.notes) {
-      const d = (b * 60) / t.bpm;
+    for (const [f, b] of t.notes!) {
+      const d = (b * 60) / t.bpm!;
       if (at >= end) break;
       const e = Math.min(at + d * 0.95, end);
       for (const [m, v, ty] of [
         [1, 0.07, 'square'],
         [0.5, 0.09, 'triangle'],
-      ]) {
+      ] as [number, number, OscillatorType][]) {
         const o = ctx.createOscillator(),
           g = ctx.createGain();
         o.type = ty;
@@ -84,7 +88,7 @@ export default function tunes(u) {
   const meter = () => [...eq.children].forEach((e, i) => (e.className = i <= r ? 'on' : ''));
   meter();
   u.set(100);
-  const miss = (m) => {
+  const miss = (m: string) => {
     if (++r > 5) return u.end(0, tr`It was ${t.n[0]}.`);
     upd();
     meter();

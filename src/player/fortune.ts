@@ -7,7 +7,7 @@ import { D, S, save, sync, next } from './state.ts';
 import { turns, until, most, prizes } from './fortune-rules.ts';
 import { leave, cleanup, later } from './loop.ts';
 import { fx, move, calm, confetti, rise } from './fx.ts';
-// What the wheel gives and how often it turns is in fortune-rules.js.
+// What the wheel gives and how often it turns is in fortune-rules.ts.
 const app = document.getElementById('app');
 const TURN = 45,
   at = (deg, r) => [100 + r * Math.sin((deg * Math.PI) / 180), 100 - r * Math.cos((deg * Math.PI) / 180)];

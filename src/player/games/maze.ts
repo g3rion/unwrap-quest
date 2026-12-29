@@ -1,3 +1,4 @@
+import type { Ui, Probe } from '../play.ts';
 import { art } from '../../shared/art.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h } from '../../shared/dom.ts';
@@ -10,10 +11,10 @@ const SIZES = { easy: [9, 11], hard: [13, 17] },
   ROUNDS = 2,
   SEE = 2.3;
 // A lantern shows only a few squares around. Where somebody has been stays faintly visible.
-export default function maze(u) {
+export default function maze(u: Ui) {
   let i = 0;
   const round = () => {
-    const m = dig((SIZES[u.level] || [11, 15])[i]),
+    const m = dig(((SIZES as Record<string, number[]>)[u.level] || [11, 15])[i]),
       { size, open, end } = m,
       cells = open.map((o) => h('i', { className: o ? '' : 'rock' })),
       pen = h('div', { className: 'maze', role: 'img', ariaLabel: tr('A dark maze') }, ...cells),
@@ -24,7 +25,7 @@ export default function maze(u) {
       cost = 0,
       busy = 0;
     pen.style.setProperty('--n', size);
-    pen.way = () => {
+    (pen as Probe).way = () => {
       const d = steps(open, size, end);
       return [
         [1, 0],
@@ -47,14 +48,14 @@ export default function maze(u) {
         if (k === end && far <= SEE && !e.firstChild) e.append(art('Present'));
       });
     };
-    const step = (x, y) => {
-      const to = at + x + y * size;
+    const step = (x: number, y: number | undefined) => {
+      const to = at + x + y! * size;
       if (done || u.over() || !open[to]) return false;
       at = to;
       paint();
       if (at !== end) return true;
       done = true;
-      u.stop();
+      u.stop!();
       fx('ok');
       move(cells[at], [{ scale: 1 }, { scale: 2 }, { scale: 1 }], 500);
       cells.forEach((e) => e.classList.add('lit'));
@@ -63,7 +64,7 @@ export default function maze(u) {
       return false;
     };
     // A swipe or an arrow on the screen runs on to the next corner or crossing.
-    const run = (x, y) => {
+    const run = (x: number, y: number) => {
       const me = ++busy,
         go = () => {
           if (me !== busy || !step(x, y)) return;
@@ -117,7 +118,7 @@ export default function maze(u) {
       later(next, 1600);
     });
   };
-  let turnTo = () => {};
+  let turnTo: (x: number, y: number) => void = () => {};
   const next = () => {
     if (++i >= ROUNDS) return u.end(u.raw || 0, tr('Out of the dark again.'));
     u.say('');
@@ -132,7 +133,7 @@ export default function maze(u) {
     },
     { turns: true },
   );
-  document.activeElement?.blur();
+  (document.activeElement as HTMLElement | null)?.blur();
   u.rounds(ROUNDS);
   round();
 }

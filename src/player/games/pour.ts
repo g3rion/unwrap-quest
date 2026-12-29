@@ -1,3 +1,5 @@
+import type { Tubes } from '../pour-rules.ts';
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, btn } from '../../shared/dom.ts';
 import { every, now } from '../loop.ts';
@@ -6,7 +8,7 @@ import { deal, fits, pour as move, done, solve } from '../pour-rules.ts';
 
 // A sign for each colour, for those who can't tell the colours apart
 const SIGNS = ['▲', '●', '★', '■', '◆', '✚'];
-export default function pour(u) {
+export default function pour(u: Ui) {
   const COLOURS = [
     ['#ef6b7b', tr('Red')],
     ['#7fb4ff', tr('Blue')],
@@ -15,14 +17,14 @@ export default function pour(u) {
     ['#c79bf2', tr('Purple')],
     ['#ff9f5a', tr('Orange')],
   ];
-  const first = deal({ easy: 4, hard: 6 }[u.level] || 5),
-    past = [],
+  const first = deal(({ easy: 4, hard: 6 } as Record<string, number>)[u.level] || 5),
+    past: Tubes[] = [],
     t0 = now();
   let t = first,
     from = -1,
     cost = 0;
   const worth = () => Math.max(50, 100 - Math.max(0, (now() - t0) / 1000 - 120) / 4) - cost;
-  const go = (i, j) => {
+  const go = (i: number, j: number) => {
     past.push(t);
     t = move(t, i, j);
     from = -1;
@@ -32,7 +34,7 @@ export default function pour(u) {
       side = a.left < b.left ? 1 : -1,
       over = `translate(${b.left - a.left - side * a.width * 0.75}px, ${b.top - a.top - a.height * 0.45}px) rotate(${side * 62}deg)`;
     paint(j);
-    box.children[i].style.zIndex = 1;
+    (box.children[i] as HTMLElement).style.zIndex = 1 as unknown as string;
     animate(
       box.children[i],
       [
@@ -45,7 +47,7 @@ export default function pour(u) {
     );
     if (done(t)) u.end(worth(), tr('Every glass has one colour.'), 700);
   };
-  const tap = (i) => {
+  const tap = (i: number) => {
     if (u.over()) return;
     if (from === i) from = -1;
     else if (from >= 0 && fits(t[from], t[i])) return go(from, i);
@@ -60,7 +62,7 @@ export default function pour(u) {
     else animate(box.children[i], [{ transform: 'translateY(-12px)' }, { transform: 'none' }], 130);
   };
   const box = h('div', { className: 'glasses' });
-  const paint = (into) =>
+  const paint = (into?: number) =>
     box.replaceChildren(
       ...t.map((x, i) => {
         const g = h(
@@ -103,7 +105,7 @@ export default function pour(u) {
       { className: 'row' },
       btn(tr('Undo'), () => {
         if (u.over() || !past.length) return;
-        t = past.pop();
+        t = past.pop()!;
         from = -1;
         paint();
       }),

@@ -1,7 +1,7 @@
 import { THEMES } from './theme.ts';
 import { h } from './dom.ts';
 import { sign } from './art.ts';
-// The things in the landscape behind the page react when somebody clicks them, like on the start page. scene.js marks
+// The things in the landscape behind the page react when somebody clicks them, like on the start page. scene.ts marks
 // them with data-act. The page itself gets every click first: only one on empty space goes through to the landscape.
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches,
   mouse = matchMedia('(hover:hover)').matches,

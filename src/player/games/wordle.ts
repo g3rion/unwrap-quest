@@ -1,3 +1,5 @@
+import type { Word } from '../../shared/types.ts';
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, btn, rnd } from '../../shared/dom.ts';
 import { P, known, draw, fitting, inPolish } from '../state.ts';
@@ -7,24 +9,24 @@ import { plain, POLISH } from '../../shared/text.ts';
 import { move, calm, fx } from '../fx.ts';
 import { later, setKeys } from '../loop.ts';
 
-export default function wordle(u) {
+export default function wordle(u: Ui) {
   const WG = u.by([100, 100, 100, 95, 85, 70, 50], [100, 100, 95, 85, 70, 50], [100, 95, 85, 70, 50, 30]),
-    five = (x) => x.w.length === 5,
-    long = (x) => [6, 7].includes(x.w.length),
+    five = (x: Word) => x.w.length === 5,
+    long = (x: Word) => [6, 7].includes(x.w.length),
     it = draw('wordle', 1, fitting('wordle', 'wordle', 1, u.by(five, five, long)))[0],
     { w, hint } = it,
     n = w.length,
-    rows = [],
+    rows: HTMLDivElement[] = [],
     green = new Set();
   // The row with Polish letters doesn't depend on the word itself, or it would give it away.
   const tails = inPolish() || P.wordle.some((x) => plain(x.w) !== x.w);
   let cur = '',
-    st = {},
+    st: Record<string, string> = {},
     r = 0,
     cost = 0;
   const grid = h('div', { className: 'wgrid' }),
     kb = h('div', { className: 'kb' }),
-    K = {};
+    K: Record<string, HTMLElement> = {};
   for (let i = 0; i < WG.length; i++) {
     const row = h('div', { className: 'wrow' }, ...Array.from({ length: n }, () => h('span')));
     rows.push(row);
@@ -35,7 +37,7 @@ export default function wordle(u) {
     rows[r].classList.toggle('long', cur.length > n);
     if (cur.length > n) u.say(tr`“${cur}” is ${cur.length - n} too long. The word has ${n} letters.`, 'bad');
   };
-  const key = (c) => {
+  const key = (c: string) => {
     if (u.over() || r >= WG.length) return;
     u.say('');
     if (c === 'del') cur = cur.slice(0, -1);
@@ -43,7 +45,7 @@ export default function wordle(u) {
       if (cur.length < n) return u.say(tr`The word has ${n} letters.`, 'bad');
       if (cur.length > n) return paint();
       if (!known(cur)) return u.say(tr`“${cur}” isn’t in my dictionary. That didn’t cost you a try.`, 'bad');
-      const left = {},
+      const left: Record<string, number> = {},
         res = Array(n).fill('x');
       [...w].forEach((c, i) => {
         if (cur[i] === c) {
@@ -59,7 +61,7 @@ export default function wordle(u) {
       });
       const gone = cur;
       res.forEach((x, i) => {
-        const o = { x: 0, y: 1, g: 2 },
+        const o: Record<string, number> = { x: 0, y: 1, g: 2 },
           c = rows[r].children[i];
         if (!(st[cur[i]] && o[st[cur[i]]] >= o[x])) st[cur[i]] = x;
         move(c, [{ transform: 'none' }, { transform: 'rotateX(90deg)', offset: 0.5 }, { transform: 'none' }], {
@@ -110,13 +112,18 @@ export default function wordle(u) {
     );
   setKeys((e) => {
     if (e.key === 'Enter') {
-      if (e.target.closest && e.target.closest('.card button') && !e.target.closest('.kb')) return;
+      if (
+        (e.target as Element).closest &&
+        (e.target as Element).closest('.card button') &&
+        !(e.target as Element).closest('.kb')
+      )
+        return;
       e.preventDefault();
       key('enter');
     } else if (e.key === 'Backspace') key('del');
     else if (/^[a-ząćęłńóśźż]$/i.test(e.key)) key(e.key.toLowerCase());
   });
-  document.activeElement && document.activeElement.blur();
+  document.activeElement && (document.activeElement as HTMLElement).blur();
   u.body.append(
     grid,
     kb,

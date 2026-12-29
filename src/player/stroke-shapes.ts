@@ -1,7 +1,9 @@
+import type { XY } from '../shared/types.ts';
 // Figures that can be drawn without lifting the finger. `at` are the corners on a field of 100 × 100, and `lines` join
 // them. A line never passes over a corner that isn't its own.
-const loop = (...a) => a.map((x, i) => [x, a[(i + 1) % a.length]]);
-export const SHAPES = [
+export type Shape = { at: XY[]; lines: XY[] };
+const loop = (...a: number[]) => a.map((x, i): XY => [x, a[(i + 1) % a.length]]);
+export const SHAPES: Shape[] = [
   // A house
   {
     at: [
@@ -174,12 +176,13 @@ export const SHAPES = [
     lines: [[0, 4], [4, 1], [1, 5], [5, 2], [2, 6], [6, 3], [3, 7], [7, 0], ...loop(4, 5, 6, 7)],
   },
 ];
-const same = (a, b) => (a[0] === b[0] && a[1] === b[1]) || (a[0] === b[1] && a[1] === b[0]);
-export const free = (lines, used, a, b) => lines.findIndex((l, i) => !used.includes(i) && same(l, [a, b]));
+const same = (a: XY, b: XY) => (a[0] === b[0] && a[1] === b[1]) || (a[0] === b[1] && a[1] === b[0]);
+export const free = (lines: XY[], used: number[], a: number, b: number) =>
+  lines.findIndex((l, i) => !used.includes(i) && same(l, [a, b]));
 // A way to draw all that is left, as the corners to visit, or null when the drawing is stuck. `at` is where the pen
 // stands, or -1 before the start.
-export function finish(shape, used, at) {
-  const go = (i, u) => {
+export function finish(shape: Shape, used: number[], at: number) {
+  const go = (i: number, u: number[]): number[] | null => {
     if (u.length === shape.lines.length) return [i];
     for (const [k, l] of shape.lines.entries()) {
       if (u.includes(k) || !l.includes(i)) continue;

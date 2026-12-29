@@ -1,3 +1,4 @@
+import type { Ui } from '../play.ts';
 import { art } from '../../shared/art.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, rnd, shuffle } from '../../shared/dom.ts';
@@ -8,15 +9,15 @@ const TWINS =
     .split(',')
     .map((p) => p.split('/'));
 
-export default function spot(u) {
+export default function spot(u: Ui) {
   const N = 5,
-    [W, H] = { easy: [5, 4], hard: [6, 6] }[u.level] || [5, 5],
+    [W, H] = ({ easy: [5, 4], hard: [6, 6] } as Record<string, number[]>)[u.level] || [5, 5],
     bag = shuffle([...TWINS, ...TWINS, ...TWINS].slice(0, W * H)).map((t) => shuffle(t)),
     odd = new Set(shuffle([...bag.keys()]).slice(0, N)),
     found = new Set();
   let slips = 0;
   const worth = () => Math.max(0, found.size * (100 / N) - slips * 5);
-  const pick = (i) => {
+  const pick = (i: number) => {
     if (u.over() || found.has(i)) return;
     if (!odd.has(i)) {
       slips++;
@@ -36,7 +37,7 @@ export default function spot(u) {
     u.set(worth(), 'Score ');
     if (found.size === N) u.end(worth(), tr('You found every difference.'), 700);
   };
-  const side = (second) => {
+  const side = (second: boolean) => {
     const e = h(
       'div',
       { className: 'scene' },

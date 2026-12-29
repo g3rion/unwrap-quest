@@ -1,3 +1,4 @@
+import type { Ui, Probe } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h } from '../../shared/dom.ts';
 import { later } from '../loop.ts';
@@ -5,7 +6,7 @@ import { fx, move } from '../fx.ts';
 import { H, empty, open, drop, line, best, answer } from '../four-rules.ts';
 // Against the computer. The player has the discs with a star and begins.
 const LEVEL = { easy: { depth: 2, slip: 45 }, normal: { depth: 4, slip: 22 }, hard: { depth: 5, slip: 6 } };
-export default function four(u) {
+export default function four(u: Ui) {
   const how = LEVEL[u.level] || LEVEL.normal;
   let b = empty(),
     mine = true,
@@ -16,9 +17,9 @@ export default function four(u) {
       h('button', { type: 'button', onclick: () => mine && play(i, 0) }, ...Array.from({ length: H }, () => h('i'))),
     ),
     pen = h('div', { className: 'four' }, ...cols);
-  const hole = (x, y) => cols[x].children[H - 1 - y];
-  pen.board = () => b;
-  pen.mine = () => mine && !u.over();
+  const hole = (x: number, y: number) => cols[x].children[H - 1 - y];
+  (pen as Probe).board = () => b;
+  (pen as Probe).mine = () => mine && !u.over();
   const paint = () =>
     b.forEach((c, x) => {
       cols[x].setAttribute(
@@ -28,7 +29,7 @@ export default function four(u) {
       cols[x].disabled = c.length === H;
       for (let y = 0; y < H; y++) hole(x, y).className = c[y] === undefined ? '' : c[y] ? 'theirs' : 'yours';
     });
-  const play = (x, who) => {
+  const play = (x: number, who: number) => {
     if (u.over() || b[x].length >= H) return;
     b = drop(b, x, who);
     if (!who) discs++;
@@ -42,7 +43,7 @@ export default function four(u) {
     });
     const row = line(b, x);
     if (row) {
-      u.stop();
+      u.stop!();
       row.forEach(([a, c]) => hole(a, c).classList.add('won'));
       return who
         ? u.end(Math.min(40, discs * 3) - Math.min(cost, 3), tr('Four in a row, but not yours. Try again!'), 1000)

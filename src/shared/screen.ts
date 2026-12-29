@@ -2,8 +2,8 @@ import { h } from './dom.ts';
 // Every screen comes in through here. The old one slides out while the new one slides in: to the left on the way in,
 // to the right on the way back. The countdown only fades, because its glass covers the whole window. `depth` says how far in a screen is. The same screen again just changes in place.
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-let name, depth, ghost;
-export function screen(app, to, deep, ...nodes) {
+let name: string | undefined, depth: number, ghost: HTMLElement | null;
+export function screen(app: HTMLElement, to: string, deep: number, ...nodes: (Node | string)[]) {
   const first = name === undefined,
     same = name === to || first || still,
     way = deep < depth ? -1 : 1;
@@ -35,10 +35,10 @@ export function screen(app, to, deep, ...nodes) {
 }
 // A picture of `e` as it is now fades out over the page, while `e` itself can change at once. It lies outside #app and has
 // no labels, so that nothing finds it instead of the real thing.
-export function ghostOf(e) {
+export function ghostOf(e: HTMLElement) {
   if (still || !e.firstChild) return;
   const at = e.getBoundingClientRect(),
-    copy = e.cloneNode(true),
+    copy = e.cloneNode(true) as HTMLElement,
     out = h('div', { className: 'ghost', inert: true }, copy);
   if (!at.height) return;
   out.setAttribute('aria-hidden', 'true');
@@ -54,8 +54,9 @@ export function ghostOf(e) {
   }).onfinish = () => out.remove();
 }
 // The same page in other words, such as another language
-export const fade = (e) => still || e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
-export function slide(e, way) {
+export const fade = (e: Element) =>
+  still || e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
+export function slide(e: Element, way: number) {
   if (still) return;
   e.getAnimations().forEach((a) => a.cancel());
   e.animate(

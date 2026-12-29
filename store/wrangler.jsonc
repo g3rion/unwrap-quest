@@ -1,7 +1,7 @@
 // The store for big gifts, on Cloudflare's free plan. See "Run your own copy" in CONTRIBUTING.md.
 {
   "name": "unwrap-quest-gifts",
-  "main": "worker.js",
+  "main": "worker.ts",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": false,

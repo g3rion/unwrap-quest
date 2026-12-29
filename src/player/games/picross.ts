@@ -1,10 +1,11 @@
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, btn, rnd } from '../../shared/dom.ts';
 import { fx, move } from '../fx.ts';
 import { every, now } from '../loop.ts';
 import { puzzle, runs, same } from '../picross-puzzle.ts';
 
-export default function picross(u) {
+export default function picross(u: Ui) {
   const { g, rows, cols } = puzzle(u.by(5, 5, 6)),
     // On the easy level every other row begins with one square done.
     on = g.map((r, y) => r.map((v, x) => (u.by(true, false, false) && x === (y * 2 + 1) % r.length ? (v ? 1 : 2) : 0))),
@@ -18,7 +19,7 @@ export default function picross(u) {
         type: 'button',
         onclick: () => {
           if (!u.over()) {
-            on[y][x] = (on[y][x] + 1) % 3;
+            on[y][x] = ((on[y][x] + 1) % 3) as 0 | 1 | 2;
             fx('tick');
             paint();
             move(cells[y][x], [{ scale: 0.6 }, { scale: 1.08 }, { scale: 1 }], 170);
@@ -73,7 +74,7 @@ export default function picross(u) {
     u.hint(
       10,
       () => {
-        const w = [];
+        const w: number[][] = [];
         g.forEach((r, y) =>
           r.forEach((v, x) => {
             if (v !== +(on[y][x] === 1)) w.push([y, x]);

@@ -66,7 +66,7 @@ const c = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,
     r(27, 40, 11, 17, 1, M) +
     r(17, 36, 7, 8, 1, B) +
     r(41, 36, 7, 8, 1, B);
-export const ART = {
+export const ART: Record<string, string> = {
   Apple:
     p('M32 20c-8-6-22-3-22 13 0 13 9 24 16 24 3 0 4-1 6-1s3 1 6 1c7 0 16-11 16-24 0-16-14-19-22-13z', R) +
     l('M32 21c0-6 1-10 4-13', M, 4) +
@@ -925,7 +925,7 @@ export const ART = {
 };
 const NS = 'http://www.w3.org/2000/svg';
 // A picture to put on the page. It says nothing by itself: what it stands in has the name.
-export function art(name) {
+export function art(name: string) {
   const s = document.createElementNS(NS, 'svg');
   s.setAttribute('viewBox', '0 0 64 64');
   s.setAttribute('class', 'art');
@@ -934,8 +934,8 @@ export function art(name) {
   return s;
 }
 // The same for lists that mix pictures and plain signs like ✦
-export const sign = (x) => (Object.hasOwn(ART, x) ? art(x) : x);
+export const sign = (x: string) => (Object.hasOwn(ART, x) ? art(x) : x);
 // And as the address of an image, for drawing on a canvas
-export const artUrl = (name) =>
+export const artUrl = (name: string) =>
   'data:image/svg+xml,' +
   encodeURIComponent(`<svg xmlns="${NS}" viewBox="0 0 64 64" width="64" height="64">${ART[name]}</svg>`);

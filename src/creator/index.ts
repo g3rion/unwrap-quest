@@ -69,7 +69,7 @@ let st,
   preview,
   timer,
   step = 0,
-  // The short way (minute.js) or the whole creator
+  // The short way (minute.ts) or the whole creator
   brief = false,
   // Back from a finished gift: the page it was started from
   back = false;

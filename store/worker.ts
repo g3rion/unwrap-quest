@@ -7,7 +7,7 @@
 //   POST /<id>/open    the gift was opened. Only the first time counts.
 //   PUT /<id>/thanks   a short answer, sealed like the gift.
 //   GET /<id>/news     both, for the giver with the secret.
-// A gift can have a question in front of it (see src/shared/guard.js). It comes sealed too, with a mark of the right answer:
+// A gift can have a question in front of it (see src/shared/guard.ts). It comes sealed too, with a mark of the right answer:
 //   GET /<id>          gives only the question, until x-proof fits the mark. After ten wrong ones the gift stays shut.
 //   POST /<id>/again   the giver allows ten more.
 // Every gift is a Durable Object of its own, which deletes itself on its last day. One more, the Shelf, knows how much room

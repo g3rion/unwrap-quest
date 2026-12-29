@@ -5,7 +5,7 @@ import { field, check } from './form.ts';
 import { drop } from './undo.ts';
 import { spot } from './checks.ts';
 import { FORMS } from './forms.ts';
-// The fields from forms.js, the list of what is there already, and a switch to use nothing else.
+// The fields from forms.ts, the list of what is there already, and a switch to use nothing else.
 export const hasForm = (id) => !!FORMS[id];
 export function ownQuestions(id, st, touch) {
   const f = FORMS[id],

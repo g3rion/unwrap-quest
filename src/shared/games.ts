@@ -1,3 +1,5 @@
+import type { GameId, Gift } from './types.ts';
+// Every game: its name, and what it is about
 export const GAMES = {
   wordle: ['Word guess', 'A few tries at a word. Like Wordle.'],
   dive: ['Deep dive', 'Name the most obscure answer you can. Like Krillion.'],
@@ -57,7 +59,7 @@ export const GAMES = {
   shade: ['Match the colour', 'Mix the same colour with three sliders.'],
   tones: ['Pairs by ear', 'Find the cards that sound the same.'],
   cards: ['Three peaks', 'A short card game for one. Clear the table.'],
-};
+} satisfies Record<string, [string, string]>;
 
 // On a page with many games they stand in groups. Every game is in exactly one.
 export const GROUPS = {
@@ -76,17 +78,18 @@ export const GROUPS = {
     ),
   ],
 };
-export const groupOf = (id) => Object.keys(GROUPS).find((g) => GROUPS[g][1].includes(id));
+export const groupOf = (id: string) =>
+  (Object.keys(GROUPS) as (keyof typeof GROUPS)[]).find((g) => (GROUPS[g][1] as string[]).includes(id));
 // The groups that have any of these games: [[group, name, games], ...]. A handful of games needs no headings.
-export const grouped = (ids) => {
-  const all = Object.entries(GROUPS)
-    .map(([g, [name, on]]) => [g, name, on.filter((id) => ids.includes(id))])
+export const grouped = (ids: GameId[]): [string, string, GameId[]][] => {
+  const all = (Object.entries(GROUPS) as [string, [string, GameId[]]][])
+    .map(([g, [name, on]]): [string, string, GameId[]] => [g, name, on.filter((id) => ids.includes(id))])
     .filter((x) => x[2].length);
   return ids.length > 8 ? all : [['', '', all.flatMap((x) => x[2])]];
 };
 
 // Some games wear other clothes for people who don't share the topic the game was first made for.
-export const LOOKS = {
+export const LOOKS: Partial<Record<GameId, Record<string, [string, string]>>> = {
   cable: {
     garden: ['Water the garden', 'Turn the pipes until every flower gets water.'],
     lights: ['Light the tree', 'Turn the wires until every bulb is on.'],
@@ -94,7 +97,7 @@ export const LOOKS = {
   crit: { plain: ['Bullseye', 'Stop the marker in the gold zone.'] },
   cipher: { plain: ['Secret writing', 'Work out what the hidden word is.'] },
 };
-export const lookOf = (id, { topics, theme }) =>
+export const lookOf = (id: GameId, { topics, theme }: Pick<Gift, 'topics' | 'theme'>) =>
   id === 'cable'
     ? theme === 'christmas'
       ? 'lights'
@@ -104,10 +107,10 @@ export const lookOf = (id, { topics, theme }) =>
     : (id === 'crit' && !topics.includes('gaming')) || (id === 'cipher' && !topics.includes('tech'))
       ? 'plain'
       : '';
-// Name and description of a game, as this gift shows it. Its icon is in icons.js.
-export const face = (id, gift) => LOOKS[id]?.[lookOf(id, gift)] || GAMES[id];
+// Name and description of a game, as this gift shows it. Its icon is in icons.ts.
+export const face = (id: GameId, gift: Pick<Gift, 'topics' | 'theme'>) => LOOKS[id]?.[lookOf(id, gift)] || GAMES[id];
 // About how many minutes one try takes. A try gives about 60 points.
-const MINUTES = {
+const MINUTES: Record<GameId, number> = {
   wordle: 3,
   dive: 2,
   tunes: 3,
@@ -167,10 +170,11 @@ const MINUTES = {
   tones: 2,
   cards: 3,
 };
-const pace = (ids) => ids.reduce((a, id) => a + (MINUTES[id] || 2.5), 0) / (ids.length || 1) / 60;
-export const minutesOf = (ids, points) => points * pace(ids);
-export const pointsIn = (ids, minutes) => minutes / (pace(ids) || 1);
+const pace = (ids: GameId[]) => ids.reduce((a, id) => a + (MINUTES[id] || 2.5), 0) / (ids.length || 1) / 60;
+export const minutesOf = (ids: GameId[], points: number) => points * pace(ids);
+export const pointsIn = (ids: GameId[], minutes: number) => minutes / (pace(ids) || 1);
 // After a try a game rests, so that the others get their turn: ten seconds for every game in the gift, unless the giver
 // chose a time. In seconds.
-export const restOf = (games, own) => (own === undefined || own === '' ? Math.max(30, games * 10) : +own);
-export const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+export const restOf = (games: number, own?: number | string) =>
+  own === undefined || own === '' ? Math.max(30, games * 10) : +own;
+export const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;

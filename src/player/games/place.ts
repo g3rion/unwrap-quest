@@ -1,3 +1,5 @@
+import type { XY } from '../../shared/types.ts';
+import type { Ui } from '../play.ts';
 import { tr, getLang } from '../../shared/i18n.ts';
 import { h, btn, rnd } from '../../shared/dom.ts';
 import { P, draw, inPolish } from '../state.ts';
@@ -6,20 +8,20 @@ import { view, drawn, partOf, isIn, nearest, heart, km } from '../map.ts';
 import { fx, move } from '../fx.ts';
 import { later } from '../loop.ts';
 const NS = 'http://www.w3.org/2000/svg';
-const svg = (t, p, ...c) => {
+const svg = (t: string, p: Record<string, string | number>, ...c: SVGElement[]) => {
   const e = document.createElementNS(NS, t);
   for (const k in p) e.setAttribute(k, p[k]);
   e.append(...c);
   return e;
 };
-const pin = (kind) =>
+const pin = (kind: string) =>
   svg(
     'g',
     { class: 'pin ' + kind, visibility: 'hidden' },
     svg('path', { d: 'M0 0C-7-17-24-29-24-49a24 24 0 0 1 48 0C24-29 7-17 0 0z' }),
     svg('circle', { cy: -49, r: 9 }),
   );
-const at = (e, [x, y]) => {
+const at = (e: SVGElement, [x, y]: XY) => {
   e.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
   e.setAttribute('visibility', 'visible');
 };
@@ -27,11 +29,13 @@ const at = (e, [x, y]) => {
 const NEAR = 24,
   FAR = 330;
 
-export default function place(u) {
+// A country to find, and where the place is, for the robots in test/arcade.js
+type Place = SVGElement & { goal?: boolean; spot?: XY };
+export default function place(u: Ui) {
   const all = draw('place', 5, P.spots, 0);
   let i = 0,
     sum = 0;
-  const log = [];
+  const log: string[] = [];
   u.rounds(all.length);
   const next = () => {
     if (i >= all.length) return u.end(sum, log.join('\n'));
@@ -46,7 +50,7 @@ export default function place(u) {
       ring = svg('circle', { class: 'near', r: 150, visibility: 'hidden' }),
       lands = drawn(v).map(([n, d]) => {
         const e = svg('path', { d });
-        if (n === s.country) e.goal = true;
+        if (n === s.country) (e as Place).goal = true;
         return e;
       }),
       map = svg('svg', { viewBox: `0 0 ${v.w} ${v.h}`, class: 'map', tabindex: 0, role: 'application' });
@@ -56,10 +60,10 @@ export default function place(u) {
       'aria-label',
       tr('A map. Move the pin with the arrow keys and press Enter, or tap where you think the place is.'),
     );
-    let put = null,
+    let put: XY | null = null,
       cost = 0,
       done = false;
-    const set = (p) => {
+    const set = (p: number[]) => {
       if (done || u.over()) return;
       put = [Math.max(0, Math.min(v.w, p[0])), Math.max(0, Math.min(v.h, p[1]))];
       at(mine, put);
@@ -82,23 +86,23 @@ export default function place(u) {
     const go = () => {
       if (done || u.over()) return;
       done = true;
-      u.stop();
+      u.stop!();
       const spot = put && v.back(put),
-        hit = put && s.whole && isIn(spot, s.n),
-        to = s.whole ? (hit ? spot : put ? nearest(spot, s.n) : goal) : goal,
+        hit = put && s.whole && isIn(spot!, s.n),
+        to = s.whole ? (hit ? spot! : put ? nearest(spot!, s.n) : goal) : goal,
         there = v.put(to),
         far = put ? Math.hypot(put[0] - there[0], put[1] - there[1]) : FAR,
         full = 100 / all.length,
         pts = Math.max(0, full * Math.min(1, 1 - (far - NEAR) / (FAR - NEAR)) - cost),
-        dist = put && Math.round(km(spot, to));
+        dist = put && Math.round(km(spot!, to));
       sum += pts;
       u.add(pts, full);
       ok.disabled = true;
-      lands.forEach((e) => e.goal && e.classList.add('goal'));
+      lands.forEach((e) => (e as Place).goal && e.classList.add('goal'));
       if (!hit) {
         at(right, there);
         move(
-          right.firstChild,
+          right.firstChild as Element,
           [
             { transform: 'translateY(-60px)', opacity: 0 },
             { transform: 'none', opacity: 1 },
@@ -114,12 +118,12 @@ export default function place(u) {
       u.say(
         !put
           ? tr`Out of time. That’s where it is: ${where}.`
-          : hit || dist < 1
+          : hit || dist! < 1
             ? tr`Right there: ${where}.`
-            : tr`${where}: ${dist.toLocaleString(getLang())} km away.`,
+            : tr`${where}: ${dist!.toLocaleString(getLang())} km away.`,
         pts >= full / 2 ? 'ok' : 'bad',
       );
-      log.push(`${name}: ${put ? (hit ? '✓' : `${dist.toLocaleString(getLang())} km`) : '–'}`);
+      log.push(`${name}: ${put ? (hit ? '✓' : `${dist!.toLocaleString(getLang())} km`) : '–'}`);
       later(next, 2300);
     };
     const ok = btn(tr('Here!'), go, { className: 'main', disabled: true });
@@ -150,7 +154,7 @@ export default function place(u) {
         ),
       ),
     );
-    map.spot = v.put(goal);
+    (map as Place).spot = v.put(goal);
     u.slide();
     u.timer(30, go);
   };

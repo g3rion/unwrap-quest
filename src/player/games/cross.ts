@@ -1,3 +1,5 @@
+import type { Crossing } from '../crossing.ts';
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, btn, shuffle } from '../../shared/dom.ts';
 import { plain } from '../../shared/text.ts';
@@ -5,18 +7,21 @@ import { P, S, save } from '../state.ts';
 import { crossing } from '../crossing.ts';
 import { move, calm, fx } from '../fx.ts';
 import { later, now } from '../loop.ts';
-const mixed = (w) => {
+const mixed = (w: string) => {
   let m = w;
   for (let i = 0; i < 9 && m === w; i++) m = shuffle([...w]).join('');
   return m.toUpperCase().split('').join(' ');
 };
 
-export default function cross(u) {
+// A word in the grid, and a square with its letter `c` and what they wrote there
+type Placed = Crossing['words'][number] & { w: string; hint: string; done: boolean; bad?: boolean };
+type Cell = { x: number; y: number; c: string; v: string; box: HTMLElement; words: Placed[]; ok?: boolean };
+export default function cross(u: Ui) {
   const WORDS = u.by(5, 7, 9),
     SIZE = u.by(9, 9, 10),
     SLIP = u.by(0, 0, 3);
   // Words that haven't been in a crossword yet come first. Only some of them fit, so only those count as used.
-  const all = P.wordle.map((e, i) => [e, i]),
+  const all = P.wordle.map((e, i) => [e, i] as const),
     short = all.filter(([e]) => e.w.length <= SIZE),
     ok = short.length < WORDS ? all : short,
     size = Math.max(SIZE, ...ok.map(([e]) => e.w.length)),
@@ -33,16 +38,16 @@ export default function cross(u) {
       WORDS,
       size,
     ),
-    words = puzzle.words.map((p) => {
+    words = puzzle!.words.map((p): Placed => {
       const { w, hint } = pick[p.i][0];
       // The giver's own words come without a hint, so their letters are the clue.
       return { ...p, w, hint: hint || tr`Mixed letters: ${mixed(w)}`, done: false };
     });
-  S.used.cross = [...(S.used.cross || []), ...puzzle.words.map((p) => pick[p.i][1])].slice(-600);
+  S.used.cross = [...(S.used.cross || []), ...puzzle!.words.map((p) => pick[p.i][1])].slice(-600);
   save();
-  const cells = new Map(),
-    key = (x, y) => y * size + x,
-    along = (p) => [...p.w].map((c, k) => cells.get(key(p.x + (p.down ? 0 : k), p.y + (p.down ? k : 0))));
+  const cells = new Map<number, Cell>(),
+    key = (x: number, y: number) => y * size + x,
+    along = (p: Placed) => [...p.w].map((c, k) => cells.get(key(p.x + (p.down ? 0 : k), p.y + (p.down ? k : 0)))!);
   let on = words[0],
     at = 0,
     lost = 0,
@@ -59,11 +64,11 @@ export default function cross(u) {
   inp.setAttribute('autocapitalize', 'none');
   const grid = h('div', { className: 'cross' }, inp),
     clue = h('p', { className: 'clue' });
-  grid.style.setProperty('--w', puzzle.w);
+  grid.style.setProperty('--w', puzzle!.w);
   for (const p of words)
     [...p.w].forEach((c, k) => {
       const [x, y] = [p.x + (p.down ? 0 : k), p.y + (p.down ? k : 0)];
-      let e = cells.get(key(x, y));
+      let e = cells.get(key(x, y))!;
       if (!e) {
         e = { c, x, y, v: '', words: [], box: h('span', { onclick: () => tap(e) }) };
         e.box.style.gridArea = `${y + 1} / ${x + 1}`;
@@ -72,14 +77,14 @@ export default function cross(u) {
         grid.append(e.box);
       }
       e.words.push(p);
-      if (!k) e.box.firstChild.textContent = p.no;
+      if (!k) e.box.firstChild!.textContent = p.no as unknown as string;
     });
   const lines = new Map(words.map((p) => [p, btn('', () => go(p, 0), { className: 'hinted' })]));
   for (const [p, e] of lines) e.append(h('b', { textContent: p.no }), ` ${p.hint} (${p.w.length})`);
   const paint = () => {
     const line = along(on);
     for (const e of cells.values()) {
-      e.box.lastChild.textContent = e.v;
+      e.box.lastChild!.textContent = e.v;
       e.box.className = [
         e.ok && 'ok',
         e.words.some((p) => p.bad) && !e.ok && 'bad',
@@ -96,19 +101,19 @@ export default function cross(u) {
     );
     inp.style.gridArea = line[at].box.style.gridArea;
   };
-  const go = (p, i) => {
+  const go = (p: Placed, i: number) => {
     if (u.over()) return;
     on = p;
     at = Math.max(0, i);
     paint();
     inp.focus({ preventScroll: true });
   };
-  const tap = (e) => {
+  const tap = (e: Cell) => {
     const p = along(on)[at] === e ? e.words.find((x) => x !== on) || on : e.words.includes(on) ? on : e.words[0];
     go(p, along(p).indexOf(e));
   };
   const score = () => Math.max(0, (solved * 100) / words.length - lost);
-  const judge = (p) => {
+  const judge = (p: Placed) => {
     const all = along(p);
     p.bad = false;
     if (p.done || all.some((e) => !e.v)) return;
@@ -130,7 +135,7 @@ export default function cross(u) {
     if (solved === words.length) u.end(score(), tr('Every word is in its place.'), 1100);
   };
   // Letters that are already there may be typed again or left out, both work.
-  const type = (c) => {
+  const type = (c: string) => {
     const late = now() - typed > 1500;
     typed = now();
     if (rest && !late && plain(c) === plain(rest[0])) return void (rest = rest.slice(1));
@@ -148,7 +153,7 @@ export default function cross(u) {
     }
     const e = all[at];
     e.v = c;
-    if (!calm) move(e.box.lastChild, [{ scale: 0.4 }, { scale: 1 }], 120);
+    if (!calm) move(e.box.lastChild as Element, [{ scale: 0.4 }, { scale: 1 }], 120);
     for (const x of e.words) judge(x);
     // A letter that fits can finish the word that crosses it.
     if (u.over()) return paint();
@@ -192,7 +197,7 @@ export default function cross(u) {
       const c = along(on)[at],
         to = cells.get(key(c.x + step[0], c.y + step[1]));
       if (!to || c.x + step[0] < 0 || c.x + step[0] >= size) return;
-      const p = to.words.find((x) => x.down === !!step[1]) || to.words[0];
+      const p = to.words.find((x: { down: boolean }) => x.down === !!step[1]) || to.words[0];
       go(p, along(p).indexOf(to));
     }
   };
@@ -211,7 +216,7 @@ export default function cross(u) {
       lost += 5;
     },
   );
-  const list = (down) =>
+  const list = (down: boolean) =>
     h(
       'div',
       {},

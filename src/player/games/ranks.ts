@@ -1,10 +1,11 @@
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, btn, rnd } from '../../shared/dom.ts';
 import { P, draw } from '../state.ts';
 import { later } from '../loop.ts';
 import { move } from '../fx.ts';
 
-export default function ranks(u) {
+export default function ranks(u: Ui) {
   const s = draw('ranks', 1, P.ranks)[0],
     // How much so many right calls are worth
     RK = u.by(
@@ -13,15 +14,16 @@ export default function ranks(u) {
       [0, 0, 5, 10, 20, 30, 42, 56, 70, 85, 100],
     ),
     // Things far apart are easy to tell from each other, and neighbours are not.
-    far = (a, b) => Math.abs(order.indexOf(a.v) - order.indexOf(b.v)),
+    far = (a: { n: string; v: number }, b: { n: string; v: number }) =>
+      Math.abs(order.indexOf(a.v) - order.indexOf(b.v)),
     order = [...new Set(s.e.map((e) => e.v))].sort((a, b) => a - b),
-    pick = (not) => {
+    pick = (not?: { n: string; v: number }) => {
       const c = s.e.filter((e) => !not || (e.v !== not.v && e !== prev)),
         n = Math.max(2, Math.ceil(c.length / 2));
       if (not && u.by(1, 0, 1)) c.sort((a, b) => u.by(-1, 0, 1) * (far(a, not) - far(b, not))).splice(n);
       return c[rnd(c.length)];
     };
-  let prev = null,
+  let prev: { n: string; v: number } | null = null,
     a = pick(),
     n = 0,
     sc = 0;
@@ -34,14 +36,14 @@ export default function ranks(u) {
     // The hidden number turns over first, and then the next one comes.
     const show = () => {
       shown = true;
-      u.stop();
+      u.stop!();
       const e = u.body.querySelector('.vs > :last-child em');
-      e.textContent = b.v;
-      move(e, [{ transform: 'rotateX(90deg)' }, { transform: 'none' }], { duration: 260, easing: 'ease-out' });
-      u.body.querySelectorAll('.opts button').forEach((x) => (x.disabled = true));
+      e!.textContent = b.v as unknown as string;
+      move(e!, [{ transform: 'rotateX(90deg)' }, { transform: 'none' }], { duration: 260, easing: 'ease-out' });
+      u.body.querySelectorAll<HTMLButtonElement>('.opts button').forEach((x) => (x.disabled = true));
       later(step, 850);
     };
-    const ans = (up) => {
+    const ans = (up: boolean) => {
       if (u.over() || shown) return;
       const ok = b.v > a.v === up;
       if (ok) sc++;

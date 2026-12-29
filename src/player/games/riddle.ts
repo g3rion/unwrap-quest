@@ -1,3 +1,5 @@
+import type { Clue } from '../riddle-rules.ts';
+import type { Ui, Probe } from '../play.ts';
 import { art } from '../../shared/art.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, btn, shuffle } from '../../shared/dom.ts';
@@ -11,20 +13,20 @@ const KINDS = [
   ['Guitar', 'Bicycle', 'Camera', 'Football', 'Kite', 'Umbrella', 'Drum', 'Rocket'],
   ['Cactus', 'Sunflower', 'Tulip', 'Clover', 'Rose', 'Mushroom', 'Fir tree', 'Palm tree'],
 ];
-export default function riddle(u) {
-  const [kinds, houses] = { easy: [3, 3], hard: [4, 4] }[u.level] || [3, 4],
+export default function riddle(u: Ui) {
+  const [kinds, houses] = ({ easy: [3, 3], hard: [4, 4] } as Record<string, number[]>)[u.level] || [3, 4],
     pics = shuffle(KINDS.slice(0, kinds)).map((k) => shuffle(k).slice(0, houses)),
     { where, clues } = make(kinds, houses),
     t0 = now(),
     // put[kind][house] is the number of the thing somebody has put there, or -1
     put = pics.map(() => Array(houses).fill(-1));
-  let pick = null,
+  let pick: number[] | null = null,
     slips = 0,
     cost = 0;
   const worth = () => Math.max(20, 100 - slips * 10 - Math.max(0, (now() - t0) / 1000 - 210) / 6) - cost;
-  const pic = ([k, i]) => {
+  const pic = ([k, i]: number[]) => {
     const e = art(pics[k][i]);
-    e.title = tr(pics[k][i]);
+    (e as unknown as { title: string }).title = tr(pics[k][i]);
     e.setAttribute('role', 'img');
     e.setAttribute('aria-label', tr(pics[k][i]));
     e.removeAttribute('aria-hidden');
@@ -36,12 +38,13 @@ export default function riddle(u) {
     next: tr(' is right next to '),
     left: tr(' is somewhere to the left of '),
   };
-  const say = (c) => (c.how === 'in' ? [pic(c.a), tr` is in house ${c.b + 1}`] : [pic(c.a), HOW[c.how], pic(c.b)]);
+  const say = (c: Clue) =>
+    c.how === 'in' ? [pic(c.a), tr` is in house ${c.b + 1}`] : [pic(c.a), HOW[c.how], pic(c.b)];
   const list = h('ul', { className: 'leads' }, ...clues.map((c) => h('li', {}, ...say(c)))),
     street = h('div', { className: 'street' }),
     shelf = h('div', { className: 'things' });
   street.style.setProperty('--n', houses);
-  street.where = where;
+  (street as Probe).where = where;
   const known = () => put.map((row) => pics[0].map((_, i) => row.indexOf(i)));
   const paint = () => {
     const w = known();
@@ -63,8 +66,8 @@ export default function riddle(u) {
               'aria-label',
               tr`House ${x + 1}, shelf ${k + 1}: ` + (row[x] < 0 ? tr('Empty') : tr(pics[k][row[x]])),
             );
-            b.dataset.k = k;
-            b.dataset.x = x;
+            b.dataset.k = k as unknown as string;
+            b.dataset.x = x as unknown as string;
             return b;
           }),
         ),
@@ -98,7 +101,7 @@ export default function riddle(u) {
       ),
     );
   };
-  const set = (k, x) => {
+  const set = (k: number, x: number) => {
     if (u.over()) return;
     u.say('');
     if (pick?.[0] === k) {
@@ -112,7 +115,7 @@ export default function riddle(u) {
     } else return u.say(tr('Pick a picture for this shelf first, from the row below.'), '');
     paint();
     const e = street.querySelector(`[data-k="${k}"][data-x="${x}"]`);
-    move(e, [{ scale: 0.8 }, { scale: 1.08 }, { scale: 1 }], 200);
+    move(e!, [{ scale: 0.8 }, { scale: 1.08 }, { scale: 1 }], 200);
     if (put.flat().includes(-1)) return;
     const w = known();
     if (clues.every((c) => holds(c, w))) return u.end(worth(), tr('Everybody is at home. Solved!'), 900);

@@ -12,6 +12,7 @@
     "allowArbitraryExtensions": true,
     "types": [],
     "strict": true,
+    "useUnknownInCatchVariables": false,
     "skipLibCheck": true,
     "noEmit": true
   },

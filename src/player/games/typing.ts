@@ -1,3 +1,4 @@
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h } from '../../shared/dom.ts';
 import { draw, inPolish } from '../state.ts';
@@ -20,11 +21,15 @@ const TEXTS = [
   'Every good adventure begins with someone saying that this will only take about five minutes.',
 ];
 
-export default function typing(u) {
-  const text = draw('typing', 1, (inPolish() && listsIn('pl').typing?.trim().split('\n')) || TEXTS)[0],
+export default function typing(u: Ui) {
+  const text = draw(
+      'typing',
+      1,
+      ((inPolish() && listsIn('pl').typing?.trim().split('\n')) || TEXTS) as unknown as object[],
+    )[0] as unknown as string,
     // A keyboard without Polish letters is no mistake.
-    along = (v) => follow(plain(v), plain(text)),
-    goal = { easy: 30, hard: 55 }[u.level] || 42,
+    along = (v: string) => follow(plain(v), plain(text)),
+    goal = ({ easy: 30, hard: 55 } as Record<string, number>)[u.level] || 42,
     show = h('p', { className: 'typing', ariaLabel: text });
   let t0 = 0,
     done = false;

@@ -1,3 +1,4 @@
+import type { Ui } from '../play.ts';
 import { art } from '../../shared/art.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, rnd } from '../../shared/dom.ts';
@@ -6,34 +7,36 @@ import { lookOf } from '../../shared/games.ts';
 import { fx } from '../fx.ts';
 import { every, now } from '../loop.ts';
 
-export default function cable(u) {
+export default function cable(u: Ui) {
   const look = lookOf('cable', D),
-    [hub, end, task, done, all, count] = {
-      '': [
-        'Dish',
-        'Computer',
-        tr('Click tiles to turn the cables until every computer reaches the router.'),
-        tr('The network is back up.'),
-        tr('Everything is online.'),
-        (a, b) => tr`${a} of ${b} tiles online`,
-      ],
-      garden: [
-        'Tap',
-        'Tulip',
-        tr('Click tiles to turn the pipes until water reaches every flower.'),
-        tr('The garden is in bloom.'),
-        tr('Every flower has water.'),
-        (a, b) => tr`Water runs through ${a} of ${b} tiles`,
-      ],
-      lights: [
-        'Plug',
-        'Light bulb',
-        tr('Click tiles to turn the wires until every bulb is lit.'),
-        tr('The tree is glowing.'),
-        tr('Every bulb is on.'),
-        (a, b) => tr`Power reaches ${a} of ${b} tiles`,
-      ],
-    }[look];
+    [hub, end, task, done, all, count] = (
+      {
+        '': [
+          'Dish',
+          'Computer',
+          tr('Click tiles to turn the cables until every computer reaches the router.'),
+          tr('The network is back up.'),
+          tr('Everything is online.'),
+          (a: number, b: number) => tr`${a} of ${b} tiles online`,
+        ],
+        garden: [
+          'Tap',
+          'Tulip',
+          tr('Click tiles to turn the pipes until water reaches every flower.'),
+          tr('The garden is in bloom.'),
+          tr('Every flower has water.'),
+          (a: number, b: number) => tr`Water runs through ${a} of ${b} tiles`,
+        ],
+        lights: [
+          'Plug',
+          'Light bulb',
+          tr('Click tiles to turn the wires until every bulb is lit.'),
+          tr('The tree is glowing.'),
+          tr('Every bulb is on.'),
+          (a: number, b: number) => tr`Power reaches ${a} of ${b} tiles`,
+        ],
+      } as Record<string, [string, string, string, string, string, (a: number, b: number) => string]>
+    )[look];
   // A random tree on a grid, with every tile turned. Bits: 1 up, 2 right, 4 down, 8 left.
   const [W, H] = u.by([5, 4], [6, 5], [7, 6]),
     FREE = u.by(60, 60, 75),
@@ -64,9 +67,9 @@ export default function cable(u) {
     seen.add(t);
     st.push(t);
   }
-  const rot = (v) => ((v << 1) | (v >> 3)) & 15,
+  const rot = (v: number) => ((v << 1) | (v >> 3)) & 15,
     turn = Array(n).fill(0),
-    leaf = (v) => [1, 2, 4, 8].includes(v);
+    leaf = (v: number) => [1, 2, 4, 8].includes(v);
   const goal = [...m];
   for (let i = 0; i < n; i++) {
     const k = rnd(4);
@@ -83,7 +86,7 @@ export default function cable(u) {
     hot = new Set([mid]);
     const q = [mid];
     while (q.length) {
-      const c = q.pop(),
+      const c = q.pop()!,
         x = c % W,
         y = (c / W) | 0;
       for (const [a, b, p, o] of D4) {
@@ -104,7 +107,7 @@ export default function cable(u) {
           [4, 'M20 20V40'],
           [8, 'M20 20H0'],
         ]
-          .filter((l) => v & l[0])
+          .filter((l) => v & (l[0] as number))
           .map((l) => l[1])
           .join(''),
         b = h('button', {
@@ -113,7 +116,7 @@ export default function cable(u) {
             if (u.over()) return;
             m[i] = rot(m[i]);
             turn[i]++;
-            b.firstChild.style.transform = `rotate(${turn[i] * 90}deg)`;
+            (b.firstChild as HTMLElement).style.transform = `rotate(${turn[i] * 90}deg)`;
             fx('tick');
             flow();
             if (hot.size === n) {

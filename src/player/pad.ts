@@ -1,7 +1,7 @@
 import { tr } from '../shared/i18n.ts';
-import { h, btn } from '../shared/dom.ts';
+import { type Props, h, btn } from '../shared/dom.ts';
 // Four arrows on the screen, and the arrows and WASD on the keyboard. `go` gets (1, 0) for right and (0, -1) for up.
-const WAY = {
+const WAY: Record<string, [number, number]> = {
   ArrowLeft: [-1, 0],
   ArrowRight: [1, 0],
   ArrowUp: [0, -1],
@@ -11,20 +11,20 @@ const WAY = {
   w: [0, -1],
   s: [0, 1],
 };
-export const wayOf = (e) => WAY[e.key];
+export const wayOf = (e: KeyboardEvent) => WAY[e.key];
 // A press counts at once, not when the finger lets go.
-export const quickBtn = (text, name, f, more = {}) =>
+export const quickBtn = (text: string, name: string, f: () => unknown, more: Props<'button'> = {}) =>
   btn(text, (e) => e.detail === 0 && f(), {
     ariaLabel: name,
-    onpointerdown: (e) => {
+    onpointerdown: (e: PointerEvent) => {
       if (e.button) return;
       e.preventDefault();
       f();
     },
     ...more,
   });
-export function dpad(go) {
-  const pad = (t, name, x, y, area) => {
+export function dpad(go: (x: number, y: number) => void) {
+  const pad = (t: string, name: string, x: number, y: number, area: string) => {
     const b = quickBtn(t, name, () => go(x, y));
     b.style.gridArea = area;
     return b;

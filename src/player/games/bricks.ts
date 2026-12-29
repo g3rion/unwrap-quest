@@ -1,3 +1,4 @@
+import type { Ui, Probe } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, rnd } from '../../shared/dom.ts';
 import { cleanup, now, setKeys } from '../loop.ts';
@@ -10,8 +11,13 @@ const HIGH = 118,
   BRICK = 6.4,
   R = 1.9,
   FLOOR = 108;
-export default function bricks(u) {
-  const { speed, wide } = { easy: { speed: 58, wide: 27 }, hard: { speed: 92, wide: 17 } }[u.level] || {
+export default function bricks(u: Ui) {
+  const { speed, wide } = (
+      { easy: { speed: 58, wide: 27 }, hard: { speed: 92, wide: 17 } } as Record<
+        string,
+        { speed: number; wide: number }
+      >
+    )[u.level] || {
       speed: 74,
       wide: 21,
     },
@@ -38,7 +44,7 @@ export default function bricks(u) {
     keys = 0,
     live = true,
     t = now();
-  pen.state = () => ({ x, y, dx, dy, flying, px });
+  (pen as Probe).state = () => ({ x, y, dx, dy, flying, px });
   const worth = () => (broken * 100) / total;
   const paint = () => {
     paddle.style.left = px - wide / 2 + '%';
@@ -46,7 +52,7 @@ export default function bricks(u) {
     ball.style.top = (y / HIGH) * 100 + '%';
   };
   const tell = () => (info.textContent = tr`Bricks left: ${total - broken}. Lives: ${lives}.`);
-  const steer = (to) => (px = Math.max(wide / 2, Math.min(100 - wide / 2, to)));
+  const steer = (to: number) => (px = Math.max(wide / 2, Math.min(100 - wide / 2, to)));
   const launch = () => {
     if (flying || u.over()) return;
     flying = true;
@@ -55,8 +61,8 @@ export default function bricks(u) {
     dy = -Math.sqrt(speed * speed - dx * dx);
     fx('tick');
   };
-  const over = (text) => u.end(worth(), text, 700);
-  const step = (s) => {
+  const over = (text: string) => u.end(worth(), text, 700);
+  const step = (s: number) => {
     x += dx * s;
     y += dy * s;
     if (x < R || x > 100 - R) {
@@ -119,8 +125,8 @@ export default function bricks(u) {
       launch();
     }
   };
-  pen.steer = steer;
-  pen.launch = launch;
+  (pen as Probe).steer = steer;
+  (pen as Probe).launch = launch;
   setKeys((e) => {
     if (e.key === ' ') launch();
     else if (e.key === 'ArrowLeft') keys = -1;
@@ -128,13 +134,13 @@ export default function bricks(u) {
     else return;
     e.preventDefault();
   });
-  const up = (e) => /Arrow(Left|Right)/.test(e.key) && (keys = 0);
+  const up = (e: { key: string }) => /Arrow(Left|Right)/.test(e.key) && (keys = 0);
   addEventListener('keyup', up);
   cleanup.push(() => {
     live = false;
     removeEventListener('keyup', up);
   });
-  document.activeElement?.blur();
+  (document.activeElement as HTMLElement | null)?.blur();
   tell();
   u.say(tr('Slide your finger, the mouse or use the arrows. Tap or press space to start.'));
   u.body.append(info, pen);

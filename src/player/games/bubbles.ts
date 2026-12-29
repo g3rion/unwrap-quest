@@ -1,3 +1,5 @@
+import type { XY } from '../../shared/types.ts';
+import type { Ui, Probe } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, rnd } from '../../shared/dom.ts';
 import { later, setKeys } from '../loop.ts';
@@ -12,10 +14,13 @@ const HIGH = ROWS * TALL + 1.6,
     ['#6bcb77', '▲'],
     ['#c79bf2', '■'],
   ];
-export default function bubbles(u) {
-  const { rows, kinds, shots } = { easy: { rows: 4, kinds: 3, shots: 30 }, hard: { rows: 7, kinds: 5, shots: 45 } }[
-    u.level
-  ] || { rows: 5, kinds: 4, shots: 36 };
+export default function bubbles(u: Ui) {
+  const { rows, kinds, shots } = (
+    { easy: { rows: 4, kinds: 3, shots: 30 }, hard: { rows: 7, kinds: 5, shots: 45 } } as Record<
+      string,
+      { rows: number; kinds: number; shots: number }
+    >
+  )[u.level] || { rows: 5, kinds: 4, shots: 36 };
   let b = fill(rows, kinds),
     left = shots,
     angle = 0,
@@ -31,9 +36,9 @@ export default function bubbles(u) {
     };
   let hand = [draw(), draw()];
   const worth = () => Math.max(0, ((all - Math.min(all, count(b))) * 100) / all - cost);
-  const ball = (c, [x, y]) => {
+  const ball = (c: number, [x, y]: XY) => {
     const e = h('i', { textContent: LOOK[c][1] + '\uFE0E' });
-    e.dataset.c = c;
+    e.dataset.c = c as unknown as string;
     e.style.cssText = `left:${(x / W) * 100}%;top:${(y / HIGH) * 100}%;--c:${LOOK[c][0]}`;
     return e;
   };
@@ -48,8 +53,8 @@ export default function bubbles(u) {
     pen = h('div', { className: 'bubbles', role: 'img', ariaLabel: tr('Bubbles') }, svg, box, gun),
     info = h('p', { className: 'mut' });
   pen.style.aspectRatio = `${W} / ${HIGH}`;
-  pen.look = () => ({ b, colour: hand[0], busy });
-  const aim = (a) => {
+  (pen as Probe).look = () => ({ b, colour: hand[0], busy });
+  const aim = (a: number) => {
     angle = Math.max(-1.35, Math.min(1.35, a));
     ray.setAttribute(
       'points',
@@ -74,7 +79,7 @@ export default function bubbles(u) {
     left--;
     ray.setAttribute('points', '');
     const colour = hand[0],
-      e = gun.lastChild,
+      e = gun.lastChild as Element,
       far = path.slice(1).map((p, i) => Math.hypot(p[0] - path[i][0], p[1] - path[i][1])),
       long = far.reduce((x, y) => x + y, 0),
       ms = calm ? 0 : long * 26;
@@ -90,7 +95,7 @@ export default function bubbles(u) {
     fx('tick');
     later(() => land(to, colour), ms);
   };
-  const land = (to, colour) => {
+  const land = (to: XY, colour: number) => {
     const had = b,
       r = put(b, to, colour);
     b = r.b;
@@ -104,7 +109,7 @@ export default function bubbles(u) {
       for (const [list, falls] of [
         [r.burst, false],
         [r.fall, true],
-      ])
+      ] as [XY[], boolean][])
         list.forEach(([y, x], i) => {
           const e = ball(had[y][x] ?? colour, place(y, x));
           box.append(e);
@@ -133,7 +138,7 @@ export default function bubbles(u) {
     if (b[ROWS - 1].some((c) => c !== null)) return u.end(worth(), tr('The bubbles have reached the bottom.'), 700);
     if (!left) u.end(worth(), tr`Out of shots. ${count(b)} bubbles are left.`, 700);
   };
-  const at = (e) => {
+  const at = (e: PointerEvent) => {
     const q = pen.getBoundingClientRect(),
       x = ((e.clientX - q.left) / q.width) * W - GUN[0],
       y = GUN[1] - ((e.clientY - q.top) / q.height) * HIGH;
@@ -153,7 +158,7 @@ export default function bubbles(u) {
     held = false;
   };
   pen.onpointercancel = () => (held = false);
-  pen.shoot = (a) => {
+  (pen as Probe).shoot = (a: number) => {
     aim(a);
     shoot();
   };
@@ -164,7 +169,7 @@ export default function bubbles(u) {
     else return;
     e.preventDefault();
   });
-  document.activeElement?.blur();
+  (document.activeElement as HTMLElement | null)?.blur();
   paint();
   u.body.append(
     info,

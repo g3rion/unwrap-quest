@@ -1,8 +1,9 @@
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, btn, shuffle } from '../../shared/dom.ts';
 import { fx, move } from '../fx.ts';
 
-export default function memory(u) {
+export default function memory(u: Ui) {
   // What so many numbers are worth. The last one ends the game.
   const MEM = u.by(
     [0, 0, 0, 25, 45, 65, 85, 100],
@@ -23,7 +24,7 @@ export default function memory(u) {
       }),
     );
     const g = h('div', { className: 'mem' }),
-      bs = [];
+      bs: HTMLButtonElement[] = [];
     let hidden = false;
     const hide = () => {
       if (hidden) return;

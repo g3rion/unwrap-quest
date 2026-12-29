@@ -1,19 +1,20 @@
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, btn, shuffle } from '../../shared/dom.ts';
 import { every, later, now } from '../loop.ts';
 import { fx, move } from '../fx.ts';
 import { around, press, solve } from '../lights-rules.ts';
 // A house in the evening: every window turns its neighbours on or off as well.
-export default function lights(u) {
-  const [n, steps] = { easy: [4, 3], hard: [5, 8] }[u.level] || [5, 5],
+export default function lights(u: Ui) {
+  const [n, steps] = ({ easy: [4, 3], hard: [5, 8] } as Record<string, number[]>)[u.level] || [5, 5],
     t0 = now();
   let first;
   do {
     first = shuffle(Array.from({ length: n * n }, (_, i) => i))
       .slice(0, steps)
       .reduce((b, i) => press(b, i, n), Array(n * n).fill(false));
-  } while (solve(first, n).length < Math.min(3, steps));
-  const best = solve(first, n).length;
+  } while (solve(first, n)!.length < Math.min(3, steps));
+  const best = solve(first, n)!.length;
   let on = first,
     turns = 0,
     cost = 0;
@@ -64,7 +65,7 @@ export default function lights(u) {
       u.hint(
         10,
         () => {
-          const i = solve(on, n)[0];
+          const i = solve(on, n)![0];
           all[i].classList.add('glow');
           later(() => all[i].classList.remove('glow'), 4000);
           return tr`Press the window in row ${((i / n) | 0) + 1}, place ${(i % n) + 1}.`;

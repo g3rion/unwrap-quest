@@ -1,3 +1,4 @@
+import type { Ui } from '../play.ts';
 import { tr, getLang } from '../../shared/i18n.ts';
 import { h, btn } from '../../shared/dom.ts';
 import { P, draw, fitting } from '../state.ts';
@@ -7,12 +8,12 @@ import { land, outline as shape, middle, partOf, km, heading, KNOWN } from '../m
 import { later } from '../loop.ts';
 import { move } from '../fx.ts';
 
-export default function outline(u) {
-  const seen = (s) => KNOWN.includes(s.n),
+export default function outline(u: Ui) {
+  const seen = (s: { n: string }) => KNOWN.includes(s.n),
     suits = u.by(seen, null, (s) => !seen(s)),
     all = draw('outline', 5, suits ? fitting('outline', 'shapes', 5, suits) : P.shapes, 0),
     V = u.by([20, 19, 17, 15, 12, 8], [20, 18, 16, 13, 10, 6], [20, 15, 11, 7, 4, 2]),
-    names = (n) => P.flags.find((f) => f.n[0] === n)?.n || [n],
+    names = (n: string) => P.flags.find((f) => f.n[0] === n)?.n || [n],
     WAYS = [
       tr('to the north'),
       tr('to the north-east'),
@@ -25,7 +26,7 @@ export default function outline(u) {
     ];
   let i = 0,
     sum = 0;
-  const log = [];
+  const log: string[] = [];
   u.rounds(all.length);
   const next = () => {
     if (i >= all.length) return u.end((sum * 5) / all.length, log.join('\n'));
@@ -34,7 +35,7 @@ export default function outline(u) {
       cost = 0;
     const pic = h('div', { className: 'shape', role: 'img', ariaLabel: tr('The shape of a country') });
     pic.innerHTML = `<svg viewBox="-6 -6 312 312" aria-hidden="true"><path fill-rule="evenodd" d="${shape(n)}"/></svg>`;
-    const go = (v) => {
+    const go = (v: number) => {
       v = Math.max(0, v - cost);
       sum += v;
       u.add((v * 5) / all.length, 20);
@@ -47,7 +48,7 @@ export default function outline(u) {
         next();
       }, 1100);
     };
-    const wrong = (t) => {
+    const wrong = (t: string) => {
       if (++miss < V.length) {
         u.slip();
         return u.say(t, 'bad');
@@ -68,7 +69,7 @@ export default function outline(u) {
         }
         if (!x.name) return u.say(tr`“${g}” isn’t a country I know. That was free.`, 'bad');
         // How far off the guess is, and which way to look
-        const there = land(x.of) && middle(x.of),
+        const there = land(x.of!) && middle(x.of!),
           here = middle(n);
         wrong(
           was(g, x) +

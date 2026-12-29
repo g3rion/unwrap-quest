@@ -1,3 +1,5 @@
+import type { Way } from '../push.ts';
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { swipes } from '../swipe.ts';
 import { h, rnd } from '../../shared/dom.ts';
@@ -5,8 +7,8 @@ import { setKeys } from '../loop.ts';
 import { move as animate, fx } from '../fx.ts';
 import { N, LINE, shift, origin } from '../push.ts';
 
-export default function merge(u) {
-  const goal = { easy: 128, hard: 512 }[u.level] || 256;
+export default function merge(u: Ui) {
+  const goal = ({ easy: 128, hard: 512 } as Record<string, number>)[u.level] || 256;
   let g = Array(N * N).fill(0);
   const cells = g.map(() => h('div')),
     pen = h('div', { className: 'merge' }, ...cells);
@@ -22,10 +24,10 @@ export default function merge(u) {
     const steps = Math.round(Math.log2(goal / Math.max(...g)));
     return [100, 70, 45, 25, 10][Math.max(0, steps)] || 0;
   };
-  const paint = (fresh = [], grown = [], from = []) => {
+  const paint = (fresh: number[] = [], grown: number[] = [], from: number[] = []) => {
     const w = from.length ? cells[1].offsetLeft - cells[0].offsetLeft : 0;
     cells.forEach((c, i) => {
-      c.textContent = g[i] || '';
+      c.textContent = (g[i] || '') as string;
       c.className = g[i] ? 'v' + Math.min(11, Math.log2(g[i])) : '';
       if (fresh.includes(i)) animate(c, [{ transform: 'scale(.3)' }, { transform: 'none' }], 130);
       if (g[i] && w && from[i] !== i)
@@ -44,7 +46,7 @@ export default function merge(u) {
     });
     pen.setAttribute('aria-label', [0, 1, 2, 3].map((y) => g.slice(y * N, y * N + N).join(' ')).join(', '));
   };
-  const go = (way) => {
+  const go = (way: Way) => {
     if (u.over()) return;
     const n = shift(g, way);
     if (n.every((v, i) => v === g[i])) return;
@@ -56,16 +58,18 @@ export default function merge(u) {
     paint([i], grown, from);
     if (score()) u.set(score(), 'Score ');
     if (Math.max(...g) >= goal) return u.end(100, tr`You made ${goal}.`, 700);
-    if (Object.keys(LINE).every((w) => shift(g, w).every((v, k) => v === g[k])))
+    if ((Object.keys(LINE) as Way[]).every((w) => shift(g, w).every((v, k) => v === g[k])))
       u.end(score(), tr`No more moves. Your biggest tile was ${Math.max(...g)}.`, 700);
   };
   setKeys((e) => {
-    const w = {
-      ArrowLeft: 'left',
-      ArrowRight: 'right',
-      ArrowUp: 'up',
-      ArrowDown: 'down',
-    }[e.key];
+    const w = (
+      {
+        ArrowLeft: 'left',
+        ArrowRight: 'right',
+        ArrowUp: 'up',
+        ArrowDown: 'down',
+      } as Record<string, Way>
+    )[e.key];
     if (!w) return;
     e.preventDefault();
     go(w);
@@ -74,7 +78,7 @@ export default function merge(u) {
     hold();
     go(x ? (x > 0 ? 'right' : 'left') : y > 0 ? 'down' : 'up');
   });
-  document.activeElement?.blur();
+  (document.activeElement as HTMLElement | null)?.blur();
   add();
   add();
   u.body.append(

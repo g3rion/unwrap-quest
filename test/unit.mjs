@@ -1223,11 +1223,11 @@ for (const [games, needs] of [
   delete old.final;
   assert.ok(!toGift(restored(old)).map && !toGift(restored(old)).final);
 }
-// Every picture named in the code is in art.js. (The dictionary itself is checked with the other texts.)
+// Every picture named in the code is in art.ts. (The dictionary itself is checked with the other texts.)
 for (const [f, re] of [
-  ['src/player/games/common.js', /const PICS =\s*'([^']+)'/],
-  ['src/player/games/pairs.js', /const PICS =\s*'([^']+)'/],
-  ['src/player/games/spot.js', /const TWINS =\s*'([^']+)'/],
+  ['src/player/games/common.ts', /const PICS =\s*'([^']+)'/],
+  ['src/player/games/pairs.ts', /const PICS =\s*'([^']+)'/],
+  ['src/player/games/spot.ts', /const TWINS =\s*'([^']+)'/],
 ]) {
   const names = re.exec(readFileSync(f, 'utf8'))[1].split(/[,/]/);
   assert.deepEqual(
@@ -1242,10 +1242,10 @@ for (const [f, re] of [
   );
   if (f.includes('common')) assert.ok(new Set(names).size === names.length && names.length >= 57);
 }
-for (const f of readdirSync('src/player', { recursive: true }).filter((f) => f.endsWith('.js')))
+for (const f of readdirSync('src/player', { recursive: true }).filter((f) => f.endsWith('.ts')))
   for (const [, n] of readFileSync('src/player/' + f, 'utf8').matchAll(/\bart\('([^']+)'\)/g))
     assert.ok(n in ART, f + ' ' + n);
-for (const [, list] of readFileSync('src/player/opening.js', 'utf8').matchAll(/out: \[([^\]]+)\]/g))
+for (const [, list] of readFileSync('src/player/opening.ts', 'utf8').matchAll(/out: \[([^\]]+)\]/g))
   for (const [, n] of list.matchAll(/'([^']+)'/g)) assert.ok(n in ART, n);
 // Starting from a sample keeps what the giver has typed, and only the shape comes over.
 for (const id of Object.keys(SAMPLES)) {

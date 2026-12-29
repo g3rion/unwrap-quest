@@ -1,37 +1,38 @@
+import type { Ui } from '../play.ts';
 import { art, sign } from '../../shared/art.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, btn, shuffle } from '../../shared/dom.ts';
 import { fx, move } from '../fx.ts';
 import { every, now } from '../loop.ts';
 
-export default function mines(u) {
+export default function mines(u: Ui) {
   const W = 8,
     N = u.by(6, 9, 12),
     SAFE = W * W - N,
-    open = new Set(),
+    open = new Set<number>(),
     flags = new Set(),
     t0 = now();
-  let mine = null,
+  let mine: Set<number> | null = null,
     marking = false;
-  const near = (i) => {
-    const x = i % W,
-      y = (i / W) | 0,
+  const near = (i: number | number | undefined) => {
+    const x = i! % W,
+      y = (i! / W) | 0,
       r = [];
     for (let b = y - 1; b <= y + 1; b++)
       for (let a = x - 1; a <= x + 1; a++)
         if (a >= 0 && a < W && b >= 0 && b < W && (a !== x || b !== y)) r.push(b * W + a);
     return r;
   };
-  const count = (i) => near(i).filter((k) => mine.has(k)).length;
+  const count = (i: number) => near(i).filter((k) => mine!.has(k)).length;
   const worth = () => Math.max(60, 100 - Math.max(0, (now() - t0) / 1000 - 90) / 4);
-  const mark = (i) => {
+  const mark = (i: number) => {
     if (u.over() || open.has(i)) return;
     flags.has(i) ? flags.delete(i) : flags.add(i);
     fx('tick');
     paint();
     if (flags.has(i))
       move(
-        cells[i].firstChild,
+        cells[i].firstChild as Element,
         [
           { transform: 'translateY(-130%) rotate(-25deg)', opacity: 0 },
           { transform: 'translateY(8%) scaleY(.8)', opacity: 1, offset: 0.65 },
@@ -41,11 +42,11 @@ export default function mines(u) {
       );
     else move(cells[i], [{ scale: 0.88 }, { scale: 1 }], 160);
   };
-  const far = (a, b) => Math.hypot((a % W) - (b % W), ((a / W) | 0) - ((b / W) | 0));
+  const far = (a: number, b: number) => Math.hypot((a % W) - (b % W), ((a / W) | 0) - ((b / W) | 0));
   // The ground gives way in a ring that spreads from the square that was pressed.
-  const dig = (from, fresh) => {
+  const dig = (from: number, fresh: number[]) => {
     for (const c of fresh) {
-      const o = { duration: 280, delay: far(from, c) * 45, easing: 'ease-out', fill: 'backwards' };
+      const o = { duration: 280, delay: far(from, c) * 45, easing: 'ease-out', fill: 'backwards' } as const;
       move(
         cells[c],
         [
@@ -55,7 +56,7 @@ export default function mines(u) {
         ],
         o,
       );
-      const n = cells[c].firstChild;
+      const n = cells[c].firstChild as Element | null;
       if (n)
         move(
           n,
@@ -69,23 +70,27 @@ export default function mines(u) {
     }
   };
   // The mine that was hit goes off first, the others follow the nearer they are, and the field shakes.
-  const blast = (from) => {
+  const blast = (from: number) => {
     move(
       field,
       [0, -9, 8, -6, 5, -3, 0].map((x, k) => ({ transform: `translate(${x}px, ${k % 2 ? 4 : -3}px)` })),
       { duration: 420, easing: 'ease-out' },
     );
-    for (const c of mine) {
+    for (const c of mine!) {
       const delay = far(from, c) * 85,
         ring = h('i', { className: 'ring' });
       cells[c].classList.add('boom');
       cells[c].append(ring);
-      move(cells[c].firstChild, [{ scale: 0, opacity: 0 }, { scale: 1.9, opacity: 1, offset: 0.4 }, { scale: 1 }], {
-        duration: 380,
-        delay,
-        easing: 'ease-out',
-        fill: 'backwards',
-      });
+      move(
+        cells[c].firstChild as Element,
+        [{ scale: 0, opacity: 0 }, { scale: 1.9, opacity: 1, offset: 0.4 }, { scale: 1 }],
+        {
+          duration: 380,
+          delay,
+          easing: 'ease-out',
+          fill: 'backwards',
+        },
+      );
       const run = move(
         ring,
         [
@@ -103,7 +108,7 @@ export default function mines(u) {
       else ring.remove();
     }
   };
-  const step = (i) => {
+  const step = (i: number) => {
     if (u.over() || open.has(i)) return;
     if (marking) return mark(i);
     if (flags.has(i)) return;
@@ -118,7 +123,7 @@ export default function mines(u) {
     const q = [i],
       was = new Set(open);
     while (q.length) {
-      const c = q.pop();
+      const c = q.pop()!;
       if (open.has(c) || flags.has(c)) continue;
       open.add(c);
       if (!count(c)) q.push(...near(c));
@@ -133,11 +138,15 @@ export default function mines(u) {
       // The mines that are left turn into flowers.
       for (const c of mine) {
         cells[c].replaceChildren(h('span', {}, art('Flower')));
-        move(cells[c].firstChild, [{ scale: 0, rotate: '-90deg' }, { scale: 1.3, offset: 0.7 }, { scale: 1 }], {
-          duration: 420,
-          delay: 250 + far(i, c) * 60,
-          fill: 'backwards',
-        });
+        move(
+          cells[c].firstChild as Element,
+          [{ scale: 0, rotate: '-90deg' }, { scale: 1.3, offset: 0.7 }, { scale: 1 }],
+          {
+            duration: 420,
+            delay: 250 + far(i, c) * 60,
+            fill: 'backwards',
+          },
+        );
       }
       u.end(worth(), tr('The field is clear.'), 1200);
     }
@@ -153,13 +162,13 @@ export default function mines(u) {
     }),
   );
   const field = h('div', { className: 'mines' }, ...cells);
-  const paint = (all) => {
+  const paint = (all?: boolean) => {
     cells.forEach((c, i) => {
       const o = open.has(i),
         k = o ? count(i) : 0,
         f = flags.has(i);
       c.className = o ? 'open n' + k : '';
-      const mark = String(all && mine.has(i) ? 'Bomb' : o ? k || '' : f ? 'Flag' : '');
+      const mark = String(all && mine!.has(i) ? 'Bomb' : o ? k || '' : f ? 'Flag' : '');
       if ((c.dataset.sign || '') !== mark) c.replaceChildren(...(mark ? [h('span', {}, sign(mark))] : []));
       c.dataset.sign = mark;
       c.setAttribute(

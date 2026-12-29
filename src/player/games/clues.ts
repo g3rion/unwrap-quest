@@ -1,3 +1,4 @@
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, btn } from '../../shared/dom.ts';
 import { sensible, draw, fitting } from '../state.ts';
@@ -5,14 +6,14 @@ import { read, was, names } from '../match.ts';
 import { about } from '../category.ts';
 import { move } from '../fx.ts';
 
-export default function clues(u) {
+export default function clues(u: Ui) {
   const n = u.by(2, 2, 3),
     DROP = u.by(50, 65, 90),
     cs = draw('clues', n, fitting('clues', 'clues', n));
   u.rounds(cs.length);
   let i = 0,
     sum = 0;
-  const log = [];
+  const log: string[] = [];
   const next = () => {
     if (i >= cs.length) return u.end(sum / cs.length, log.join('\n'));
     const c = cs[i++];
@@ -20,7 +21,7 @@ export default function clues(u) {
     const r0 = Math.min(u.by(2, 1, 1), c.c.length - 1);
     let r = r0;
     const ul = h('div', { className: 'sort' }),
-      add = (r) => {
+      add = (r: number) => {
         const e = h('div', {}, h('span', { textContent: c.c[r - 1] }));
         ul.append(e);
         move(
@@ -33,13 +34,13 @@ export default function clues(u) {
         );
       };
     for (let k = 1; k <= r; k++) add(k);
-    const go = (v) => {
+    const go = (v: number) => {
         sum += v;
         u.add(v / cs.length, 100 / cs.length);
         log.push(`${c.n[0]}: ${v}`);
         next();
       },
-      miss = (t) => {
+      miss = (t: string) => {
         if (r >= c.c.length) {
           go(0);
           return u.say(tr`It was ${c.n[0]}.`, 'bad');

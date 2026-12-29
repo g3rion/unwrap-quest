@@ -4,22 +4,22 @@ import { calm } from './fx.ts';
 // takes them, and once the game runs the whole page does. Meanwhile the page itself stays where it is.
 // `go` gets the direction: (1, 0) is right, (0, -1) is up. With `turns` one stroke can change direction on its way,
 // and with `buttons` it may start on a piece of the board that can be pressed.
-export function swipes(body, go, { turns = false, buttons = false } = {}) {
+export function swipes(body: HTMLElement, go: (x: number, y: number) => void, { turns = false, buttons = false } = {}) {
   const page = document.documentElement,
     card = body.closest('.card') || body,
     far = turns ? 16 : 20;
-  let from = null;
-  const down = (e) => {
+  let from: [number, number] | null = null;
+  const down = (e: PointerEvent) => {
       // A second finger doesn't count, and buttons are for pressing.
       if (
         !e.isPrimary ||
-        e.target.closest?.(buttons ? '.row, a' : 'button, a, input') ||
+        (e.target as Element).closest?.(buttons ? '.row, a' : 'button, a, input') ||
         card.classList.contains('asking')
       )
         return;
-      if (body.contains(e.target) || page.classList.contains('steady')) from = [e.clientX, e.clientY];
+      if (body.contains(e.target as Node) || page.classList.contains('steady')) from = [e.clientX, e.clientY];
     },
-    step = (e) => {
+    step = (e: PointerEvent) => {
       if (!from || !e.isPrimary) return;
       const x = e.clientX - from[0],
         y = e.clientY - from[1];
@@ -29,8 +29,14 @@ export function swipes(body, go, { turns = false, buttons = false } = {}) {
     },
     up = () => (from = null),
     // Some phone browsers begin to scroll or to reload the page in spite of the styles.
-    still = (e) => from && e.cancelable && e.preventDefault(),
-    all = { pointerdown: down, pointermove: step, pointerup: up, pointercancel: up, touchmove: still };
+    still = (e: TouchEvent) => from && e.cancelable && e.preventDefault(),
+    all: Record<string, (e: any) => void> = {
+      pointerdown: down,
+      pointermove: step,
+      pointerup: up,
+      pointercancel: up,
+      touchmove: still,
+    };
   for (const k in all) document.addEventListener(k, all[k], { passive: false });
   body.classList.add('swiped');
   cleanup.push(() => {

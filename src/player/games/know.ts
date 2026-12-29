@@ -1,10 +1,11 @@
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, btn, shuffle } from '../../shared/dom.ts';
 import { P, draw } from '../state.ts';
 import { fx, rise } from '../fx.ts';
 import { later } from '../loop.ts';
 // Questions the giver wrote about the two of them. There is a second chance, and what the giver wants to add.
-export default function know(u) {
+export default function know(u: Ui) {
   const all = draw('know', Math.min(10, P.know.length), P.know, 0),
     full = 100 / all.length,
     // What the first answer is worth, the second and so on
@@ -33,9 +34,9 @@ export default function know(u) {
         }),
       ),
       after = h('div', { className: 'after' });
-    const finish = (k) => {
+    const finish = (k: number) => {
       done = true;
-      u.stop();
+      u.stop!();
       if (k === 1) first++;
       sum += full * k;
       u.add(full * k, full);

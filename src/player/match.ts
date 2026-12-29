@@ -2,13 +2,20 @@ import { tr } from '../shared/i18n.ts';
 import { norm, plain } from '../shared/text.ts';
 import { P, W, inPolish } from './state.ts';
 import { kinds } from './kinds.ts';
+type Found = { e: string[]; typo: boolean } | null;
+// What was read: `ok` when it's right, or else the `name` of what it is. `typo` is what it was corrected to.
+export type Reading = { ok?: boolean; name?: string; typo?: string; of?: string };
 // Reads a typed answer: typos are corrected, and swapped letters count as one typo.
-export const lev = (a, b) => {
+export const lev = (a: string, b: string) => {
   const d = [[...Array(b.length + 1).keys()]];
   for (let i = 1; i <= a.length; i++) {
     d[i] = [i];
     for (let j = 1; j <= b.length; j++) {
-      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] !== b[j - 1]));
+      d[i][j] = Math.min(
+        d[i - 1][j] + 1,
+        d[i][j - 1] + 1,
+        d[i - 1][j - 1] + ((a[i - 1] !== b[j - 1]) as unknown as number),
+      );
       if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1])
         d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
     }
@@ -17,12 +24,16 @@ export const lev = (a, b) => {
 };
 // How far along `text` somebody is who has typed `v`, with how many mistakes. One letter too many is one mistake, and what
 // follows still counts as right. `marks` says for every letter up to there if it is right, `extra` where one was put in.
-export const follow = (v, text) => {
+export const follow = (v: string, text: string) => {
   const d = Array.from({ length: v.length + 1 }, (_, i) => [i]);
   for (let j = 0; j <= text.length; j++) d[0][j] = j;
   for (let i = 1; i <= v.length; i++)
     for (let j = 1; j <= text.length; j++) {
-      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (v[i - 1] !== text[j - 1]));
+      d[i][j] = Math.min(
+        d[i - 1][j] + 1,
+        d[i][j - 1] + 1,
+        d[i - 1][j - 1] + ((v[i - 1] !== text[j - 1]) as unknown as number),
+      );
       if (i > 1 && j > 1 && v[i - 1] === text[j - 2] && v[i - 2] === text[j - 1])
         d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
     }
@@ -30,8 +41,8 @@ export const follow = (v, text) => {
   let at = 0;
   for (let j = 1; j <= text.length; j++)
     if (row[j] < row[at] || (row[j] === row[at] && Math.abs(j - v.length) < Math.abs(at - v.length))) at = j;
-  const marks = Array(at).fill(false),
-    extra = new Set();
+  const marks: boolean[] = Array(at).fill(false),
+    extra = new Set<number>();
   for (let i = v.length, j = at; i || j;) {
     if (i && j && v[i - 1] === text[j - 1] && d[i][j] === d[i - 1][j - 1]) ((marks[--j] = true), i--);
     else if (i > 1 && j > 1 && v[i - 1] === text[j - 2] && v[i - 2] === text[j - 1] && d[i][j] === d[i - 2][j - 2] + 1)
@@ -43,7 +54,7 @@ export const follow = (v, text) => {
   return { at, wrong: row[at], marks, extra };
 };
 // `both` also gives the length when only the first letter is new.
-export const start = (t, tried = [], both = false) => {
+export const start = (t: string, tried: string[] = [], both = false) => {
   const n = norm(t),
     // With its Polish letters, if there are any
     w = plain(t.toLowerCase()) === n ? t.toLowerCase() : n,
@@ -68,13 +79,13 @@ export const start = (t, tried = [], both = false) => {
 // In Polish only the stem of the last word has to be the same: kot, koty and kotów.
 const END =
   /(?<=...)(iego|ego|iej|ej|ami|iami|ach|iach|owie|owi|iom|om|iem|em|iow|ow|ych|ich|ym|im|ie|ia|iu|io|y|i|a|e|o|u)$/;
-const one = (n) =>
+const one = (n: string) =>
   inPolish()
     ? n.replace(END, '')
     : n.length < 4
       ? n
       : n.replace(/ies$/, 'y').replace(/(?<=[sxz]|ch|sh)es$|(?<!s)s$/, '');
-export function fix(g, list) {
+export function fix(g: string, list: string[][]): Found {
   const n = norm(g);
   if (!n) return null;
   for (const e of list) if (e.some((x) => norm(x) === n)) return { e, typo: false };
@@ -86,7 +97,7 @@ export function fix(g, list) {
         .split(/\s+/)
         .every((w) => W.has(norm(w))),
     max = real ? (n.length >= 5 ? 1 : 0) : n.length >= 10 ? 3 : n.length >= 6 ? 2 : n.length >= 4 ? 1 : 0;
-  let best = null,
+  let best: string[] | null = null,
     d = max + 1;
   for (const e of list)
     for (const x of e) {
@@ -119,7 +130,7 @@ const OTHER = new Set(
     .split(',')
     .map(norm),
 );
-const cut = (w, front, back) => {
+const cut = (w: string[], front: boolean, back: boolean) => {
   let a = 0,
     b = w.length;
   while (front && b - a > 1 && FRONT.test(w[a])) a++;
@@ -129,9 +140,9 @@ const cut = (w, front, back) => {
 // In Polish the thing comes first and what it is like comes after it: "ser żółty" is cheese. Titles still stand in front.
 const TITLES =
   /^(pan|pani|król|królowa|cesarz|książę|księżna|święty|święta|św|bóg|bogini|papież|dr|mój|moja|moje|polski|polska|polskie)$/i;
-const simplerPl = (g, list) => {
+const simplerPl = (g: string, list: string[][]) => {
   let w = g.trim().split(/\s+/);
-  const exact = (x) => {
+  const exact = (x: string) => {
     const f = x && fix(x, list);
     return f && !f.typo ? f : null;
   };
@@ -143,19 +154,19 @@ const simplerPl = (g, list) => {
   // "żółty ser"
   return w.length === 2 ? exact(w[1]) : null;
 };
-export function simpler(g, list, prompt) {
+export function simpler(g: string, list: string[][], prompt: string) {
   if (inPolish()) return simplerPl(g, list);
   const words = g.trim().split(/[\s-]+/),
-    exact = (x) => {
+    exact = (x: string) => {
       const f = x !== g && fix(x, list);
       return f && !f.typo ? f : null;
     },
-    kind = (x) => {
+    kind = (x: string): Found => {
       const k = kinds(x);
       for (const n of k) for (const e of list) if (e.some((y) => norm(y) === n)) return { e, typo: false };
       return null;
     };
-  const front = (w) => [cut(w, true, false), cut(w, false, true), cut(w, true, true)];
+  const front = (w: string[]) => [cut(w, true, false), cut(w, false, true), cut(w, true, true)];
   // Titles and the kind of thing it is: "oak tree", "King Arthur", "House Stark", "Republic of Italy"
   for (const x of [...front(words), g.replace(/^.*\b(republic|kingdom) of (the )?/i, '')]) {
     const f = exact(x);
@@ -170,7 +181,7 @@ export function simpler(g, list, prompt) {
   // "ham with cheese", "shrimp from Japan", "iPhone 15"
   const stop = words.findIndex((x, i) => i && /^(with|from|in|on|for|and|or|by|made|\d+)$/i.test(x)),
     w = stop > 0 ? words.slice(0, stop) : words,
-    tails = [];
+    tails: string[] = [];
   for (let i = 0; i < w.length; i++) {
     const tail = w.slice(i).join(' ');
     // These are never their last word, but the list may know them.
@@ -188,7 +199,7 @@ export function simpler(g, list, prompt) {
   }
   return null;
 }
-export const names = () =>
+export const names: { (): string[][]; l?: string[][] } = () =>
   (names.l =
     names.l ||
     [...P.emoji, ...P.clues, ...P.pixel]
@@ -198,7 +209,7 @@ export const names = () =>
         P.flags.map((f) => f.n),
       ));
 // "Golden key" for a key, "Harry Potter and the Goblet of Fire" for Harry Potter: the answer is in there, with little around it.
-const within = (g, right) => {
+const within = (g: string, right: string[]) => {
   const w = g.trim().split(/[\s-]+/);
   if (w.length < 2 || w.some((_, i) => OTHER.has(norm(w.slice(i).join(' '))))) return false;
   return right.some((x) => {
@@ -209,7 +220,7 @@ const within = (g, right) => {
     return false;
   });
 };
-export const read = (g, right, list, loose = true) => {
+export const read = (g: string, right: string[], list: string[][], loose = true): Reading => {
   const a = fix(g, [right]);
   if (a && !a.typo) return { ok: true };
   const b = fix(g, list);
@@ -218,10 +229,10 @@ export const read = (g, right, list, loose = true) => {
   if (loose && !b && within(g, right)) return { ok: true };
   return b ? { name: b.e[0], typo: b.e[0] } : {};
 };
-export const was = (g, r) => (r.typo ? tr`Read “${g}” as ${r.typo}. ` : '');
+export const was = (g: string, r: Reading) => (r.typo ? tr`Read “${g}” as ${r.typo}. ` : '');
 // A command as it counts: without sudo, with the letters after a dash in any order. Phones like to start with a capital,
 // so the first letter can be either, and so can all of Ctrl+C.
-export const cmd = (s) =>
+export const cmd = (s: string) =>
   s
     .trim()
     .replace(/^sudo\s+/i, '')

@@ -1,4 +1,4 @@
-// Cloudflare's part of the online store (store/worker.js), so that the tests can run it right here.
+// Cloudflare's part of the online store (store/worker.ts), so that the tests can run it right here.
 import { Gift, Shelf } from '../store/worker.ts';
 const copy = (x) => (x === undefined ? x : structuredClone(x));
 class Storage {

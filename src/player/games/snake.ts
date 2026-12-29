@@ -1,3 +1,5 @@
+import type { XY } from '../../shared/types.ts';
+import type { Ui } from '../play.ts';
 import { art } from '../../shared/art.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, rnd } from '../../shared/dom.ts';
@@ -9,12 +11,12 @@ const N = 13,
   GOAL = 12,
   FOOD = ['Apple', 'Strawberry', 'Cherries', 'Grapes', 'Orange'];
 
-export default function snake(u) {
-  const speed = { easy: 210, hard: 120 }[u.level] || 160;
-  let body,
-    dir,
-    turns,
-    food,
+export default function snake(u: Ui) {
+  const speed = ({ easy: 210, hard: 120 } as Record<string, number>)[u.level] || 160;
+  let body: number[],
+    dir: XY,
+    turns: XY[],
+    food: [number, string],
     ate = 0,
     lives = 3,
     moving = false;
@@ -95,7 +97,7 @@ export default function snake(u) {
     paint();
     later(tick, speed);
   };
-  const steer = (x, y) => {
+  const steer = (x: number, y: number) => {
     if (u.over() || !body) return;
     // Two turns wait at most. A third one takes the place of the second, so the snake follows the latest swipe.
     if (turns.length > 1) turns.pop();
@@ -119,7 +121,7 @@ export default function snake(u) {
   });
   const hold = swipes(u.body, steer, { turns: true });
   u.body.append(info, pen, dpad(steer));
-  document.activeElement?.blur();
+  (document.activeElement as HTMLElement | null)?.blur();
   u.say(tr('Use the arrows, or swipe, to start.'));
   reset();
 }

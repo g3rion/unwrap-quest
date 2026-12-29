@@ -81,7 +81,7 @@ export const fresh = () => ({
   online: 0, // until when it is there
   mercy: true,
   tell: false, // the giver sees when the gift was opened, and can get an answer
-  door: '', // who can open it: anybody, or who knows the `password`, the answer (`ask`) or the `pin`, see door.js
+  door: '', // who can open it: anybody, or who knows the `password`, the answer (`ask`) or the `pin`, see door.ts
   password: '',
   question: '',
   answer: '',
@@ -105,7 +105,7 @@ export const fresh = () => ({
   off: [],
   had: Object.keys(GAMES), // the games there were when this gift was opened last
   packs: {},
-  more: {}, // own questions, see own.js
+  more: {}, // own questions, see own.ts
   only: [],
   ask: '', // the language of the questions, or none for the same as the page
   songs: [],
@@ -114,8 +114,8 @@ export const fresh = () => ({
   photos: [], // for the jigsaw
   tint: '', // a colour and a picture of the giver's own
   back: '',
-  text: 0, // the size of the text, see size.js
-  people: [], // the same gift for many, see people.js
+  text: 0, // the size of the text, see size.ts
+  people: [], // the same gift for many, see people.ts
   peopleFor: '', // the reward that is different for each
   sent: {}, // until when the gift of each of them is online
   view: 'map', // the games lie on a map, or in tiles
@@ -167,7 +167,7 @@ export function restored(d) {
   st.had = all;
   return st;
 }
-// What stops the gift from being sent. `at` names the field (see checks.js) and `text` says it in plain words. `note` is
+// What stops the gift from being sent. `at` names the field (see checks.ts) and `text` says it in plain words. `note` is
 // shorter, for the field itself. `soon` is a hint for whoever is typing there right now, and `now` marks what is
 // wrong at once, not only when somebody has left the field empty.
 export const PASSWORD = 6,
@@ -266,7 +266,7 @@ export function basics(st) {
     add('word', tr('The way-out word needs at least four letters.'), { soon: short(word, WAY_OUT) });
   return e;
 }
-// The word that locks the gift, and the question that the online store asks for it (see guard.js).
+// The word that locks the gift, and the question that the online store asks for it (see guard.ts).
 export const wordOf = (st) =>
   ({ password: () => st.password.trim(), ask: () => same(st.answer), pin: () => st.pin })[st.door]?.() || '';
 export const guardOf = (st) =>

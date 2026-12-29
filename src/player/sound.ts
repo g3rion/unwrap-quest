@@ -1,12 +1,18 @@
 import { S } from './state.ts';
 // Short sounds made on the spot, for the games that live from them. Everything is a few waves or a bit of noise.
-let ctx, hiss;
+let ctx: AudioContext, hiss: AudioBuffer;
 const wake = () => {
   ctx = ctx || new AudioContext();
   if (ctx.state !== 'running') ctx.resume().catch(() => {});
   return ctx;
 };
-const tone = (at, len, from, { to = from, type = 'sine', loud = 0.12, soft = 0.005 } = {}) => {
+type Tone = { to?: number; type?: OscillatorType; loud?: number; soft?: number };
+const tone = (
+  at: number,
+  len: number,
+  from: number,
+  { to = from, type = 'sine', loud = 0.12, soft = 0.005 }: Tone = {},
+) => {
   const o = ctx.createOscillator(),
     g = ctx.createGain();
   o.type = type;
@@ -19,7 +25,7 @@ const tone = (at, len, from, { to = from, type = 'sine', loud = 0.12, soft = 0.0
   o.start(at);
   o.stop(at + len + 0.02);
 };
-const noise = (at, len, pitch, loud = 0.1, type = 'bandpass') => {
+const noise = (at: number, len: number, pitch: number, loud = 0.1, type: BiquadFilterType = 'bandpass') => {
   if (!hiss) {
     hiss = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
     const d = hiss.getChannelData(0);
@@ -36,9 +42,9 @@ const noise = (at, len, pitch, loud = 0.1, type = 'bandpass') => {
   s.connect(f).connect(g).connect(ctx.destination);
   s.start(at, 0, len);
 };
-const bell = (t, f, loud = 0.09, len = 1.1) =>
+const bell = (t: number, f: number, loud = 0.09, len = 1.1) =>
   [1, 2.76, 5.4].forEach((k, i) => tone(t, len / (i + 1), f * k, { loud: loud / (i + 1) ** 1.6 }));
-const SOUNDS = {
+const SOUNDS: Record<string, (t: number) => unknown> = {
   // For the rhythm
   kick: (t) => tone(t, 0.2, 130, { to: 45, loud: 0.3 }),
   hat: (t) => noise(t, 0.05, 8000, 0.05, 'highpass'),
@@ -63,7 +69,7 @@ const SOUNDS = {
   clock: (t) => [0, 0.3, 0.6].forEach((d, i) => noise(t + d, 0.04, i % 2 ? 1700 : 2600, 0.5)),
   harp: (t) => [392, 494, 587, 784, 988].forEach((f, i) => tone(t + i * 0.09, 0.6, f, { type: 'triangle', loud: 0.1 })),
 };
-export const play = (name) => {
+export const play = (name: string) => {
   if (S.mute) return;
   try {
     wake();
@@ -73,7 +79,7 @@ export const play = (name) => {
   }
 };
 // One of the notes that go well together
-export const note = (i) => {
+export const note = (i: number) => {
   if (S.mute) return;
   try {
     wake();

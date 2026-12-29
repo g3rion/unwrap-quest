@@ -1,16 +1,17 @@
+import type { Box, Reward } from '../shared/types.ts';
 import { art } from '../shared/art.ts';
 import { tr } from '../shared/i18n.ts';
 import { h, btn } from '../shared/dom.ts';
 import { S, save, sync } from './state.ts';
 import { fx, move, calm, confetti, rise } from './fx.ts';
-// A few closed boxes, and only one of them opens. `r.boxes` are [{ name, text }], and a box without a name is a surprise.
+// A few closed boxes, and only one of them opens. `r.boxes!` are [{ name, text }], and a box without a name is a surprise.
 // `show` draws what was in it.
-const nameOf = (b, i) => b.name || tr`Box ${i + 1}`;
-export function choice(r, show) {
+const nameOf = (b: Box, i: number) => b.name || tr`Box ${i + 1}`;
+export function choice(r: Reward, show: (r: Reward) => Node) {
   const taken = () => S.picked?.[r.id],
     all = h('div', { className: 'trove', role: 'group', ariaLabel: tr('Choose one') }),
     under = h('div', {}),
-    lids = r.boxes.map((b, i) =>
+    lids = r.boxes!.map((b, i) =>
       h(
         'button',
         { type: 'button', className: 'closed-box', style: `--i:${i}`, onclick: () => hold(i) },
@@ -19,22 +20,22 @@ export function choice(r, show) {
       ),
     );
   // First it is only in their hands, and a second press opens it.
-  const hold = (i) => {
+  const hold = (i: number) => {
     fx('tick');
     lids.forEach((e, k) => e.setAttribute('aria-pressed', k === i));
     move(
-      lids[i].firstChild,
+      lids[i].firstChild as Element,
       [0, -9, 8, -5, 3, 0].map((d) => ({ rotate: d + 'deg' })),
       320,
     );
-    const go = btn(tr`Open: ${nameOf(r.boxes[i], i)}`, () => take(i), { className: 'main' });
+    const go = btn(tr`Open: ${nameOf(r.boxes![i], i)}`, () => take(i), { className: 'main' });
     under.replaceChildren(
       h('p', { className: 'mut small', textContent: tr('Only one opens. The others stay closed for good.') }),
       h('p', {}, go),
     );
     rise(under);
   };
-  const take = (i) => {
+  const take = (i: number) => {
     // Another tab may have chosen already.
     sync();
     const old = taken();
@@ -42,7 +43,7 @@ export function choice(r, show) {
     save();
     under.inert = all.inert = true;
     fx('win');
-    const at = taken(),
+    const at = taken()!,
       wait = calm ? 0 : 620;
     lids.forEach((e, k) => {
       if (k === at) {
@@ -69,8 +70,8 @@ export function choice(r, show) {
     }, wait);
   };
   const open = () => {
-    const at = taken(),
-      b = r.boxes[at];
+    const at = taken()!,
+      b = r.boxes![at];
     return [
       h('p', { className: 'mut small', textContent: tr`You chose: ${nameOf(b, at)}` }),
       show({
@@ -82,7 +83,7 @@ export function choice(r, show) {
       h(
         'div',
         { className: 'trove rest-of' },
-        ...r.boxes.map((x, i) =>
+        ...r.boxes!.map((x, i) =>
           i === at
             ? ''
             : h(
@@ -98,7 +99,7 @@ export function choice(r, show) {
   all.append(...lids);
   // A gift that was corrected may have fewer boxes than before.
   const box = h('div', { className: 'choice' });
-  if (r.boxes[taken()]) box.append(...open());
+  if (r.boxes![taken()!]) box.append(...open());
   else box.append(h('p', { textContent: tr('Choose one. You can open only one of them.') }), all, under);
   return box;
 }

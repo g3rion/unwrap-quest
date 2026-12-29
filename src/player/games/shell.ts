@@ -1,16 +1,17 @@
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h } from '../../shared/dom.ts';
 import { P, draw, fitting } from '../state.ts';
 import { cmd } from '../match.ts';
 
-export default function shell(u) {
+export default function shell(u: Ui) {
   const ts = draw('shell', 5, fitting('shell', 'shell', 5)),
     PAY = u.by([20, 17, 13], [20, 14], [20]);
   let i = 0,
     sum = 0,
-    tries,
-    cost;
-  const log = [],
+    tries: number,
+    cost: number;
+  const log: string[] = [],
     BIN = new Set([
       ...P.shell.flatMap((t) => t.a.map((a) => cmd(a).split(' ')[0])),
       ...P.dive.filter((p) => /linux command/i.test(p.q)).flatMap((p) => p.t.flat(2)),
@@ -65,7 +66,7 @@ export default function shell(u) {
         u.hint(
           4,
           () => {
-            const T = (x) => cmd(x).split(' ');
+            const T = (x: string) => cmd(x).split(' ');
             let k = 0,
               a = t.a[0],
               last = '';

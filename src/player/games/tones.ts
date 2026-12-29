@@ -1,3 +1,4 @@
+import type { Ui, Probe } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, btn, shuffle } from '../../shared/dom.ts';
 import { S, save } from '../state.ts';
@@ -20,8 +21,8 @@ const SIGNS = {
   harp: '⟋⋮',
 };
 // Pairs by ear: the cards look all the same.
-export default function tones(u) {
-  const n = { easy: 4, hard: 8 }[u.level] || 6,
+export default function tones(u: Ui) {
+  const n = ({ easy: 4, hard: 8 } as Record<string, number>)[u.level] || 6,
     deck = shuffle(
       shuffle(ALL)
         .slice(0, n)
@@ -29,7 +30,7 @@ export default function tones(u) {
     ),
     // About what a good memory needs
     free = Math.round(n * 1.8);
-  let up = [],
+  let up: number[] = [],
     turns = 0,
     found = 0,
     see = false,
@@ -38,14 +39,14 @@ export default function tones(u) {
   const info = h('p', { className: 'mut', textContent: tr('Tap two cards that sound the same.') }),
     cards = deck.map((x, i) => {
       const b = h('button', { type: 'button', ariaLabel: tr`Card ${i + 1}`, onclick: () => tap(i) }, h('i'), h('span'));
-      b.tone = x;
+      (b as Probe).tone = x;
       return b;
     });
-  const show = (i, on) => {
+  const show = (i: number, on: boolean) => {
     cards[i].classList.toggle('up', on);
-    cards[i].lastChild.textContent = on && see ? SIGNS[deck[i]] : '';
+    (cards[i].lastChild as HTMLElement).textContent = on && see ? SIGNS[deck[i] as keyof typeof SIGNS] : '';
   };
-  const tap = (i) => {
+  const tap = (i: number) => {
     if (u.over() || busy || up.includes(i)) return;
     loud.hidden = !S.mute;
     play(deck[i]);

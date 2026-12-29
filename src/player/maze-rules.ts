@@ -1,13 +1,13 @@
 import { rnd, shuffle } from '../shared/dom.ts';
 // Halls in a dark house. The board has walls as squares of their own, so `size` is odd. A few walls are taken out, so that
 // there is more than one way round.
-export function maze(size) {
-  const open = Array(size * size).fill(false),
-    at = (x, y) => y * size + x,
+export function maze(size: number) {
+  const open: boolean[] = Array(size * size).fill(false),
+    at = (x: number, y: number) => y * size + x,
     todo = [[1, 1]];
   open[at(1, 1)] = true;
   while (todo.length) {
-    const [x, y] = todo.at(-1),
+    const [x, y] = todo.at(-1)!,
       way = shuffle([
         [2, 0],
         [-2, 0],
@@ -31,12 +31,12 @@ export function maze(size) {
   return { open, size, start: at(1, 1), end, best: far[end] };
 }
 // How many steps away every square is, -1 for walls
-export function steps(open, size, from) {
-  const d = Array(open.length).fill(-1),
+export function steps(open: boolean[], size: number, from: number) {
+  const d: number[] = Array(open.length).fill(-1),
     q = [from];
   d[from] = 0;
   while (q.length) {
-    const i = q.shift();
+    const i = q.shift()!;
     for (const k of [i - 1, i + 1, i - size, i + size])
       if (open[k] && d[k] < 0) {
         d[k] = d[i] + 1;

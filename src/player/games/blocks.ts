@@ -1,3 +1,5 @@
+import type { Piece } from '../blocks-rules.ts';
+import type { Ui, Probe } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, shuffle } from '../../shared/dom.ts';
 import { every, now, setKeys } from '../loop.ts';
@@ -5,11 +7,11 @@ import { fx, move } from '../fx.ts';
 import { quickBtn } from '../pad.ts';
 import { swipes } from '../swipe.ts';
 import { W, H, SHAPES, pit, squares, fits, spin, down, lay } from '../blocks-rules.ts';
-export default function blocks(u) {
-  const [GOAL, pace] = { easy: [6, 900], hard: [12, 430] }[u.level] || [9, 640];
+export default function blocks(u: Ui) {
+  const [GOAL, pace] = ({ easy: [6, 900], hard: [12, 430] } as Record<string, number[]>)[u.level] || [9, 640];
   let g = pit(),
-    bag = [],
-    piece = null,
+    bag: number[] = [],
+    piece: Piece | null = null,
     lines = 0,
     laid = 0,
     due = 0,
@@ -17,20 +19,20 @@ export default function blocks(u) {
     over = false;
   const draw = () => {
     if (!bag.length) bag = shuffle([0, 1, 2, 3, 4, 5, 6]);
-    return bag.pop();
+    return bag.pop()!;
   };
   let next = draw();
   const cells = Array.from({ length: W * H }, () => h('i')),
     pen = h('div', { className: 'blocks', role: 'img', ariaLabel: tr('Falling blocks') }, ...cells),
     small = h('div', { className: 'coming', role: 'img', ariaLabel: tr('The next shape') }),
     info = h('p', { className: 'mut' });
-  pen.look = () => ({ g, piece });
+  (pen as Probe).look = () => ({ g, piece });
   const paint = () => {
     const now_ = piece && squares(piece).map(([x, y]) => y * W + x),
       low = piece && squares(down(g, piece)).map(([x, y]) => y * W + x);
     cells.forEach((e, i) => {
       const v = g[(i / W) | 0][i % W],
-        k = v !== null ? v : now_?.includes(i) ? piece.kind : null;
+        k = v !== null ? v : now_?.includes(i) ? piece!.kind : null;
       e.className = k !== null ? 'b' + k : low?.includes(i) ? 'low' : '';
     });
     info.textContent = tr`Rows: ${lines} of ${GOAL}`;
@@ -54,7 +56,7 @@ export default function blocks(u) {
   };
   const speed = () => pace * Math.max(0.55, 1 - lines * 0.04);
   const land = () => {
-    const r = lay(g, piece);
+    const r = lay(g, piece!);
     laid++;
     piece = null;
     if (!r.full.length) {
@@ -80,7 +82,7 @@ export default function blocks(u) {
     g = r.g;
     wait = now() + 260;
   };
-  const go = (x, y) => {
+  const go = (x: number, y: number) => {
     if (!piece || over || u.over()) return false;
     const p = { ...piece, x: piece.x + x, y: piece.y + y };
     if (!fits(g, p)) return false;
@@ -102,9 +104,9 @@ export default function blocks(u) {
     move(pen, [{ translate: '0 0' }, { translate: '0 4px' }, { translate: '0 0' }], 120);
     land();
   };
-  pen.turn = turn;
-  pen.fall = fall;
-  pen.go = go;
+  (pen as Probe).turn = turn;
+  (pen as Probe).fall = fall;
+  (pen as Probe).go = go;
   setKeys((e) => {
     const f = {
       ArrowLeft: () => go(-1, 0),
@@ -127,7 +129,7 @@ export default function blocks(u) {
     { turns: true },
   );
   pen.onclick = turn;
-  document.activeElement?.blur();
+  (document.activeElement as HTMLElement | null)?.blur();
   u.body.append(
     h('div', { className: 'over-pit' }, info, small),
     pen,

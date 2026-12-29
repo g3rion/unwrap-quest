@@ -1,3 +1,4 @@
+import type { GameId, Level } from '../shared/types.ts';
 import { art } from '../shared/art.ts';
 import { tr } from '../shared/i18n.ts';
 import { h, btn } from '../shared/dom.ts';
@@ -11,12 +12,38 @@ import { report } from '../shared/report.ts';
 import { enter, back } from '../shared/nav.ts';
 import { fx, move, calm, count, confetti, soundBtn, deal, cheer, rise } from './fx.ts';
 import { RUN } from './games/index.ts';
-// The level changes how long the timers run, and in every game something of its own: see by() in state.js.
+// The level changes how long the timers run, and in every game something of its own: see by() in state.ts.
 const LEVEL = { easy: { time: 1.5 }, normal: { time: 1 }, hard: { time: 0.75 } };
-const app = document.getElementById('app');
+const app = document.getElementById('app')!;
+// A board with what the robots in test/arcade.js read from it and press on it
+export type Probe = HTMLElement & Record<string, any>;
+// What a game gets to work with
+export type Ui = {
+  body: HTMLElement;
+  level: Level;
+  by: <T>(easy: T, normal: T, hard?: T) => T;
+  end: (score: number, text?: string, delay?: number) => void;
+  over: () => boolean;
+  say: (t: string, c?: string) => void;
+  set: (v: number, word?: string, quiet?: boolean) => void;
+  rounds: (n: number) => void;
+  pip: (c: string) => void;
+  add: (v: number, max: number) => void;
+  turn: () => void;
+  slide: () => void;
+  timer: (sec: number, done: () => void) => void;
+  about: (text?: string, after?: number) => void;
+  slip: () => void;
+  hint: (cost: number | string, text: Hint | (() => Hint), pay?: () => void) => HTMLElement;
+  tried: () => string[];
+  ask: (label: string, f: (g: string) => void, list?: string[]) => HTMLElement;
+  stop?: () => void;
+  raw?: number;
+};
+type Hint = string | { free: string };
 
 // Stopping early keeps the points already collected. Games that count down from 100 pay only when finished.
-export function play(id, board) {
+export function play(id: GameId, board: () => void) {
   leave();
   const k = id;
   // Back in the middle of a game keeps what a collecting game has earned, like Give up does.
@@ -29,8 +56,8 @@ export function play(id, board) {
   });
   let over = false,
     again = false,
-    results = null,
-    tried = [];
+    results: (() => void) | null = null,
+    tried: string[] = [];
   const [n] = face(id, D),
     body = h('div'),
     msg = h('p', { className: 'msg' }),
@@ -86,7 +113,7 @@ export function play(id, board) {
     RUN[id](ui);
     if (!dealt) deal(body);
   };
-  const explain = (first) => {
+  const explain = (first: boolean) => {
     if (over) return;
     if (!first) pause(true);
     const b = btn(first ? tr('Let’s go') : tr('Back to the game'), shut, { className: 'main' });
@@ -126,16 +153,16 @@ export function play(id, board) {
     msg,
   );
   // Whatever breaks inside a game ends only this round, and it costs nothing: earned points stay, no waiting, no try used.
-  const trouble = (e) => {
-    const x = e.error || e.reason;
+  const trouble = (e: ErrorEvent | PromiseRejectionEvent) => {
+    const x = (e as ErrorEvent).error || (e as PromiseRejectionEvent).reason;
     // Not a program error, or one of an extension of the browser
-    if (!(x instanceof Error) || x instanceof DOMException || /-extension:\/\//.test(x.stack)) return;
+    if (!(x instanceof Error) || x instanceof DOMException || /-extension:\/\//.test(x.stack!)) return;
     // The round was finished already, so only the way to its result is broken.
     if (over) return results?.();
     over = true;
     if (kind === 'Score ' && pts > (S.best[k] || 0)) S.best[k] = Math.min(100, pts);
     S.wait[id] = 0;
-    if (begun) S.plays[k] = Math.max(0, S.plays[k] - 1);
+    if (begun) S.plays[k] = Math.max(0, S.plays[k]! - 1);
     save();
     leave();
     const b = btn(
@@ -168,11 +195,11 @@ export function play(id, board) {
     scrollTo(0, 0);
     b.focus({ preventScroll: true });
   };
-  for (const kind of ['error', 'unhandledrejection']) {
+  for (const kind of ['error', 'unhandledrejection'] as const) {
     addEventListener(kind, trouble);
     cleanup.push(() => removeEventListener(kind, trouble));
   }
-  const end = (score, text, delay = 0) => {
+  const end = (score: number, text?: string, delay = 0) => {
     if (over) return;
     over = true;
     setKeys(null);
@@ -187,7 +214,7 @@ export function play(id, board) {
       results = null;
       leave();
       const pts = total(),
-        need = next() ? needs(next()) : 0;
+        need = next() ? needs(next()!) : 0;
       const b = btn(tr('Back to the games'), () => back(), { className: 'main' });
       let big;
       // One star for any points, two from half of them, three where the confetti starts.
@@ -201,7 +228,7 @@ export function play(id, board) {
         );
       // On the way to the next reward: the bar starts where it was and grows by what this try has added.
       const bar = h('div', { className: 'bar' }, h('div')),
-        fill = (p) => (bar.firstChild.style.transform = `scaleX(${Math.min(1, p / need)})`),
+        fill = (p: number) => ((bar.firstChild as HTMLElement).style.transform = `scaleX(${Math.min(1, p / need)})`),
         goal =
           next() &&
           h(
@@ -210,7 +237,7 @@ export function play(id, board) {
             h(
               'div',
               { className: 'row' },
-              h('b', { textContent: next().name }),
+              h('b', { textContent: next()!.name }),
               pts > was_ ? h('span', { className: 'gain', textContent: '+' + (pts - was_) }) : '',
             ),
             bar,
@@ -287,19 +314,19 @@ export function play(id, board) {
         const p = h('p', { style: 'margin:14px 0 0' }, b);
         card.append(p);
         rise(p);
-        card.querySelector('.top button:last-child').hidden = ask.hidden = true;
+        card.querySelector<HTMLElement>('.top button:last-child')!.hidden = ask.hidden = true;
         b.scrollIntoView({ block: 'nearest' });
         later(() => b.focus(), 400);
       },
       calm ? 0 : delay,
     );
   };
-  const pop = (t, c) => {
+  const pop = (t: string, c: string) => {
     const e = h('span', { className: 'pop ' + c, textContent: t });
     live.append(e);
     setTimeout(() => e.remove(), 900);
   };
-  const ui = {
+  const ui: Ui = {
     body,
     level: levelOf(id),
     by: (...a) => by(id, ...a),
@@ -364,7 +391,7 @@ export function play(id, board) {
       ui.stop && ui.stop();
       tm.hidden = false;
       const t0 = now(),
-        f = tm.firstChild;
+        f = tm.firstChild as HTMLElement;
       tm.classList.remove('low');
       f.style.transform = '';
       const stop = every(() => {
@@ -405,7 +432,8 @@ export function play(id, board) {
         fx('hint');
         tip.hidden = false;
         rise(tip);
-        if (t.free) tip.replaceChildren(art('Light bulb'), ' ' + tr`${t.free} No charge.`);
+        if ((t as { free: string }).free)
+          tip.replaceChildren(art('Light bulb'), ' ' + tr`${(t as { free: string }).free} No charge.`);
         else {
           b.disabled = true;
           if (lucky()) {
@@ -425,7 +453,7 @@ export function play(id, board) {
     },
     ask(label, f0, list) {
       tried = [];
-      const f = (g) => {
+      const f = (g: string) => {
         tried.push(g);
         f0(g);
       };

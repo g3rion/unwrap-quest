@@ -1,17 +1,18 @@
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, btn, rnd } from '../../shared/dom.ts';
 import { P, draw } from '../state.ts';
 import { move, fx } from '../fx.ts';
 import { later } from '../loop.ts';
 
-export default function year(u) {
+export default function year(u: Ui) {
   const all = draw('year', 5, P.year),
     now = new Date().getFullYear(),
     // The part of the line one may be off before the points run out
     ROOM = u.by(3.5, 5, 9);
   let i = 0,
     sum = 0;
-  const log = [];
+  const log: string[] = [];
   u.rounds(all.length);
   const next = () => {
     if (i >= all.length) return u.end(sum, log.join('\n'));
@@ -29,13 +30,13 @@ export default function year(u) {
       range = h('input', { type: 'range', min: from, max: to, step: 1, ariaLabel: tr('Year') }),
       dot = h('i', { hidden: true }),
       band = h('b', { hidden: true }),
-      put = (v) => {
-        range.value = Math.max(lo, Math.min(hi, v));
+      put = (v: number) => {
+        range.value = Math.max(lo, Math.min(hi, v)) as unknown as string;
         big.textContent = range.value;
         touched = true;
         ok.disabled = false;
       },
-      step = (d) =>
+      step = (d: number) =>
         btn((d > 0 ? '+' : '−') + Math.abs(d), () => (put(+range.value + d), fx('tick')), {
           ariaLabel: tr`${d} years`,
         });
@@ -43,15 +44,15 @@ export default function year(u) {
     const go = () => {
       if (done || u.over()) return;
       done = true;
-      u.stop();
+      u.stop!();
       const full = 100 / all.length,
-        off = Math.abs(range.value - y),
+        off = Math.abs((range.value as unknown as number) - y),
         // Twenty-five years off is nothing in the 20th century, and further back it takes more to be that wrong.
         v = touched ? Math.max(0, full * (1 - off / (wide / ROOM)) - cost) : 0;
       sum += v;
       u.add(v, full);
       dot.style.left = ((y - from) / wide) * 100 + '%';
-      dot.textContent = y;
+      dot.textContent = y as unknown as string;
       dot.hidden = false;
       move(
         dot,
@@ -75,7 +76,7 @@ export default function year(u) {
     };
     const ok = btn(tr('That’s the year'), go, { className: 'main', disabled: true });
     range.onkeydown = (e) => e.key === 'Enter' && touched && go();
-    range.value = Math.round(from + wide / 2);
+    range.value = Math.round(from + wide / 2) as unknown as string;
     big.textContent = '?';
     u.say('');
     u.turn();

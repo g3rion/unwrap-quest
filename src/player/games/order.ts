@@ -1,9 +1,10 @@
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, btn, shuffle } from '../../shared/dom.ts';
 import { P, draw } from '../state.ts';
 import { move, fx } from '../fx.ts';
 
-export default function order(u) {
+export default function order(u: Ui) {
   // How many things there are, and what a check is worth, the last one first
   const MANY = u.by(5, 6, 8),
     PAY = u.by([40, 60, 85, 100], [40, 70, 100], [60, 100]),
@@ -18,7 +19,7 @@ export default function order(u) {
   const right = [...it].sort((a, b) => a.v - b.v);
   let cur = it,
     left = PAY.length,
-    ok = [],
+    ok: boolean[] = [],
     cost = 0;
   const hb = u.hint(
     10,
@@ -36,7 +37,7 @@ export default function order(u) {
   if (cur.every((e, i) => e === right[i])) cur.reverse();
   const list = () => right.map((e) => `${e.v}: ${e.n}`).join('\n');
   const show = () => {
-    const mv = (i, d) => {
+    const mv = (i: number, d: number) => {
       const b = btn(
         d < 0 ? '↑' : '↓',
         () => {
@@ -54,7 +55,7 @@ export default function order(u) {
             easing: 'ease-out',
           });
           const x = u.body.querySelectorAll('.sort div')[i + d].querySelectorAll('button')[d < 0 ? 0 : 1];
-          (x.disabled ? x.parentNode.querySelector('button:not(:disabled)') : x).focus();
+          (x.disabled ? (x.parentNode as HTMLElement).querySelector<HTMLElement>('button:not(:disabled)') : x)!.focus();
         },
         { disabled: !cur[i + d] },
       );

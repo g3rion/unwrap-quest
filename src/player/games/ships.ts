@@ -1,11 +1,16 @@
+import type { Level } from '../../shared/types.ts';
+import type { Ui, Probe } from '../play.ts';
 import { art } from '../../shared/art.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h } from '../../shared/dom.ts';
 import { later } from '../loop.ts';
 import { fx, move } from '../fx.ts';
 import { fleet, ring } from '../ships-rules.ts';
-const SEA = { easy: [7, [3, 3, 2], 14], hard: [9, [4, 3, 2, 2, 2], 20] };
-export default function ships(u) {
+const SEA: Partial<Record<Level, [number, number[], number]>> = {
+  easy: [7, [3, 3, 2], 14],
+  hard: [9, [4, 3, 2, 2, 2], 20],
+};
+export default function ships(u: Ui) {
   // The size of the sea, the ships, and how many misses cost nothing
   const [n, lengths, free] = SEA[u.level] || [8, [4, 3, 2, 2], 18],
     all = fleet(n, lengths),
@@ -25,7 +30,7 @@ export default function ships(u) {
     ),
     sea = h('div', { className: 'ships' }, ...cells);
   sea.style.setProperty('--n', n);
-  sea.fleet = all;
+  (sea as Probe).fleet = all;
   const paint = () => {
     list.replaceChildren(
       ...lengths.map((len, k) =>
@@ -36,12 +41,12 @@ export default function ships(u) {
     list.setAttribute('aria-label', tr`Ships still afloat: ${afloat}`);
     info.textContent = tr`Misses: ${misses}, ${free} are free.`;
   };
-  const mark = (i, cls, text) => {
+  const mark = (i: number, cls: string, text: string) => {
     cells[i].className = cls;
     cells[i].disabled = true;
     cells[i].setAttribute('aria-label', `${tr`Row ${((i / n) | 0) + 1}, place ${(i % n) + 1}`}: ${text}`);
   };
-  const shoot = (i) => {
+  const shoot = (i: number) => {
     if (u.over() || cells[i].disabled) return;
     const k = all.findIndex((s) => s.includes(i));
     if (k < 0) {

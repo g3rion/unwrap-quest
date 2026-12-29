@@ -2,7 +2,7 @@ import { tr } from '../shared/i18n.ts';
 import { h, btn } from '../shared/dom.ts';
 import { toggle } from '../shared/unfold.ts';
 // Tells the giver at the field itself what is wrong with it, while they type. A place that can be wrong is marked with
-// spot(). A mistake (see draft.js) names its place in `at`. While somebody types there is at most a yellow hint, which the
+// spot(). A mistake (see draft.ts) names its place in `at`. While somebody types there is at most a yellow hint, which the
 // mistake brings as `soon`. Red comes once they leave the field or the step, and everywhere after a try to send.
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 export const spot = (key, e) => {

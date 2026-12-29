@@ -1,21 +1,23 @@
 // Lays words into a small crossword. Every word crosses another one, and no two lie side by side.
 // Gives { w, h, words: [{ i, x, y, down, no }] } with `i` as the place in the list, or null without any words.
-export function crossing(list, want, size, random = Math.random) {
-  const mix = (a) =>
+type Laid = { i: number; x: number; y: number; down: boolean; no?: number };
+export type Crossing = { score: number; w: number; h: number; words: Laid[] };
+export function crossing(list: string[], want: number, size: number, random = Math.random) {
+  const mix = (a: number[]) =>
     a
       .map((x) => [random(), x])
       .sort((p, q) => p[0] - q[0])
       .map((x) => x[1]);
-  let best = null;
+  let best: Crossing | null = null;
   for (let go = 0; go < 60; go++) {
-    const grid = new Map(),
-      at = (x, y) => grid.get(y * 100 + x),
-      put = [];
+    const grid = new Map<number, string>(),
+      at = (x: number, y: number) => grid.get(y * 100 + x),
+      put: Laid[] = [];
     let x0 = 50,
       x1 = 50,
       y0 = 50,
       y1 = 50;
-    const place = (i, x, y, down) => {
+    const place = (i: number, x: number, y: number, down: boolean) => {
       [...list[i]].forEach((c, k) => grid.set((y + (down ? k : 0)) * 100 + x + (down ? 0 : k), c));
       const n = list[i].length - 1;
       [x0, y0] = [Math.min(x0, x), Math.min(y0, y)];
@@ -23,7 +25,7 @@ export function crossing(list, want, size, random = Math.random) {
       put.push({ i, x, y, down });
     };
     // How many letters it shares, or 0 if it can't lie there
-    const fits = (w, x, y, down) => {
+    const fits = (w: string, x: number, y: number, down: boolean) => {
       const n = w.length - 1,
         [dx, dy] = down ? [0, 1] : [1, 0];
       if (Math.max(x1, x + dx * n) - Math.min(x0, x) >= size) return 0;
@@ -46,7 +48,7 @@ export function crossing(list, want, size, random = Math.random) {
       if (put.length === want) break;
       if (put.some((p) => p.i === i || list[p.i] === list[i])) continue;
       let top = 0,
-        where;
+        where: [number, number, boolean] | undefined;
       for (const p of put)
         [...list[p.i]].forEach((c, k) =>
           [...list[i]].forEach((d, m) => {
@@ -69,6 +71,6 @@ export function crossing(list, want, size, random = Math.random) {
   // Numbers run like in every crossword: row by row, and two words from one square share a number.
   const starts = [...new Set(best.words.map((p) => p.y * 100 + p.x))].sort((a, b) => a - b);
   for (const p of best.words) p.no = starts.indexOf(p.y * 100 + p.x) + 1;
-  best.words.sort((a, b) => a.down - b.down || a.no - b.no);
+  best.words.sort((a, b) => (a.down as unknown as number) - (b.down as unknown as number) || a.no! - b.no!);
   return best;
 }

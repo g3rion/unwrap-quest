@@ -1,15 +1,17 @@
+import type { Group } from '../../shared/types.ts';
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, btn, rnd, shuffle } from '../../shared/dom.ts';
 import { S, draw, fitting } from '../state.ts';
 import { move, glide } from '../fx.ts';
 import { norm } from '../../shared/text.ts';
 
-export default function groups(u) {
+export default function groups(u: Ui) {
   // Mistakes to spare, and what each one costs
   const LIVES = u.by(6, 4, 3),
     COST = u.by(7, 12, 18),
     pool = fitting('groups', 'groups', 4);
-  let gs;
+  let gs: Group[];
   for (let k = 0; k < 50; k++) {
     const b = S.used.groups;
     gs = draw('groups', 4, pool);
@@ -19,17 +21,17 @@ export default function groups(u) {
     }
     if (new Set(gs.flatMap((g) => g.t.map(norm))).size === 16) break;
   }
-  let tiles = shuffle(gs.flatMap((g, i) => g.t.map((t) => ({ t, i })))),
-    sel = [],
+  let tiles = shuffle(gs!.flatMap((g, i) => g.t.map((t) => ({ t, i })))),
+    sel: { t: string; i: number }[] = [],
     lives = LIVES,
-    solved = [],
+    solved: number[] = [],
     cost = 0;
   const hb = u.hint(
     10,
     () => {
       const o = [0, 1, 2, 3].filter((i) => !solved.includes(i));
       if (o.length === 1) return { free: tr('Only one group is left, so the last four go together.') };
-      const c = (i) => sel.filter((x) => x.i === i).length,
+      const c = (i: number) => sel.filter((x) => x.i === i).length,
         m = Math.min(...o.map(c)),
         l = o.filter((i) => c(i) === m),
         i = l[rnd(l.length)],
@@ -43,7 +45,7 @@ export default function groups(u) {
   );
   const COL = ['#ffd27f', '#8ee0ae', '#8fd6de', '#f0a0ac'];
   const all = () => gs.map((g) => `${g.n}: ${g.t.join(', ')}`).join('\n');
-  const lose = (t) => {
+  const lose = (t: string) => {
     const m = [0, 1, 2, 3].filter((i) => !solved.includes(i)),
       v = solved.length * 20;
     m.forEach(() => u.pip('none'));

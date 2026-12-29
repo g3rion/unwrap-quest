@@ -1,3 +1,4 @@
+import type { Ui, Probe } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, shuffle } from '../../shared/dom.ts';
 import { D, draw } from '../state.ts';
@@ -5,7 +6,7 @@ import { BEHIND } from '../wait.ts';
 import { fx, move, calm } from '../fx.ts';
 import { later } from '../loop.ts';
 // The giver's photo, or one of the living places of the start page, cut into squares that change places.
-const size = async (src) => {
+const size = async (src: string) => {
   const im = new Image();
   im.src = src;
   await im.decode();
@@ -13,21 +14,21 @@ const size = async (src) => {
 };
 // Only places full of things. Two pieces of a dark sky would look the same.
 const BUSY = ['valley', 'city', 'sea'];
-async function ready(u) {
+async function ready(u: Ui) {
   const { snap } = await import('../../start/index.ts');
   // They may have left while it was loading. Then nothing is drawn, and nothing is saved.
   if (u.over()) return '';
-  const { season, of = BUSY } = BEHIND[D.theme] || {},
-    fits = of.filter((x) => BUSY.includes(x)),
-    all = (fits.length ? fits : BUSY).flatMap((scene) =>
+  const { season, of = BUSY } = (BEHIND as Record<string, { season?: string; of?: string[] }>)[D.theme] || {},
+    fits = of.filter((x: string) => BUSY.includes(x)),
+    all = (fits.length ? fits : BUSY).flatMap((scene: string) =>
       (season ? [season] : ['spring', 'summer', 'autumn', 'winter']).flatMap((season) =>
         ['day', 'dusk'].map((time) => ({ scene, season, time })),
       ),
     );
-  return snap({ w: 960, h: 720, ...draw('scenes', 1, all, 0)[0] });
+  return snap({ w: 960, h: 720, ...draw('scenes', 1, all, 0)[0] } as Parameters<typeof snap>[0]);
 }
 // About as many pieces as the level asks for, as square as the picture allows
-export const cut = (w, hh, want) => {
+export const cut = (w: number, hh: number, want: number) => {
   let best = [3, 3],
     off = Infinity;
   for (let x = 2; x <= 8; x++)
@@ -38,7 +39,7 @@ export const cut = (w, hh, want) => {
   return best;
 };
 
-export default async function jigsaw(u) {
+export default async function jigsaw(u: Ui) {
   const own = D.photos?.length
     ? draw(
         'jigsaw',
@@ -50,7 +51,7 @@ export default async function jigsaw(u) {
   const wait = h('p', { className: 'mut', textContent: tr('Cutting the picture into pieces…') });
   u.body.append(wait);
   // Lets the line show before the computer is busy drawing.
-  await new Promise((f) => later(f, 60));
+  await new Promise<void>((f) => later(f, 60));
   let src, w, hh;
   try {
     src = own || (await ready(u));
@@ -62,7 +63,7 @@ export default async function jigsaw(u) {
   }
   if (u.over()) return;
   wait.remove();
-  const [X, Y] = cut(w, hh, { easy: 12, hard: 30 }[u.level] || 20),
+  const [X, Y] = cut(w, hh, ({ easy: 12, hard: 30 } as Record<string, number>)[u.level] || 20),
     n = X * Y,
     board = h('div', { className: 'jig' });
   board.style.cssText = `--x:${X};--y:${Y};--r:${w / hh}`;
@@ -70,9 +71,9 @@ export default async function jigsaw(u) {
   let where;
   do where = shuffle(Array.from({ length: n }, (_, i) => i));
   while (where.some((p, i) => p === i));
-  let picked = null,
+  let picked: number | null = null,
     swaps = 0,
-    drag = null,
+    drag: { p: HTMLElement & { at?: number }; x: number; y: number; far: boolean } | null = null,
     helped = 0;
   const pieces = where.map((_, p) => {
     const e = h('button', { type: 'button' });
@@ -87,7 +88,7 @@ export default async function jigsaw(u) {
     where.forEach((p, i) => {
       const e = pieces[p],
         x = i % X,
-        same = (d, ok) => ok && where[i + d] === p + d;
+        same = (d: number, ok: boolean) => ok && where[i + d] === p + d;
       e.style.left = (x / X) * 100 + '%';
       e.style.top = (((i / X) | 0) / Y) * 100 + '%';
       e.classList.toggle('home', p === i);
@@ -98,10 +99,10 @@ export default async function jigsaw(u) {
       e.classList.toggle('b', same(X, i < n - X && p < n - X));
       e.ariaLabel = tr`Piece ${p + 1}, row ${((i / X) | 0) + 1}, column ${x + 1}`;
       e.setAttribute('aria-pressed', picked === i);
-      e.at = i;
+      (e as Probe).at = i;
     });
   };
-  const swap = (a, b) => {
+  const swap = (a: number, b: number) => {
     const before = home();
     [where[a], where[b]] = [where[b], where[a]];
     swaps++;
@@ -116,16 +117,16 @@ export default async function jigsaw(u) {
     move(board, [{ scale: 1 }, { scale: 1.03 }, { scale: 1 }], 500);
     u.end(worth(), tr`Done in ${swaps} moves.`, 900);
   };
-  const tap = (i) => {
+  const tap = (i: number | null) => {
     if (u.over()) return;
     if (picked === null || picked === i) {
       picked = picked === i ? null : i;
       fx('tick');
       return lay();
     }
-    swap(picked, i);
+    swap(picked, i!);
   };
-  const over = (e) => {
+  const over = (e: PointerEvent) => {
     const b = board.getBoundingClientRect(),
       x = Math.floor(((e.clientX - b.left) / b.width) * X),
       y = Math.floor(((e.clientY - b.top) / b.height) * Y);
@@ -133,7 +134,7 @@ export default async function jigsaw(u) {
   };
   // A piece can be carried, or two pieces pressed one after the other.
   board.onpointerdown = (e) => {
-    const p = e.target.closest('button');
+    const p = (e.target as Element).closest('button');
     if (!p || e.button || u.over()) return;
     drag = { p, x: e.clientX, y: e.clientY, far: false };
     p.setPointerCapture(e.pointerId);
@@ -147,23 +148,23 @@ export default async function jigsaw(u) {
     drag.p.classList.add('up');
     drag.p.style.translate = `${dx}px ${dy}px`;
   };
-  const drop = (e) => {
+  const drop = (e: PointerEvent) => {
     if (!drag) return;
     const { p, far } = drag;
     drag = null;
     p.classList.remove('up');
     p.style.translate = '';
     if (!far) return;
-    board.moved = performance.now();
+    (board as Probe).moved = performance.now();
     const to = e.type === 'pointerup' ? over(e) : null;
-    if (to !== null && to !== p.at && !u.over()) swap(p.at, to);
+    if (to !== null && to !== p.at && !u.over()) swap(p.at!, to);
   };
   board.onpointerup = drop;
   board.onpointercancel = drop;
   // After a drag the browser may still send a click.
   board.onclick = (e) => {
-    const p = e.target.closest('button');
-    if (p && !(performance.now() - board.moved < 60)) tap(p.at);
+    const p = (e.target as Element).closest('button');
+    if (p && !(performance.now() - (board as Probe).moved < 60)) tap((p as Probe).at);
   };
   board.append(...pieces);
   lay();

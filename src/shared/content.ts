@@ -10,17 +10,19 @@ import pixel from '../../data/questions/pixel.txt';
 import year from '../../data/questions/year.txt';
 // Melodies for gifts from before 0.4.1, which could have Name that tune without any songs. New gifts never use them.
 import tunes from '../../data/questions/tunes.txt';
+import type { Block, Entry, Gift, Lang, Own, Questions, Quiz } from './types.ts';
 import { FMT, parse } from './questions.ts';
 import { tr } from './i18n.ts';
+type Lists = Record<Block, string>;
 export const DEFAULTS = Object.fromEntries(
   Object.entries({ wordle, dive, groups, ranks, emoji, clues, quick, shell, pixel, year, tunes }).map(([k, v]) => [
     k,
     v.trim(),
   ]),
-);
+) as Lists;
 // The questions in another language than English. ready() has to be waited for before a gift with them is opened.
-const MORE = {};
-export async function ready(ask) {
+const MORE: Partial<Record<Lang, Lists & { typing: string }>> = {};
+export async function ready(ask?: Lang) {
   if (ask !== 'pl' || MORE.pl) return;
   const { questions, typing } = (
     await import('./polish.ts').catch(() => {
@@ -33,8 +35,8 @@ export async function ready(ask) {
     typing,
   };
 }
-export const listsIn = (ask) => MORE[ask] || DEFAULTS;
-export const TOPICS = {
+export const listsIn = (ask?: Lang): Lists & { typing?: string } => MORE[ask!] || DEFAULTS;
+export const TOPICS: Record<string, string> = {
   general: 'A bit of everything',
   world: 'Countries and flags',
   gaming: 'Video games',
@@ -59,7 +61,7 @@ export const TOPICS = {
   kids: 'For children',
 };
 // Narrower choices inside a topic. None picked means all of it.
-export const SUBS = {
+export const SUBS: Record<string, Record<string, string>> = {
   tech: { ai: 'Artificial intelligence' },
   gaming: {
     nintendo: 'Mario, Zelda and Pokémon',
@@ -107,7 +109,7 @@ export const SUBS = {
   },
 };
 // How many entries a block needs for a few different rounds. Below that, general ones fill in.
-const ENOUGH = {
+const ENOUGH: Record<Block, number> = {
   wordle: 20,
   dive: 10,
   groups: 12,
@@ -122,28 +124,34 @@ const ENOUGH = {
 };
 
 // Some of a list, taken evenly from all of it, and always the same ones.
-const spread = (list, n) =>
+const spread = <T>(list: T[], n: number) =>
   n >= list.length ? list : Array.from({ length: n }, (_, i) => list[Math.floor((i * list.length) / n)]);
 
 // The questions of a gift: the built-in ones on the chosen topics, or the giver's own text where they changed a block.
 // `easy` are the topics they know a little about: entries under a heading like [gaming+] are left out there.
 // `subs` narrows a topic down, such as { myths: ['norse'] }. When the picked parts run short, their harder entries come
 // first, then the rest of the topic, then a bit of everything.
-export function questionsFor(topics, packs = {}, easy = [], subs = {}, ask) {
-  const questions = {},
-    deep = {},
-    errors = {};
-  for (const id of Object.keys(FMT)) {
-    const r = parse(id, packs[id] ?? listsIn(ask)[id]),
-      mine = r.entries.filter((e) => topics.includes(e.topic)),
-      known = (e) => !(e.hard && easy.includes(e.topic)),
-      picked = (e) => !subs[e.topic]?.length || subs[e.topic].includes(e.sub),
+export function questionsFor(
+  topics: string[],
+  packs: Partial<Lists> = {},
+  easy: string[] = [],
+  subs: Record<string, string[]> = {},
+  ask?: Lang,
+) {
+  const questions = {} as Record<Block, Entry[]>,
+    deep = {} as Record<Block, Entry[]>,
+    errors = {} as Record<Block, string[]>;
+  for (const id of Object.keys(FMT) as Block[]) {
+    const r: { entries: Entry[]; errors: string[] } = parse(id, packs[id] ?? listsIn(ask)[id]),
+      mine = r.entries.filter((e) => topics.includes(e.topic!)),
+      known = (e: Entry) => !(e.hard && easy.includes(e.topic!)),
+      picked = (e: Entry) => !subs[e.topic!]?.length || subs[e.topic!].includes(e.sub!),
       on = mine.filter((e) => known(e) && picked(e));
     // A block without topic headings is the giver's own list, so all of it counts.
-    const own = packs[id] !== undefined && !/^\s*\[\w+(\/\w+)?\+?\]\s*$/m.test(packs[id]);
+    const own = packs[id] !== undefined && !/^\s*\[\w+(\/\w+)?\+?\]\s*$/m.test(packs[id]!);
     if (!own)
       for (const more of [
-        mine.filter((e) => picked(e) && subs[e.topic]?.length),
+        mine.filter((e) => picked(e) && subs[e.topic!]?.length),
         mine.filter((e) => known(e) && !e.sub),
         mine.filter(known),
         r.entries.filter((e) => e.topic === 'general' && !e.hard),
@@ -156,19 +164,27 @@ export function questionsFor(topics, packs = {}, easy = [], subs = {}, ask) {
     deep[id] = own ? [] : mine.filter((e) => e.hard && picked(e) && !on.includes(e));
     errors[id] = r.errors;
   }
-  return { questions, deep, errors };
+  return { questions: questions as Questions, deep: deep as Questions, errors };
 }
 
 // The giver's own questions go behind the others, because the player's browser remembers the used ones by their place.
-// draw() in state.js still takes them first.
-export const withOwn = (id, ready, { more, only }) => {
+// draw() in state.ts still takes them first.
+export const withOwn = <B extends Block>(
+  id: B,
+  ready: Questions[B],
+  { more, only }: { more?: Own; only?: string[] },
+): Questions[B] => {
   const mine = (more?.[id] || []).map((e) => ({ ...e, topic: 'general', mine: true }));
-  return mine.length && only?.includes(id) ? mine : [...ready, ...mine];
+  return (mine.length && only?.includes(id) ? mine : [...ready, ...mine]) as Questions[B];
 };
 // Everything the games need. Only the giver's changes, songs and pictures travel with a gift, which keeps links short.
-export function questionsOf(gift) {
-  const { questions: q, deep } = questionsFor(gift.topics, gift.packs, gift.easy, gift.subs, gift.ask);
-  for (const id in gift.more) if (q[id]) q[id] = withOwn(id, q[id], gift);
+export function questionsOf(gift: Gift) {
+  const { questions: q, deep } = questionsFor(gift.topics, gift.packs, gift.easy, gift.subs, gift.ask) as unknown as {
+    questions: Questions & { deep: Questions; know: Quiz[] };
+    deep: Questions;
+  };
+  for (const id in gift.more)
+    if (q[id as Block]) (q as Record<Block, Entry[]>)[id as Block] = withOwn(id as Block, q[id as Block], gift);
   q.deep = deep;
   // Only what the giver wrote. There are no ready questions about people.
   q.know = gift.more?.know || [];

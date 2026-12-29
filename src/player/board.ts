@@ -154,7 +154,7 @@ function showing(r, was, pts) {
   return e;
 }
 
-// The last reward can have three locks of its own, see final.js.
+// The last reward can have three locks of its own, see final.ts.
 const opens = (r) =>
   D.final && r === line().at(-1)
     ? challenge(

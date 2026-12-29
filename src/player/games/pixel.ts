@@ -1,3 +1,4 @@
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, btn } from '../../shared/dom.ts';
 import { sensible, draw, fitting } from '../state.ts';
@@ -5,7 +6,7 @@ import { read, was, start, names } from '../match.ts';
 import { about } from '../category.ts';
 import { move } from '../fx.ts';
 
-export default async function pixel(u) {
+export default async function pixel(u: Ui) {
   const p = draw('pixel', 1, fitting('pixel', 'pixel', 1))[0],
     RES = u.by([9, 14, 20, 30, 45, 80], [5, 8, 12, 18, 28, 60], [3, 5, 7, 10, 15, 24]),
     STEP = u.by([100, 95, 85, 75, 60, 40], [100, 90, 80, 65, 50, 30], [100, 85, 70, 50, 35, 20]);
@@ -21,14 +22,14 @@ export default async function pixel(u) {
       t = h('canvas', { width: n, height: n }),
       x = t.getContext('2d'),
       c = cv.getContext('2d');
-    x.drawImage(src, 0, 0, n, n);
-    c.imageSmoothingEnabled = false;
-    c.clearRect(0, 0, 240, 240);
-    c.drawImage(t, 0, 0, 240, 240);
+    x!.drawImage(src, 0, 0, n, n);
+    c!.imageSmoothingEnabled = false;
+    c!.clearRect(0, 0, 240, 240);
+    c!.drawImage(t, 0, 0, 240, 240);
   };
   // The whole picture comes out before the result.
-  const finish = (v) => {
-    cv.getContext('2d').drawImage(src, 0, 0);
+  const finish = (v: number) => {
+    cv.getContext('2d')!.drawImage(src, 0, 0);
     cv.classList.add('sharp');
     move(
       cv,
@@ -43,7 +44,7 @@ export default async function pixel(u) {
     else u.say('');
     u.end(v, v ? tr`Correct, it’s ${p.n[0]}.` : tr`It was: ${p.n[0]}.`, 500);
   };
-  const miss = (t) => {
+  const miss = (t: string) => {
     if (++r > 5) return finish(0);
     paint();
     u.slip();
@@ -86,15 +87,15 @@ export default async function pixel(u) {
       await im.decode();
     } catch (e) {}
     const s = Math.min(im.width, im.height);
-    sx.drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, 240, 240);
+    sx!.drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, 240, 240);
   } else {
-    sx.fillStyle = '#eaf0e8';
-    sx.fillRect(0, 0, 240, 240);
-    sx.fillStyle = '#000';
-    sx.font = '180px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
-    sx.textAlign = 'center';
-    sx.textBaseline = 'middle';
-    sx.fillText(p.e, 120, 130);
+    sx!.fillStyle = '#eaf0e8';
+    sx!.fillRect(0, 0, 240, 240);
+    sx!.fillStyle = '#000';
+    sx!.font = '180px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
+    sx!.textAlign = 'center';
+    sx!.textBaseline = 'middle';
+    sx!.fillText(p.e!, 120, 130);
   }
   paint();
 }

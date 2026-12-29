@@ -1,23 +1,24 @@
+import type { Ui, Probe } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, btn } from '../../shared/dom.ts';
 import { later } from '../loop.ts';
 import { fx, move } from '../fx.ts';
 import { SEATS, deal, free, fits } from '../peaks-rules.ts';
 const SUITS = ['♠', '♥', '♣', '♦'];
-export default function peaks(u) {
+export default function peaks(u: Ui) {
   const { cards, stock, way } = deal(),
     N = SEATS.length;
-  let gone = [],
+  let gone: number[] = [],
     s = 0,
     top = stock[0],
-    past = [],
+    past: [number[], number, number][] = [],
     streak = 0,
     cost = 0,
     undo = u.by(Infinity, Infinity, 3);
   const RANKS = [tr('A'), '2', '3', '4', '5', '6', '7', '8', '9', '10', tr('J'), tr('Q'), tr('K')],
     // The number of a card decides its suit, too.
-    name = (c) => RANKS[c % 13] + SUITS[(c / 13) | 0],
-    face = (c) => {
+    name = (c: number) => RANKS[c % 13] + SUITS[(c / 13) | 0],
+    face = (c: number) => {
       const e = h('span', { className: 'face' + (((c / 13) | 0) % 2 ? ' red' : '') });
       e.append(h('b', { textContent: RANKS[c % 13] }), h('i', { textContent: SUITS[(c / 13) | 0] + '\uFE0E' }));
       return e;
@@ -32,7 +33,7 @@ export default function peaks(u) {
     pile = h('div', { className: 'pile' }),
     more = h('button', { type: 'button', className: 'stock', onclick: () => next() }),
     info = h('p', { className: 'mut' });
-  table.way = way;
+  (table as Probe).way = way;
   const paint = () => {
     all.forEach((b, i) => {
       const open = free(gone, i);
@@ -43,7 +44,7 @@ export default function peaks(u) {
     });
     pile.replaceChildren(face(top));
     pile.setAttribute('aria-label', tr`On the pile: ${name(top)}`);
-    more.textContent = stock.length - 1 - s;
+    more.textContent = (stock.length - 1 - s) as unknown as string;
     more.disabled = s >= stock.length - 1;
     more.setAttribute('aria-label', tr`New card, ${stock.length - 1 - s} left`);
     info.textContent = tr`${N - gone.length} cards to clear.`;
@@ -56,7 +57,7 @@ export default function peaks(u) {
     if (stuck()) u.say(tr('No card fits any more. Undo a few moves, or stop here.'), '');
     end.hidden = !stuck();
   };
-  const take = (i) => {
+  const take = (i: number) => {
     if (u.over() || !free(gone, i)) return;
     if (!fits(cards[i], top)) {
       move(
@@ -75,7 +76,7 @@ export default function peaks(u) {
     after();
     fx(streak > 3 ? 'ok' : 'tick');
     move(
-      pile.firstChild,
+      pile.firstChild as Element,
       [{ transform: `translate(${from.left - to.left}px, ${from.top - to.top}px)` }, { transform: 'none' }],
       { duration: 240, easing: 'ease-out' },
     );
@@ -88,7 +89,7 @@ export default function peaks(u) {
     u.say('');
     after();
     fx('tick');
-    move(pile.firstChild, [{ transform: 'translateX(-70px) rotateY(90deg)' }, { transform: 'none' }], 220);
+    move(pile.firstChild as Element, [{ transform: 'translateX(-70px) rotateY(90deg)' }, { transform: 'none' }], 220);
   };
   const end = btn(tr('Stop here'), () => !u.over() && u.end(worth(), tr`${gone.length} of ${N} cards cleared.`), {
     className: 'main',
@@ -104,8 +105,8 @@ export default function peaks(u) {
       { className: 'row' },
       btn(undo > 9 ? tr('Undo') : tr`Undo (${undo})`, (e) => {
         if (u.over() || !past.length || !undo) return;
-        if (--undo < 9) e.currentTarget.textContent = tr`Undo (${undo})`;
-        [gone, s, top] = past.pop();
+        if (--undo < 9) (e.currentTarget as HTMLElement).textContent = tr`Undo (${undo})`;
+        [gone, s, top] = past.pop()!;
         streak = 0;
         // Taking back costs nothing, but the points of the card go with it.
         u.say('');

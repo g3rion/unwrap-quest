@@ -1,10 +1,11 @@
+import type { Ui } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h, rnd } from '../../shared/dom.ts';
 import { P, draw, inPolish } from '../state.ts';
 import { fx, move } from '../fx.ts';
 const N = 10;
 
-export default function search(u) {
+export default function search(u: Ui) {
   const words = draw(
     'search',
     6,
@@ -31,7 +32,7 @@ export default function search(u) {
             [1, 1],
           ];
   const LETTERS = inPolish() ? 'AAABCDEEFGHIIJKLŁMNOOPRSTUWYZĄĘÓŚŻ' : 'ABCDEFGHIKLMNOPRSTUWY';
-  let grid;
+  let grid: string[];
   // Longest words first. In the rare case one doesn't fit, start again.
   const lay = () => {
     grid = Array(N * N).fill('');
@@ -54,11 +55,11 @@ export default function search(u) {
       });
   };
   while (!lay());
-  grid = grid.map((c) => c || LETTERS[rnd(LETTERS.length)]);
+  grid = grid!.map((c) => c || LETTERS[rnd(LETTERS.length)]);
   const found = new Set();
-  let from = null,
-    down = null;
-  const line = (a, b) => {
+  let from: number | null = null,
+    down: number | null = null;
+  const line = (a: number, b: number) => {
     const ax = a % N,
       ay = (a / N) | 0,
       dx = (b % N) - ax,
@@ -67,8 +68,8 @@ export default function search(u) {
     if (!n || (dx && dy && Math.abs(dx) !== Math.abs(dy))) return [];
     return Array.from({ length: n + 1 }, (_, i) => (ay + Math.sign(dy) * i) * N + ax + Math.sign(dx) * i);
   };
-  const mark = (at) => cells.forEach((c, i) => c.classList.toggle('sel', at.includes(i)));
-  const pick = (a, b) => {
+  const mark = (at: number[]) => cells.forEach((c, i) => c.classList.toggle('sel', at.includes(i)));
+  const pick = (a: number, b: number) => {
     const at = line(a, b),
       s = at.map((i) => grid[i]).join(''),
       w = words.find((x) => !found.has(x) && (x === s || x === [...s].reverse().join('')));
@@ -87,7 +88,7 @@ export default function search(u) {
     if (found.size === words.length) u.end(100, tr('You found every word.'), 400);
   };
   // Drag from the first letter to the last, or click the two ends.
-  const tap = (i) => {
+  const tap = (i: number) => {
     if (u.over()) return;
     if (from === null) {
       from = i;
@@ -98,7 +99,7 @@ export default function search(u) {
     } else pick(from, i);
   };
   // Goes by the place in the grid: a letter that has just been found grows for a moment and lies over the ones beside it.
-  const over = (e) => {
+  const over = (e: PointerEvent) => {
     const r = box.getBoundingClientRect(),
       x = Math.floor(((e.clientX - r.left) / r.width) * N),
       y = Math.floor(((e.clientY - r.top) / r.height) * N);
@@ -116,7 +117,8 @@ export default function search(u) {
   const box = h('div', { className: 'search' }, ...cells);
   box.onpointerdown = (e) => {
     down = over(e);
-    if (e.target.hasPointerCapture?.(e.pointerId)) e.target.releasePointerCapture(e.pointerId);
+    if ((e.target as Element).hasPointerCapture?.(e.pointerId))
+      (e.target as Element).releasePointerCapture(e.pointerId);
   };
   box.onpointermove = (e) => {
     if (down === null || down < 0 || u.over()) return;

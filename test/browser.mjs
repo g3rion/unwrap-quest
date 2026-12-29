@@ -17,7 +17,7 @@ const server = createServer((q, r) => {
     'content-type': f.endsWith('.js') ? 'text/javascript' : f.endsWith('.css') ? 'text/css' : 'text/html',
   }).end(readFileSync(f));
 }).listen(0);
-const STORE = /STORE = '([^']+)'/.exec(readFileSync('src/shared/online.js', 'utf8'))[1];
+const STORE = /STORE = '([^']+)'/.exec(readFileSync('src/shared/online.ts', 'utf8'))[1];
 const url = `http://localhost:${server.address().port}/some/folder/`;
 const ctx = await browser.newContext({ viewport: { width: 1000, height: 850 }, acceptDownloads: true }),
   p = (await skip(ctx), await ctx.newPage()),

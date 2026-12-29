@@ -10,9 +10,9 @@ const kept = () => {
     return null; // storage is off
   }
 };
-let own = kept();
-const put = (n) => {
-  if (n) document.documentElement.dataset.text = n;
+let own: string | number | null = kept();
+const put = (n: number) => {
+  if (n) document.documentElement.dataset.text = n as unknown as string;
   else delete document.documentElement.dataset.text;
 };
 const now = () => +(document.documentElement.dataset.text || 0);
@@ -24,9 +24,9 @@ export const sizeBtn = () => {
     '',
     () => {
       own = (now() + 1) % SIZES;
-      put(own);
+      put(own as number);
       try {
-        localStorage.setItem(KEY, own);
+        localStorage.setItem(KEY, own as unknown as string);
       } catch (e) {
         /* storage is off */
       }
@@ -37,7 +37,7 @@ export const sizeBtn = () => {
   const paint = () => {
     b.title = [tr('Text size: normal'), tr('Text size: larger'), tr('Text size: largest')][now()];
     b.setAttribute('aria-label', b.title);
-    b.dataset.on = now();
+    b.dataset.on = now() as unknown as string;
   };
   paint();
   return b;

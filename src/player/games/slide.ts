@@ -1,3 +1,4 @@
+import type { Ui, Probe } from '../play.ts';
 import { tr } from '../../shared/i18n.ts';
 import { h } from '../../shared/dom.ts';
 import { every, later, now, setKeys } from '../loop.ts';
@@ -6,8 +7,8 @@ import { swipes } from '../swipe.ts';
 import { wayOf } from '../pad.ts';
 import { mixed, move, near, track } from '../slide-rules.ts';
 // The old puzzle with a gap. 3 × 3 for a relaxed pace, otherwise 15 tiles.
-export default function slide(u) {
-  const [n, steps] = { easy: [3, 14], hard: [4, 60] }[u.level] || [4, 26],
+export default function slide(u: Ui) {
+  const [n, steps] = ({ easy: [3, 14], hard: [4, 60] } as Record<string, number[]>)[u.level] || [4, 26],
     t0 = now(),
     start = mixed(n, steps);
   let { g, trail } = start,
@@ -18,26 +19,26 @@ export default function slide(u) {
     cost;
   const tiles = start.home.slice(0, -1).map((t) => {
       const e = h('button', { type: 'button', textContent: t, onclick: () => go(g.indexOf(t)) });
-      e.dataset.t = t;
+      e.dataset.t = t as unknown as string;
       return e;
     }),
     gap = h('span'),
     pen = h('div', { className: 'fifteen' }),
     info = h('p', { className: 'mut' });
   pen.style.setProperty('--n', n);
-  pen.next = () => trail.at(-1);
+  (pen as Probe).next = () => trail.at(-1);
   const paint = () => {
     pen.replaceChildren(...g.map((t) => (t ? tiles[t - 1] : gap)));
     tiles.forEach((e, i) => e.classList.toggle('home', g[i] === i + 1));
     info.textContent = tr`${moves} ${moves === 1 ? 'move' : 'moves'}`;
   };
-  const one = (i) => {
+  const one = (i: number) => {
     trail = track(trail, g[i]);
     g = move(g, i);
     moves++;
   };
   // A press moves the tile, and all between it and the gap along with it.
-  const go = (i) => {
+  const go = (i: number) => {
     if (u.over()) return;
     const o = g.indexOf(0),
       row = ((i / n) | 0) === ((o / n) | 0),
@@ -62,7 +63,7 @@ export default function slide(u) {
       u.end(worth(), tr`In order after ${moves} ${moves === 1 ? 'move' : 'moves'}.`, 700);
   };
   // An arrow or a swipe pushes a tile into the gap.
-  const push = (x, y) => {
+  const push = (x: number, y: number) => {
     const o = g.indexOf(0),
       i = o - x - y * n;
     if (near(g, n).includes(i)) go(i);
@@ -96,7 +97,7 @@ export default function slide(u) {
       u.hint(
         10,
         () => {
-          const e = tiles[trail.at(-1) - 1];
+          const e = tiles[trail.at(-1)! - 1];
           e.classList.add('glow');
           later(() => e.classList.remove('glow'), 4000);
           return tr`Move the tile ${trail.at(-1)}.`;

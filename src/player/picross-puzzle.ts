@@ -1,7 +1,7 @@
 import { rnd } from '../shared/dom.ts';
 // Picture puzzles with exactly one solution.
-export const runs = (a) => {
-  const r = [];
+export const runs = (a: number[]) => {
+  const r: number[] = [];
   let n = 0;
   for (const v of [...a, 0]) {
     if (v) n++;
@@ -12,17 +12,17 @@ export const runs = (a) => {
   }
   return r.length ? r : [0];
 };
-export const same = (a, b) => a.join() === b.join();
-const lines = {},
-  linesOf = (N) =>
+export const same = (a: number[], b: number[]) => a.join() === b.join();
+const lines: Record<number, number[][]> = {},
+  linesOf = (N: number) =>
     (lines[N] ||= Array.from({ length: 1 << N }, (_, m) => Array.from({ length: N }, (_, i) => (m >> i) & 1)));
 
 // How many grids fit the numbers, counting no further than two.
-export function solutions(rows, cols) {
+export function solutions(rows: number[][], cols: number[][]) {
   const N = rows.length,
     fit = rows.map((r) => linesOf(N).filter((l) => same(runs(l), r)));
   let n = 0;
-  const go = (y, g) => {
+  const go = (y: number, g: number[][]) => {
     if (n > 1) return;
     if (y === N) {
       if (cols.every((c, x) => same(runs(g.map((r) => r[x])), c))) n++;

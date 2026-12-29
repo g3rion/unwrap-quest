@@ -1,7 +1,8 @@
+import type { GameId } from './types.ts';
 import { tr } from './i18n.ts';
 // What the level changes in each game, for the creator. How much is in the game itself: look for u.by() and u.level.
 export const LEVELS = () => ({ easy: tr('Easy'), normal: tr('Medium'), hard: tr('Hard') });
-export const CHANGES = {
+export const CHANGES: Record<GameId, string> = {
   wordle: 'How long the word is, how many tries there are and how fast the points go',
   dive: 'How rare an answer has to be, and the questions',
   tunes: 'How much of the song they hear, and what a miss costs',

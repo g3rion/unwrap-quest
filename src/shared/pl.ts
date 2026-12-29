@@ -1,4 +1,4 @@
-// Polish texts. The left side is the English text from the code, see i18n.js. Keep {0}, {1}… and spaces at the ends.
+// Polish texts. The left side is the English text from the code, see i18n.ts. Keep {0}, {1}… and spaces at the ends.
 // Where a word changes with a number, the text is a function: many(5, 'gra', 'gry', 'gier') gives 'gier'.
 const many = (n, one, few, more) =>
   +n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : more;
@@ -1717,7 +1717,7 @@ export default {
   'Make one like it': 'Zrób podobny',
   'Somebody hid a present for you. Win some points in this game, and it opens.':
     'Ktoś schował dla Ciebie prezent. Zdobądź parę punktów w tej grze, a się otworzy.',
-  // The names of the pictures in art.js
+  // The names of the pictures in art.ts
   Apple: 'Jabłko',
   Tomato: 'Pomidor',
   Banana: 'Banan',

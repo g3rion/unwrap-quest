@@ -1,9 +1,9 @@
 // The opening date as an entry for a calendar (iCalendar, RFC 5545). `url` is the link of the gift, if it has one.
-const stamp = (t) => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-const text = (s) => s.replace(/[\\;,]/g, '\\$&').replace(/\r?\n/g, '\\n');
+const stamp = (t: number) => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+const text = (s: string) => s.replace(/[\\;,]/g, '\\$&').replace(/\r?\n/g, '\\n');
 // A line holds 75 bytes at most and goes on in the next one after a space. Nothing is cut in the middle of a character.
-const fold = (line) => {
-  const out = [];
+const fold = (line: string) => {
+  const out: string[] = [];
   let now = '',
     size = 0;
   for (const c of line) {
@@ -18,7 +18,19 @@ const fold = (line) => {
   }
   return [...out, now].join('\r\n');
 };
-export const calendar = ({ id, title, at, url, now = Date.now() }) =>
+export const calendar = ({
+  id,
+  title,
+  at,
+  url,
+  now = Date.now(),
+}: {
+  id: string;
+  title: string;
+  at: number;
+  url?: string | null;
+  now?: number;
+}) =>
   [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
