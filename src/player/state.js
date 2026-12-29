@@ -112,7 +112,9 @@ export const save = (over) => {
   }
 };
 export const reset = () => {
-  S = { ...fresh(), mute: S.mute, read: S.read, guide: S.guide };
+  // A box that was chosen and a coupon that was used can't be taken back, not even by starting over.
+  const { mute, read, guide, picked, torn, spent } = S;
+  S = { ...fresh(), mute, read, guide, picked, torn, spent };
   save(true);
 };
 export const total = () => D.games.reduce((a, g) => a + (S.best[g] || 0), S.extra || 0);

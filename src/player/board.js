@@ -35,7 +35,7 @@ import { coupon } from './coupon.js';
 import { choice } from './choice.js';
 import { stamps } from './task.js';
 import { spots, found } from './notes.js';
-import { won, haul, keepsake } from './won.js';
+import { won, haul, keepsake, passing } from './won.js';
 import { wheel } from './fortune.js';
 import { taskName } from '../shared/tasks.js';
 import { notice, hello, thanks } from './answer.js';
@@ -504,6 +504,7 @@ export function board(goBack = back, preview = trying) {
     ...folded(line().map(card), pts),
     ...D.rewards.filter((r) => r.task).map(card),
     left() ? '' : finale(),
+    trying ? '' : passing(left()),
     notice(),
   );
   if (trying && !trying.short && left())
@@ -677,7 +678,21 @@ export function board(goBack = back, preview = trying) {
     btn(
       tr('Start over'),
       async () => {
-        if (await sure(tr('Erase your points and start over?'), tr('Start over'))) {
+        if (
+          await sure(
+            [
+              tr('Erase your points and start over?'),
+              won().length
+                ? tr(
+                    'The rewards you have won close again, and you have to win them once more. A box you chose and a coupon you used stay as they are.',
+                  )
+                : '',
+            ]
+              .filter(Boolean)
+              .join(' '),
+            tr('Start over'),
+          )
+        ) {
           reset();
           board();
         }
