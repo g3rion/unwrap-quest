@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { browser } from './open.mjs';
 import { createServer } from 'node:http';
-import store from '../store/worker.js';
+import store from '../store/worker.ts';
 import { shelfFor } from './shelf.mjs';
 import { skip, maker } from './skip.js';
 import { readFileSync, existsSync, mkdirSync, renameSync } from 'node:fs';

@@ -1,29 +1,29 @@
-import { press, solve as darken } from '../src/player/lights-rules.js';
-import { SHAPES as FIGURES, finish } from '../src/player/stroke-shapes.js';
-import { mixed, near, track, move as slip } from '../src/player/slide-rules.js';
-import { maze, steps } from '../src/player/maze-rules.js';
-import { fleet, ring } from '../src/player/ships-rules.js';
-import { riddle, solutions as answers } from '../src/player/riddle-rules.js';
-import { start as tower, next as onward, move as shifted } from '../src/player/hanoi-rules.js';
-import { deal as peaks } from '../src/player/peaks-rules.js';
-import { history } from '../src/creator/history.js';
-import { fromList, giftOf, twice } from '../src/creator/people.js';
-import { shades, light, tintOf, backOf } from '../src/shared/own.js';
-import { SAMPLES, like } from '../src/creator/samples.js';
-import { ART } from '../src/shared/art.js';
-import { stops, winding, along, reached } from '../src/player/way.js';
-import * as fortune from '../src/player/fortune-rules.js';
-import { peek, slow } from '../src/player/peek.js';
+import { press, solve as darken } from '../src/player/lights-rules.ts';
+import { SHAPES as FIGURES, finish } from '../src/player/stroke-shapes.ts';
+import { mixed, near, track, move as slip } from '../src/player/slide-rules.ts';
+import { maze, steps } from '../src/player/maze-rules.ts';
+import { fleet, ring } from '../src/player/ships-rules.ts';
+import { riddle, solutions as answers } from '../src/player/riddle-rules.ts';
+import { start as tower, next as onward, move as shifted } from '../src/player/hanoi-rules.ts';
+import { deal as peaks } from '../src/player/peaks-rules.ts';
+import { history } from '../src/creator/history.ts';
+import { fromList, giftOf, twice } from '../src/creator/people.ts';
+import { shades, light, tintOf, backOf } from '../src/shared/own.ts';
+import { SAMPLES, like } from '../src/creator/samples.ts';
+import { ART } from '../src/shared/art.ts';
+import { stops, winding, along, reached } from '../src/player/way.ts';
+import * as fortune from '../src/player/fortune-rules.ts';
+import { peek, slow } from '../src/player/peek.ts';
 // node test/unit.mjs
-import { crossing } from '../src/player/crossing.js';
-import { COURSES, mirrored } from '../src/player/golf-rules.js';
+import { crossing } from '../src/player/crossing.ts';
+import { COURSES, mirrored } from '../src/player/golf-rules.ts';
 import { golfer } from './golfer.js';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { suggest } from '../src/creator/analyze.js';
-import { toHash, toFile, openHash, openFile, lockCopy, safeUrl, newKey } from '../src/shared/gift.js';
-import { questionsFor, DEFAULTS, ready, listsIn, SUBS } from '../src/shared/content.js';
-import { puzzle, solutions } from '../src/player/picross-puzzle.js';
+import { suggest } from '../src/creator/analyze.ts';
+import { toHash, toFile, openHash, openFile, lockCopy, safeUrl, newKey } from '../src/shared/gift.ts';
+import { questionsFor, DEFAULTS, ready, listsIn, SUBS } from '../src/shared/content.ts';
+import { puzzle, solutions } from '../src/player/picross-puzzle.ts';
 import {
   fresh,
   newReward,
@@ -37,33 +37,33 @@ import {
   restored,
   guardOf,
   forChild,
-} from '../src/creator/draft.js';
-import { tr, setLang } from '../src/shared/i18n.js';
-import { formTexts } from '../src/creator/forms.js';
-import { allTexts } from '../src/creator/wishes.js';
-import { questionsOf } from '../src/shared/content.js';
-import { easter, seasonOf, quarterOf, timeOf, southern, LOOKS as YEAR, TIMES } from '../src/start/season.js';
-import { picturesOf, linesOf } from '../src/start/shapes.js';
-import { deal as dealt } from '../src/start/stage.js';
-import { STOPS, lasts } from '../src/creator/time.js';
-import pl from '../src/shared/pl.js';
-import { THEMES } from '../src/shared/theme.js';
-import { TOPICS } from '../src/shared/content.js';
+} from '../src/creator/draft.ts';
+import { tr, setLang } from '../src/shared/i18n.ts';
+import { formTexts } from '../src/creator/forms.ts';
+import { allTexts } from '../src/creator/wishes.ts';
+import { questionsOf } from '../src/shared/content.ts';
+import { easter, seasonOf, quarterOf, timeOf, southern, LOOKS as YEAR, TIMES } from '../src/start/season.ts';
+import { picturesOf, linesOf } from '../src/start/shapes.ts';
+import { deal as dealt } from '../src/start/stage.ts';
+import { STOPS, lasts } from '../src/creator/time.ts';
+import pl from '../src/shared/pl.ts';
+import { THEMES } from '../src/shared/theme.ts';
+import { TOPICS } from '../src/shared/content.ts';
 import { texts } from './texts.mjs';
-import { SETS } from '../src/creator/sets.js';
-import { board, square, white, after, moves, mate } from '../src/player/chess-rules.js';
-import { make, solve } from '../src/player/sudoku-grid.js';
-import { deal, solve as solvePour } from '../src/player/pour-rules.js';
-import { push } from '../src/player/push.js';
-import { STAGES, gone } from '../src/player/glass.js';
-import { read, simpler, fix, follow, cmd } from '../src/player/match.js';
-import store, { idOf } from '../store/worker.js';
+import { SETS } from '../src/creator/sets.ts';
+import { board, square, white, after, moves, mate } from '../src/player/chess-rules.ts';
+import { make, solve } from '../src/player/sudoku-grid.ts';
+import { deal, solve as solvePour } from '../src/player/pour-rules.ts';
+import { push } from '../src/player/push.ts';
+import { STAGES, gone } from '../src/player/glass.ts';
+import { read, simpler, fix, follow, cmd } from '../src/player/match.ts';
+import store, { idOf } from '../store/worker.ts';
 import { shelfFor } from './shelf.mjs';
-import { same, markOf, proofOf } from '../src/shared/guard.js';
-import { sealText, openText, strongWord } from '../src/shared/seal.js';
-import { squeeze, unsqueeze } from '../src/shared/bytes.js';
-import { calendar } from '../src/shared/calendar.js';
-import { steam } from '../src/shared/steam.js';
+import { same, markOf, proofOf } from '../src/shared/guard.ts';
+import { sealText, openText, strongWord } from '../src/shared/seal.ts';
+import { squeeze, unsqueeze } from '../src/shared/bytes.ts';
+import { calendar } from '../src/shared/calendar.ts';
+import { steam } from '../src/shared/steam.ts';
 import {
   CITIES,
   KNOWN,
@@ -77,18 +77,18 @@ import {
   heart,
   land,
   view,
-} from '../src/player/map.js';
-import { about, NAMES } from '../src/player/category.js';
-import { deck } from '../src/player/deck.js';
-import { others } from '../src/player/countries.js';
-import { GIVER, PLAYER } from '../src/shared/manual.js';
-import { HOW } from '../src/shared/how.js';
-import { CHANGES } from '../src/shared/levels.js';
-import * as state from '../src/player/state.js';
-import { ICON } from '../src/shared/icons.js';
-import { GAMES, GROUPS, LOOKS } from '../src/shared/games.js';
-import { FMT, parse } from '../src/shared/questions.js';
-import { norm } from '../src/shared/text.js';
+} from '../src/player/map.ts';
+import { about, NAMES } from '../src/player/category.ts';
+import { deck } from '../src/player/deck.ts';
+import { others } from '../src/player/countries.ts';
+import { GIVER, PLAYER } from '../src/shared/manual.ts';
+import { HOW } from '../src/shared/how.ts';
+import { CHANGES } from '../src/shared/levels.ts';
+import * as state from '../src/player/state.ts';
+import { ICON } from '../src/shared/icons.ts';
+import { GAMES, GROUPS, LOOKS } from '../src/shared/games.ts';
+import { FMT, parse } from '../src/shared/questions.ts';
+import { norm } from '../src/shared/text.ts';
 
 // A made-up song: silence, quiet verse, loud chorus, verse, chorus, bridge, chorus.
 const sr = 32000,

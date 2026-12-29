@@ -3,7 +3,7 @@ import { createServer } from 'node:http';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { browser } from './open.mjs';
 import { skip } from './skip.js';
-import store from '../store/worker.js';
+import store from '../store/worker.ts';
 import { shelfFor } from './shelf.mjs';
 export const tmp = process.env.OUT || '/tmp/unwrap-quest-test',
   errors = [],

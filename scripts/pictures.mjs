@@ -5,7 +5,7 @@ import { person, url, server } from '../test/people.mjs';
 import { browser } from '../test/open.mjs';
 const only = process.argv.slice(2),
   bundled = await build({
-    stdin: { contents: `export { toHash } from './src/shared/gift.js'`, resolveDir: '.' },
+    stdin: { contents: `export { toHash } from './src/shared/gift.ts'`, resolveDir: '.' },
     bundle: true,
     write: false,
     format: 'esm',
