@@ -44,6 +44,7 @@ import { report } from '../shared/report.js';
 import { opening } from './opening.js';
 import { play } from './play.js';
 import { trail } from './trail.js';
+import { toys } from './toys/index.js';
 import { challenge } from './final.js';
 import { slow, peek } from './peek.js';
 import { wrapped } from './wraps.js';
@@ -702,6 +703,14 @@ export function board(goBack = back, preview = trying) {
     h('p', { className: 'center' }, report()),
   );
   moved?.();
+  // The points from the landscape have already flown to the bar, so they don't do it twice.
+  toys(() => {
+    const due = next(),
+      enough = due && was < needs(due) && ready(due);
+    was = total();
+    board();
+    if (enough) scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+  }).catch(() => {});
 }
 
 // Another tab earned something: show it here too. Never between pressing a game and letting go, or the click would be lost.

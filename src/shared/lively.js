@@ -171,7 +171,7 @@ function fall(x, y) {
     { duration: 850, easing: 'ease-out' },
   ).onfinish = () => e.remove();
 }
-const things = () => [...document.querySelectorAll('#scene [data-act], .trail [data-act]')];
+const things = () => [...document.querySelectorAll('#scene [data-act]:not(.toyed), .trail [data-act]')];
 // What lies under the pointer. The one in front wins, and a small one beats what is around it.
 const at = (x, y) => {
   let best, size;
@@ -193,7 +193,7 @@ function act(e, x, y) {
   ACTS[name](e, e.getBoundingClientRect(), x, y);
 }
 // Empty space, on every page that shows the landscape
-const empty = (e) =>
+export const empty = (e) =>
   !document.querySelector('.welcome, body.waiting, .veil') &&
   (e === document.documentElement ||
     e === document.body ||

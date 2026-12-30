@@ -2,6 +2,19 @@
 
 The number is in `package.json`, and the start page shows it.
 
+## 0.15
+
+The landscapes behind the games are more alive than they look.
+
+### New
+
+- **Something in every landscape:** all 15 looks have a small secret of their own. Look around when you need a break from the games, it can be worth a few points. What you have found stays found when you come back, and nobody needs it to open a reward.
+- **Little things that happen:** now and then something stirs in the background, a different thing each time.
+
+### Changed
+
+- **Every gift gets it,** also the ones that were sent earlier. Behind a background photo of the giver's own everything stays as it was.
+
 ## 0.14.1
 
 Four fixes, so that no reward gets lost between sending a gift and keeping what was won.
