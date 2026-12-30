@@ -2,6 +2,19 @@
 
 The number is in `package.json`, and the start page shows it.
 
+## 0.15.1
+
+Clear words for browsers that can't do what a gift needs, and links that open even when they were copied a little carelessly.
+
+### New
+
+- **Points that can't be kept:** when a browser doesn't let the page save anything, for example because its storage is full or turned off, the gift says so at the top. Before, the points were gone after a reload without a word.
+
+### Fixed
+
+- **Old browsers:** one that is too old to open a gift now says so. Before, it claimed that the link wasn't complete.
+- **Links with something behind them:** a full stop or a bracket at the end of the link no longer stops the gift from opening.
+
 ## 0.15
 
 The landscapes behind the games are more alive than they look.

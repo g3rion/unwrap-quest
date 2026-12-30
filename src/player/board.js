@@ -12,6 +12,7 @@ import { safeUrl } from '../shared/gift.js';
 import {
   D,
   S,
+  kept,
   save,
   sync,
   reset,
@@ -501,6 +502,14 @@ export function board(goBack = back, preview = trying) {
     ),
     D.who && left() ? h('p', { className: 'hello', textContent: tr`Hi ${D.who}!` }) : '',
     h('p', { className: 'intro', textContent: D.intro || '' }),
+    kept
+      ? ''
+      : h('p', {
+          className: 'tip unkept',
+          textContent: tr(
+            'This browser can’t keep your points, so they are gone once you close or reload the page. Play in one go, or open the link in another browser.',
+          ),
+        }),
     road,
     ...folded(line().map(card), pts),
     ...D.rewards.filter((r) => r.task).map(card),

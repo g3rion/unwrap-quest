@@ -21,7 +21,7 @@ import { golfer } from './golfer.js';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { suggest } from '../src/creator/analyze.js';
-import { toHash, toFile, openHash, openFile, lockCopy, safeUrl, newKey } from '../src/shared/gift.js';
+import { toHash, toFile, openHash, openFile, lockCopy, safeUrl, newKey, tidy } from '../src/shared/gift.js';
 import { questionsFor, DEFAULTS, ready, listsIn, SUBS } from '../src/shared/content.js';
 import { puzzle, solutions } from '../src/player/picross-puzzle.js';
 import {
@@ -200,6 +200,10 @@ await assert.rejects(openFile(JSON.stringify({ app: 'keyhunt-draft' })), /Open i
   assert.equal((await readDraft(await lockCopy(st, ''), st)).st.title, 'Mine');
 }
 assert.equal(safeUrl('javascript:alert(1)'), null);
+for (const end of ['', '.', '...', ')', '),', '”', '&fbclid=1'])
+  assert.equal(tidy(`https://x/#c=ab-_.cd_-${end}`), '#c=ab-_.cd_-');
+assert.equal(tidy('#g%3Dabc'), '#g=abc');
+assert.equal(tidy('#create'), '');
 // Every topic on its own still fills every game
 // No doubles inside a topic, and every answer in Deep dive counts once
 for (const id of Object.keys(FMT)) {

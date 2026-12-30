@@ -9,7 +9,7 @@ import { enter, back } from './shared/nav.js';
 import { creator, first } from './creator/index.js';
 import { refresh, outdated } from './shared/newest.js';
 import { h, btn } from './shared/dom.js';
-import { dec, fromUrl } from './shared/bytes.js';
+import { able, dec, fromUrl } from './shared/bytes.js';
 const make = async (shape) => {
   leave();
   textSize();
@@ -73,5 +73,5 @@ const answer = () => {
     return make();
   }
 };
-if (crypto.subtle) /^#(create-)?try$/.test(location.hash) ? look() : answer();
+if (crypto.subtle && able()) /^#(create-)?try$/.test(location.hash) ? look() : answer();
 else document.getElementById('app').textContent = tr('This page needs a secure address (https) and a current browser.');
