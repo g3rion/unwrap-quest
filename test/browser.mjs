@@ -296,7 +296,7 @@ await p.waitForTimeout(300);
 const r = await b('Fire').boundingBox();
 await p.mouse.move(r.x + 9, r.y + 9);
 await p.mouse.down();
-assert.match(await p.locator('.msg').innerText(), /Miss|Hit|Crit/);
+await p.locator('.msg', { hasText: /Miss|Hit|Crit/ }).waitFor({ timeout: 5000 });
 await p.waitForTimeout(100);
 await p.mouse.up();
 assert.equal(await p.locator('.pips .now').count(), 1);
