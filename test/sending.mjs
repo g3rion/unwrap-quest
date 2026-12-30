@@ -29,6 +29,22 @@ assert.equal(
   'PNG',
 );
 step('a small gift gets a short link and a QR code');
+
+// A gift that is corrected later comes with the link they have already.
+const sent = await link();
+await at(0);
+await giver.getByLabel('What is it good for?').fill('Two dinners');
+await at(5);
+await b(giver, 'Make the link').click();
+await giver.getByText('Ready. The link is the same as before').waitFor();
+assert.equal(await link(), sent);
+assert.equal(shelf.ids().length, 1);
+await at(0);
+await giver.getByLabel('What is it good for?').fill('One dinner, cooked by me, and a film you pick');
+await at(5);
+await b(giver, 'Make the link').click();
+await giver.getByText('Ready. The link is the same as before').waitFor();
+step('a corrected gift keeps its short link');
 await giver.evaluate(() => (window.print = () => (window.printed = document.querySelector('.paper-card').innerText)));
 await b(giver, 'Print a card').click();
 await giver.emulateMedia({ media: 'print' });
@@ -68,6 +84,7 @@ await b(friend, 'Open Reward 1').click();
 // Past the final challenge
 await b(friend, 'Skip and open it').click();
 await friend.locator('.coupon').waitFor();
+await friend.getByText('This gift won’t stay online forever.').waitFor();
 await friend.getByText('Good until February 14, 2099').waitFor();
 await friend.locator('.coupon').screenshot({ path: tmp + '/coupon.png' });
 const [pic] = await Promise.all([friend.waitForEvent('download'), b(friend, 'Save as a picture').click()]);
@@ -89,7 +106,16 @@ step('they write back, sealed');
 
 // The opening date goes into a calendar
 await at(4);
+// The store can't keep a gift that opens years from now, so nothing is sent.
 await giver.locator('input[type=datetime-local]').fill('2099-01-02T18:00');
+await at(5);
+await b(giver, 'Make the link').click();
+await giver.getByText('can’t keep a gift that long').waitFor();
+await giver.getByText('still brings the old gift').waitFor();
+await at(4);
+// 400 days still fit.
+const open = new Date(Date.now() + 400 * 864e5).toISOString().slice(0, 10);
+await giver.locator('input[type=datetime-local]').fill(open + 'T18:00');
 await at(0);
 await giver.getByLabel('Kind of reward').first().selectOption('voice');
 await b(giver, 'Start recording').click();
@@ -121,7 +147,8 @@ const later = await person();
 await later.goto(await link());
 const [cal] = await Promise.all([later.waitForEvent('download'), b(later, 'Add to my calendar').click()]);
 const text = readFileSync(await cal.path(), 'utf8');
-assert.match(text, /DTSTART:2099010\dT\d{6}Z/);
+assert.match(text, /DTSTART:\d{8}T\d{6}Z/);
+assert.ok(shelf.until() * 1000 > +new Date(open) + 89 * 864e5, 'the store keeps it for 90 days after it opens');
 assert.ok(text.replace(/\r\n /g, '').includes('URL:' + (await link())));
 await later.screenshot({ path: tmp + '/wait.png' });
 step('the opening date for a calendar');

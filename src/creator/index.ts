@@ -743,7 +743,8 @@ async function toAll(out: HTMLElement, status: (p: Person) => HTMLElement) {
   for (const [i, [p, gift]] of all.entries()) {
     say(tr`Making link ${i + 1} of ${all.length}…`);
     const hash = isBig(gift) || guard ? '' : await toHash(gift, wordOf(st));
-    if (hash && hash.length <= LONGEST && !st.tell) {
+    // Whoever has a link to the online store keeps it, and it has to bring what is new.
+    if (hash && hash.length <= LONGEST && !st.tell && !(st.sent[p.id] > Date.now())) {
       made.push([p, hash]);
       continue;
     }
@@ -1599,6 +1600,15 @@ function tooBig(box: HTMLElement, why = '') {
 const online = () =>
   st.online > Date.now()
     ? [
+        // Up to 0.14 the store took gifts with any date.
+        st.openAt && (new Date(st.openAt) as unknown as number) > st.online
+          ? h('p', {
+              className: 'msg bad',
+              textContent: tr(
+                'It will be deleted before it opens. Choose an earlier opening date in the step Safety and make the link again.',
+              ),
+            })
+          : '',
         h('p', {
           className: 'mut small',
           textContent: tr`This gift is online until ${new Date(st.online).toLocaleDateString(getLang(), { dateStyle: 'long' })}. Then it is deleted and the link stops working.`,
@@ -1663,8 +1673,9 @@ const isBig = (gift: Gift) =>
   gift.photos ||
   gift.back ||
   gift.rewards.some((r) => r.type === 'file' || r.type === 'voice');
-// `tiny` puts a gift online that would also fit into the link, so that the link gets short.
-async function deliver(own?: boolean, tiny = st.tell) {
+// `tiny` puts a gift online that would also fit into the link, so that the link gets short. One that is online already goes
+// there again, or the link they have would still bring the old gift.
+async function deliver(own?: boolean, tiny = st.tell || st.online > Date.now()) {
   const guard = guardOf(st);
   const gift = toGift(st),
     box = document.getElementById('link')!,
@@ -1676,6 +1687,7 @@ async function deliver(own?: boolean, tiny = st.tell) {
   const big = !hash || hash.length > LONGEST || (tiny && STORE && web);
   if (big && !own) {
     if (!STORE || !web) return tooBig(box);
+    const again = st.online > Date.now();
     try {
       const text = await toFile(gift, st.key, wordOf(st)),
         sent = await sendUp(
@@ -1695,11 +1707,17 @@ async function deliver(own?: boolean, tiny = st.tell) {
           ' ' +
           (st.tell
             ? tr('The long link works, but it doesn’t tell you anything.')
-            : tr('The long link works all the same.')),
+            : tr('The long link works all the same.')) +
+          (again ? ' ' + tr('The link you made before still brings the old gift.') : ''),
         'bad',
       );
     }
-    say(tr('Ready. The gift is online, sealed, and this link opens it.'), 'ok');
+    say(
+      again
+        ? tr('Ready. The link is the same as before, and now it brings the changed gift.')
+        : tr('Ready. The gift is online, sealed, and this link opens it.'),
+      'ok',
+    );
   } else if (big) {
     const name = `${fileName(st.title)}-${st.id.replace(/\W/g, '').slice(0, 5)}`,
       text = await toFile(gift, st.key, wordOf(st));

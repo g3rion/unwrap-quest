@@ -37,7 +37,7 @@ import { coupon } from './coupon.ts';
 import { choice } from './choice.ts';
 import { stamps } from './task.ts';
 import { spots, found } from './notes.ts';
-import { won, haul, keepsake } from './won.ts';
+import { won, haul, keepsake, passing } from './won.ts';
 import { wheel } from './fortune.ts';
 import { taskName } from '../shared/tasks.ts';
 import { notice, hello, thanks } from './answer.ts';
@@ -46,6 +46,7 @@ import { report } from '../shared/report.ts';
 import { opening } from './opening.ts';
 import { play } from './play.ts';
 import { trail } from './trail.ts';
+import { toys } from './toys/index.ts';
 import { challenge } from './final.ts';
 import { slow, peek } from './peek.ts';
 import { wrapped } from './wraps.ts';
@@ -513,6 +514,7 @@ export function board(goBack: (() => void) | null | undefined = back, preview = 
     ...folded(line().map(card), pts),
     ...D.rewards.filter((r) => r.task).map(card),
     left() ? '' : finale(),
+    trying ? '' : passing(left()),
     notice(),
   );
   if (trying && !trying.short && left())
@@ -686,7 +688,21 @@ export function board(goBack: (() => void) | null | undefined = back, preview = 
     btn(
       tr('Start over'),
       async () => {
-        if (await sure(tr('Erase your points and start over?'), tr('Start over'))) {
+        if (
+          await sure(
+            [
+              tr('Erase your points and start over?'),
+              won().length
+                ? tr(
+                    'The rewards you have won close again, and you have to win them once more. A box you chose and a coupon you used stay as they are.',
+                  )
+                : '',
+            ]
+              .filter(Boolean)
+              .join(' '),
+            tr('Start over'),
+          )
+        ) {
           reset();
           board();
         }
@@ -696,6 +712,14 @@ export function board(goBack: (() => void) | null | undefined = back, preview = 
     h('p', { className: 'center' }, report()),
   );
   moved?.();
+  // The points from the landscape have already flown to the bar, so they don't do it twice.
+  toys(() => {
+    const due = next(),
+      enough = due && was < needs(due) && ready(due);
+    was = total();
+    board();
+    if (enough) scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+  }).catch(() => {});
 }
 
 // Another tab earned something: show it here too. Never between pressing a game and letting go, or the click would be lost.

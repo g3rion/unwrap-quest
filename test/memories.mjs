@@ -98,6 +98,23 @@ await answer.getByRole('button', { name: 'Set everything myself' }).waitFor();
 const typed = await answer.locator('input').evaluateAll((all) => all.map((e) => e.value));
 assert.ok(typed.includes('Ala <b>&'), 'the giver’s name is where the recipient’s goes');
 step('giving something back');
+
+// Starting over says what goes, and what was decided stays decided.
+await answer.close();
+await p.evaluate(() => {
+  const k = Object.keys(localStorage).find((k) => /^keyhunt-/.test(k) && localStorage[k].includes('"best"'));
+  localStorage[k] = JSON.stringify({ ...JSON.parse(localStorage[k]), picked: { box: 1 }, torn: { coupon: 5 } });
+});
+await p.reload();
+await b('Start over').click();
+await p.getByText('The rewards you have won close again').waitFor();
+await b('Start over', p.locator('dialog')).click();
+await p.locator('.finale').waitFor({ state: 'detached' });
+const kept = await p.evaluate(() =>
+  JSON.parse(Object.entries(localStorage).find(([k, v]) => /^keyhunt-/.test(k) && v.includes('"best"'))[1]),
+);
+assert.deepEqual([kept.found, kept.best, kept.picked, kept.torn], [{}, {}, { box: 1 }, { coupon: 5 }]);
+step('starting over');
 assert.deepEqual(errors, []);
 await browser.close();
 server.close();

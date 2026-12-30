@@ -137,6 +137,8 @@ export type Progress = {
   hints?: number;
   hinted?: number;
   awake?: number;
+  // Hits in the landscape
+  toys?: number;
   mute?: boolean;
   read?: boolean;
   view?: string;

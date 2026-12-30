@@ -16,7 +16,7 @@ Prezent powstaje w Twojej przeglądarce. Mały nie trafia na żaden serwer, a du
 
 1. Odpowiedz na cztery pytania: co dajesz, komu, jak ma wyglądać i ile ma trwać granie. Kliknij **Prezent gotowy**. Jeśli wolisz przejść przez wszystkie kroki, wybierz **Ustawię wszystko po swojemu**. Całość sprawdzisz przyciskiem **Wypróbuj**. Na górze czekają trzy gotowe prezenty: klucz do gry, wyjazd z kuponem i list z obrazkiem. Możesz w nie zagrać, zanim cokolwiek wpiszesz, a potem wybrać **Zrób podobny**.
 2. Wybierz sposób wysłania:
-   - **Zrób link.** Mały prezent mieści się cały w linku. Prezent z muzyką, obrazkami lub plikami, do 25 MB, zostaje zaszyfrowany w Twojej przeglądarce i sam trafia do sieci. Leży tam do 90 dni po tym, jak można go otworzyć. Wcześniej możesz go wycofać.
+   - **Zrób link.** Mały prezent mieści się cały w linku. Prezent z muzyką, obrazkami lub plikami, do 25 MB, zostaje zaszyfrowany w Twojej przeglądarce i sam trafia do sieci. Leży tam do 90 dni po tym, jak można go otworzyć, więc data otwarcia może być najdalej za 410 dni. Wcześniej możesz go wycofać. Gdy coś poprawisz, zrób link jeszcze raz: wysłany link zostaje ten sam i otwiera poprawiony prezent.
    - **Skróć link.** Mały prezent też możesz umieścić w sieci. Link robi się krótki, a obok pojawia się kod QR, który zapiszesz jako obrazek albo wydrukujesz na kartce.
    - **Zrób plik.** Dostajesz plik `.gift`, który wysyłasz tej osobie. Otwiera go na stronie startowej pod **Otwórz prezent**. Niczego nie wgrywasz.
 3. Bez zabezpieczenia prezent otworzy każdy, kto ma link lub plik. W kroku **Zabezpieczenia** wybierasz, czy wystarczy link, czy trzeba znać coś jeszcze (więcej niżej).
@@ -59,6 +59,8 @@ Przy nagrodzie z kodem możesz zaznaczyć **Odsłaniaj kod znak po znaku**. Kod 
 ## Własny kolor i tło
 
 W kroku **Wygląd** możesz wybrać własny kolor i wgrać zdjęcie zamiast krajobrazu. Zdjęcie jest lekko przyciemnione, żeby napisy dało się przeczytać. Widać je też za szybą przy odliczaniu.
+
+W każdym krajobrazie coś śpi. Można to obudzić kliknięciem i trochę się tym pobawić, a pięć trafień daje razem około 5% punktów na ostatnią nagrodę. Prezent nigdzie o tym nie wspomina, więc ta osoba może to odkryć sama. Przy własnym zdjęciu krajobrazu nie ma, więc zabawy też nie.
 
 ## Wygoda w kreatorze
 

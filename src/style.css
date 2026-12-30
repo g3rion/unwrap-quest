@@ -7834,3 +7834,75 @@ button.closed-box[aria-pressed='true'] i {
     animation: none;
   }
 }
+
+/* The small games in the landscape, see src/player/toys. Asleep they are a part of the picture. While one is awake, the page
+   makes room for it. */
+.place .toy {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: toy-in 0.7s ease-out;
+}
+@keyframes toy-in {
+  from {
+    opacity: 0;
+  }
+}
+.place :is(.land, .sky),
+.place .toyed {
+  transition:
+    translate 0.9s ease,
+    opacity 0.6s;
+}
+.place.lively :is(.land, .sky) {
+  translate: 0 var(--lift, 0);
+}
+.place .toyed {
+  opacity: 0;
+}
+.place.lively[data-of='graduation'] .top-row {
+  mask: linear-gradient(#000 40%, transparent);
+}
+#app {
+  transition: opacity 0.55s;
+}
+.toying {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+html:has(.toying),
+.toying {
+  touch-action: none;
+}
+.toying #app {
+  opacity: 0;
+}
+.toy-bar {
+  position: fixed;
+  z-index: 2;
+  top: calc(18px + env(safe-area-inset-top));
+  left: 50%;
+  width: min(100% - 48px, 620px);
+  translate: -50%;
+  text-align: center;
+  color: var(--mut);
+  pointer-events: none;
+  animation: toy-in 0.5s 0.2s ease-out backwards;
+}
+.toy-bar .road {
+  margin: 14px 14px 18px 0;
+}
+.toy-bar p {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  .place :is(.toy, .land, .sky, .toyed),
+  #app,
+  .toy-bar {
+    animation: none;
+    transition: none;
+  }
+}

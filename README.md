@@ -82,7 +82,7 @@ After ten wrong answers to a question or a PIN the gift locks itself, and only y
 
 ## Your gift and your data
 
-- A small gift is in the link itself and never reaches a server. One with songs, pictures or files (up to 25 MB), or with a short link, is encrypted in your browser and kept online until 90 days after it can be opened. The key is only in the link. You can take the gift back earlier.
+- A small gift is in the link itself and never reaches a server. One with songs, pictures or files (up to 25 MB), or with a short link, is encrypted in your browser and kept online until 90 days after it can be opened, so its opening date can be at most 410 days away. The key is only in the link. You can take the gift back earlier.
 - If you ask to know when it's opened, the store keeps that time and their answer next to the gift. The answer is encrypted too, and all of it is deleted together.
 - With a question or a PIN, the store hands out the gift only after the right answer. It can't read the question or the answer. A password works without the store, also for a file, but nobody can recover it if you forget it.
 - The games aren't a lock. Somebody technical who has the gift can read the rewards without playing, and the opening date goes by the clock on their device. Only a password, a question or a PIN really protects it.

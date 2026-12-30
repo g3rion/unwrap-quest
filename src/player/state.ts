@@ -103,8 +103,10 @@ const merge = () => {
   // Whoever chose first has chosen.
   if (o.picked) S.picked = { ...S.picked, ...o.picked };
   S.used = both(S.used, o.used, (a, b) => (a.length < b.length ? b : a));
-  // What the wheel gave: turns taken, points, free hints and the ones used up, and when the games were woken
-  for (const k of ['mark', 'spun', 'extra', 'hints', 'hinted', 'awake'] as const) S[k] = Math.max(S[k] || 0, o[k] || 0);
+  // What the wheel gave: turns taken, points, free hints and the ones used up, and when the games were woken. And the hits
+  // in the landscape
+  for (const k of ['mark', 'spun', 'extra', 'hints', 'hinted', 'awake', 'toys'] as const)
+    S[k] = Math.max(S[k] || 0, o[k] || 0);
 };
 export function sync() {
   try {
@@ -122,12 +124,17 @@ export const save = (over?: boolean) => {
   }
 };
 export const reset = () => {
-  S = { ...fresh(), mute: S.mute, read: S.read, guide: S.guide };
+  // A box that was chosen and a coupon that was used can't be taken back, not even by starting over.
+  const { mute, read, guide, picked, torn, spent } = S;
+  S = { ...fresh(), mute, read, guide, picked, torn, spent };
   save(true);
 };
-export const total = () => D.games.reduce((a, g) => a + (S.best[g] || 0), S.extra || 0);
 // The rewards that open for points, in their order. The others open for a task and stand beside.
 export const line = () => D.rewards.filter((r) => !r.task);
+// The small games in the landscape, see toys/index.ts: how many hits count in all, and what one is worth
+export const HITS = 5;
+export const hit = () => Math.max(1, Math.round(Math.max(0, ...line().map((r) => r.need!)) / 100));
+export const total = () => D.games.reduce((a, g) => a + (S.best[g] || 0), (S.extra || 0) + (S.toys || 0) * hit());
 export const next = () => line().find((r) => !S.found[r.id]);
 // Whether anything is still closed, also a reward for a task after the last one for points
 export const left = () => D.rewards.some((r) => !S.found[r.id]);

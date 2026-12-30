@@ -26,6 +26,20 @@ const mark = (r: Reward, card: HTMLElement) => {
   card.classList.toggle('spent', b.checked);
   return h('label', { className: 'ck' }, b, h('span', { textContent: tr('Used already') }));
 };
+// A gift from the online store is deleted one day, and its link brings nothing after that. So whoever has won something is told
+// to save it. `button` is for the page that has no other one yet.
+const fades = () =>
+  tr('This gift won’t stay online forever. Save what you have won as a page, and it’s yours to keep.');
+const stored = () => /^#c=/.test(location.hash);
+export const passing = (button?: boolean) =>
+  stored() && won().length
+    ? h(
+        'div',
+        { className: 'center' },
+        h('p', { className: 'mut small', textContent: fades() }),
+        button ? btn(tr('Save as a page to keep'), () => keepsake()) : '',
+      )
+    : '';
 export function haul(contents: (r: Reward) => Child, then: () => void) {
   const notes = opened();
   const shut = dialog(
@@ -53,6 +67,7 @@ export function haul(contents: (r: Reward) => Child, then: () => void) {
           ]
         : []),
     ),
+    stored() ? h('p', { className: 'mut small center', textContent: fades() }) : '',
     h(
       'p',
       { className: 'row', style: 'justify-content:center' },

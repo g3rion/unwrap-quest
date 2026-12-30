@@ -468,7 +468,36 @@ assert.ok(!read('northern Ireland', ['Ireland'], [], false).ok);
     assert.equal(say(g), want, g);
 }
 // The player's manual keeps the secrets
-assert.doesNotMatch(JSON.stringify(PLAYER), /way out|double|secret|word|slowly/i);
+assert.doesNotMatch(JSON.stringify(PLAYER), /way out|double|secret|word|slowly|landscape|wake|asleep/i);
+// The hits in the landscape: a hundredth of the last reward each, never less than a point, and the tab that has more wins
+{
+  const store = {},
+    had = globalThis.localStorage;
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    writable: true,
+    value: { getItem: (k) => store[k] ?? null, setItem: (k, v) => (store[k] = v) },
+  });
+  const gift = (...need) => ({
+    id: 'hits' + need,
+    topics: ['world'],
+    games: ['snake', 'mines'],
+    rewards: need.map((n, i) => ({ id: 'r' + i, need: n })),
+  });
+  state.open(gift(600, 1500));
+  assert.equal(state.total(), 0);
+  state.S.best.snake = 40;
+  state.S.toys = 2;
+  assert.deepEqual([state.HITS, state.hit(), state.total()], [5, 15, 70]);
+  store['keyhunt-hits600,1500'] = JSON.stringify({ ...state.S, toys: 4, best: {} });
+  state.save();
+  assert.equal(state.S.toys, 4);
+  state.reset();
+  assert.equal(state.total(), 0);
+  state.open(gift(20));
+  assert.equal(state.hit(), 1);
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, writable: true, value: had });
+}
 assert.deepEqual(Object.keys(HOW).sort(), Object.keys(GAMES).sort());
 assert.deepEqual(Object.keys(CHANGES).sort(), Object.keys(GAMES).sort());
 // Every game is in one group, and every game and topic has an icon

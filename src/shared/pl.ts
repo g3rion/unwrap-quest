@@ -85,6 +85,13 @@ export default {
   'Print a card': 'Wydrukuj kartkę',
   'Save the code as a picture': 'Zapisz kod jako obrazek',
   'The long link works all the same.': 'Długi link i tak działa.',
+  'The link you made before still brings the old gift.': 'Poprzedni link nadal otwiera stary prezent.',
+  'Ready. The link is the same as before, and now it brings the changed gift.':
+    'Gotowe. Link jest ten sam co wcześniej, a teraz otwiera zmieniony prezent.',
+  'The online store can’t keep a gift that long. Choose an opening date before {0}.':
+    'Schowek w sieci nie może trzymać prezentu tak długo. Wybierz datę otwarcia przed {0}.',
+  'It will be deleted before it opens. Choose an earlier opening date in the step Safety and make the link again.':
+    'Zostanie skasowany, zanim się otworzy. W kroku „Zabezpieczenia” wybierz wcześniejszą datę otwarcia i zrób link jeszcze raz.',
   'Shorter link and QR code': 'Krótszy link i kod QR',
   'The gift goes online, sealed, and the link gets short enough for any chat and for a card to print. It stays there until 90 days after it can be opened.':
     'Prezent trafi do sieci zaszyfrowany, a link będzie dość krótki do każdego czatu i na kartkę do wydruku. Zostanie tam do 90 dni po dniu otwarcia.',
@@ -585,6 +592,8 @@ export default {
   'Polish signs are left out here: ł is l, ż is z.': 'Tu słowo jest bez polskich znaków: ł to l, ż to z.',
   'Start over': 'Zacznij od nowa',
   'Erase your points and start over?': 'Skasować punkty i zacząć od nowa?',
+  'The rewards you have won close again, and you have to win them once more. A box you chose and a coupon you used stay as they are.':
+    'Zdobyte nagrody znów się zamkną i trzeba będzie zdobyć je jeszcze raz. Wybrane pudełko i wykorzystany kupon zostają bez zmian.',
   'Turn sounds on': 'Włącz dźwięki',
   'Turn sounds off': 'Wyłącz dźwięki',
 
@@ -1229,8 +1238,8 @@ export default {
   'Add one reward or several: a code, a letter, a link, a file, your own voice, a coupon for something you do for them, or a few boxes of which they can open only one. Set how many points each one needs. The slider sets how long it should take, and the points follow it. A reward can carry a message, and it can be wrapped: under a scratch card, in a sealed envelope, in a chest with a lock and more. A code can also show itself sign by sign while the points come in. If there are more rewards, some of them can open for a task instead of points, for example for five different games.':
     'Dodaj jedną nagrodę lub kilka: kod, list, link, plik, nagranie Twojego głosu, kupon na coś, co zrobisz dla tej osoby, albo kilka pudełek, z których da się otworzyć tylko jedno. Ustaw, ile punktów potrzeba na każdą. Suwakiem wybierasz, ile ma trwać granie, a punkty dopasują się same. Do nagrody możesz dołączyć wiadomość, a samą nagrodę zapakować: pod zdrapkę, do zapieczętowanej koperty, do skrzyni z zamkiem i nie tylko. Kod może się też odsłaniać znak po znaku w miarę zbierania punktów. Gdy nagród jest więcej, część z nich może otwierać się za zadanie zamiast za punkty, na przykład za pięć różnych gier.',
   '2. Look': '2. Wygląd',
-  'Pick a theme, type their name, and write a message for the start and one for the end. {name} in a text turns into their name. You can also take a colour and a background photo of your own. Up to five short notes can lie on the map between the games. On a wide screen the preview stands beside, and it changes while you type.':
-    'Wybierz motyw, wpisz imię tej osoby i napisz wiadomość na start oraz na koniec. Wpisane w tekście {imię} zamieni się w jej imię. Możesz też wybrać własny kolor i własne zdjęcie w tle. Na mapie między grami może leżeć do pięciu krótkich notatek. Na szerokim ekranie podgląd stoi obok i zmienia się w trakcie pisania.',
+  'Pick a theme, type their name, and write a message for the start and one for the end. {name} in a text turns into their name. You can also take a colour and a background photo of your own. Up to five short notes can lie on the map between the games. In every landscape something sleeps that can be woken with a click and played with, for a few extra points. The gift never says so, so it’s theirs to find. With a photo of your own there is no landscape. On a wide screen the preview stands beside, and it changes while you type.':
+    'Wybierz motyw, wpisz imię tej osoby i napisz wiadomość na start oraz na koniec. Wpisane w tekście {imię} zamieni się w jej imię. Możesz też wybrać własny kolor i własne zdjęcie w tle. Na mapie między grami może leżeć do pięciu krótkich notatek. W każdym krajobrazie coś śpi. Można to obudzić kliknięciem i trochę się tym pobawić, a w nagrodę wpada parę punktów. Prezent nigdzie o tym nie wspomina, więc ta osoba może to odkryć sama. Przy własnym zdjęciu krajobrazu nie ma. Na szerokim ekranie podgląd stoi obok i zmienia się w trakcie pisania.',
   '3. Games': '3. Gry',
   'Take a ready-made set or tick the games yourself. Then choose what they like and how well they know it, so nobody gets questions about things they have never heard of. Some topics can be narrowed down, for example to one mythology or one series. How hard it is you set for all games, for a group or for each game, and next to a game you see what the level changes. If the gift is for a child, tick that at the top, and the games, the questions and the time follow. The games lie on a map or in tiles, and three quick locks can wait before the last reward. A wheel of fortune gives a small extra every few games, unless you turn it off.':
     'Weź gotowy zestaw albo zaznacz gry samodzielnie. Potem wybierz, co ta osoba lubi i jak dobrze się na tym zna, żeby nie dostała pytań o rzeczy, o których nigdy nie słyszała. Niektóre tematy możesz zawęzić, na przykład do jednej mitologii albo jednego serialu. Jak trudno ma być, ustawiasz dla wszystkich gier, dla grupy albo dla każdej gry, a obok widać, co poziom w niej zmienia. Jeśli prezent jest dla dziecka, zaznacz to na górze, a gry, pytania i czas się dopasują. Gry leżą na mapie albo w kafelkach, a przed ostatnią nagrodą mogą czekać trzy szybkie zamki. Koło fortuny co kilka gier daje mały dodatek, chyba że je wyłączysz.',
@@ -2299,6 +2308,8 @@ export default {
   'Try the gift': 'Wypróbuj prezent',
   Change: 'Zmień',
   'Save as a page to keep': 'Zapisz na pamiątkę',
+  'This gift won’t stay online forever. Save what you have won as a page, and it’s yours to keep.':
+    'Ten prezent nie zostanie w sieci na zawsze. Zapisz wygrane na pamiątkę, a będą Twoje na dobre.',
   'Make a gift for {0}': 'Zrób prezent dla: {0}',
   'Give something back': 'Daj coś w zamian',
   'A gift from {0}': 'Prezent od: {0}',

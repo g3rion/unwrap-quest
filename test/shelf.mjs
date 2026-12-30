@@ -58,6 +58,8 @@ export function shelfFor(site) {
           v instanceof Uint8Array ? new TextDecoder().decode(v) : JSON.stringify(v),
         ),
       ),
+    // The day the first gift is deleted, in seconds
+    until: () => kept()[0][1].storage.data.get('about').until,
     opened: () => kept().some(([, g]) => g.storage.data.has('open')),
     // How the store looks when somebody has already put so many bytes there
     fill: (size, more = {}) =>

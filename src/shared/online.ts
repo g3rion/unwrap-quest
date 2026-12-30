@@ -1,5 +1,5 @@
 import type { Guard, Lang } from './types.ts';
-import { tr } from './i18n.ts';
+import { tr, getLang } from './i18n.ts';
 import { enc, toUrl } from './bytes.ts';
 import { sealText, openText } from './seal.ts';
 import { markOf } from './guard.ts';
@@ -8,6 +8,9 @@ export const STORE = 'https://unwrap-quest-gifts.g3rion.workers.dev';
 // Where the app lives. Chats need the whole address for the picture they show next to a link.
 export const SITE = 'https://g3rion.github.io/unwrap-quest/';
 export const FULL = 25 * 1024 * 1024;
+// The store keeps nothing longer than 500 days (LIMIT in store/worker.ts), and a gift needs the last 90 of them to be
+// opened in. One that opens later than that would be deleted too early, some even before their day.
+export const AHEAD = 410 * 86400000;
 // The address of a gift is the hash of the giver's secret, so having the link isn't enough to change the gift.
 const idOf = async (pen: string) =>
   toUrl(new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(pen)))).slice(0, 22);
@@ -23,6 +26,10 @@ export async function sendUp(
 ) {
   const id = await idOf(pen);
   if (new Blob([text]).size > FULL) throw Error(tr('This gift is over 25 MB, so it doesn’t fit in the online store.'));
+  if (opens > Date.now() + AHEAD)
+    throw Error(
+      tr`The online store can’t keep a gift that long. Choose an opening date before ${new Date(Date.now() + AHEAD).toLocaleDateString(getLang(), { dateStyle: 'long' })}.`,
+    );
   const ask: Record<string, string> | null | undefined = guard && {
     'x-mark': await markOf(guard.key, guard.word),
     'x-ask': await sealText(guard.key, JSON.stringify({ q: guard.q, pin: guard.pin, lang: guard.lang })),

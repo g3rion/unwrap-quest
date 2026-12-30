@@ -1,13 +1,13 @@
 {
   "name": "unwrap-quest",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "scripts": {
     "build": "node build.mjs",
     "test": "npm run test:unit && npm run test:games && npm run build && npm run test:browser",
     "types": "tsc -p .",
     "test:unit": "esbuild test/unit.mjs --bundle --platform=node --format=esm --loader:.txt=text --external:esbuild --outfile=node_modules/.cache/unit.mjs --log-level=error && node node_modules/.cache/unit.mjs",
     "test:games": "node test/games.mjs",
-    "test:browser": "node test/browser.mjs && node test/creator.mjs && node test/polish.mjs && node test/start.mjs && node test/sending.mjs && node test/journey.mjs && node test/comfort.mjs && node test/lock.mjs && node test/treats.mjs && node test/memories.mjs",
+    "test:browser": "node test/browser.mjs && node test/creator.mjs && node test/polish.mjs && node test/start.mjs && node test/sending.mjs && node test/journey.mjs && node test/comfort.mjs && node test/lock.mjs && node test/treats.mjs && node test/memories.mjs && node test/toys.mjs",
     "pictures": "node scripts/pictures.mjs",
     "version:check": "node scripts/version.mjs"
   },
