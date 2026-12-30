@@ -403,6 +403,7 @@ T.draw = (al) => {
   else come(-w - r.x - 60, -190, 0.85, 1.78, () => at(r.x, r.y + 4, -0.08, ease(ready), () => plane(INK[col % 5])));
   drawBits();
 };
+T.sways = () => true;
 // For the robots in test/toys.mjs
 T.probe = () => ({
   hits: T.hits,

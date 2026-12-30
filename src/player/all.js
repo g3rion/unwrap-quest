@@ -2,5 +2,6 @@
 export { open, load } from './state.js';
 export { board, before } from './board.js';
 export { play } from './play.js';
+export { toys } from './toys/index.js';
 export { countdown, rehearse } from './wait.js';
 export { ready } from '../shared/content.js';

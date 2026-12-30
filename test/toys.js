@@ -36,9 +36,8 @@ const GAMES = {
   parents,
   home,
 };
-let next,
-  seed = 1;
-window.requestAnimationFrame = (f) => ((next = f), 1);
+let seed = 1;
+window.requestAnimationFrame = () => 1;
 performance.now = () => 1000;
 Math.random = () => {
   seed = (seed + 0x6d2b79f5) | 0;
@@ -55,10 +54,9 @@ const t = {
       const n = Math.round(s / toy.STEP);
       for (let i = 0; i < n; i++) {
         toy.tick(toy.STEP);
-        if (i % 12 === 0) next(1000);
+        if (i % 12 === 0) toy.paint(1);
       }
-      next(1000);
-      next(1000);
+      toy.paint(1);
     },
     // Somebody is there, so it doesn't fall asleep.
     here: () => toy.moved({ pointerType: 'touch' }),
@@ -353,6 +351,24 @@ window.T = {
     }
     sound();
     return { seen: seen.size, wk: toy.wk, awake: toy.awake, said };
+  },
+  // What isn't painted again while it sleeps mustn't change either. Says how many points of the picture did.
+  still() {
+    const c = document.querySelector('canvas.toy'),
+      look = () => {
+        toy.paint(1);
+        return new Uint32Array(c.getContext('2d').getImageData(0, 0, c.width, c.height).data.buffer);
+      };
+    let a, b;
+    // When something stirs in between, once more
+    do {
+      for (let i = 0; i < 200 && (toy.sp < 1 || toy.wk > 0); i++) t.run(0.1);
+      if (!toy.same()) return 'sways';
+      a = look();
+      t.run(1.3);
+      b = look();
+    } while (!toy.same());
+    return a.reduce((n, v, i) => n + (v !== b[i]), 0);
   },
   // Turned around in the middle, and then all the way
   wake() {

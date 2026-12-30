@@ -670,6 +670,7 @@ T.draw = (al) => {
     }
   drawBits();
 };
+T.sways = () => true;
 // For the robots in test/toys.mjs
 T.probe = () => ({
   hits: T.hits,

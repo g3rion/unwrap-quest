@@ -36,12 +36,14 @@ async function robots(width, height) {
     T = (f, a) => p.evaluate(f, a),
     names = await T(() => window.T.games);
   assert.deepEqual([...names].sort(), (await T(() => window.T.names)).sort(), 'a theme without a game');
-  const tries = [];
+  const tries = [],
+    changes = [];
   for (const name of names) {
     const open = (hits) => T(([n, h, s]) => window.T.open(n, h, s), [name, hits, SEED]),
       where = `${name} at ${width}`;
     await open(0);
     assert.deepEqual(await T(() => window.T.sleep()), { seen: 5, wk: 0, awake: false, said: [] }, where);
+    const asleep = [await T(() => window.T.still())];
     assert.ok(await T(() => window.T.wake()), `${where} doesn’t wake up`);
     const r = await T(([n, m]) => window.T.play(n, m), [name, long(name) ? 25 : 200]);
     assert.deepEqual(r.said, [1, 2, 3, 4, 5], `${where}: ${JSON.stringify(r)}`);
@@ -56,6 +58,7 @@ async function robots(width, height) {
     // Opened again after `n` hits: only the rest is left.
     for (const n of width === 390 ? [1, 2, 3, 4, 5] : []) {
       await open(n);
+      asleep.push(await T(() => window.T.still()));
       await T(() => window.T.wake());
       const left = await T(([k, m]) => window.T.play(k, m), [name, long(name) ? 25 : 200]);
       assert.deepEqual(left.said, [1, 2, 3, 4, 5].slice(n), `${where} after ${n}: ${JSON.stringify(left)}`);
@@ -66,8 +69,11 @@ async function robots(width, height) {
           where,
         );
     }
+    // A landscape that isn't painted again while it sleeps has to look the same all the time.
+    if (asleep.some((x) => x !== 'sways' && x !== 0)) changes.push(`${where}: ${asleep}`);
     assert.deepEqual(errors, [], where);
   }
+  assert.deepEqual(changes, [], 'these move in their sleep, so they need `sways`');
   await p.context().close();
   step(`robots at ${width}x${height}: ${tries.join(', ')}`);
 }

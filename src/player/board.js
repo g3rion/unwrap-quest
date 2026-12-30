@@ -45,6 +45,7 @@ import { report } from '../shared/report.js';
 import { opening } from './opening.js';
 import { play } from './play.js';
 import { trail } from './trail.js';
+import { road } from './road.js';
 import { toys } from './toys/index.js';
 import { challenge } from './final.js';
 import { slow, peek } from './peek.js';
@@ -403,21 +404,9 @@ export function board(goBack = back, preview = trying) {
   leave();
   const pts = total(),
     now = next(),
-    // The bar runs to the last reward, with a mark where each one opens.
-    most = Math.max(...line().map(needs)),
-    bar = h('div', { className: 'bar' }, h('div')),
-    road = h(
-      'div',
-      { className: 'road' + (line().length > 10 ? ' many' : '') },
-      bar,
-      ...line().map((r) => {
-        const m = h('i', { title: `${r.name}: ${needs(r)}` }, S.found[r.id] ? '✓' : art('Present'));
-        m.className = S.found[r.id] ? 'got' : pts >= needs(r) ? 'ready' : '';
-        m.style.left = (needs(r) / most) * 100 + '%';
-        return m;
-      }),
-    ),
-    fill = (p) => (bar.firstChild.style.transform = `scaleX(${now ? Math.min(1, p / most) : 1})`);
+    way = road(pts),
+    bar = way.firstChild,
+    { fill } = way;
   const fresh = gift !== D;
   if (fresh) {
     spread = {};
@@ -510,7 +499,7 @@ export function board(goBack = back, preview = trying) {
             'This browser can’t keep your points, so they are gone once you close or reload the page. Play in one go, or open the link in another browser.',
           ),
         }),
-    road,
+    way,
     ...folded(line().map(card), pts),
     ...D.rewards.filter((r) => r.task).map(card),
     left() ? '' : finale(),
@@ -683,7 +672,11 @@ export function board(goBack = back, preview = trying) {
     fill(pts);
     if (game) app.querySelector(`[data-game="${game}"]`)?.scrollIntoView({ block: 'center' });
   }
-  if (trying?.short) return moved?.();
+  if (trying?.short) {
+    // The last page has a way out of its own.
+    if (left()) app.append(h('p', { className: 'center' }, btn(tr('To the start page'), trying.home)));
+    return moved?.();
+  }
   app.append(
     btn(
       tr('Start over'),

@@ -30,7 +30,7 @@ const look = async () => {
   history.replaceState(history.state, '', location.hash === '#create-try' ? '#create' : location.pathname);
   textSize();
   await first(async (gift) => {
-    const { open, board, play } = await import('./player/all.js'),
+    const { open, board, play, toys } = await import('./player/all.js'),
       home = () => (location.href = document.body.dataset.play || location.pathname),
       show = () => board(null, { short: true, home, use: () => make('first') });
     open(gift, { preview: true });
@@ -43,6 +43,10 @@ const look = async () => {
         textContent: tr('Somebody hid a present for you. Win some points in this game, and it opens.'),
       }),
     );
+    document
+      .getElementById('app')
+      .append(h('p', { className: 'center' }, btn(tr('To the start page'), home, { className: 'leave' })));
+    toys(() => document.querySelector('#app .key') && show(), true).catch(() => {});
   });
 };
 refresh();

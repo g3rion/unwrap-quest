@@ -424,6 +424,7 @@ T.draw = (al) => {
   drawBits();
 };
 const shape2 = (a, b, f) => at(a, b, 0, 1, f);
+T.sways = () => true;
 // For the robots in test/toys.mjs
 T.probe = () => ({
   hits: T.hits,

@@ -193,6 +193,46 @@ await p.locator('.ghost').waitFor({ state: 'detached' });
   await s.goBack();
   await s.locator('.tryit').waitFor();
   step('a present to try from the start page');
+  // On a phone the words on that tile are all to see, also when it says it can hover.
+  await s.setViewportSize({ width: 390, height: 844 });
+  const gap = await s.evaluate(() => {
+    const words = document.createRange();
+    words.selectNodeContents(document.querySelector('.tryit'));
+    return words.getBoundingClientRect().top - document.querySelector('.door').getBoundingClientRect().bottom;
+  });
+  assert.ok(gap >= 8, `“Try it” begins ${gap} px below the tile`);
+  // Out again without winning: from the game, and from the page after giving up
+  await s.locator('.tryit').click();
+  await b('Na stronę startową', s).click();
+  await s.locator('.tryit').click();
+  await b('Gramy', s).click();
+  // The landscape can be played with here as well, and the clock of the game waits for it.
+  await s.locator('canvas.toy').waitFor();
+  await s.waitForTimeout(700);
+  const at = await s.evaluate(() => {
+    for (let y = innerHeight - 20; y > innerHeight / 2; y -= 12)
+      for (let x = 20; x < innerWidth; x += 12) {
+        const e = document.elementFromPoint(x, y);
+        if (e.closest('.card, button')) continue;
+        for (const type of ['pointerdown', 'pointerup'])
+          e.dispatchEvent(new PointerEvent(type, { bubbles: true, isPrimary: true, clientX: x, clientY: y }));
+        if (document.body.classList.contains('toying')) return [x, y];
+      }
+  });
+  assert.ok(at, 'nothing to wake behind the game');
+  assert.match(await s.locator('.toy-bar p').innerText(), /^0 z 10/);
+  const left = () => s.locator('.game-card > .bar > div').evaluate((e) => e.style.transform);
+  await s.waitForTimeout(300);
+  const then = await left();
+  await s.waitForTimeout(1500);
+  assert.equal(await left(), then, 'the clock runs on');
+  await s.keyboard.press('Escape');
+  await s.waitForFunction((t) => document.querySelector('.game-card > .bar > div').style.transform !== t, then);
+  await b('Poddaj się', s).click();
+  await b('Wróć do gier', s).click();
+  await b('Na stronę startową', s).click();
+  await s.locator('.tryit').waitFor();
+  step('out of the present to try without winning');
   await s.close();
 }
 // A named gift with a password, as a file
