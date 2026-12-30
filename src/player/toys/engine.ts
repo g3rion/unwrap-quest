@@ -36,6 +36,8 @@ export type Toy = {
   flicker?(): number;
   steer?(way: number): void;
   drop?(): void;
+  // Whether something always sways a little, also asleep
+  sways?(): boolean;
   probe(): object;
 };
 // What the page does for a game, see index.ts
@@ -601,8 +603,13 @@ const paint = (al: number) => {
 };
 let last = 0,
   left = 0,
-  odd = false,
+  shown = 0,
+  done = false,
   run = 0;
+// Asleep, with nothing going on. Then most landscapes are a picture that never changes, and painting it over and over
+// would only cost battery. In some of them something always sways a little: `sways` says so.
+const still = () => wk === 0 && !awake && sp === 1 && !bits.length && !flying.length;
+const same = () => still() && !toy.sways?.();
 const frame = (t: number) => {
   if (!cv) return;
   if (!cv.isConnected || hooks.over()) return hooks.clear();
@@ -614,17 +621,23 @@ const frame = (t: number) => {
       wk = 0;
       paint(1);
     }
+    done = false;
     last = t;
     return;
   }
-  // Asleep and still, half of the pictures are enough.
-  if (wk === 0 && sp === 1 && (odd = !odd)) return;
+  // What sways in its sleep does so slowly, and twenty pictures a second are enough for it.
+  if (still() && t - shown < 48) return;
   left += Math.min(0.1, Math.max(0, (t - last) / 1000));
   last = t;
   while (left >= STEP) {
     left -= STEP;
     tick(STEP);
   }
+  shown = t;
+  if (same()) {
+    if (done) return;
+    done = true;
+  } else done = false;
   paint(left / STEP);
 };
 
@@ -703,9 +716,12 @@ const resized = () => {
   )
     return;
   size();
+  done = false;
   toy.resized();
 };
 
+// A phone may throw the picture away while the page is out of sight.
+document.addEventListener('visibilitychange', () => (done = false));
 // Puts a game into a scene, asleep. `n` hits were made before.
 function mount(game: Toy, place: Element, n: number, to: Hooks) {
   unmount();
@@ -714,6 +730,7 @@ function mount(game: Toy, place: Element, n: number, to: Hooks) {
   cv = document.createElement('canvas');
   cv.className = 'toy';
   x = cv.getContext('2d')!;
+  cv.addEventListener('contextrestored', () => (done = false));
   place.append(cv);
   awake = false;
   wk = 0;
@@ -732,7 +749,8 @@ function mount(game: Toy, place: Element, n: number, to: Hooks) {
   if (n) toy.resume(Math.min(5, n));
   tone();
   last = performance.now();
-  left = 0;
+  left = shown = 0;
+  done = false;
   paint(1);
   run = requestAnimationFrame(frame);
 }
@@ -828,6 +846,8 @@ export {
   hover,
   key,
   keyUp,
+  same,
+  paint,
   lose,
   resized,
   rouse,

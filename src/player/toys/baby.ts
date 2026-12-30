@@ -497,6 +497,7 @@ T.draw = (al) => {
   else sail(() => at(r.x, r.y + f, 0, ease(ready), () => star(INK[col % 5])));
   drawBits();
 };
+T.sways = () => asleep === 1;
 // For the robots in test/toys.mjs
 T.probe = () => ({
   hits: T.hits,

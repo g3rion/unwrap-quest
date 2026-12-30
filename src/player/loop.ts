@@ -32,6 +32,7 @@ const check = () => {
 };
 document.addEventListener('visibilitychange', check);
 // Stops the clock while something else covers the game, such as its how-to.
+export const paused = () => held;
 export const pause = (on: boolean) => {
   held = on;
   check();

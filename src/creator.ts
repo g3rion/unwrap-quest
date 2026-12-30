@@ -11,7 +11,7 @@ import { enter, back } from './shared/nav.ts';
 import { creator, first } from './creator/index.ts';
 import { refresh, outdated } from './shared/newest.ts';
 import { h, btn } from './shared/dom.ts';
-import { dec, fromUrl } from './shared/bytes.ts';
+import { able, dec, fromUrl } from './shared/bytes.ts';
 const make = async (shape?: string | Partial<Draft>) => {
   leave();
   textSize();
@@ -32,7 +32,7 @@ const look = async () => {
   history.replaceState(history.state, '', location.hash === '#create-try' ? '#create' : location.pathname);
   textSize();
   await first(async (gift: Gift) => {
-    const { open, board, play } = await import('./player/all.ts'),
+    const { open, board, play, toys } = await import('./player/all.ts'),
       home = () => (location.href = document.body.dataset.play || location.pathname),
       show = () => board(null, { short: true, home, use: () => make('first') });
     open(gift, { preview: true });
@@ -45,6 +45,10 @@ const look = async () => {
         textContent: tr('Somebody hid a present for you. Win some points in this game, and it opens.'),
       }),
     );
+    document
+      .getElementById('app')!
+      .append(h('p', { className: 'center' }, btn(tr('To the start page'), home, { className: 'leave' })));
+    toys(() => document.querySelector('#app .key') && show(), true).catch(() => {});
   });
 };
 refresh();
@@ -75,6 +79,6 @@ const answer = () => {
     return make();
   }
 };
-if (crypto.subtle) /^#(create-)?try$/.test(location.hash) ? look() : answer();
+if (crypto.subtle && able()) /^#(create-)?try$/.test(location.hash) ? look() : answer();
 else
   document.getElementById('app')!.textContent = tr('This page needs a secure address (https) and a current browser.');

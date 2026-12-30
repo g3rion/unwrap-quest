@@ -426,6 +426,7 @@ T.draw = () => {
   if (sleep === 1 && !(bee.peek! > 0)) snore(bee.x + 18, bee.y - 26, '#ffe0b8');
   drawBits();
 };
+T.sways = () => true;
 // For the robots in test/toys.mjs
 T.probe = () => ({
   hits: T.hits,

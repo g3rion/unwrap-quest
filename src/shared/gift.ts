@@ -126,6 +126,11 @@ async function fetched(url: string, key: string, load: Load, ask: Ask) {
     }
   }
 }
+// A link that was copied out of a sentence brings along its full stop or bracket, and some programs write = as %3D.
+export const tidy = (hash: string) => {
+  const m = /#([gpfc])(?:=|%3[Dd])([\w.-]+)/.exec(hash);
+  return m ? `#${m[1]}=${m[2].replace(/\.+$/, '')}` : '';
+};
 // Opens a link. `load` fetches a file from the site and gives its text, `ask` gets a password from the player.
 export async function openHash(hash: string, load: Load, ask: Ask) {
   const small = /^#([gp])=([\w-]+)$/.exec(hash),

@@ -13,6 +13,14 @@ export const toUrl = (u: Uint8Array | ArrayBuffer) => b64(u).replace(/\+/g, '-')
 export const fromUrl = (s: string) => un(s.replace(/-/g, '+').replace(/_/g, '/'));
 const through = async (u: BlobPart, s: ReadableWritablePair<Bytes, BufferSource>) =>
   new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(s)).arrayBuffer());
+// Browsers from before 2023 can't pack and unpack a gift, and without https no page can seal or open one.
+export const able = () => {
+  try {
+    return !!(new CompressionStream('deflate-raw') && new DecompressionStream('deflate-raw'));
+  } catch (e) {
+    return false;
+  }
+};
 export const squeeze = (u: BlobPart) => through(u, new CompressionStream('deflate-raw'));
 // A few bytes can unpack into gigabytes and freeze the browser, so a file like that is refused on the way.
 const MOST = 300 * 1024 * 1024;

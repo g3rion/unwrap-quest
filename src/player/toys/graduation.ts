@@ -439,6 +439,7 @@ T.draw = (al) => {
   else at(hand.x, hand.y, 0, 1, cap);
   drawBits();
 };
+T.sways = () => dark === 1;
 // For the robots in test/toys.mjs
 T.probe = () => ({ hits: T.hits, rest: rest(), aim: [ring().x, ring().y - 6], g: 1000, dark, caps: caps.length });
 export default T;

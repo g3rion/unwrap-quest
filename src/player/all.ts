@@ -2,5 +2,6 @@
 export { open, load } from './state.ts';
 export { board, before } from './board.ts';
 export { play } from './play.ts';
+export { toys } from './toys/index.ts';
 export { countdown, rehearse } from './wait.ts';
 export { ready } from '../shared/content.ts';

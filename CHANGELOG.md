@@ -2,6 +2,32 @@
 
 The number is in `package.json`, and the start page shows it.
 
+## 0.15.2
+
+The code of the app is written in TypeScript now, and everything works the way it did.
+
+### Changed
+
+- **TypeScript:** a check now finds many mistakes in the code before a version goes out. You won't notice a difference, and all the gifts sent so far open as before.
+
+## 0.15.1
+
+Clear words for browsers that can't do what a gift needs, and links that open even when they were copied a little carelessly.
+
+### New
+
+- **Points that can't be kept:** when a browser doesn't let the page save anything, for example because its storage is full or turned off, the gift says so at the top. Before, the points were gone after a reload without a word.
+
+### Changed
+
+- **Landscapes that rest** need less power, so a gift that lies open on a phone is easier on the battery.
+
+### Fixed
+
+- **Old browsers:** one that is too old to open a gift now says so. Before, it claimed that the link wasn't complete.
+- **Links with something behind them:** a full stop or a bracket at the end of the link no longer stops the gift from opening.
+- **Try it on the start page:** on some phones the tile above hid a part of the words. The game behind it now has a button back to the start page, so you can leave without winning, and its landscape is as lively as in a real gift.
+
 ## 0.15
 
 The landscapes behind the games are more alive than they look.

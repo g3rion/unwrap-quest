@@ -5,6 +5,7 @@
   1. The size of the change decides. `npm version patch --no-git-tag-version` (0.4 to 0.4.1) for fixes and for making something that exists better, even with something new in it. `minor` (0.4 to 0.5) for big additions, such as a set of new games or a large new feature. 1.0 only when the owner says so.
   2. A section `## 0.2` on top of `CHANGELOG.md`, in words a user understands.
   3. `npm run build`, and commit `docs/` with it. The start page shows the number.
+- The code in `src/` and `store/` is TypeScript, the tests are JavaScript. `npm run types` must find nothing.
 - After the merge, `.github/workflows/release.yml` makes the tag and the release. Don't tag by hand.
 - A new version must open every gift that was ever sent. `test/sent-*.json` holds gifts from older versions: never change or regenerate them. If the format grows, add a new file for the new version. Don't rename or remove ids of games, topics, parts of topics or themes.
 - Never commit gifts (`.gift`), creators' copies, keys or recordings.

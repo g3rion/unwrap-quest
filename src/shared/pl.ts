@@ -29,6 +29,10 @@ export default {
   'Make a gift': 'Zrób prezent',
   'This page needs a secure address (https) and a current browser.':
     'Ta strona wymaga bezpiecznego adresu (https) i aktualnej przeglądarki.',
+  'This browser is too old to open a gift. Update it, or open the same link in another browser.':
+    'Ta przeglądarka jest za stara, żeby otworzyć prezent. Zaktualizuj ją albo otwórz ten sam link w innej.',
+  'This browser can’t keep your points, so they are gone once you close or reload the page. Play in one go, or open the link in another browser.':
+    'Ta przeglądarka nie zapamięta Twoich punktów, więc znikną po zamknięciu lub odświeżeniu strony. Zagraj za jednym razem albo otwórz link w innej przeglądarce.',
   'Kept in this browser': 'Zapisane w tej przeglądarce',
   'This browser won’t keep your work. Save your copy.':
     'Ta przeglądarka nie zapamięta Twojej pracy. Zapisz swoją kopię.',
