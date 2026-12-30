@@ -538,8 +538,13 @@ const paint = (al) => {
 };
 let last = 0,
   left = 0,
-  odd = false,
+  shown = 0,
+  done = false,
   run = 0;
+// Asleep, with nothing going on. Then most landscapes are a picture that never changes, and painting it over and over
+// would only cost battery. In some of them something always sways a little: `sways` says so.
+const still = () => wk === 0 && !awake && sp === 1 && !bits.length && !flying.length;
+const same = () => still() && !toy.sways?.();
 const frame = (t) => {
   if (!cv) return;
   if (!cv.isConnected || hooks.over()) return hooks.clear();
@@ -551,17 +556,23 @@ const frame = (t) => {
       wk = 0;
       paint(1);
     }
+    done = false;
     last = t;
     return;
   }
-  // Asleep and still, half of the pictures are enough.
-  if (wk === 0 && sp === 1 && (odd = !odd)) return;
+  // What sways in its sleep does so slowly, and twenty pictures a second are enough for it.
+  if (still() && t - shown < 48) return;
   left += Math.min(0.1, Math.max(0, (t - last) / 1000));
   last = t;
   while (left >= STEP) {
     left -= STEP;
     tick(STEP);
   }
+  shown = t;
+  if (same()) {
+    if (done) return;
+    done = true;
+  } else done = false;
   paint(left / STEP);
 };
 
@@ -636,9 +647,12 @@ const lose = () => {
 const resized = () => {
   if (!cv || (!awake && W === cv.parentNode.clientWidth && full === cv.parentNode.clientHeight)) return;
   size();
+  done = false;
   toy.resized();
 };
 
+// A phone may throw the picture away while the page is out of sight.
+document.addEventListener('visibilitychange', () => (done = false));
 // Puts a game into a scene, asleep. `n` hits were made before.
 function mount(game, place, n, to) {
   unmount();
@@ -647,6 +661,7 @@ function mount(game, place, n, to) {
   cv = document.createElement('canvas');
   cv.className = 'toy';
   x = cv.getContext('2d');
+  cv.addEventListener('contextrestored', () => (done = false));
   place.append(cv);
   awake = false;
   wk = 0;
@@ -665,7 +680,8 @@ function mount(game, place, n, to) {
   if (n) toy.resume(Math.min(5, n));
   tone();
   last = performance.now();
-  left = 0;
+  left = shown = 0;
+  done = false;
   paint(1);
   run = requestAnimationFrame(frame);
 }
@@ -761,6 +777,8 @@ export {
   hover,
   key,
   keyUp,
+  same,
+  paint,
   lose,
   resized,
   rouse,

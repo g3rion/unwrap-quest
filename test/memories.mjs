@@ -115,6 +115,45 @@ const kept = await p.evaluate(() =>
 );
 assert.deepEqual([kept.found, kept.best, kept.picked, kept.torn], [{}, {}, { box: 1 }, { coupon: 5 }]);
 step('starting over');
+
+// A link out of the middle of a sentence
+const tail = await person();
+for (const bad of [link + '.', link + ').', link.replace('#g=', '#g%3D')]) {
+  await tail.goto('about:blank');
+  await tail.goto(bad);
+  await tail.locator('.trail .game').first().waitFor();
+  assert.equal(tail.url(), link);
+}
+assert.equal(await tail.locator('.unkept').count(), 0);
+await tail.goto(url);
+await tail.getByRole('button', { name: 'Open a gift' }).click();
+await tail.getByLabel('Link to the gift').fill(`Look (${link}).`);
+await tail.getByLabel('Link to the gift').press('Enter');
+await tail.locator('.trail .game').first().waitFor();
+step('a link with a full stop behind it');
+
+// Browsers that can't do what a gift needs
+const full = await person();
+await full.addInitScript(() => {
+  Storage.prototype.setItem = () => {
+    throw new DOMException('full', 'QuotaExceededError');
+  };
+});
+await full.goto(link);
+await full.getByText('This browser can’t keep your points').waitFor();
+for (const page of ['', 'create.html']) {
+  const old = await person();
+  await old.addInitScript(() => {
+    window.DecompressionStream = class {
+      constructor() {
+        throw new TypeError('Unsupported compression format');
+      }
+    };
+  });
+  await old.goto(page ? url + page : link);
+  await old.getByText(page ? 'a current browser' : 'This browser is too old').waitFor();
+}
+step('a browser without room, and an old one');
 assert.deepEqual(errors, []);
 await browser.close();
 server.close();

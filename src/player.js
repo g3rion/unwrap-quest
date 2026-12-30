@@ -9,8 +9,9 @@ import { watch, tell, toggle } from './shared/unfold.js';
 import { sure } from './shared/dialog.js';
 import { icon } from './shared/icons.js';
 import { flags } from './shared/flags.js';
+import { able } from './shared/bytes.js';
 import { every, leave } from './player/loop.js';
-import { openHash, openFile } from './shared/gift.js';
+import { openHash, openFile, tidy } from './shared/gift.js';
 import { STORE } from './shared/online.js';
 import { vault } from './shared/vault.js';
 import { setTheme } from './shared/theme.js';
@@ -94,7 +95,10 @@ async function begin(gift, found) {
 }
 let looking;
 async function start(from = load) {
-  if (!/^#[gpfc]=/.test(location.hash)) return home();
+  const link = tidy(location.hash);
+  if (!link) return home();
+  // Everything after this reads the link from the address.
+  if (link !== location.hash) history.replaceState(history.state, '', link);
   clearInterval(looking);
   games().catch(() => {});
   // Most gifts open at once. Only a longer wait gets a line of its own.
@@ -209,8 +213,8 @@ async function home(problem) {
       onkeydown: (e) => e.key === 'Enter' && go(),
     }),
     go = () => {
-      const m = /#[gpfc]=[\w.-]+/.exec(link.value);
-      if (m) location.hash = m[0];
+      const hash = tidy(link.value);
+      if (hash) location.hash = hash;
       else tell(msg, tr('That isn’t a link to a gift.'));
     };
   // Whoever has a gift has it as a link or as a file. Both ways in open under the tiles.
@@ -324,5 +328,10 @@ addEventListener(
 addEventListener('hashchange', () => location.reload());
 refresh();
 outdated(() => document.querySelector('.welcome') && refresh());
-if (crypto.subtle) start();
-else app.textContent = tr('This page needs a secure address (https) and a current browser.');
+if (crypto.subtle && able()) start();
+else {
+  setLang(keptLang());
+  app.textContent = crypto.subtle
+    ? tr('This browser is too old to open a gift. Update it, or open the same link in another browser.')
+    : tr('This page needs a secure address (https) and a current browser.');
+}

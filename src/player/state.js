@@ -104,12 +104,15 @@ export function sync() {
     /* storage is off */
   }
 }
+// Whether this browser keeps the points. A private window or a full disk may not.
+export let kept = true;
 export const save = (over) => {
   if (!over) sync();
   try {
     if (slot) localStorage.setItem(slot, JSON.stringify(S));
+    kept = true;
   } catch (e) {
-    /* storage is full or off */
+    kept = false; // storage is full or off
   }
 };
 export const reset = () => {

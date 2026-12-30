@@ -398,7 +398,7 @@ T.draw = () => {
   });
   // The child was up in the tree, and slides down the ropes from behind the leaves
   x.save();
-  if (wk < 1.4)
+  if (wk < 1.4 && (wk > 0 || ev(4) > 0))
     CROWN.forEach(([a, b, r], i) => {
       const [q, z] = drift(i);
       x.beginPath();
@@ -462,6 +462,7 @@ T.draw = () => {
   th = real;
 };
 const shape2 = (a, b, f) => at(a, b, 0, 1, f);
+T.sways = () => true;
 // For the robots in test/toys.mjs
 T.probe = () => ({ hits: T.hits, th, om, push, leaves: leaves.length });
 export default T;

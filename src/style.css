@@ -2128,8 +2128,8 @@ details > div {
   right: 9%;
   display: grid;
   place-items: center;
-  min-height: 62px;
-  padding: 23px 8px 7px;
+  min-height: 66px;
+  padding: 27px 8px 7px;
   border: 1px solid color-mix(in srgb, var(--hot) 45%, var(--line));
   border-radius: 0 0 20px 20px;
   background: linear-gradient(var(--card), var(--up));
@@ -2146,9 +2146,10 @@ details > div {
     background-color 0.18s,
     border-color 0.18s;
 }
-@media (hover: hover) {
+/* Only with a mouse: some phones say they can hover, and there it would hide half of the text. */
+@media (hover: hover) and (pointer: fine) and (min-width: 700px) {
   .tryit {
-    translate: 0 -9px;
+    translate: 0 -6px;
   }
   .entry:is(:hover, :focus-within) .tryit {
     translate: 0 4px;
@@ -2160,7 +2161,10 @@ details > div {
   color: var(--deep);
 }
 .doors:has(.tryit) {
-  margin-bottom: calc(52px + clamp(14px, 2.6vh, 34px));
+  margin-bottom: calc(56px + clamp(14px, 2.6vh, 34px));
+}
+.leave {
+  margin-top: 20px;
 }
 .intro.first {
   margin: 0 auto 16px;

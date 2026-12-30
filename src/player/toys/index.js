@@ -2,6 +2,8 @@ import { h } from '../../shared/dom.js';
 import { tr } from '../../shared/i18n.js';
 import { empty } from '../../shared/lively.js';
 import { S, save, HITS, hit, total, next, needs, line } from '../state.js';
+import { road } from '../road.js';
+import { pause, paused } from '../loop.js';
 import * as toy from './engine.js';
 // In every landscape something sleeps that can be played with. Nothing on the page says so. It moves a little now and
 // then, and whoever clicks it wakes it up: the page fades away, and it comes back when nobody plays any more.
@@ -43,10 +45,12 @@ const ALL = '[data-act]',
   };
 const app = document.getElementById('app'),
   body = document.body,
-  there = () => !!app.querySelector('.games'),
   // Back in the creator or on the start page the landscape is an ordinary one again.
-  over = () => !!app.querySelector('.steps, .welcome');
+  over = () => !!app.querySelector('.steps, .welcome'),
+  there = () => (always ? !over() : !!app.querySelector('.games'));
 let scene,
+  always = false,
+  stopped = false,
   run,
   dock,
   made = 0;
@@ -61,20 +65,21 @@ function clear() {
 }
 // The bar with the points stays in sight while the page is gone.
 function raise() {
-  const road = app.querySelector('.road').cloneNode(true),
+  const way = road(total()),
     pts = h('p');
-  dock = h('div', { className: 'toy-bar', ariaHidden: 'true' }, road, pts);
+  dock = h('div', { className: 'toy-bar', ariaHidden: 'true' }, way, pts);
   dock.show = (n) => {
-    const now = next(),
-      most = Math.max(...line().map(needs));
-    road.querySelector('.bar div').style.transform = `scaleX(${now ? Math.min(1, n / most) : 1})`;
+    const now = next();
+    way.fill(n);
     pts.textContent = now ? tr` ${n} of ${needs(now)} points`.trim() : '';
   };
   dock.show(total());
   body.append(dock);
 }
-// `redraw` draws the page with the games again, with the points that came in.
-export async function toys(redraw) {
+// `redraw` draws the page with the games again, with the points that came in. The present to try from the start page has
+// a single game and hardly ever that page, so there it can be woken `everywhere`, also behind the game.
+export async function toys(redraw, everywhere = false) {
+  always = everywhere;
   const place = document.getElementById('scene'),
     get = GAMES[place?.dataset.of];
   if (scene === place && run === S.run) return;
@@ -110,6 +115,14 @@ export async function toys(redraw) {
     woke(on) {
       body.classList.toggle('toying', on);
       app.inert = on;
+      // The clock of a game that it was woken behind waits.
+      if (on) {
+        stopped = !paused();
+        if (stopped) pause(true);
+      } else if (stopped) {
+        stopped = false;
+        pause(false);
+      }
       dock?.remove();
       dock = null;
       if (on) {
