@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { browser } from './open.mjs';
 import { createServer } from 'node:http';
-import store from '../store/worker.js';
+import store from '../store/worker.ts';
 import { shelfFor } from './shelf.mjs';
 import { skip, maker } from './skip.js';
 import { readFileSync, existsSync, mkdirSync, renameSync } from 'node:fs';
@@ -17,7 +17,7 @@ const server = createServer((q, r) => {
     'content-type': f.endsWith('.js') ? 'text/javascript' : f.endsWith('.css') ? 'text/css' : 'text/html',
   }).end(readFileSync(f));
 }).listen(0);
-const STORE = /STORE = '([^']+)'/.exec(readFileSync('src/shared/online.js', 'utf8'))[1];
+const STORE = /STORE = '([^']+)'/.exec(readFileSync('src/shared/online.ts', 'utf8'))[1];
 const url = `http://localhost:${server.address().port}/some/folder/`;
 const ctx = await browser.newContext({ viewport: { width: 1000, height: 850 }, acceptDownloads: true }),
   p = (await skip(ctx), await ctx.newPage()),
@@ -296,7 +296,7 @@ await p.waitForTimeout(300);
 const r = await b('Fire').boundingBox();
 await p.mouse.move(r.x + 9, r.y + 9);
 await p.mouse.down();
-assert.match(await p.locator('.msg').innerText(), /Miss|Hit|Crit/);
+await p.locator('.msg', { hasText: /Miss|Hit|Crit/ }).waitFor({ timeout: 5000 });
 await p.waitForTimeout(100);
 await p.mouse.up();
 assert.equal(await p.locator('.pips .now').count(), 1);

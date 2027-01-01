@@ -237,8 +237,8 @@ async function net() {
   }
   console.log('a game that breaks down costs nothing');
 }
-const TOPICS = readFileSync('src/shared/content.js', 'utf8')
-  .match(/TOPICS = \{([^}]*)/)[1]
+const TOPICS = readFileSync('src/shared/content.ts', 'utf8')
+  .match(/TOPICS[^=]* = \{([^}]*)/)[1]
   .match(/^ +\w+/gm)
   .map((x) => x.trim());
 // Safari's engine for Linux itself falls over now and then, about once in ninety pages. That says nothing about the games,

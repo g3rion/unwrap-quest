@@ -1,5 +1,5 @@
 // A golfer who tries many shots in the head and takes the one that ends nearest to the hole, around the walls.
-import { shoot, W, H, R } from '../src/player/golf-rules.js';
+import { shoot, W, H, R } from '../src/player/golf-rules.ts';
 const S = 4;
 function map(c) {
   const free = (x, y) =>

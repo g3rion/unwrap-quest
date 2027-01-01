@@ -10,7 +10,7 @@ writeFileSync(
   'Upload `.keyhunt` files here. They are sealed, and the key is only in the link.\n',
 );
 await build({
-  entryPoints: ['src/player.js', 'src/creator.js'],
+  entryPoints: ['src/player.ts', 'src/creator.ts'],
   bundle: true,
   splitting: true,
   format: 'esm',
@@ -27,7 +27,7 @@ const hash = (...files) => {
   for (const f of files) h.update(readFileSync('docs/' + f));
   return h.digest('hex').slice(0, 10);
 };
-const { STORE, SITE } = await import('./src/shared/online.js');
+const { STORE, SITE } = await import('./src/shared/online.ts');
 const page = readFileSync('src/page.html', 'utf8').replace('{{store}}', STORE).replaceAll('{{site}}', SITE),
   stamp = hash('player.js', 'player.css', 'creator.js', 'creator.css');
 writeFileSync('docs/version.json', JSON.stringify({ build: stamp }) + '\n');
@@ -46,7 +46,7 @@ writeFileSync('docs/.nojekyll', '');
 
 // One file for trying it out without a server.
 const one = await build({
-  entryPoints: ['src/try.js'],
+  entryPoints: ['src/try.ts'],
   bundle: true,
   format: 'iife',
   minify: true,

@@ -1,29 +1,29 @@
 // Robots that play every game, for test/games.mjs. Each one gets called again and again and makes its next move.
 import '../src/style.css';
-import * as state from '../src/player/state.js';
-import { play } from '../src/player/play.js';
-import { GAMES } from '../src/shared/games.js';
-import { ready } from '../src/shared/content.js';
-import { tr, setLang } from '../src/shared/i18n.js';
-import { norm } from '../src/shared/text.js';
-import { solve } from '../src/player/sudoku-grid.js';
-import { solve as pouring } from '../src/player/pour-rules.js';
-import { board } from '../src/player/chess-rules.js';
+import * as state from '../src/player/state.ts';
+import { play } from '../src/player/play.ts';
+import { GAMES } from '../src/shared/games.ts';
+import { ready } from '../src/shared/content.ts';
+import { tr, setLang } from '../src/shared/i18n.ts';
+import { norm } from '../src/shared/text.ts';
+import { solve } from '../src/player/sudoku-grid.ts';
+import { solve as pouring } from '../src/player/pour-rules.ts';
+import { board } from '../src/player/chess-rules.ts';
 import { golfer } from './golfer.js';
-import { shift } from '../src/player/push.js';
-import { solve as dark } from '../src/player/lights-rules.js';
-import { finish } from '../src/player/stroke-shapes.js';
-import { fly, put, beside } from '../src/player/bubbles-rules.js';
-import { best } from '../src/player/four-rules.js';
-import { next } from '../src/player/hanoi-rules.js';
-import { SHAPES, down, fits, lay } from '../src/player/blocks-rules.js';
+import { shift } from '../src/player/push.ts';
+import { solve as dark } from '../src/player/lights-rules.ts';
+import { finish } from '../src/player/stroke-shapes.ts';
+import { fly, put, beside } from '../src/player/bubbles-rules.ts';
+import { best } from '../src/player/four-rules.ts';
+import { next } from '../src/player/hanoi-rules.ts';
+import { SHAPES, down, fits, lay } from '../src/player/blocks-rules.ts';
 import chess from '../data/chess.txt';
-import { outline } from '../src/player/map.js';
-import { sceneThemes } from '../src/shared/scene.js';
-import { THEMES } from '../src/shared/theme.js';
-import { sceneNames } from '../src/player/opening.js';
-import { BEHIND } from '../src/player/wait.js';
-import { runs } from '../src/player/picross-puzzle.js';
+import { outline } from '../src/player/map.ts';
+import { sceneThemes } from '../src/shared/scene.ts';
+import { THEMES } from '../src/shared/theme.ts';
+import { sceneNames } from '../src/player/opening.ts';
+import { BEHIND } from '../src/player/wait.ts';
+import { runs } from '../src/player/picross-puzzle.ts';
 // Only the screen on show: the one before it may still be sliding out.
 const app = document.getElementById('app'),
   $ = (s) => app.querySelector(s),

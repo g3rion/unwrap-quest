@@ -3,7 +3,7 @@ import { build } from 'esbuild';
 import { browser } from '../test/open.mjs';
 const out = await build({
   stdin: {
-    contents: `import './src/style.css'; import { setTheme } from './src/shared/theme.js'; import { icon } from './src/shared/icons.js';
+    contents: `import './src/style.css'; import { setTheme } from './src/shared/theme.ts'; import { icon } from './src/shared/icons.ts';
       setTheme('neutral'); document.querySelector('.mark').append(icon('gift'));`,
     resolveDir: '.',
   },

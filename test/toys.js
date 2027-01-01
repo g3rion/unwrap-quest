@@ -1,24 +1,24 @@
 // Robots that play the small games in the landscape, for test/toys.mjs. Time only passes when a robot lets it pass, and
 // chance is the same every time, so whatever goes wrong goes wrong again.
 import '../src/style.css';
-import { scene, sceneThemes } from '../src/shared/scene.js';
-import { setTheme } from '../src/shared/theme.js';
-import * as toy from '../src/player/toys/engine.js';
-import neutral from '../src/player/toys/midnight.js';
-import paper from '../src/player/toys/paper.js';
-import arcade from '../src/player/toys/arcade.js';
-import birthday from '../src/player/toys/birthday.js';
-import love from '../src/player/toys/love.js';
-import christmas from '../src/player/toys/christmas.js';
-import halloween from '../src/player/toys/halloween.js';
-import spring from '../src/player/toys/spring.js';
-import thanks from '../src/player/toys/thanks.js';
-import graduation from '../src/player/toys/graduation.js';
-import wedding from '../src/player/toys/wedding.js';
-import anniversary from '../src/player/toys/anniversary.js';
-import baby from '../src/player/toys/baby.js';
-import parents from '../src/player/toys/parents.js';
-import home from '../src/player/toys/home.js';
+import { scene, sceneThemes } from '../src/shared/scene.ts';
+import { setTheme } from '../src/shared/theme.ts';
+import * as toy from '../src/player/toys/engine.ts';
+import neutral from '../src/player/toys/midnight.ts';
+import paper from '../src/player/toys/paper.ts';
+import arcade from '../src/player/toys/arcade.ts';
+import birthday from '../src/player/toys/birthday.ts';
+import love from '../src/player/toys/love.ts';
+import christmas from '../src/player/toys/christmas.ts';
+import halloween from '../src/player/toys/halloween.ts';
+import spring from '../src/player/toys/spring.ts';
+import thanks from '../src/player/toys/thanks.ts';
+import graduation from '../src/player/toys/graduation.ts';
+import wedding from '../src/player/toys/wedding.ts';
+import anniversary from '../src/player/toys/anniversary.ts';
+import baby from '../src/player/toys/baby.ts';
+import parents from '../src/player/toys/parents.ts';
+import home from '../src/player/toys/home.ts';
 const GAMES = {
   neutral,
   paper,

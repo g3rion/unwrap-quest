@@ -3,7 +3,7 @@ import { createServer } from 'node:http';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { browser } from './open.mjs';
 import { skip } from './skip.js';
-import store from '../store/worker.js';
+import store from '../store/worker.ts';
 import { shelfFor } from './shelf.mjs';
 export const tmp = process.env.OUT || '/tmp/unwrap-quest-test',
   errors = [],
@@ -19,7 +19,7 @@ export const server = createServer((q, r) => {
   }
 }).listen(0);
 export const url = `http://localhost:${server.address().port}/`,
-  STORE = /STORE = '([^']+)'/.exec(readFileSync('src/shared/online.js', 'utf8'))[1],
+  STORE = /STORE = '([^']+)'/.exec(readFileSync('src/shared/online.ts', 'utf8'))[1],
   shelf = shelfFor(new URL(url).origin),
   { env } = shelf;
 export async function person(size = {}) {

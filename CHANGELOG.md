@@ -2,6 +2,14 @@
 
 The number is in `package.json`, and the start page shows it.
 
+## 0.15.2
+
+The code of the app is written in TypeScript now, and everything works the way it did.
+
+### Changed
+
+- **TypeScript:** a check now finds many mistakes in the code before a version goes out. You won't notice a difference, and all the gifts sent so far open as before.
+
 ## 0.15.1
 
 Clear words for browsers that can't do what a gift needs, and links that open even when they were copied a little carelessly.
